@@ -96,7 +96,11 @@ export async function start(){
     $('chapter').textContent=proof.chapter;
     $('storyline').textContent=proof.copy;$('value').textContent=proof.value;
     const focused=document.activeElement,hasFocus=$('interaction').contains(focused),key=focused?.dataset?.key,what=focused?.dataset?.do;
-    if(!keep){
+    if(keep){
+       // Retain the focused slider and its pointer capture throughout a drag.
+       const flip=$('interaction').querySelector('[data-do="flip"]');
+       if(flip)flip.textContent=o.metres?'90 cm':'89 cm'
+    }else{
        $('interaction').innerHTML=proof.controls;
        if(hasFocus){
          const next=$('interaction').querySelector(key?'[data-key="'+key+'"]':'[data-do="'+what+'"]')||$('interaction').querySelector('button,select,input');
@@ -106,7 +110,7 @@ export async function start(){
     $('count').textContent=proof.number;$('readout').textContent=course||'Inspection robot';
     $('caption').textContent=tip||proof.caption;
     $('back').disabled=i===first;$('next').disabled=i===last;
-    if(i===last&&!proof.controls.includes('data-do="restart"')){
+    if(i===last&&!$('interaction').querySelector('[data-do="restart"]')){
        const b=document.createElement('button');b.textContent='Replay ↺';b.dataset.do='restart';$('interaction').appendChild(b)
     }
     frame=null;dirty=true
@@ -296,7 +300,7 @@ export async function start(){
     e.preventDefault()
  });
  const interrupt=()=>{if(!sheet.open&&(playing||fly))playback(false)};
- addEventListener('wheel',interrupt,{passive:true});addEventListener('touchstart',interrupt,{passive:true});
+ addEventListener('wheel',interrupt,{passive:true});addEventListener('touchstart',e=>{if(!e.target.closest('#play'))interrupt()},{passive:true});
  addEventListener('hashchange',()=>seek(fromAddress(),true));
  addEventListener('resize',()=>{clearTimeout(pending);pending=setTimeout(layout,90)});
  document.fonts.ready.then(()=>{frame=null;dirty=true});

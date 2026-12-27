@@ -41,7 +41,7 @@ input[type=range]{cursor:pointer;min-width:60px;width:clamp(100px,13vw,245px);he
 #count{font-variant-numeric:tabular-nums;color:var(--aqua);padding:0 16px 0 0;border:0;background:none;letter-spacing:.06em}
 #readout{color:#c4d6d2;border-left:1px solid var(--line);padding-left:16px;font-size:13px}
 #flight{gap:8px}#flight button,#close{width:44px;height:44px;padding:0;font-size:20px;border-radius:50%;background:#03101386}
-#flight #play{font-size:14px;color:var(--aqua)}#flight button:hover:enabled{color:#132228;background:var(--aqua)}
+#flight #play{font-size:14px;color:var(--aqua)}#flight button:hover:enabled,#flight #play:hover:enabled{color:#132228;background:var(--aqua)}
 #proof{background:transparent;padding:10px 18px}#proof span{color:var(--aqua);margin-left:10px}
 #markers{pointer-events:none;z-index:-1;overflow:hidden}
 #markers div{position:absolute;display:flex;align-items:baseline;gap:6px;font-size:12px;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums;padding:5px 8px;background:#03151ce0;color:#e3efeb;border-radius:4px;border-left:1px solid #93d5d1;box-shadow:0 2px 16px #0004}
