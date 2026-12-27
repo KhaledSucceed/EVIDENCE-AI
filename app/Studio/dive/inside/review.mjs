@@ -38,16 +38,431 @@ function lettering(){
    for(;n<cache.length;n++)cache[n].hidden=true
  }
 }
+
+// Use the same cue sheet and single-course file format as the desktop studio.
+// The stage is tab-local and never attached to a scientific result or a URL.
+function speakerDesk(){
+ // Label copy from Teams/<course>/Allocation.csv. Checked against live cue membership.
+const sections={
+ "CSE281": [
+  [
+   "DIP-01",
+   "The inspection question",
+   "1–2"
+  ],
+  [
+   "DIP-02",
+   "Source identity and split",
+   "3"
+  ],
+  [
+   "DIP-03",
+   "One pixel in three channels",
+   "4"
+  ],
+  [
+   "DIP-04",
+   "The nine-pixel calculation",
+   "5"
+  ],
+  [
+   "DIP-05",
+   "Preset choice and reference scores",
+   "6–7"
+  ],
+  [
+   "DIP-06",
+   "Failures behind the average",
+   "8–9"
+  ],
+  [
+   "DIP-07",
+   "Stage comparison and operator review",
+   "10–12"
+  ]
+ ],
+ "AIE231": [
+  [
+   "NN-01",
+   "Problem, dataset and split",
+   "1–3"
+  ],
+  [
+   "NN-02",
+   "Input checks and normalisation",
+   "4"
+  ],
+  [
+   "NN-03",
+   "Architecture and forward propagation",
+   "5"
+  ],
+  [
+   "NN-04",
+   "Loss, backpropagation and updates",
+   "6–7"
+  ],
+  [
+   "NN-05",
+   "Training, selection and evaluation",
+   "8–10"
+  ],
+  [
+   "NN-06",
+   "Failure analysis and operator review",
+   "11–13"
+  ]
+ ],
+ "AIE241": [
+  [
+   "NLP-01",
+   "The request, the words and the split",
+   "1–3"
+  ],
+  [
+   "NLP-02",
+   "From words to feature values",
+   "4–5"
+  ],
+  [
+   "NLP-03",
+   "Learned weights and the suggested intent",
+   "6–7"
+  ],
+  [
+   "NLP-04",
+   "Training, validation and the six errors",
+   "8–10"
+  ],
+  [
+   "NLP-05",
+   "HuRIC tagging and evidence questions",
+   "11–12"
+  ],
+  [
+   "NLP-06",
+   "Live requests, refusals and confirmation",
+   "13–15"
+  ]
+ ],
+ "Host": [
+  [
+   "Prologue",
+   "Opening and lens",
+   ""
+  ],
+  [
+   "Review",
+   "Operator and conclusion",
+   ""
+  ]
+ ]
+};
+
+// Alternate delivery only. Original NLP evidence, line links and cue numbers
+// stay fixed. Never infer a speaking order from the registered names.
+const five='AIE241-5';
+sections[five]=[
+ ['MI-A','Request, words and dataset split','1–3'],
+ ['MI-B','Features and learned weights','4–6'],
+ ['MI-C','Predictions, training and evaluation','7–9'],
+ ['MI-D','Missed refusals, tagging and evidence','10–12'],
+ ['MI-E','Boundaries, live requests and confirmation','13–15']
+];
+// Shorthand for the optional, name-free run-through. These are headings,
+// never student labels or a second cue order.
+const topics={
+  Prologue:'Opening lens',Review:'Operator review',
+  'DIP-01':'The question','DIP-02':'Dataset split','DIP-03':'One pixel',
+  'DIP-04':'Nine pixels','DIP-05':'Preset & scores','DIP-06':'Failure cases','DIP-07':'Compare stages',
+  'NN-01':'Data & split','NN-02':'Normalisation','NN-03':'Forward pass',
+  'NN-04':'Backpropagation','NN-05':'Model selection','NN-06':'The wrong turn',
+  'NLP-01':'The request','NLP-02':'Word features','NLP-03':'Weights & intent',
+  'NLP-04':'Training & errors','NLP-05':'HuRIC & records','NLP-06':'Live requests',
+  'MI-A':'Words & split','MI-B':'Feature weights','MI-C':'Fit & evaluate',
+  'MI-D':'Errors & tags','MI-E':'Human review'
+};
+function readingFor(q,alternate){
+ if(!alternate||q?.guide!=='NLP')return q;
+ const id=Math.floor((q.cue-1)/3);
+ return {...q,slot:sections[five][id][0],seconds:144}
+}
+// The only transferable presenter data is an explicit, single-course list.
+// Preferences, reviewer names, project results and student IDs stay outside it.
+const format='evidence-ai/presenters/1';
+function cleanName(value){
+ if(typeof value!=='string'||/[\n\r\t]/.test(value))throw Error('Use one display name per section.');
+ const s=value.normalize('NFC').trim().replace(/ +/g,' ');
+ if(!s)return '';
+ if([...s].length>40||!/\p{L}/u.test(s)||!/^[\p{L}\p{M} .’'·-]+$/u.test(s))
+   throw Error('Use a name of up to 40 letters. Leave out student numbers, links and symbols.');
+ return s
+}
+function validate(code,data){
+ if(!Object.hasOwn(sections,code)||!data||Array.isArray(data)||typeof data!=='object')
+    throw Error('Choose one course and its list.');
+ const slots=sections[code].map(x=>x[0]),result={},seen=new Map();
+ if(Object.keys(data).length!==slots.length||slots.some(slot=>!Object.hasOwn(data,slot)))
+    throw Error('The section codes do not match '+code+'. Import only this team’s list.');
+ for(const slot of slots){
+   let name;
+   try{name=cleanName(data[slot])}catch(e){throw Error(slot+' · '+e.message)}
+   const k=name.toLowerCase().replace(/[ .’'·-]/g,'');
+   if(name&&code!=='Host'&&seen.has(k))
+     throw Error(slot+' and '+seen.get(k)+' share a display name. Check the choice or add a surname.');
+   if(name)seen.set(k,slot);
+   result[slot]=name
+ }
+ return result
+}
+function serialize(code,names){
+ return JSON.stringify({format,course:code,names:validate(code,names)},null,2)+'\n'
+}
+function rows(text){
+ // RFC-style double quotes, embedded delimiters and quoted multiline cells
+ // occur in the project’s actual Allocation.csv. Reject ambiguous unclosed cells.
+ const records=[];let row=[],word='',inside=false,closed=false;
+ for(let i=0;i<=text.length;i++){
+   const c=text[i]??'\n';
+   if(inside){
+     if(c!=='"')word+=c;
+     else if(text[i+1]==='"'){word+='"';i++}
+     else {inside=false;closed=true}
+   }else if(c===','||c==='\r'||c==='\n'){
+     row.push(word);word='';closed=false;
+     if(c!==','){
+       if(row.some(s=>s.trim()))records.push(row);
+       row=[];
+       if(c==='\r'&&text[i+1]==='\n')i++
+     }
+   }else if(c==='"'&&!word&&!closed)inside=true;
+   else if(c==='"'||closed)throw Error('Check the CSV quotation marks.');
+   else word+=c
+ }
+ if(inside||!records.length)throw Error('The CSV is empty or has an unfinished cell.');
+ return records
+}
+function fromFile(text,code){
+ const raw=text.replace(/^\uFEFF/,'').trim();
+ if(raw.startsWith('{')){
+   let pack;
+   try{pack=JSON.parse(raw)}catch{throw Error('The presenter JSON is incomplete.')}
+   if(Object.keys(pack).length!==3||pack.format!==format||pack.course!==code)
+     throw Error('Choose a Presenters file exported for '+code+'.');
+   return validate(code,pack.names)
+ }
+ const [head,...values]=rows(raw);
+ const column=k=>head.filter(h=>h===k).length===1?head.indexOf(k):-1;
+ const slot=column('Section code'),presenter=column('Presenter after vote');
+ if(slot<0||presenter<0)
+    throw Error('Choose Allocation.csv with “Presenter after vote” filled in. A preference is not an assignment.');
+ const names=Object.create(null);
+ for(const r of values){
+   const key=r[slot]?.trim();
+   if(!key||r.length!==head.length||Object.hasOwn(names,key))throw Error('Check for incomplete or repeated sections.');
+   names[key]=r[presenter]
+ }
+ const checked=validate(code,names);
+ if(!Object.values(checked).some(Boolean))throw Error('No presenters entered in this allocation yet. Your draft is unchanged.');
+ return checked
+}
+function fromPaste(text,code){
+ const list=text.replace(/\r\n?/g,'\n').trim().split('\n');
+ if(list.length!==sections[code].length)throw Error('Paste '+sections[code].length+' lines in section order. Use a dash for an open part.');
+ return validate(code,Object.fromEntries(sections[code].map(([k],i)=>[k,list[i].trim()==='-'?'':list[i]])))
+}
+ const space='evidence.stage.v1.'+location.pathname,packet='evidence-ai/stage/1';
+ const roster={},codes=Object.keys(sections);
+ const placeholders=c=>Object.fromEntries(sections[c].map(([s])=>[s,'']));
+ const empty=()=>Object.fromEntries(codes.map(c=>[c,placeholders(c)]));
+ const roleFor=slot=>codes.find(c=>Object.hasOwn(roster[c],slot));
+ let layout='AIE241',concealed=false,volatile=false;
+ function load(o){
+   if(!o||o.format!==packet||!o.profiles||!['AIE241',five].includes(o.layout))throw Error('Check the rehearsal file.');
+   const next=empty();
+   for(const [c,n] of Object.entries(o.profiles))next[c]=validate(c,n);
+   Object.assign(roster,next);layout=o.layout;concealed=o.hidden===true
+ }
+ function remember(){
+   try{sessionStorage.setItem(space,JSON.stringify({format:packet,profiles:roster,layout,hidden:concealed}))}
+   catch{volatile=true}
+ }
+ Object.assign(roster,empty());
+ try{const s=sessionStorage.getItem(space);if(s)load(JSON.parse(s))}catch{volatile=true}
+ const target=location.hash.match(/~stage-([a-f0-9]{32})$/);
+ let tracks,selected='',current=-1,manual='',held=null,lastPrint='';
+ const openerWindow=window.opener;
+ if(target){
+   const ticket=target[1];
+   const bare=location.hash.slice(0,-target[0].length);
+   history.replaceState(null,'',location.pathname+location.search+(bare.length>1?bare:''));
+   // Only a local rehearsal sheet can supply a team on a launch it initiated.
+   // The invitation is random, one use, and contains no contact details.
+   if(openerWindow&&window.self===window.top){
+     let timer;
+     const exit=()=>{clearTimeout(timer);removeEventListener('message',take);try{window.opener=null}catch{}};
+     function take(e){
+       if(e.source!==openerWindow||e.origin!=='null'||e.data?.ticket!==ticket||e.data?.type!=='stage-profile')return;
+       try{
+         load(e.data.pack);remember();
+         if(tracks){prepare(tracks);paint()}
+         openerWindow.postMessage({type:'stage-loaded',ticket},'*')
+       }catch{openerWindow.postMessage({type:'stage-error',ticket},'*')}
+       exit()
+     }
+     addEventListener('message',take);
+     timer=setTimeout(exit,30000);
+     openerWindow.postMessage({type:'stage-ready',ticket},'*')
+   }
+ }
+ const btn=document.createElement('button'),swap=document.createElement('button');
+ btn.id='speaker';btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-keyshortcuts','P');
+ btn.innerHTML='<span></span><bdi dir="auto" aria-live="polite"></bdi>';
+ swap.id='handoff';swap.hidden=true;swap.textContent='⇄';swap.setAttribute('aria-keyshortcuts','H');
+ const side=$('list').parentElement;
+ side.insertBefore(btn,$('list'));side.insertBefore(swap,$('list'));
+ let seats={},lessons={};
+ function prepare(source){
+   tracks=source;seats={};lessons={};
+   for(const t of shots){
+     const items=(source[t.id]||[{slot:t.i<2?'Prologue':'Review'}]).map(q=>readingFor(q,layout===five));
+     seats[t.i]=[...new Set(items.map(q=>q.slot))];
+     lessons[t.i]=items
+   }
+   if(current>=0&&!seats[current].includes(selected)){
+     manual='';held=null;selected=seats[current][0]
+   }
+ }
+ const lookup=s=>concealed?'':roster[roleFor(s)]?.[s]||'';
+ const byline=s=>s+(lookup(s)?' · '+lookup(s):'');
+ function paint(){
+   if(!selected)return;
+   const other=seats[current].find(s=>s!==selected);
+   const name=lookup(selected),hint=name||topics[selected]||'Presenter';
+   const key=JSON.stringify([selected,hint,other,concealed]);
+   if(lastPrint===key)return;
+   lastPrint=key;
+   btn.dataset.slot=selected;btn.dataset.assigned=name?'yes':'no';
+   btn.firstChild.textContent=(name?'On stage':'Presenter')+' · '+selected;
+   btn.lastChild.textContent=hint;
+   btn.title=hint+' · '+selected+' · Edit presenters (P)';
+   btn.setAttribute('aria-label',btn.title);
+   swap.hidden=!other;
+   if(other){swap.title='Hand over to '+byline(other)+' (H)';swap.setAttribute('aria-label',swap.title)}
+ }
+ function sync(i,p,play){
+   if(!tracks)return;
+   if(current!==i){manual='';held=null;current=i}
+   const slots=seats[i],notes=lessons[i];
+   if(held&&(play||Math.abs(held.p-p)>.002))held=null;
+   let next=slots[0];
+   if(manual)next=manual;
+   else if(held)next=held.slot;
+   else if(slots.length===2){
+     const part=notes.findIndex(q=>q.slot===slots[1])/notes.length;
+     if(play?play.index===i&&play.ratio>=.69*part:p-i>=(shots[i].id==='exceptions'?-.16:.18))next=slots[1]
+   }
+   if(selected!==next){selected=next;paint()}
+ }
+ function set(s){if(seats[current]?.includes(s)){selected=manual=s;held=null;paint()}}
+ function hand(){const alt=seats[current]?.find(s=>s!==selected);if(alt)set(alt)}
+ function hold(p){if(seats[current]?.length===2)held={p,slot:selected}}
+ function annotate(node){
+   for(const row of node.querySelectorAll('[data-jump]')){
+     const note=document.createElement('small');
+     note.dir='auto';note.textContent=seats[row.dataset.jump].map(byline).join('   →   ');
+     row.append(note)
+   }
+ }
+ function editor(host,jump,courseCode=roleFor(selected)){
+   const chosen=courseCode,roles=sections[chosen],all=course?(course==='AIE241'?[course,five]:[course]):codes;
+   const label=c=>c===five?'NLP · 5':c==='AIE241'?'NLP · 6':c==='AIE231'?'NN · 6':c==='CSE281'?'DIP · 7':'Host';
+   host.innerHTML='<h2 id="sheetTitle">Who speaks <em>next?</em></h2>'+
+     '<p class="meta">Rehearsal order only. Names stay in this browser tab. Leave unchosen parts blank. Press H at a shared stop to pass the floor.</p>'+
+     '<div class="tools" id="casts">'+all.map(c=>'<button data-team="'+c+'" '+(c===chosen?'aria-current="true"':'')+'>'+label(c)+'</button>').join('')+'</div>'+
+     '<p class="meta" id="castStatus" role="status"></p>'+
+     '<form id="castForm" autocomplete="off">'+roles.map(([s,title,cues])=>'<label class="role"><span><strong>'+s+(cues?' &nbsp; / &nbsp; '+cues:'')+'</strong>'+esc(title)+'</span><input dir="auto" aria-label="'+s+'" data-part="'+s+'" autocomplete="off" spellcheck="false" placeholder="Open" maxlength="100"></label>').join('')+
+     '<div class="tools"><button id="useCast" type="submit">Apply '+label(chosen)+'</button><button id="hideCast" type="button">'+(concealed?'Show names':'Hide names')+'</button><button id="clearCast" type="button">Clear fields</button></div></form>'+
+     '<div class="tools"><button id="importCast">Import a list</button><input hidden id="fileCast" type="file" accept=".json,.csv"><button id="exportCast">Save list</button></div>'+
+     '<p class="meta">Use a single course’s Presenters JSON or completed Allocation.csv. Saving a list downloads its display names. Keep that file with the team.</p>'+
+     '<h3>Start a part</h3><div class="routegrid" id="jumpCast"></div>';
+   const feedback=s=>{$('castStatus').textContent=s};
+   const fields=Array.from(host.querySelectorAll('[data-part]'));
+   const fill=obj=>{for(const el of fields)el.value=obj[el.dataset.part]||''};
+   const values=()=>validate(chosen,Object.fromEntries(fields.map(el=>[el.dataset.part,el.value])));
+   fill(roster[chosen]);
+   let edited=false;
+   const warn=e=>{feedback(e.message);$('castStatus').scrollIntoView({block:'nearest'});fields.find(f=>e.message.includes(f.dataset.part))?.focus({preventScroll:true})};
+   const note=()=>volatile?'Storage unavailable. Save a copy before changing route.':chosen.startsWith('AIE241')?'Active layout · '+label(layout)+'. Apply to change the layout.':'Only your active tab changes.';
+   feedback(note());
+   $('castForm').oninput=()=>{edited=true;feedback('Apply your changes before leaving this list.')};
+   for(const b of host.querySelectorAll('[data-team]'))b.onclick=()=>{
+      if(edited){warn(Error('Apply the edited list first, or close and reopen to discard it.'));return}
+      editor(host,jump,b.dataset.team);$('drawer').scrollTop=0
+   };
+   $('clearCast').onclick=()=>{fill({});edited=true;feedback('Apply to remove names for '+label(chosen)+'.')};
+   $('hideCast').onclick=()=>{concealed=!concealed;remember();paint();$('hideCast').textContent=concealed?'Show names':'Hide names';feedback(concealed?'Names hidden in the story.':'Names visible in the story.');links()};
+   $('castForm').onsubmit=e=>{
+     e.preventDefault();
+     try{
+       roster[chosen]=values();
+       if(chosen.startsWith('AIE241'))layout=chosen;
+       prepare(tracks);remember();paint();links();edited=false;fill(roster[chosen]);
+       feedback('Applied '+label(chosen)+'. '+note());
+       $('drawer').close()
+     }catch(err){warn(err)}
+   };
+   $('importCast').onclick=()=>$('fileCast').click();
+   $('fileCast').onchange=async e=>{
+     const file=e.target.files[0];e.target.value='';if(!file)return;
+     try{
+       if(file.size>131072)throw Error('Choose a single small course file.');
+       const data=fromFile(await file.text(),chosen);
+       if(!host.contains(e.target))return;
+       fill(data);edited=true;feedback('Check the names, then apply to the story.')
+     }catch(err){if(host.contains(e.target))warn(err)}
+   };
+   $('exportCast').onclick=()=>{
+     try{
+       const a=document.createElement('a'),v=serialize(chosen,values());
+       a.href=URL.createObjectURL(new Blob([v],{type:'application/json'}));a.download='Presenters-'+chosen+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)
+     }catch(err){warn(err)}
+   };
+   function links(){
+     const list=$('jumpCast');list.replaceChildren();
+     for(const [s,title]of roles){
+       const t=shots.find(t=>t.i>=first&&t.i<=last&&(tracks[t.id]||[{slot:t.i<2?'Prologue':'Review'}]).some(q=>readingFor(q,chosen===five).slot===s));
+       if(!t)continue;
+       const b=document.createElement('button');b.dataset.go=s;b.textContent=byline(s);
+       const desc=document.createElement('small');desc.textContent=title;b.append(desc);
+       b.onclick=()=>{
+         if(edited||chosen.startsWith('AIE241')&&chosen!==layout){warn(Error('Apply this list before jumping.'));return}
+         jump(t.i,s)
+       };list.append(b)
+     }
+   }
+   links()
+ }
+ function note(q){
+   const item=readingFor(q,layout===five);
+   return {...q,slot:byline(item.slot)+' · Cue '+item.cue+' · L'+item.line}
+ }
+ return {prepare,sync,hand,hold,set,editor,annotate,note,button:btn,swap,reset(){held=null;manual=''},get shared(){return !!seats[current]?.[1]},get reading(){return byline(selected)}}
+}
+
 const ease=x=>x*x*(3-2*x);
 const fromAddress=()=>clamp(shots.findIndex(t=>t.id===location.hash.slice(1)),first,last);
 export async function start(){
  const scene=$('scene'),lens=$('lens'),sheet=$('drawer'),paper=$('paper'),tape=$('tape').firstElementChild,markers=lettering();
  const status=(label,t)=>{$('notice').textContent=label;$('meter').value=t};
+ const stage=speakerDesk();
  const prefs=matchMedia('(prefers-reduced-motion:reduce)');
  let motion=!prefs.matches,settings=defaults(),courseTrack=itinerary(settings),i=fromAddress(),p=i,playing=false,fly=null,clock=0,frame=null,proof,mode='',tip='',dirty=true;
  let previous=performance.now(),committed=0,elapsed=0,cinema=null,dead=false,pending=0;
+ let currentHash=location.hash,landing=null;
  const cinemaImport=import('./scene/cinema.mjs').then(lib=>({lib}),error=>({error}));
  const ctx=await loadBank(status),{o,api,bank}=ctx;
+ stage.prepare(bank.lessons);
  const drawCtx={o,api,settings,edits:{}};
  const nav=$('routes').querySelectorAll('a');
  nav[['', 'CSE281','AIE231','AIE241'].indexOf(course||'')].setAttribute('aria-current','page');
@@ -60,18 +475,35 @@ export async function start(){
  }
  layout();
  function addressBar(){
+   // An external fragment can reach the address bar before hashchange fires.
+   // Never let a pending animation frame overwrite a speaker's new link.
+   if(location.hash!==currentHash)return;
    const hash='#'+shots[i].id;
-   if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash)
+   if(currentHash!==hash){
+     history.replaceState(null,'',location.pathname+location.search+hash);
+     currentHash=hash
+   }
+ }
+ function acceptAddress(){
+   if(location.hash===currentHash)return;
+   currentHash=location.hash;
+   if(sheet.open)sheet.close();
+   const n=fromAddress();
+   seek(n,true);
+   // Let mobile history restoration and a just-closed dialog settle. The
+   // first wheel, touch, key or pointer interaction releases this immediately.
+   landing={n,frames:3}
  }
  function playback(on){
    if(on&&i===last&&p>=last-.001){seek(first,true)}
+   if(!on&&playing)stage.hold(p);if(on)stage.reset();
    playing=on;elapsed=0;fly=null;
    $('play').textContent=playing?'Ⅱ':'▶';
    $('play').setAttribute('aria-label',playing?'Pause guided journey':'Play guided journey');
    dirty=true
  }
  function switchStop(next){
-    i=next;
+    i=next;stage.sync(i,p,null);
     if(i===17&&o.index!==5064){ctx.setRow(5064)}
     if(i===18&&!['0','negated'].includes(o.mKey))ctx.choose('0');
     if(i===22)o.mModel=1;
@@ -116,7 +548,7 @@ export async function start(){
     frame=null;dirty=true
  }
  function seek(j,immediate=false){
-   playback(false);j=clamp(j,first,last);
+   landing=null;playback(false);stage.reset();j=clamp(j,first,last);
    if(!motion||immediate||Math.abs(p-j)>1.85){
      p=j;scrollTo(0,courseTrack.offset(p));switchStop(j);addressBar();return
    }
@@ -131,8 +563,18 @@ export async function start(){
  }
  function paperView(next){
    playback(false);mode=next;
-   $('sheetTag').textContent=next==='evidence'?proof.number+'   /   Evidence':'Presentation director';
-   paper.innerHTML=next==='evidence'?evidencePage(proof):directory(i,settings,motion);
+   $('sheetTag').textContent=next==='evidence'?proof.number+'   /   Evidence · '+stage.reading:next==='cast'?'Presenter settings':'Presentation director';
+   if(next==='cast')stage.editor(paper,(dest,role)=>{sheet.close();seek(dest,true);stage.set(role)});
+   else {
+     paper.innerHTML=next==='evidence'?
+       evidencePage({...proof,notes:proof.notes.map(stage.note)}).replace('Speaking slots are open.','The names below are rehearsal labels.'):
+       directory(i,settings,motion);
+     if(next==='menu'){
+       stage.annotate(paper);
+       const b=document.createElement('button');b.id='castMenu';b.textContent='Presenters · P';b.onclick=()=>paperView('cast');
+       paper.querySelector('h2').after(b)
+     }
+   }
    if(next==='evidence'&&proof.data)$('raw').addEventListener('toggle',()=>{
       if($('raw').open)$('raw').querySelector('pre').textContent=JSON.stringify(proof.data,null,2)
    });
@@ -204,8 +646,13 @@ export async function start(){
  function move(t){
     const dt=Math.min(.09,Math.max(0,(t-previous)*.001));previous=t;
     if(document.hidden)return;
+    if(location.hash!==currentHash)acceptAddress();
     if(!sheet.open){
-      if(fly){
+      if(landing){
+         const y=courseTrack.offset(landing.n);
+         if(Math.abs(scrollY-y)>.6)scrollTo(0,y);
+         if(--landing.frames===0)landing=null
+      }else if(fly){
          const frac=clamp((t-fly.at)/fly.duration);
          p=fly.from+(fly.to-fly.from)*ease(frac);scrollTo(0,courseTrack.offset(p));
          if(frac===1){p=fly.to;fly=null}
@@ -228,6 +675,7 @@ export async function start(){
     if(dirty||(!sheet.open&&motion&&cinema)){
       const stop=clamp(Math.round(p),first,last);
       if(i!==stop)switchStop(stop);
+      stage.sync(i,p,playing?{index:playAt,ratio:elapsed/shots[playAt].seconds}:null);
       const fraction=Math.abs(i-p),transit=motion&&!!cinema?ease(clamp((fraction-.152)/.334)):0;
       const alpha=1-transit*.95;
       $('story').style.opacity=alpha;$('shade').style.opacity=1-transit*.78;
@@ -264,6 +712,9 @@ export async function start(){
  $('loading').hidden=true;
  $('back').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);$('play').onclick=toggle;
  $('list').onclick=$('count').onclick=openMenu;$('proof').onclick=openProof;
+ const pass=()=>{if(stage.shared){playback(false);stage.hand();dirty=true}};
+ stage.button.onclick=()=>paperView('cast');
+ stage.swap.onclick=pass;
  $('close').onclick=()=>sheet.close();
  sheet.addEventListener('close',()=>{dirty=true;mode='';frame=null});
  sheet.addEventListener('click',e=>{if(e.target===sheet&&e.clientX<sheet.getBoundingClientRect().left)sheet.close()});
@@ -294,14 +745,17 @@ export async function start(){
     else if(key==='end')seek(last,true);
     else if(key===' '&&!e.target.closest('button,a'))toggle();
     else if(key==='e')openProof();
+    else if(key==='p')paperView('cast');
+    else if(key==='h')pass();
     else if(key==='m')openMenu();
     else if(key==='escape')playback(false);
     else return;
     e.preventDefault()
  });
- const interrupt=()=>{if(!sheet.open&&(playing||fly))playback(false)};
+ const interrupt=()=>{landing=null;if(!sheet.open&&(playing||fly))playback(false)};
  addEventListener('wheel',interrupt,{passive:true});addEventListener('touchstart',e=>{if(!e.target.closest('#play'))interrupt()},{passive:true});
- addEventListener('hashchange',()=>seek(fromAddress(),true));
+ addEventListener('hashchange',acceptAddress);
+ for(const event of ['pointerdown','keydown'])addEventListener(event,()=>{landing=null},{capture:true,passive:true});
  addEventListener('resize',()=>{clearTimeout(pending);pending=setTimeout(layout,90)});
  document.fonts.ready.then(()=>{frame=null;dirty=true});
  prefs.addEventListener('change',()=>{motion=!prefs.matches;dirty=true});
