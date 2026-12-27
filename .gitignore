@@ -11,6 +11,8 @@ private/
 *.pem
 *.log
 runs/
+hardware/training/rgb/datasets/
+hardware/training/rgb/prepared/
 scratch/
 node_modules/
 DIP/dataset.zip

@@ -1,0 +1,24 @@
+{
+  "images": 714,
+  "unique_files": 716,
+  "box_frames": 448,
+  "matching_rule": "Mutual nearest 24x24 RGB thumbnail with mean absolute channel error < 3. Compare union bounds of each color to a class 0 pipe box, IoU > 0.8.",
+  "pairs": 448,
+  "dimension_exclusions": [
+    "dutos/images/img_434.jpg",
+    "dutos/images/img_449.jpg"
+  ],
+  "rgb_counts": {
+    "c7fc00": 453,
+    "8622ff": 306,
+    "ff0aba": 137,
+    "215fff": 164
+  },
+  "matching_boxes": {
+    "c7fc00": 290,
+    "8622ff": 0,
+    "ff0aba": 0,
+    "215fff": 0
+  },
+  "verified_files": 1433
+}

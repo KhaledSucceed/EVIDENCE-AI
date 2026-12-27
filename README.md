@@ -100,11 +100,15 @@ The first check needs only the standard library. The second invokes all three pr
 
 For reproducible feedback, record the [commit](https://github.com/KhaledSucceed/EVIDENCE-AI-Review/commits/main/), course, case number, observed output and the question. Keep personal details and images out of public issues.
 
+## Underwater pipe research
+
+A separate study compares ways to find pipes in underwater images. It is not one of the three courses, the website does not use it, and no Raspberry Pi has run it. Read the [results and limits](docs/Underwater-plan.md) or the [evaluation script](hardware/training/rgb/blocks_eval.py).
+
 ## Scope and disclosure
 
 Each directory has one primary course program, `main.py`. This repository is for review. It does not assert acceptance of an academic topic, a grade, individual contribution or a hardware demonstration. Wall following is a candidate. Mission Intelligence uses word features and a separate rule check. Both topics still need academic confirmation. The image study uses a restricted archive. Numerical results and instructions for an authorised rerun are included. No course PDF or private image is redistributed.
 
-See the [data and source register](DATA.md) for origins, split definitions and the limits of these results. OpenAI Codex assisted with implementation, testing, analysis, review materials and documentation. Team members must independently verify every claim and accurately identify their own work.
+See the [data and source register](DATA.md) for origins, split definitions and the limits of these results. OpenAI Codex assisted with implementation, testing, analysis, review materials and documentation. Claude assisted with the underwater research and the folder layout. Team members must independently verify every claim and accurately identify their own work.
 
 ## Work together on GitHub
 

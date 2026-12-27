@@ -20,6 +20,14 @@ The [English command file](NLP/commands.csv) has 75 training, 20 validation and 
 
 The original [HuRIC corpus and terms](NLP/DATA.md) cover the separate part-of-speech and language-boundary analyses. HuRIC does not supply the five intent labels in the authored file. See [provenance](NLP/HuRIC_full_provenance.json) and [Apache 2.0](NLP/HuRIC-LICENSE).
 
+## Underwater pipe research
+
+This work is separate from the three courses. [Results and limits](docs/Underwater-plan.md) · [Script](hardware/training/rgb/blocks_eval.py). No images, masks or model weights are included.
+
+- **Lpipe.** [EduardoLawson1/Lpipe](https://huggingface.co/datasets/EduardoLawson1/Lpipe), CC BY 4.0, revision `e099d1ac29efe35e63459b8131b068c3903717fd`. 714 of its 716 images are used. The dataset page does not say who filmed them.
+- **Diver detection, camera part.** [Zenodo 10220989](https://zenodo.org/records/10220989), CC BY 4.0. 144 frames were tried in training.
+- **SeaClear.** [4TU.ResearchData](https://doi.org/10.4121/4f1dff25-e157-4399-a5d4-478055461689), CC BY 4.0. 247 frames from an unofficial copy were tried in training.
+
 ## Review boundaries
 
 The robot joins these studies at human review. It does not derive the distance vector from image pixels or treat a predicted intent as permission. Teams can demonstrate the independent programs from this repository without hardware. The paired photograph archive, private profiles, voting records, instructor handouts and device addresses remain outside this public edition. Use the code links and the cited page numbers with the course materials you received.
