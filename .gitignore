@@ -16,6 +16,7 @@ hardware/training/rgb/prepared/
 scratch/
 node_modules/
 DIP/dataset.zip
+app/DIP/dataset.zip
 sample.zip
 review.json
 fitted.json
@@ -27,7 +28,7 @@ fitted.json
 *.mp4
 *.mov
 *.pdf
-!NLP/Mission-Intelligence.pdf
+!app/NLP/Mission-Intelligence.pdf
 *Preferences.csv
 *Contributions.csv
 *Allocation.csv

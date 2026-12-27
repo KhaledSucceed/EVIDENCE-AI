@@ -22,19 +22,19 @@ def verify():
         count+=1
     require(count>=30,'Incomplete list')
     print(count,'published files match SHA256SUMS.')
-    with (ROOT/'NN/sensor_readings_4.csv').open(encoding='ascii',newline='')as f:obs=list(csv.reader(f))
+    with (ROOT/'app/NN/sensor_readings_4.csv').open(encoding='ascii',newline='')as f:obs=list(csv.reader(f))
     require(len(obs)==5456 and obs[5064]==['0.900','0.692','1.573','1.375','Sharp-Right-Turn'],'Sensor example')
-    result=json.loads((ROOT/'NN/results.json').read_bytes())['selected']
+    result=json.loads((ROOT/'app/NN/results.json').read_bytes())['selected']
     matrix=result['confusion']
     require(sum(map(sum,matrix))==1092 and sum(row[i] for i,row in enumerate(matrix))==1071,'Test predictions')
     print('AIE231   5,456 readings. Matrix has 1,071 matches and 21 errors.')
-    requests=csv_rows('NLP/commands.csv')
+    requests=csv_rows('app/NLP/commands.csv')
     require(Counter(x['split']for x in requests)=={'train':75,'validation':20,'test':34},'Request counts')
-    errors=csv_rows('NLP/errors.csv')
+    errors=csv_rows('app/NLP/errors.csv')
     require(len(errors)==6 and all(x['Text']==requests[int(x['Authored row'])]['text'] and
         x['Expected']==x['Rules']=='reject' and x['BoW']!='reject'for x in errors),'Misses')
     print('AIE241   129 authored requests, six held-out classifier misses, all refused by the rule.')
-    stages=csv_rows('DIP/stages.csv')
+    stages=csv_rows('app/DIP/stages.csv')
     directions=Counter()
     for i,row in enumerate(stages):
         require(int(row['case'])==i,'Study order')
@@ -43,7 +43,7 @@ def verify():
     print('CSE281   600 stored comparisons, 472 joint gains and 45 joint losses. No paired images opened.')
 
 def run(course,*args):
-    p=subprocess.run([sys.executable,'-I','-B','-X','utf8',ROOT/course/'main.py',*args],cwd=ROOT,
+    p=subprocess.run([sys.executable,'-I','-B','-X','utf8',ROOT/'app'/course/'main.py',*args],cwd=ROOT,
                      check=True,capture_output=True,encoding='utf8',timeout=120)
     return p.stdout if course=='DIP'else json.loads(p.stdout)
 

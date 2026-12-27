@@ -6,10 +6,10 @@
 <meta name="description" content="Follow an inspection robot through a photograph, a wrong turn and an instruction that changes with two words. Explore measured evidence for three independent course projects.">
 <title>Evidence AI · The blind turn</title>
 <link rel="icon" href="./seal.svg" type="image/svg+xml">
-<link rel="preload" href="./Studio/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./app/Studio/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./app/Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link href="./review.css" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"./Studio/vendor/three/build/three.module.js","three/addons/":"./Studio/vendor/three/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./app/Studio/vendor/three/build/three.module.js","three/addons/":"./app/Studio/vendor/three/examples/jsm/"}}</script>
 </head>
 <body>
 <div id="track"></div>
@@ -47,7 +47,7 @@
 <noscript>Enable JavaScript for the journey or <a href="https://github.com/KhaledSucceed/EVIDENCE-AI-Review">read the review on GitHub</a>.</noscript>
 </aside>
 <script type="module">
-import('./Studio/dive/inside/review.mjs').then(m=>m.start()).catch(e=>{
+import('./app/Studio/dive/inside/review.mjs').then(m=>m.start()).catch(e=>{
  console.error(e);
  document.querySelector('#notice').textContent='Unable to open this edition. '+e.message;
  document.querySelector('#loading').hidden=false;
