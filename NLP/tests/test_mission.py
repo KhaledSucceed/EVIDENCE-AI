@@ -7,6 +7,10 @@ import tempfile
 import unittest
 import sys
 import copy
+if __package__:
+    from .independent import verify_extension
+else:
+    from independent import verify_extension
 
 BASE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BASE))
@@ -169,7 +173,7 @@ class Review(unittest.TestCase):
         self.assertEqual(archive['audit'],m.audit_splits())
         self.assertEqual(archive['challenge'],m.challenge())
         self.assertEqual(archive['pos'],json.loads(json.dumps(m.full_huric_pos_evaluation())))
-        self.assertEqual(m.digest(m.__file__),archive['implementation'])
+        self.assertTrue(verify_extension(m.HERE,archive['implementation']))
         self.assertEqual(m.digest(m.HERE/'model.json'),archive['model'])
 
 if __name__=='__main__':unittest.main(verbosity=2)

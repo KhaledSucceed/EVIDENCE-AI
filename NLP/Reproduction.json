@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-27T14:56:13.902404+00:00",
+  "heldout_first": "001bbb9b0a301b9e8afdc3f46c64eec6bc58e2a7172a243da468230c994bf9fc",
+  "first_source": "3ccb65117777b988598f0383757f4340eb4e38ef26c0241a9b8b20b3a4c9092c",
+  "revision": "e6e3fd8e3ba3a0fbefef88be0555fae8bd21c6a289e5118c794b590f66a6fcfd",
+  "evaluation": "db3acf212fb8de55b7afa1b2e94cf93861a2c25956b10baf4452946bf2a7bde0",
+  "equality": "Two CPU reruns of 7 model comparisons. 11/11 files matched byte for byte in each rerun. Held-out JSON differed only in implementation digest after the structured inspection interface was added. No test-set selection.",
+  "model_files": {
+    "candidates/mission-encoder-medium.json": "9fdbc512fddbdeb72f7f9e9716637faa0241cd6f3dac0ce6ad68c0cd0ef76f99",
+    "candidates/mission-encoder-original.json": "3ea37a07754d7d781cf9aa963e3cee9456620e343a2deb2bd8a85726744baa41",
+    "candidates/mission-encoder-wide.json": "008ff0ba69411a76a8ac181cda25da43995a1cf1c274a799f51b73616944f641",
+    "candidates/steering-counts-original.json": "bff94446ef807ed1873f4c25326641d35c9758c63737be1ef716074fd83a9d46",
+    "candidates/steering-encoder-medium.json": "2234f2337060b3f00a79849c0d25a56174e52e602ec5cde89debe915db48142e",
+    "candidates/steering-encoder-original.json": "89877bbf97e2d50775069cb028c2281ea6de4d44bcf15e0bd7ef5faa42e45b4b",
+    "candidates/steering-encoder-wide.json": "ef4cbf8c31cd73eca13fa2c94e4d4fb0edf59bcf9b242cad00e18e3c3926db3b",
+    "mission-encoder.json": "008ff0ba69411a76a8ac181cda25da43995a1cf1c274a799f51b73616944f641",
+    "models.json": "8b44ca76866049fbb552411ca391a38955f74b175275d5a43ff234544a701a66",
+    "steering-counts.json": "bff94446ef807ed1873f4c25326641d35c9758c63737be1ef716074fd83a9d46",
+    "steering-encoder.json": "2234f2337060b3f00a79849c0d25a56174e52e602ec5cde89debe915db48142e"
+  },
+  "stdout": "steering counts original epoch 300 validation loss 0.6463513374328613 learning rate 0.3\r\nsteering encoder original epoch 172 validation loss 1.36171555519104 learning rate 0.1\r\nsteering encoder medium epoch 170 validation loss 0.622286319732666 learning rate 0.1\r\nsteering encoder wide epoch 141 validation loss 0.7748934030532837 learning rate 0.1\r\nmission encoder original epoch 30 validation loss 1.183089017868042 learning rate 0.3\r\nmission encoder medium epoch 32 validation loss 1.0771420001983643 learning rate 0.3\r\nmission encoder wide epoch 108 validation loss 0.8766881227493286 learning rate 0.1\r\n",
+  "runtime": "2.16.0+cpu"
+}

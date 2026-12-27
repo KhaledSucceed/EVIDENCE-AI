@@ -21,7 +21,7 @@ def load(path):
     raw = path.read_bytes()
     if hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\x00' + raw).hexdigest() != R['git_blob_sha']:
         raise ValueError('Full dataset bytes must match the pinned source CSV')
-    rows = list(csv.reader(path.open()))
+    rows = list(csv.reader(raw.decode('ascii').splitlines()))
     X = np.array([r[:4] for r in rows], float)
     y = np.array([CLASSES.index(r[4]) for r in rows])
     if X.shape != (5456, 4) or not np.isfinite(X).all():

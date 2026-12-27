@@ -2,7 +2,7 @@ import {fixed,pct,plus,escape as esc,shots,chapters,names,axes,colours,course,fi
 import {models,methods,short,title as intent,taggers,snapshot,splits,posSample,chosen} from './request.mjs';
 import {argmax,updateValue} from './measure.mjs';
 import {ids} from './review-bank.mjs';
-const root='https://github.com/KhaledSucceed/EVIDENCE-AI-Review';
+const root='https://github.com/KhaledSucceed/EVIDENCE-AI';
 const link=(s,t)=>'<a rel="noopener" target="_blank" href="'+root+(s?'/blob/main/'+s:'')+'">'+esc(t)+' ↗</a>';
 const btn=(k,t,c='')=>'<button type="button" class="'+c+'" data-do="'+k+'">'+esc(t)+'</button>';
 const pick=(key,label,items,value)=>'<select aria-label="'+esc(label)+'" data-key="'+key+'">'+items.map((x,j)=>{

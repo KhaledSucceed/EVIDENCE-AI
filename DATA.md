@@ -20,6 +20,8 @@ The [English command file](NLP/commands.csv) has 75 training, 20 validation and 
 
 The original [HuRIC corpus and terms](NLP/DATA.md) cover the separate part-of-speech and language-boundary analyses. HuRIC does not supply the five intent labels in the authored file. See [provenance](NLP/HuRIC_full_provenance.json) and [Apache 2.0](NLP/HuRIC-LICENSE).
 
+The separate [280 ground requests](NLP/steering/turns.csv) are authored English and Egyptian Arabic text. [The two Transformer studies](NLP/Transformer.md) compare recorded baselines and use their own fixed splits. [Their measured results](NLP/steering/evaluation.json) include the mistakes. The 12 extra browser examples have no test score.
+
 ## Review boundaries
 
 The robot joins these studies at human review. It does not derive the distance vector from image pixels or treat a predicted intent as permission. Teams can demonstrate the independent programs from this repository without hardware. The paired photograph archive, private profiles, voting records, instructor handouts and device addresses remain outside this public edition. Use the code links and the cited page numbers with the course materials you received.

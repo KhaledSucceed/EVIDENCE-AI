@@ -658,5 +658,14 @@ export function makeCinema(canvas,onProblem){
      links:edgeTracks.length,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures});
    return notes
  }
- return {render,displayStation,endStation,prepare,pickAt,view,hover,picks,edgeTracks,drawStudy,studyPick,endStudy,ready:ocean.ready}
+ let board;
+ function drawReview(build,state){
+   resize(state.settings);
+   if(!width||!height)return;
+   if(!board)board=build(scene.environment);
+   const {space,eye,pose}=board.draw(state,width,height);
+   renderer.render(space,eye);
+   return {...pose,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}
+ }
+ return {drawReview,render,displayStation,endStation,prepare,pickAt,view,hover,picks,edgeTracks,drawStudy,studyPick,endStudy,ready:ocean.ready}
 }

@@ -12,6 +12,73 @@ def require(test,message):
 def csv_rows(name):
     with (ROOT/name).open(encoding='utf-8-sig',newline='')as f:return list(csv.DictReader(f))
 
+def encoders():
+    import gzip
+    root=ROOT/'NLP'
+    study=root/'steering'
+    report=json.loads((study/'evaluation.json').read_bytes())
+    def hash_file(file):
+        return hashlib.sha256(file.read_bytes()).hexdigest()
+    require(report['implementation']==hash_file(root/'main.py') and report['motor_output'] is False,'Encoder source')
+    pinned=json.loads((study/'models.json').read_bytes())
+    require(report['models']==pinned and pinned['test_examples_used']==0,'Selection record')
+    require(pinned['schedule']==hash_file(study/'validation-plan.json') and
+            pinned['experiments']==hash_file(study/'protocol.json'),'Study plan')
+    for f,h in pinned['files'].items():require(hash_file(study/f)==h,f)
+    require(Counter(t['split'] for t in csv_rows('NLP/steering/turns.csv'))==
+            {'train':168,'validation':56,'test':56},'Ground study splits')
+    bank=ROOT/'review/transformer'
+    meta=json.loads((bank/'index.json').read_bytes())
+    require(meta['motor_output'] is False and meta['source']==report['implementation'] and
+            hash_file(bank/'index.json') in (ROOT/'Studio/dive/inside/replay-bank.mjs').read_text('utf8'),'Replay bank')
+    for task,total,correct,baseline,examples in [('mission',34,25,28,129),('steering',56,39,51,280)]:
+        test=report[task]['test']
+        for model,n in [('Transformer',correct),('BoW',baseline)]:
+            require(sum(x['predictions'][model]==x['expected'] for x in test['records'])==n and
+                    (test['scores'][model]['correct'],len(test['records']))==(n,total),task+' scores')
+        require(len(meta['tasks'][task]['rows'])==examples,task+' catalogue')
+        print('AIE241  ',task,'| Transformer',str(correct)+'/'+str(total),'| BoW',str(baseline)+'/'+str(total))
+    traces={}
+    for name,item in meta['archive'].items():
+        require(hash_file(bank/name)==item['sha256'],'Replay file '+name)
+        traces[name]=json.loads(gzip.decompress((bank/name).read_bytes()))
+    for task,items in meta['links'].items():
+        for text,(name,num) in items.items():
+            r=traces[name][num]
+            require(r['motor_output'] is False and r['encoder']['text']==text and
+                    r['encoder']['model']==pinned['files'][task+'-encoder.json'],'Recorded trace')
+        for split in ('validation','test'):
+            for record in report[task][split]['records']:
+                name,num=items[record['text']]
+                trace=traces[name][num]['encoder']
+                require(trace['label']==record['predictions']['Transformer'] and
+                    all(abs(a-b)<1e-10 for a,b in zip(trace['probabilities'],record['probabilities'],strict=True)),
+                    'Recorded scores '+task+' '+record['id'])
+    print('Verified',sum(map(len,traces.values())),'saved examples including unscored probes. No inference or training.')
+
+def replay():
+    for option,text,label,proposal in [
+            ('--inspect-request','Follow the wall','navigate','navigate'),
+            ('--inspect-request','Follow the wall and turn left','navigate',None),
+            ('--steer','لف يمين','right','right'),('--steer','لف يمين ووقف','right',None)]:
+        r=run('NLP',option,text,'--json')
+        require(r['encoder']['label']==label and r['proposed']==proposal and
+                not r['human_confirmed'] and not r['motor_output'],'Text review '+label)
+    print('AIE241   Two single requests and two withheld compounds. All motor outputs false.')
+    with TemporaryDirectory() as d:
+        dest=Path(d)/'replay.json'
+        subprocess.run([sys.executable,'-I','-B','-X','utf8',ROOT/'NLP/main.py','--test-encoders',dest],
+                       cwd=ROOT,check=True,capture_output=True,timeout=120)
+        saved=json.loads((ROOT/'NLP/steering/evaluation.json').read_bytes())
+        fresh=json.loads(dest.read_bytes())
+        def close(x,y):
+            if isinstance(x,float):return isinstance(y,float) and abs(x-y)<1e-10
+            if isinstance(x,dict):return x.keys()==y.keys() and all(close(x[k],y[k]) for k in x)
+            if isinstance(x,list):return len(x)==len(y) and all(close(a,b) for a,b in zip(x,y))
+            return type(x) is type(y) and x==y
+        require(close(saved,fresh),'Recomputed validation and test results')
+        print('AIE241   Saved evaluation reproduced (floating-point tolerance 1e-10).')
+
 def verify():
     count=0
     for line in (ROOT/'SHA256SUMS').read_text('utf8').splitlines():
@@ -42,12 +109,15 @@ def verify():
     require(len(stages)==600 and directions[True,True]==472 and directions[False,False]==45,'Stage results')
     print('CSE281   600 stored comparisons, 472 joint gains and 45 joint losses. No paired images opened.')
 
+    encoders()
+
 def run(course,*args):
     p=subprocess.run([sys.executable,'-I','-B','-X','utf8',ROOT/course/'main.py',*args],cwd=ROOT,
                      check=True,capture_output=True,encoding='utf8',timeout=120)
     return p.stdout if course=='DIP'else json.loads(p.stdout)
 
 def demos():
+    replay()
     baseline=run('NN','--record','5064')
     changed=run('NN','--readings','0.890','0.692','1.573','1.375')
     require(baseline['actual']=='Sharp-Right-Turn'and baseline['predicted']=='Move-Forward' and

@@ -3,6 +3,7 @@ import {shots,course,firstView as first,finalView as last,itinerary,clamp,defaul
 import {loadBank} from './review-bank.mjs';
 import {read,directory,evidencePage} from './reading-room.mjs';
 import {address} from './topology.mjs';
+import {chosen} from './request.mjs';
 const $=id=>document.getElementById(id);
 function lettering(){
  const host=$('markers'),cache=[];
@@ -464,6 +465,42 @@ export async function start(){
  const ctx=await loadBank(status),{o,api,bank}=ctx;
  stage.prepare(bank.lessons);
  const drawCtx={o,api,settings,edits:{}};
+ // Attach the existing CP44 Studio to this public route. Keep one renderer
+ // and one animation clock. Only the selected text crosses the view boundary.
+ const groundButton=$('transformer'),enabled=!course||course==='AIE241';
+ let ground=null,opening=false;
+ groundButton.hidden=!enabled;
+ function closeReview(){
+   previous=performance.now();frame=null;dirty=true;
+   const link=new URL(location.href);
+   if(link.searchParams.has('ground')){
+      link.searchParams.delete('ground');
+      history.replaceState(null,'',link.pathname+link.search+link.hash)
+   }
+   groundButton.focus({preventScroll:true})
+ }
+ async function openReview(){
+   if(!enabled||sheet.open||opening||ground?.active)return;
+   opening=true;playback(false);groundButton.setAttribute('aria-busy','true');
+   try{
+     if(!ground){
+       const lib=await import('./ground.mjs');
+       const host={api,settings,get motion(){return motion},get cinema(){return cinema},
+           get reading(){return dead||!cinema},speaker(){return stage.button.dataset.assigned==='yes'?stage.button.lastChild.textContent:''}};
+       ground=lib.groundLesson(host,closeReview)
+     }
+     if(sheet.open)return;
+     const message=i>=18&&i<=32&&i!==28?chosen(o,bank.mission,i)?.input:null;
+     const section=({21:'attention',22:'attention',23:'attention',24:'attention',25:'learn',26:'evidence',27:'evidence',32:'review'})[i]||'request';
+     ground.open(i,message?{text:message,stage:section}:null)
+   }catch(error){
+     groundButton.textContent='Retry model';
+     groundButton.title='Loading failed. Check your connection and try again.';
+     console.warn('Review unavailable',error)
+   }finally{opening=false;groundButton.removeAttribute('aria-busy')}
+ }
+ groundButton.onclick=openReview;
+
  const nav=$('routes').querySelectorAll('a');
  nav[['', 'CSE281','AIE231','AIE241'].indexOf(course||'')].setAttribute('aria-current','page');
  if('scrollRestoration'in history)history.scrollRestoration='manual';
@@ -486,6 +523,7 @@ export async function start(){
  }
  function acceptAddress(){
    if(location.hash===currentHash)return;
+   if(ground?.active)ground.close();
    currentHash=location.hash;
    if(sheet.open)sheet.close();
    const n=fromAddress();
@@ -699,7 +737,7 @@ export async function start(){
     if(!playing){playAt=i>=last?first:i;p=playAt;scrollTo(0,courseTrack.offset(p))}
     playback(!playing)
  }
- function animate(t){move(t);requestAnimationFrame(animate)}
+ function animate(t){if(ground?.active)ground.frame(t);else move(t);requestAnimationFrame(animate)}
  switchStop(i);
  const result=await cinemaImport;
  try{
@@ -737,7 +775,7 @@ export async function start(){
    }
  });
  document.addEventListener('keydown',e=>{
-    if(sheet.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea,[contenteditable]'))return;
+    if(ground?.active||sheet.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea,[contenteditable]'))return;
     const key=e.key.toLowerCase();
     if(['arrowdown','arrowright','pagedown'].includes(key))advance(1);
     else if(['arrowup','arrowleft','pageup'].includes(key))advance(-1);
@@ -745,6 +783,7 @@ export async function start(){
     else if(key==='end')seek(last,true);
     else if(key===' '&&!e.target.closest('button,a'))toggle();
     else if(key==='e')openProof();
+    else if(key==='g'&&enabled)openReview();
     else if(key==='p')paperView('cast');
     else if(key==='h')pass();
     else if(key==='m')openMenu();
@@ -772,10 +811,12 @@ export async function start(){
  });
  // Read-only inspection for the presenter and acceptance tests.
  Object.defineProperty(window,'reviewState',{get:()=>({
+   review:ground?.inspect()??null,
    id:shots[i].id,i,p,course,first,last,playing,motion,markerCount:[...$('markers').children].filter(x=>!x.hidden).length,
    graphics:cinema?{at:cinema.view.at,camera:cinema.view.camera?.slice(),calls:cinema.view.calls,triangles:cinema.view.triangles,renderer:cinema.view.renderer,
       picks:cinema.picks.map(({kind,value,x,y})=>({kind,value,x,y}))}:null,
    input:o.index,case:bank.frame.id,request:o.mKey,epoch:o.epoch,settings:{...settings},motor_output:false
  })});
- addressBar();layout();move(performance.now());requestAnimationFrame(animate)
+ addressBar();layout();move(performance.now());requestAnimationFrame(animate);
+ if(enabled&&new URLSearchParams(location.search).get("ground")==="1")openReview();
 }

@@ -56,7 +56,8 @@ function axle(g,M,sign,z){
    stick(g,alloy,[sign*.74,-.21,z+s*.34],[x,-.58,z],.048);
    stick(g,graphite,[sign*.88,-.16,z+s*.34],[x,-.42,z+s*.1],.07)
  }
- disk(g,copper,sign*.96,-.57,z,.109,.55,'x',12)
+ disk(g,copper,sign*.96,-.57,z,.109,.55,'x',12);
+ return hub
 }
 function sensor(g,M,x,y,z,s){
   const pod=group(g,x,y,z);pod.scale.setScalar(s);
@@ -139,7 +140,7 @@ function optics(g,M){
  lens.userData.loose=true;
  return glass.uniforms
 }
-export function rover(parent){
+export function rover(parent,rolling=false){
  const g=group(parent);g.name='Six-wheel concept / no physical validation';
  const M=buildFinish(),{shell,ivory,graphite,alloy,black,copper,rubber,led,amber}=M;
  box(g,black,0,-.23,-.1,1.86,.57,3.18,.17);
@@ -152,7 +153,14 @@ export function rover(parent){
     box(g,black,0,.872,-.8+i*.087,1.22,.025,.048)
  }
  for(let side of [-1,1]){
-   for(let z of [-1.245,0,1.245])axle(g,M,side,z);
+   for(let z of [-1.245,0,1.245]){
+      const hub=axle(g,M,side,z);
+      if(rolling){
+        // Preserve the six local axle transforms in the simulated review only.
+        join(hub);hub.traverse(m=>{if(m.isMesh)m.userData.loose=true});
+        hub.name='review axle';
+      }
+   }
    box(g,shell,side*1.15,.077,-.028,.60,.189,3.49,.072);
    box(g,rubber,side*1.15,.026,-.028,.618,.058,3.32,.022);
    box(g,graphite,side*1.079,.354,-.05,.07,.34,2.5,.032);

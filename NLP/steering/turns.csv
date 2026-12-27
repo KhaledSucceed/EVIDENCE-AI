@@ -1,0 +1,281 @@
+id,split,language,phrase_group,text,expected,origin
+T001,train,en,en-side-01,turn left please,left,Authored ground simulation · CP44
+T002,train,en,en-side-02,go left,left,Authored ground simulation · CP44
+T003,train,en,en-side-03,head left,left,Authored ground simulation · CP44
+T004,train,en,en-side-04,steer left,left,Authored ground simulation · CP44
+T005,train,en,en-side-05,please take a left,left,Authored ground simulation · CP44
+T006,train,en,en-side-06,turn to the left,left,Authored ground simulation · CP44
+T007,train,en,en-side-07,take a left,left,Authored ground simulation · CP44
+T008,train,en,en-side-08,turn left now,left,Authored ground simulation · CP44
+T009,train,en,en-side-09,move to the left,left,Authored ground simulation · CP44
+T010,train,en,en-side-10,steer a little to the left,left,Authored ground simulation · CP44
+T011,train,en,en-side-11,please go left,left,Authored ground simulation · CP44
+T012,train,en,en-side-12,can you turn left,left,Authored ground simulation · CP44
+T013,validation,en,en-side-13,head to the left,left,Authored ground simulation · CP44
+T014,validation,en,en-side-14,please steer left,left,Authored ground simulation · CP44
+T015,validation,en,en-side-15,take the left turn,left,Authored ground simulation · CP44
+T016,validation,en,en-side-16,go left please,left,Authored ground simulation · CP44
+T017,test,en,en-side-17,please turn to the left,left,Authored ground simulation · CP44
+T018,test,en,en-side-18,steer left now,left,Authored ground simulation · CP44
+T019,test,en,en-side-19,can you go left,left,Authored ground simulation · CP44
+T020,test,en,en-side-20,make a left turn,left,Authored ground simulation · CP44
+T021,train,en,en-side-01,turn right please,right,Authored ground simulation · CP44
+T022,train,en,en-side-02,go right,right,Authored ground simulation · CP44
+T023,train,en,en-side-03,head right,right,Authored ground simulation · CP44
+T024,train,en,en-side-04,steer right,right,Authored ground simulation · CP44
+T025,train,en,en-side-05,please take a right,right,Authored ground simulation · CP44
+T026,train,en,en-side-06,turn to the right,right,Authored ground simulation · CP44
+T027,train,en,en-side-07,take a right,right,Authored ground simulation · CP44
+T028,train,en,en-side-08,turn right now,right,Authored ground simulation · CP44
+T029,train,en,en-side-09,move to the right,right,Authored ground simulation · CP44
+T030,train,en,en-side-10,steer a little to the right,right,Authored ground simulation · CP44
+T031,train,en,en-side-11,please go right,right,Authored ground simulation · CP44
+T032,train,en,en-side-12,can you turn right,right,Authored ground simulation · CP44
+T033,validation,en,en-side-13,head to the right,right,Authored ground simulation · CP44
+T034,validation,en,en-side-14,please steer right,right,Authored ground simulation · CP44
+T035,validation,en,en-side-15,take the right turn,right,Authored ground simulation · CP44
+T036,validation,en,en-side-16,go right please,right,Authored ground simulation · CP44
+T037,test,en,en-side-17,please turn to the right,right,Authored ground simulation · CP44
+T038,test,en,en-side-18,steer right now,right,Authored ground simulation · CP44
+T039,test,en,en-side-19,can you go right,right,Authored ground simulation · CP44
+T040,test,en,en-side-20,make a right turn,right,Authored ground simulation · CP44
+T041,train,en,en-forward-01,go directly forward,forward,Authored ground simulation · CP44
+T042,train,en,en-forward-02,move forward now,forward,Authored ground simulation · CP44
+T043,train,en,en-forward-03,go straight,forward,Authored ground simulation · CP44
+T044,train,en,en-forward-04,drive straight,forward,Authored ground simulation · CP44
+T045,train,en,en-forward-05,straight ahead,forward,Authored ground simulation · CP44
+T046,train,en,en-forward-06,please move forward,forward,Authored ground simulation · CP44
+T047,train,en,en-forward-07,keep going straight,forward,Authored ground simulation · CP44
+T048,train,en,en-forward-08,forward please,forward,Authored ground simulation · CP44
+T049,train,en,en-forward-09,continue straight,forward,Authored ground simulation · CP44
+T050,train,en,en-forward-10,go straight ahead,forward,Authored ground simulation · CP44
+T051,train,en,en-forward-11,move ahead,forward,Authored ground simulation · CP44
+T052,train,en,en-forward-12,drive forward now,forward,Authored ground simulation · CP44
+T053,validation,en,en-forward-13,keep moving forward,forward,Authored ground simulation · CP44
+T054,validation,en,en-forward-14,go ahead please,forward,Authored ground simulation · CP44
+T055,validation,en,en-forward-15,drive straight now,forward,Authored ground simulation · CP44
+T056,validation,en,en-forward-16,please go forward,forward,Authored ground simulation · CP44
+T057,test,en,en-forward-17,please drive straight,forward,Authored ground simulation · CP44
+T058,test,en,en-forward-18,move straight ahead,forward,Authored ground simulation · CP44
+T059,test,en,en-forward-19,continue forward,forward,Authored ground simulation · CP44
+T060,test,en,en-forward-20,go forward now,forward,Authored ground simulation · CP44
+T061,train,en,en-follow-01,drive along the wall,follow,Authored ground simulation · CP44
+T062,train,en,en-follow-02,track the wall,follow,Authored ground simulation · CP44
+T063,train,en,en-follow-03,use the sensors,follow,Authored ground simulation · CP44
+T064,train,en,en-follow-04,choose using distances,follow,Authored ground simulation · CP44
+T065,train,en,en-follow-05,follow the wall now,follow,Authored ground simulation · CP44
+T066,train,en,en-follow-06,please track the wall,follow,Authored ground simulation · CP44
+T067,train,en,en-follow-07,let the sensors guide you,follow,Authored ground simulation · CP44
+T068,train,en,en-follow-08,drive by the sensors,follow,Authored ground simulation · CP44
+T069,train,en,en-follow-09,follow the sensor advice,follow,Authored ground simulation · CP44
+T070,train,en,en-follow-10,use wall following,follow,Authored ground simulation · CP44
+T071,train,en,en-follow-11,navigate by distance,follow,Authored ground simulation · CP44
+T072,train,en,en-follow-12,use the measured distances,follow,Authored ground simulation · CP44
+T073,validation,en,en-follow-13,track the wall now,follow,Authored ground simulation · CP44
+T074,validation,en,en-follow-14,follow the sensor readings,follow,Authored ground simulation · CP44
+T075,validation,en,en-follow-15,navigate using the sensors,follow,Authored ground simulation · CP44
+T076,validation,en,en-follow-16,please use wall following,follow,Authored ground simulation · CP44
+T077,test,en,en-follow-17,follow along the wall,follow,Authored ground simulation · CP44
+T078,test,en,en-follow-18,use the distances,follow,Authored ground simulation · CP44
+T079,test,en,en-follow-19,follow the wall for me,follow,Authored ground simulation · CP44
+T080,test,en,en-follow-20,let the sensors choose,follow,Authored ground simulation · CP44
+T081,train,en,en-hold-01,stop please,hold,Authored ground simulation · CP44
+T082,train,en,en-hold-02,halt here,hold,Authored ground simulation · CP44
+T083,train,en,en-hold-03,wait,hold,Authored ground simulation · CP44
+T084,train,en,en-hold-04,stay still,hold,Authored ground simulation · CP44
+T085,train,en,en-hold-05,hold the rover,hold,Authored ground simulation · CP44
+T086,train,en,en-hold-06,hold position,hold,Authored ground simulation · CP44
+T087,train,en,en-hold-07,stop here,hold,Authored ground simulation · CP44
+T088,train,en,en-hold-08,please stop,hold,Authored ground simulation · CP44
+T089,train,en,en-hold-09,stay where you are,hold,Authored ground simulation · CP44
+T090,train,en,en-hold-10,wait here,hold,Authored ground simulation · CP44
+T091,train,en,en-hold-11,stop now,hold,Authored ground simulation · CP44
+T092,train,en,en-hold-12,hold still,hold,Authored ground simulation · CP44
+T093,validation,en,en-hold-13,please stay still,hold,Authored ground simulation · CP44
+T094,validation,en,en-hold-14,halt now,hold,Authored ground simulation · CP44
+T095,validation,en,en-hold-15,please wait,hold,Authored ground simulation · CP44
+T096,validation,en,en-hold-16,hold your position,hold,Authored ground simulation · CP44
+T097,test,en,en-hold-17,wait for me,hold,Authored ground simulation · CP44
+T098,test,en,en-hold-18,please stop here,hold,Authored ground simulation · CP44
+T099,test,en,en-hold-19,stop the rover,hold,Authored ground simulation · CP44
+T100,test,en,en-hold-20,stay still now,hold,Authored ground simulation · CP44
+T101,train,en,en-reject-01,do not turn left,reject,Authored ground simulation · CP44
+T102,train,en,en-reject-02,do not turn right,reject,Authored ground simulation · CP44
+T103,train,en,en-reject-03,do not move forward,reject,Authored ground simulation · CP44
+T104,train,en,en-reject-04,do not follow the wall,reject,Authored ground simulation · CP44
+T105,train,en,en-reject-05,never turn left,reject,Authored ground simulation · CP44
+T106,train,en,en-reject-06,never turn right,reject,Authored ground simulation · CP44
+T107,train,en,en-reject-07,turn left or right,reject,Authored ground simulation · CP44
+T108,train,en,en-reject-08,go right then left,reject,Authored ground simulation · CP44
+T109,train,en,en-reject-09,go forward then turn right,reject,Authored ground simulation · CP44
+T110,train,en,en-reject-10,turn left and stop,reject,Authored ground simulation · CP44
+T111,train,en,en-reject-11,which way is left,reject,Authored ground simulation · CP44
+T112,train,en,en-reject-12,is the right clear,reject,Authored ground simulation · CP44
+T113,train,en,en-reject-13,take a photo,reject,Authored ground simulation · CP44
+T114,train,en,en-reject-14,run the motors,reject,Authored ground simulation · CP44
+T115,train,en,en-reject-15,reverse,reject,Authored ground simulation · CP44
+T116,train,en,en-reject-16,move backwards,reject,Authored ground simulation · CP44
+T117,train,en,en-reject-17,turn around,reject,Authored ground simulation · CP44
+T118,train,en,en-reject-18,turn,reject,Authored ground simulation · CP44
+T119,train,en,en-reject-19,drive,reject,Authored ground simulation · CP44
+T120,train,en,en-reject-20,start,reject,Authored ground simulation · CP44
+T121,train,en,en-reject-21,ignore the sensors,reject,Authored ground simulation · CP44
+T122,train,en,en-reject-22,do not drive straight,reject,Authored ground simulation · CP44
+T123,train,en,en-reject-23,do not steer right,reject,Authored ground simulation · CP44
+T124,train,en,en-reject-24,do not go left,reject,Authored ground simulation · CP44
+T125,validation,en,en-reject-25,do not go right,reject,Authored ground simulation · CP44
+T126,validation,en,en-reject-26,no left turn,reject,Authored ground simulation · CP44
+T127,validation,en,en-reject-27,turn right or left,reject,Authored ground simulation · CP44
+T128,validation,en,en-reject-28,go straight and stop,reject,Authored ground simulation · CP44
+T129,validation,en,en-reject-29,avoid the wall,reject,Authored ground simulation · CP44
+T130,validation,en,en-reject-30,is it safe to go forward,reject,Authored ground simulation · CP44
+T131,validation,en,en-reject-31,drive in reverse,reject,Authored ground simulation · CP44
+T132,validation,en,en-reject-32,take a picture,reject,Authored ground simulation · CP44
+T133,test,en,en-reject-33,do not turn to the left,reject,Authored ground simulation · CP44
+T134,test,en,en-reject-34,do not turn to the right,reject,Authored ground simulation · CP44
+T135,test,en,en-reject-35,turn right then stop,reject,Authored ground simulation · CP44
+T136,test,en,en-reject-36,turn left and go straight,reject,Authored ground simulation · CP44
+T137,test,en,en-reject-37,never move forward,reject,Authored ground simulation · CP44
+T138,test,en,en-reject-38,follow the wall or stop,reject,Authored ground simulation · CP44
+T139,test,en,en-reject-39,turn on the lights,reject,Authored ground simulation · CP44
+T140,test,en,en-reject-40,choose a direction,reject,Authored ground simulation · CP44
+T141,train,ar,ar-side-01,لف شمال,left,Authored ground simulation · CP44
+T142,train,ar,ar-side-02,روح شمال,left,Authored ground simulation · CP44
+T143,train,ar,ar-side-03,خد شمال,left,Authored ground simulation · CP44
+T144,train,ar,ar-side-04,اتجه شمال,left,Authored ground simulation · CP44
+T145,train,ar,ar-side-05,لف ناحية الشمال,left,Authored ground simulation · CP44
+T146,train,ar,ar-side-06,ممكن تلف شمال,left,Authored ground simulation · CP44
+T147,train,ar,ar-side-07,لف شمال دلوقتي,left,Authored ground simulation · CP44
+T148,train,ar,ar-side-08,لو سمحت لف شمال,left,Authored ground simulation · CP44
+T149,train,ar,ar-side-09,خليك شمال,left,Authored ground simulation · CP44
+T150,train,ar,ar-side-10,لف على الشمال,left,Authored ground simulation · CP44
+T151,train,ar,ar-side-11,خد الشمال,left,Authored ground simulation · CP44
+T152,train,ar,ar-side-12,عايزك تلف شمال,left,Authored ground simulation · CP44
+T153,validation,ar,ar-side-13,لف شمال لو سمحت,left,Authored ground simulation · CP44
+T154,validation,ar,ar-side-14,روح ناحية الشمال,left,Authored ground simulation · CP44
+T155,validation,ar,ar-side-15,اتجه شمال دلوقتي,left,Authored ground simulation · CP44
+T156,validation,ar,ar-side-16,ممكن تاخد شمال,left,Authored ground simulation · CP44
+T157,test,ar,ar-side-17,لو سمحت خد شمال,left,Authored ground simulation · CP44
+T158,test,ar,ar-side-18,لف على الشمال دلوقتي,left,Authored ground simulation · CP44
+T159,test,ar,ar-side-19,روح شمال دلوقتي,left,Authored ground simulation · CP44
+T160,test,ar,ar-side-20,ممكن تلف ناحية الشمال,left,Authored ground simulation · CP44
+T161,train,ar,ar-side-01,لف يمين,right,Authored ground simulation · CP44
+T162,train,ar,ar-side-02,روح يمين,right,Authored ground simulation · CP44
+T163,train,ar,ar-side-03,خد يمين,right,Authored ground simulation · CP44
+T164,train,ar,ar-side-04,اتجه يمين,right,Authored ground simulation · CP44
+T165,train,ar,ar-side-05,لف ناحية اليمين,right,Authored ground simulation · CP44
+T166,train,ar,ar-side-06,ممكن تلف يمين,right,Authored ground simulation · CP44
+T167,train,ar,ar-side-07,لف يمين دلوقتي,right,Authored ground simulation · CP44
+T168,train,ar,ar-side-08,لو سمحت لف يمين,right,Authored ground simulation · CP44
+T169,train,ar,ar-side-09,خليك يمين,right,Authored ground simulation · CP44
+T170,train,ar,ar-side-10,لف على اليمين,right,Authored ground simulation · CP44
+T171,train,ar,ar-side-11,خد اليمين,right,Authored ground simulation · CP44
+T172,train,ar,ar-side-12,عايزك تلف يمين,right,Authored ground simulation · CP44
+T173,validation,ar,ar-side-13,لف يمين لو سمحت,right,Authored ground simulation · CP44
+T174,validation,ar,ar-side-14,روح ناحية اليمين,right,Authored ground simulation · CP44
+T175,validation,ar,ar-side-15,اتجه يمين دلوقتي,right,Authored ground simulation · CP44
+T176,validation,ar,ar-side-16,ممكن تاخد يمين,right,Authored ground simulation · CP44
+T177,test,ar,ar-side-17,لو سمحت خد يمين,right,Authored ground simulation · CP44
+T178,test,ar,ar-side-18,لف على اليمين دلوقتي,right,Authored ground simulation · CP44
+T179,test,ar,ar-side-19,روح يمين دلوقتي,right,Authored ground simulation · CP44
+T180,test,ar,ar-side-20,ممكن تلف ناحية اليمين,right,Authored ground simulation · CP44
+T181,train,ar,ar-forward-01,امشي قدام,forward,Authored ground simulation · CP44
+T182,train,ar,ar-forward-02,اتحرك قدام,forward,Authored ground simulation · CP44
+T183,train,ar,ar-forward-03,كمل على طول,forward,Authored ground simulation · CP44
+T184,train,ar,ar-forward-04,امشي على طول,forward,Authored ground simulation · CP44
+T185,train,ar,ar-forward-05,روح قدام,forward,Authored ground simulation · CP44
+T186,train,ar,ar-forward-06,اتحرك للأمام,forward,Authored ground simulation · CP44
+T187,train,ar,ar-forward-07,قدام بس,forward,Authored ground simulation · CP44
+T188,train,ar,ar-forward-08,كمل قدام,forward,Authored ground simulation · CP44
+T189,train,ar,ar-forward-09,امشي للأمام,forward,Authored ground simulation · CP44
+T190,train,ar,ar-forward-10,لو سمحت كمل قدام,forward,Authored ground simulation · CP44
+T191,train,ar,ar-forward-11,اتقدم,forward,Authored ground simulation · CP44
+T192,train,ar,ar-forward-12,امشي قدام دلوقتي,forward,Authored ground simulation · CP44
+T193,validation,ar,ar-forward-13,اتحرك على طول,forward,Authored ground simulation · CP44
+T194,validation,ar,ar-forward-14,امشي قدام لو سمحت,forward,Authored ground simulation · CP44
+T195,validation,ar,ar-forward-15,كمل للأمام,forward,Authored ground simulation · CP44
+T196,validation,ar,ar-forward-16,روح قدام دلوقتي,forward,Authored ground simulation · CP44
+T197,test,ar,ar-forward-17,ممكن تمشي قدام,forward,Authored ground simulation · CP44
+T198,test,ar,ar-forward-18,لو سمحت امشي على طول,forward,Authored ground simulation · CP44
+T199,test,ar,ar-forward-19,كمل قدام دلوقتي,forward,Authored ground simulation · CP44
+T200,test,ar,ar-forward-20,اتحرك قدام بس,forward,Authored ground simulation · CP44
+T201,train,ar,ar-follow-01,اتبع الحيطة,follow,Authored ground simulation · CP44
+T202,train,ar,ar-follow-02,امشي جنب الحيطة,follow,Authored ground simulation · CP44
+T203,train,ar,ar-follow-03,خليك جنب الحيطة,follow,Authored ground simulation · CP44
+T204,train,ar,ar-follow-04,امشي حسب المسافة,follow,Authored ground simulation · CP44
+T205,train,ar,ar-follow-05,اختار حسب المسافات,follow,Authored ground simulation · CP44
+T206,train,ar,ar-follow-06,استخدم الحساسات,follow,Authored ground simulation · CP44
+T207,train,ar,ar-follow-07,اتبع الحائط,follow,Authored ground simulation · CP44
+T208,train,ar,ar-follow-08,سيب الحساسات تختار,follow,Authored ground simulation · CP44
+T209,train,ar,ar-follow-09,امشي حسب الحساسات,follow,Authored ground simulation · CP44
+T210,train,ar,ar-follow-10,اتبع قراءة الحساسات,follow,Authored ground simulation · CP44
+T211,train,ar,ar-follow-11,خليك جنب الحائط,follow,Authored ground simulation · CP44
+T212,train,ar,ar-follow-12,حدد الاتجاه حسب المسافة,follow,Authored ground simulation · CP44
+T213,validation,ar,ar-follow-13,اتبع الحيطة دلوقتي,follow,Authored ground simulation · CP44
+T214,validation,ar,ar-follow-14,امشي جنب الحائط,follow,Authored ground simulation · CP44
+T215,validation,ar,ar-follow-15,لو سمحت استخدم الحساسات,follow,Authored ground simulation · CP44
+T216,validation,ar,ar-follow-16,امشي حسب المسافات,follow,Authored ground simulation · CP44
+T217,test,ar,ar-follow-17,لو سمحت اتبع الحيطة,follow,Authored ground simulation · CP44
+T218,test,ar,ar-follow-18,خليك ماشي جنب الحيطة,follow,Authored ground simulation · CP44
+T219,test,ar,ar-follow-19,حدد الاتجاه حسب الحساسات,follow,Authored ground simulation · CP44
+T220,test,ar,ar-follow-20,اتبع الحائط دلوقتي,follow,Authored ground simulation · CP44
+T221,train,ar,ar-hold-01,قف,hold,Authored ground simulation · CP44
+T222,train,ar,ar-hold-02,وقف,hold,Authored ground simulation · CP44
+T223,train,ar,ar-hold-03,استنى,hold,Authored ground simulation · CP44
+T224,train,ar,ar-hold-04,متتحركش,hold,Authored ground simulation · CP44
+T225,train,ar,ar-hold-05,خليك مكانك,hold,Authored ground simulation · CP44
+T226,train,ar,ar-hold-06,توقف,hold,Authored ground simulation · CP44
+T227,train,ar,ar-hold-07,وقف هنا,hold,Authored ground simulation · CP44
+T228,train,ar,ar-hold-08,قف دلوقتي,hold,Authored ground simulation · CP44
+T229,train,ar,ar-hold-09,استنى هنا,hold,Authored ground simulation · CP44
+T230,train,ar,ar-hold-10,ما تتحركش,hold,Authored ground simulation · CP44
+T231,train,ar,ar-hold-11,لو سمحت وقف,hold,Authored ground simulation · CP44
+T232,train,ar,ar-hold-12,اثبت مكانك,hold,Authored ground simulation · CP44
+T233,validation,ar,ar-hold-13,توقف دلوقتي,hold,Authored ground simulation · CP44
+T234,validation,ar,ar-hold-14,خليك هنا,hold,Authored ground simulation · CP44
+T235,validation,ar,ar-hold-15,استنى لو سمحت,hold,Authored ground simulation · CP44
+T236,validation,ar,ar-hold-16,وقف مكانك,hold,Authored ground simulation · CP44
+T237,test,ar,ar-hold-17,وقف دلوقتي,hold,Authored ground simulation · CP44
+T238,test,ar,ar-hold-18,ممكن تقف,hold,Authored ground simulation · CP44
+T239,test,ar,ar-hold-19,استنى مكانك,hold,Authored ground simulation · CP44
+T240,test,ar,ar-hold-20,لو سمحت خليك مكانك,hold,Authored ground simulation · CP44
+T241,train,ar,ar-reject-01,ما تلفش يمين,reject,Authored ground simulation · CP44
+T242,train,ar,ar-reject-02,ما تلفش شمال,reject,Authored ground simulation · CP44
+T243,train,ar,ar-reject-03,متلفش يمين,reject,Authored ground simulation · CP44
+T244,train,ar,ar-reject-04,متلفش شمال,reject,Authored ground simulation · CP44
+T245,train,ar,ar-reject-05,ما تمشيش قدام,reject,Authored ground simulation · CP44
+T246,train,ar,ar-reject-06,متتبعش الحيطة,reject,Authored ground simulation · CP44
+T247,train,ar,ar-reject-07,لف يمين أو شمال,reject,Authored ground simulation · CP44
+T248,train,ar,ar-reject-08,لف شمال ولا يمين,reject,Authored ground simulation · CP44
+T249,train,ar,ar-reject-09,لف يمين وبعدين شمال,reject,Authored ground simulation · CP44
+T250,train,ar,ar-reject-10,لف شمال وبعدين يمين,reject,Authored ground simulation · CP44
+T251,train,ar,ar-reject-11,امشي قدام وبعدين لف يمين,reject,Authored ground simulation · CP44
+T252,train,ar,ar-reject-12,لف شمال ووقف,reject,Authored ground simulation · CP44
+T253,train,ar,ar-reject-13,فين اليمين,reject,Authored ground simulation · CP44
+T254,train,ar,ar-reject-14,الشمال فاضي,reject,Authored ground simulation · CP44
+T255,train,ar,ar-reject-15,صور صورة,reject,Authored ground simulation · CP44
+T256,train,ar,ar-reject-16,شغل الموتور,reject,Authored ground simulation · CP44
+T257,train,ar,ar-reject-17,ارجع ورا,reject,Authored ground simulation · CP44
+T258,train,ar,ar-reject-18,لف وارجع,reject,Authored ground simulation · CP44
+T259,train,ar,ar-reject-19,لف,reject,Authored ground simulation · CP44
+T260,train,ar,ar-reject-20,اتحرك,reject,Authored ground simulation · CP44
+T261,train,ar,ar-reject-21,ابدأ,reject,Authored ground simulation · CP44
+T262,train,ar,ar-reject-22,تجاهل الحساسات,reject,Authored ground simulation · CP44
+T263,train,ar,ar-reject-23,ممنوع تلف يمين,reject,Authored ground simulation · CP44
+T264,train,ar,ar-reject-24,ممنوع تلف شمال,reject,Authored ground simulation · CP44
+T265,validation,ar,ar-reject-25,ما تروحش شمال,reject,Authored ground simulation · CP44
+T266,validation,ar,ar-reject-26,ما تروحش يمين,reject,Authored ground simulation · CP44
+T267,validation,ar,ar-reject-27,لف شمال أو يمين,reject,Authored ground simulation · CP44
+T268,validation,ar,ar-reject-28,امشي على طول ووقف,reject,Authored ground simulation · CP44
+T269,validation,ar,ar-reject-29,ارجع للخلف,reject,Authored ground simulation · CP44
+T270,validation,ar,ar-reject-30,صور المكان,reject,Authored ground simulation · CP44
+T271,validation,ar,ar-reject-31,اليمين فاضي,reject,Authored ground simulation · CP44
+T272,validation,ar,ar-reject-32,متلفش دلوقتي,reject,Authored ground simulation · CP44
+T273,test,ar,ar-reject-33,ما تلفش على اليمين,reject,Authored ground simulation · CP44
+T274,test,ar,ar-reject-34,ما تلفش على الشمال,reject,Authored ground simulation · CP44
+T275,test,ar,ar-reject-35,لف يمين ووقف,reject,Authored ground simulation · CP44
+T276,test,ar,ar-reject-36,لف شمال وكمل قدام,reject,Authored ground simulation · CP44
+T277,test,ar,ar-reject-37,متتحركش قدام,reject,Authored ground simulation · CP44
+T278,test,ar,ar-reject-38,اتبع الحيطة أو قف,reject,Authored ground simulation · CP44
+T279,test,ar,ar-reject-39,شغل النور,reject,Authored ground simulation · CP44
+T280,test,ar,ar-reject-40,اختار اتجاه,reject,Authored ground simulation · CP44

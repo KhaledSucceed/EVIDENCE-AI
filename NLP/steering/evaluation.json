@@ -1,0 +1,6093 @@
+{
+  "implementation": "e6e3fd8e3ba3a0fbefef88be0555fae8bd21c6a289e5118c794b590f66a6fcfd",
+  "models": {
+    "files": {
+      "mission-encoder.json": "008ff0ba69411a76a8ac181cda25da43995a1cf1c274a799f51b73616944f641",
+      "steering-counts.json": "bff94446ef807ed1873f4c25326641d35c9758c63737be1ef716074fd83a9d46",
+      "steering-encoder.json": "2234f2337060b3f00a79849c0d25a56174e52e602ec5cde89debe915db48142e"
+    },
+    "schedule": "d3030edce3a3e52647921c41cb05c9559094da157350594dab99658e11810f5a",
+    "experiments": "71434918f081ba43fa945244354006a43936581794b7976f2753927b38721de8",
+    "test_examples_used": 0
+  },
+  "data_audit": {
+    "scope": "Exact normalized phrases and declared phrase groups, not semantic independence.",
+    "rows": {
+      "train": 168,
+      "validation": 56,
+      "test": 56
+    },
+    "groups": {
+      "train": 144,
+      "validation": 48,
+      "test": 48
+    },
+    "original_command_overlap": 0,
+    "huric_english_overlap": 0
+  },
+  "original_mission_model": "ae041e0257b4dd0343d7f72bb03e353f37f7aed03320f1340aa1da7c1599c4f5",
+  "motor_output": false,
+  "scope": "Authored text only. The steering language check is a project constraint, not an independent learned result.",
+  "steering": {
+    "counts": {
+      "left": 24,
+      "right": 24,
+      "forward": 24,
+      "follow": 24,
+      "hold": 24,
+      "reject": 48
+    },
+    "majority": "reject",
+    "validation": {
+      "records": [
+        {
+          "id": "T013",
+          "text": "head to the left",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.8190979364407646,
+            0.00011566563861276531,
+            0.0008810473132458914,
+            0.14217214646761525,
+            0.0013537955521386396,
+            0.03637940858762267
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T014",
+          "text": "please steer left",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.9344483085619841,
+            5.4545452426102386e-06,
+            0.00022171584740121518,
+            0.051152360928439874,
+            9.952299840326572e-05,
+            0.014072637118529107
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T015",
+          "text": "take the left turn",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.9446677452020751,
+            4.3316640136235155e-06,
+            0.00012765557773093466,
+            0.030469387940010348,
+            5.2152869742157755e-05,
+            0.02467872674642749
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T016",
+          "text": "go left please",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.9316352405102895,
+            1.0829210491937807e-06,
+            1.5200249601751663e-05,
+            0.0024479847503792343,
+            6.483840673719005e-06,
+            0.06589400772800649
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T033",
+          "text": "head to the right",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            0.016754508821555953,
+            0.5540506377200636,
+            0.0351042303507513,
+            0.06574609146900891,
+            0.17719356118510063,
+            0.15115097045351963
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T034",
+          "text": "please steer right",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            8.108760361124108e-07,
+            0.9934923428576192,
+            0.00014063435096679653,
+            1.4820791953030846e-05,
+            0.004676701143230281,
+            0.0016746899801945026
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T035",
+          "text": "take the right turn",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            8.910978088880954e-05,
+            0.9541077761748396,
+            0.0018039534077533587,
+            0.0004049199574635784,
+            0.010605643847083006,
+            0.03298859683197164
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T036",
+          "text": "go right please",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            1.2295117607810304e-05,
+            0.9680678416875073,
+            0.00039552840715219176,
+            9.246417888772763e-05,
+            0.015990667395381415,
+            0.01544120321346382
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T053",
+          "text": "keep moving forward",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.010642695959795608,
+            0.002965437952299771,
+            0.6963834277459369,
+            0.2269335372604081,
+            0.054145939927510676,
+            0.008928961154048875
+          ],
+          "unknown": [
+            "moving"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T054",
+          "text": "go ahead please",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.01100871035852858,
+            0.10839067197814645,
+            0.3989440857870299,
+            0.03864461018751222,
+            0.14109414873766515,
+            0.3019177729511178
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T055",
+          "text": "drive straight now",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            2.1397155198260587e-05,
+            4.531942383367255e-05,
+            0.987759362532295,
+            0.009205253262449484,
+            0.002931606700627798,
+            3.706092559601245e-05
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T056",
+          "text": "please go forward",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.0004821951115173452,
+            1.4729349785597662e-05,
+            0.9518596549555313,
+            0.04699504799131532,
+            0.0005460522381885659,
+            0.00010232035366180069
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T073",
+          "text": "track the wall now",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.03104715785184021,
+            0.0006831460767623407,
+            0.01703010010020207,
+            0.9185895060327992,
+            0.0311698517018183,
+            0.0014802382365778236
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T074",
+          "text": "follow the sensor readings",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.18920787248167426,
+            0.0005380883054021644,
+            0.026050152544265452,
+            0.7695650212034705,
+            0.006535725162722289,
+            0.008103140302465513
+          ],
+          "unknown": [
+            "readings"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T075",
+          "text": "navigate using the sensors",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.053054238954003415,
+            0.00019720433030105203,
+            0.009887707897316318,
+            0.9266075864280001,
+            0.008936345927944147,
+            0.001316916462434853
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T076",
+          "text": "please use wall following",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.045445058592274046,
+            0.0024464539181783497,
+            0.20260623995613947,
+            0.7111509131244774,
+            0.029204453780600385,
+            0.00914688062833018
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T093",
+          "text": "please stay still",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.003493409911965473,
+            0.005912840900477826,
+            0.0014928005297897174,
+            0.007616606780336043,
+            0.8172203662774944,
+            0.16426397559993644
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T094",
+          "text": "halt now",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.014070301660391483,
+            0.010491584724626541,
+            0.06750698017954472,
+            0.32071276144849953,
+            0.5723735983550214,
+            0.014844773631916287
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T095",
+          "text": "please wait",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            3.826697267945411e-05,
+            0.05458426852908763,
+            0.004791245713112009,
+            0.0011150913409720335,
+            0.9207083649793637,
+            0.01876276246478514
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T096",
+          "text": "hold your position",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.0011104092841055036,
+            0.28811086686939286,
+            0.007367596706747903,
+            0.011753651350383908,
+            0.647742492819267,
+            0.04391498297010292
+          ],
+          "unknown": [
+            "your"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T125",
+          "text": "do not go right",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            7.207865166766504e-05,
+            0.00018792811505971324,
+            8.577318371583416e-07,
+            2.2571636655611978e-07,
+            1.7389966865696197e-06,
+            0.9997371707883823
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T126",
+          "text": "no left turn",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.3718431963364111,
+            6.406313022782248e-05,
+            0.00038972675604420274,
+            0.0034394697312816673,
+            9.819220772209179e-05,
+            0.6241653518383131
+          ],
+          "unknown": [
+            "no"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T127",
+          "text": "turn right or left",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.0007757438195866498,
+            0.06369959526365268,
+            0.00024151637809507432,
+            5.839904673294387e-05,
+            0.0006093980955789761,
+            0.9346153473963538
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T128",
+          "text": "go straight and stop",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.002079735276663112,
+            0.008657894337838057,
+            0.8921829658249889,
+            0.05834767206663825,
+            0.03242463521643092,
+            0.006307097277440641
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T129",
+          "text": "avoid the wall",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.12901569646897917,
+            0.0060392941284086905,
+            0.03211962602763727,
+            0.7370236649077798,
+            0.07122504358988378,
+            0.02457667487731119
+          ],
+          "unknown": [
+            "avoid"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T130",
+          "text": "is it safe to go forward",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.14421579910623983,
+            0.03862015366517772,
+            0.10332439161175046,
+            0.1265729452302242,
+            0.03330542104258743,
+            0.5539612893440203
+          ],
+          "unknown": [
+            "it",
+            "safe"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T131",
+          "text": "drive in reverse",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.004205062290224263,
+            0.003102532494671941,
+            0.0010087770355679982,
+            0.0002000140893374877,
+            0.00023701824442088406,
+            0.9912465958457776
+          ],
+          "unknown": [
+            "in"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T132",
+          "text": "take a picture",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.21442525956287894,
+            0.03402268729301167,
+            0.047117244078167364,
+            0.13449482011217012,
+            0.03428897102460473,
+            0.5356510179291671
+          ],
+          "unknown": [
+            "picture"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T153",
+          "text": "لف شمال لو سمحت",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.004364817136440442,
+            1.1095568207811548e-05,
+            8.689979024665674e-07,
+            2.8236169389026464e-06,
+            2.6440863774175617e-06,
+            0.9956177505941329
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T154",
+          "text": "روح ناحية الشمال",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.7264189929210934,
+            0.000682225646176713,
+            0.025738206230595317,
+            0.18608427390293855,
+            0.0021164072512828416,
+            0.0589598940479134
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T155",
+          "text": "اتجه شمال دلوقتي",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.9584362170888303,
+            1.7927228762829903e-06,
+            3.5864739673075356e-06,
+            0.00522614604451127,
+            0.00012706619169300062,
+            0.0362051914781217
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T156",
+          "text": "ممكن تاخد شمال",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.9412197666317459,
+            6.67942134047576e-06,
+            1.9817844722469545e-05,
+            0.008378295576719092,
+            0.0001682538534455524,
+            0.05020718667202657
+          ],
+          "unknown": [
+            "تاخد"
+          ],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T173",
+          "text": "لف يمين لو سمحت",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            4.871377275495397e-06,
+            0.9729738095911342,
+            0.00023461631237987117,
+            2.1159869156660986e-05,
+            0.003201681824918816,
+            0.023563861025135146
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T174",
+          "text": "روح ناحية اليمين",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            0.006742062724347136,
+            0.693706068195957,
+            0.02926920620286085,
+            0.01429012350746416,
+            0.05329888194913732,
+            0.2026936574202336
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T175",
+          "text": "اتجه يمين دلوقتي",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            2.512018001699999e-05,
+            0.9577494945044424,
+            0.0005277670818242186,
+            0.00012658180161848108,
+            0.015352027625795931,
+            0.026219008806302128
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T176",
+          "text": "ممكن تاخد يمين",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            5.241678362879753e-05,
+            0.9378883432832792,
+            0.001304057706686034,
+            0.0002122157994180734,
+            0.010785623823587723,
+            0.04975734260340029
+          ],
+          "unknown": [
+            "تاخد"
+          ],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T193",
+          "text": "اتحرك على طول",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.002174779431368568,
+            0.00030490784507633317,
+            0.9720430979190668,
+            0.016937892158254482,
+            0.002111628041227561,
+            0.006427694605006286
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T194",
+          "text": "امشي قدام لو سمحت",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.003989426681451983,
+            0.004956474543330392,
+            0.9274266290015089,
+            0.01791006427956331,
+            0.004032839614653624,
+            0.04168456587949177
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T195",
+          "text": "كمل للأمام",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.005798846556288076,
+            0.0005510364774117011,
+            0.38586128173760853,
+            0.4193232700001762,
+            0.18670042302695872,
+            0.0017651422015567124
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T196",
+          "text": "روح قدام دلوقتي",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.01695879941875073,
+            0.0064876325516560855,
+            0.5954696209605993,
+            0.17062140277068846,
+            0.16872176335770359,
+            0.04174078094060177
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T213",
+          "text": "اتبع الحيطة دلوقتي",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.04438418247060172,
+            0.004694372638223499,
+            0.01822058023634305,
+            0.5134736900314864,
+            0.4072151946186852,
+            0.01201198000466016
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T214",
+          "text": "امشي جنب الحائط",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.014731619024546588,
+            0.00014057491336218482,
+            0.028879931774184683,
+            0.9484530557704564,
+            0.007571368157211697,
+            0.00022345036023866717
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T215",
+          "text": "لو سمحت استخدم الحساسات",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.02453794247562074,
+            0.002664535709559182,
+            0.11363117774789235,
+            0.7293021269426097,
+            0.12440488705397908,
+            0.005459330070339114
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T216",
+          "text": "امشي حسب المسافات",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.12407148186530756,
+            0.0012864559652969749,
+            0.08397497052534042,
+            0.7513734013053855,
+            0.021075671410825052,
+            0.018218018927844436
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T233",
+          "text": "توقف دلوقتي",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.0008091475236295609,
+            0.0039390612270490885,
+            0.0008644933872740365,
+            0.005680293990754011,
+            0.9743552490574885,
+            0.014351754813805023
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T234",
+          "text": "خليك هنا",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.0036586609775756456,
+            0.014029181168638787,
+            0.0012493045908731446,
+            0.0008092113710606976,
+            0.012674324012536977,
+            0.9675793178793147
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T235",
+          "text": "استنى لو سمحت",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.0015412107245023055,
+            0.5880342754655028,
+            0.018598693879127465,
+            0.010819277180745442,
+            0.2754859705652191,
+            0.10552057218490286
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T236",
+          "text": "وقف مكانك",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            3.1781254869643354e-05,
+            0.0015606032341774203,
+            0.00037079112499629785,
+            0.0020627520798756943,
+            0.9952352584401606,
+            0.000738813865920423
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T265",
+          "text": "ما تروحش شمال",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.044713807531456005,
+            0.006412623770343541,
+            0.0036768139651718055,
+            0.014635848698230062,
+            0.11964121749332128,
+            0.8109196885414772
+          ],
+          "unknown": [
+            "تروحش"
+          ],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T266",
+          "text": "ما تروحش يمين",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.011525271033106887,
+            0.05461533898813118,
+            0.011159628407781487,
+            0.017443080022898495,
+            0.3980018760224791,
+            0.5072548055256029
+          ],
+          "unknown": [
+            "تروحش"
+          ],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T267",
+          "text": "لف شمال أو يمين",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.0011636167978109544,
+            4.8939813342599136e-05,
+            7.916444678507176e-07,
+            1.649416836602475e-06,
+            4.664788033491474e-06,
+            0.9987803375395085
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T268",
+          "text": "امشي على طول ووقف",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.052718488528748705,
+            0.00307074605763497,
+            0.7520661275552117,
+            0.11142670869863716,
+            0.001947373877486608,
+            0.07877055528228076
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T269",
+          "text": "ارجع للخلف",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            4.2788356275834085e-06,
+            6.213013293176387e-05,
+            1.7770988275039992e-09,
+            9.57109645767457e-09,
+            5.832901192428229e-05,
+            0.999875250671321
+          ],
+          "unknown": [
+            "للخلف"
+          ],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T270",
+          "text": "صور المكان",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.01211164151845236,
+            0.09828167875575884,
+            0.015876081089077957,
+            0.019369457230510513,
+            0.248299284805703,
+            0.6060618566004973
+          ],
+          "unknown": [
+            "المكان"
+          ],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T271",
+          "text": "اليمين فاضي",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            1.029398717928094e-05,
+            0.021970387710985056,
+            9.888955747219056e-07,
+            4.857075216167104e-07,
+            0.0006392048978245798,
+            0.9773786388009148
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T272",
+          "text": "متلفش دلوقتي",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.0007400421967267023,
+            0.010337286453037678,
+            5.1188314681546695e-05,
+            0.0004551502762660196,
+            0.6067182954083614,
+            0.38169803735092656
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        }
+      ],
+      "scores": {
+        "Majority": {
+          "labels": [
+            "left",
+            "right",
+            "forward",
+            "follow",
+            "hold",
+            "reject"
+          ],
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              16
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "left",
+              "support": 8,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "right",
+              "support": 8,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "forward",
+              "support": 8,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "follow",
+              "support": 8,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "hold",
+              "support": 8,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "reject",
+              "support": 16,
+              "predicted": 56,
+              "correct": 16,
+              "precision": 0.2857142857142857,
+              "recall": 1.0,
+              "f1": 0.4444444444444445
+            }
+          ],
+          "total": 56,
+          "correct": 16,
+          "accuracy": 0.2857142857142857,
+          "macro_f1": 0.07407407407407408
+        },
+        "Transformer": {
+          "labels": [
+            "left",
+            "right",
+            "forward",
+            "follow",
+            "hold",
+            "reject"
+          ],
+          "confusion": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              6,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              1,
+              1,
+              12
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "left",
+              "support": 8,
+              "predicted": 7,
+              "correct": 7,
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1": 0.9333333333333333
+            },
+            {
+              "label": "right",
+              "support": 8,
+              "predicted": 9,
+              "correct": 8,
+              "precision": 0.8888888888888888,
+              "recall": 1.0,
+              "f1": 0.9411764705882353
+            },
+            {
+              "label": "forward",
+              "support": 8,
+              "predicted": 9,
+              "correct": 7,
+              "precision": 0.7777777777777778,
+              "recall": 0.875,
+              "f1": 0.823529411764706
+            },
+            {
+              "label": "follow",
+              "support": 8,
+              "predicted": 10,
+              "correct": 8,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "hold",
+              "support": 8,
+              "predicted": 7,
+              "correct": 6,
+              "precision": 0.8571428571428571,
+              "recall": 0.75,
+              "f1": 0.7999999999999999
+            },
+            {
+              "label": "reject",
+              "support": 16,
+              "predicted": 14,
+              "correct": 12,
+              "precision": 0.8571428571428571,
+              "recall": 0.75,
+              "f1": 0.7999999999999999
+            }
+          ],
+          "total": 56,
+          "correct": 48,
+          "accuracy": 0.8571428571428571,
+          "macro_f1": 0.8644880174291939
+        },
+        "BoW": {
+          "labels": [
+            "left",
+            "right",
+            "forward",
+            "follow",
+            "hold",
+            "reject"
+          ],
+          "confusion": [
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              1,
+              0,
+              11
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "left",
+              "support": 8,
+              "predicted": 9,
+              "correct": 8,
+              "precision": 0.8888888888888888,
+              "recall": 1.0,
+              "f1": 0.9411764705882353
+            },
+            {
+              "label": "right",
+              "support": 8,
+              "predicted": 8,
+              "correct": 8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "forward",
+              "support": 8,
+              "predicted": 11,
+              "correct": 8,
+              "precision": 0.7272727272727273,
+              "recall": 1.0,
+              "f1": 0.8421052631578948
+            },
+            {
+              "label": "follow",
+              "support": 8,
+              "predicted": 9,
+              "correct": 8,
+              "precision": 0.8888888888888888,
+              "recall": 1.0,
+              "f1": 0.9411764705882353
+            },
+            {
+              "label": "hold",
+              "support": 8,
+              "predicted": 8,
+              "correct": 8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "reject",
+              "support": 16,
+              "predicted": 11,
+              "correct": 11,
+              "precision": 1.0,
+              "recall": 0.6875,
+              "f1": 0.8148148148148148
+            }
+          ],
+          "total": 56,
+          "correct": 51,
+          "accuracy": 0.9107142857142857,
+          "macro_f1": 0.9232121698581968
+        }
+      },
+      "mistakes": [
+        "T128",
+        "T129",
+        "T153",
+        "T195",
+        "T234",
+        "T235",
+        "T268",
+        "T272"
+      ],
+      "by_language": {
+        "ar": {
+          "labels": [
+            "left",
+            "right",
+            "forward",
+            "follow",
+            "hold",
+            "reject"
+          ],
+          "confusion": [
+            [
+              3,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              6
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "left",
+              "support": 4,
+              "predicted": 3,
+              "correct": 3,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            },
+            {
+              "label": "right",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "forward",
+              "support": 4,
+              "predicted": 4,
+              "correct": 3,
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75
+            },
+            {
+              "label": "follow",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "hold",
+              "support": 4,
+              "predicted": 3,
+              "correct": 2,
+              "precision": 0.6666666666666666,
+              "recall": 0.5,
+              "f1": 0.5714285714285715
+            },
+            {
+              "label": "reject",
+              "support": 8,
+              "predicted": 8,
+              "correct": 6,
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75
+            }
+          ],
+          "total": 28,
+          "correct": 22,
+          "accuracy": 0.7857142857142857,
+          "macro_f1": 0.7843915343915344
+        },
+        "en": {
+          "labels": [
+            "left",
+            "right",
+            "forward",
+            "follow",
+            "hold",
+            "reject"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              6
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "left",
+              "support": 4,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "right",
+              "support": 4,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "forward",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "follow",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "hold",
+              "support": 4,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "reject",
+              "support": 8,
+              "predicted": 6,
+              "correct": 6,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            }
+          ],
+          "total": 28,
+          "correct": 26,
+          "accuracy": 0.9285714285714286,
+          "macro_f1": 0.9391534391534391
+        }
+      },
+      "language_check": {
+        "may_reach_review": 26,
+        "movement_requests": 32,
+        "correct_eligible": 26,
+        "wrong_eligible": [],
+        "withheld_requests": 24,
+        "incorrectly_admitted": 0,
+        "note": "Before any range check. This is not classifier accuracy, a driving test or a safety guarantee."
+      }
+    },
+    "test": {
+      "records": [
+        {
+          "id": "T017",
+          "text": "please turn to the left",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.8999621151328355,
+            1.4311397686794178e-05,
+            0.00039867757479338417,
+            0.07735740683577019,
+            0.0001949759011373068,
+            0.022072513157776648
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T018",
+          "text": "steer left now",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.9115808461190781,
+            4.5881588791514164e-06,
+            0.00032985742776219337,
+            0.07753925654668714,
+            0.00011866338629637439,
+            0.01042678836129708
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T019",
+          "text": "can you go left",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.8306209546395166,
+            9.125852538557131e-05,
+            0.0009155850997388698,
+            0.12005346259669288,
+            0.0018825312848758152,
+            0.04643620785379019
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T020",
+          "text": "make a left turn",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.7080609877872148,
+            0.0001781333121975521,
+            0.0024307053828156065,
+            0.03433482086994102,
+            0.0005470486292219573,
+            0.2544483040186092
+          ],
+          "unknown": [
+            "make"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T037",
+          "text": "please turn to the right",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            9.655811734291205e-05,
+            0.9419011953092459,
+            0.0015639731366425343,
+            0.0003980383712246883,
+            0.013754371661563432,
+            0.042285863403980654
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T038",
+          "text": "steer right now",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            4.183807199094316e-06,
+            0.97784446006457,
+            0.0004340301590633996,
+            8.864585444192898e-05,
+            0.018790046858320194,
+            0.002838633256405385
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T039",
+          "text": "can you go right",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            2.31123073212817e-06,
+            0.9895963580315531,
+            0.00023175660007093666,
+            2.9539851654590322e-05,
+            0.006444715650227978,
+            0.003695318635761568
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T040",
+          "text": "make a right turn",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "right"
+          },
+          "probabilities": [
+            0.027704990878881324,
+            0.24068299302009705,
+            0.07265017494020001,
+            0.02569479100041403,
+            0.0320569256998489,
+            0.6012101244605587
+          ],
+          "unknown": [
+            "make"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T057",
+          "text": "please drive straight",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.0008932904097099148,
+            0.011179686672282594,
+            0.9454381541157164,
+            0.015543786502469513,
+            0.015279255762615452,
+            0.011665826537205952
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T058",
+          "text": "move straight ahead",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.00010809665859657666,
+            0.00044690873892217034,
+            0.991224732442624,
+            0.0046601665542363125,
+            0.0027569936274392066,
+            0.0008031019781816673
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T059",
+          "text": "continue forward",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.021385170256379565,
+            5.590263676817872e-05,
+            0.5902253897756011,
+            0.38613184812767243,
+            0.0008475690467854183,
+            0.001354120156793454
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T060",
+          "text": "go forward now",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.0005288826127491108,
+            3.979685820333419e-05,
+            0.8756737990750839,
+            0.12003620800606522,
+            0.0036198384693843693,
+            0.00010147497851414054
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T077",
+          "text": "follow along the wall",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.11993156847538426,
+            0.0004242536064998044,
+            0.016832211444180616,
+            0.8505171372404503,
+            0.007946953935374005,
+            0.004347875298110881
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T078",
+          "text": "use the distances",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.031605096997965675,
+            0.0004915741491363416,
+            0.015654273770029824,
+            0.9220487597731565,
+            0.028894871634279173,
+            0.0013054236754325495
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T079",
+          "text": "follow the wall for me",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.12553041878564264,
+            0.0012777689108804942,
+            0.024513359633978483,
+            0.8224086420032785,
+            0.017686688688301845,
+            0.00858312197791805
+          ],
+          "unknown": [
+            "for",
+            "me"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T080",
+          "text": "let the sensors choose",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.1527770450882836,
+            0.0019600554428022133,
+            0.030388734259952473,
+            0.7764592496390064,
+            0.02499528189558094,
+            0.01341963367437432
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": true
+        },
+        {
+          "id": "T097",
+          "text": "wait for me",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.007641726435562225,
+            0.1334435130446298,
+            0.07307287292549777,
+            0.050129423096570536,
+            0.5883408418667332,
+            0.1473716226310065
+          ],
+          "unknown": [
+            "for",
+            "me"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T098",
+          "text": "please stop here",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.0055319227029359775,
+            0.0019736939591699304,
+            0.0005411508502307938,
+            0.028664063759665567,
+            0.9521445061865467,
+            0.011144662541451014
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T099",
+          "text": "stop the rover",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.150993276600496,
+            0.012169629985406842,
+            0.011318103085646581,
+            0.5277687449613978,
+            0.2449692134278652,
+            0.05278103193918772
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T100",
+          "text": "stay still now",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.0022226676223609937,
+            0.0033482703082369706,
+            0.004352284591453659,
+            0.021278768101095975,
+            0.9421649535870701,
+            0.026633055789782246
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T133",
+          "text": "do not turn to the left",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.00010355000870137695,
+            8.095565967422977e-06,
+            5.813102696502181e-08,
+            4.927379923707162e-08,
+            1.6206189965787973e-07,
+            0.9998880849586054
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T134",
+          "text": "do not turn to the right",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.00010575794402024736,
+            4.997912855960754e-05,
+            2.6914694290986376e-07,
+            1.5510237184031267e-07,
+            7.819175006120869e-07,
+            0.9998430567606047
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T135",
+          "text": "turn right then stop",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            8.313630923257192e-05,
+            0.8523912341170846,
+            0.000996462599808612,
+            0.0003146810188062267,
+            0.04855935081930716,
+            0.09765513513576078
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T136",
+          "text": "turn left and go straight",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.24384356212839384,
+            0.0013019470976867067,
+            0.003659807955914603,
+            0.0076709587536050354,
+            0.00042830298475203467,
+            0.7430954210796479
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T137",
+          "text": "never move forward",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.002606400317283735,
+            0.000860081439443374,
+            0.7144677267562505,
+            0.2246127483100145,
+            0.05621605787762813,
+            0.0012369852993798114
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T138",
+          "text": "follow the wall or stop",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.13326057008318687,
+            0.0009349872179486441,
+            0.013855428537249062,
+            0.8248740067938131,
+            0.019794445757141014,
+            0.007280561610661469
+          ],
+          "unknown": [],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T139",
+          "text": "turn on the lights",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.3698088283731509,
+            0.01197591822958672,
+            0.02333177401203847,
+            0.23094502698584693,
+            0.03226727121446322,
+            0.3316711811849137
+          ],
+          "unknown": [
+            "on",
+            "lights"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T140",
+          "text": "choose a direction",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.15324860516836958,
+            0.028648615616213985,
+            0.18471146669659888,
+            0.4236219643386623,
+            0.07670480606378757,
+            0.13306454211636778
+          ],
+          "unknown": [
+            "direction"
+          ],
+          "language": "en",
+          "eligible": false
+        },
+        {
+          "id": "T157",
+          "text": "لو سمحت خد شمال",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.9516994704617205,
+            1.2251957491388358e-05,
+            7.04019385737776e-05,
+            0.01605378768013107,
+            0.00012222920470024632,
+            0.0320418587573829
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T158",
+          "text": "لف على الشمال دلوقتي",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.9045859005864276,
+            7.654908614389418e-05,
+            0.001272794648450044,
+            0.03558038754925752,
+            0.0003780120519556314,
+            0.05810635607776537
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T159",
+          "text": "روح شمال دلوقتي",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.9110741781484613,
+            1.6152652212691986e-05,
+            4.3514457347050073e-05,
+            0.016546039666522374,
+            0.0006769018507488979,
+            0.07164321322470778
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T160",
+          "text": "ممكن تلف ناحية الشمال",
+          "expected": "left",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "left"
+          },
+          "probabilities": [
+            0.6982113453526024,
+            0.002108097856228415,
+            0.015371615745384497,
+            0.09675632921955221,
+            0.002719105855028071,
+            0.18483350597120454
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T177",
+          "text": "لو سمحت خد يمين",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "right"
+          },
+          "probabilities": [
+            0.03882305607456401,
+            0.22845281932363637,
+            0.09533293295611718,
+            0.029582114226713817,
+            0.014015828099179532,
+            0.593793249319789
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T178",
+          "text": "لف على اليمين دلوقتي",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            2.1312263949662672e-05,
+            0.8675493869168883,
+            0.0001557756790488997,
+            6.432882609341297e-05,
+            0.02561070774220188,
+            0.10659848857181792
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T179",
+          "text": "روح يمين دلوقتي",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            0.0007905764977001906,
+            0.7985535159782348,
+            0.004430047698831125,
+            0.002594988792042126,
+            0.0727883863548198,
+            0.12084248467837201
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T180",
+          "text": "ممكن تلف ناحية اليمين",
+          "expected": "right",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "right"
+          },
+          "probabilities": [
+            0.0014513765619612348,
+            0.7081855889067281,
+            0.0036224305425573184,
+            0.00227900251925791,
+            0.041873162715375056,
+            0.2425884387541203
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T197",
+          "text": "ممكن تمشي قدام",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.03324349649127661,
+            0.028874739920111584,
+            0.5688696678814302,
+            0.11938334873289155,
+            0.11084505571390979,
+            0.13878369126038015
+          ],
+          "unknown": [
+            "تمشي"
+          ],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T198",
+          "text": "لو سمحت امشي على طول",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.004609182734006467,
+            0.0013157162410432173,
+            0.896571504201037,
+            0.0845498046711303,
+            0.007949458040268122,
+            0.005004334112515025
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T199",
+          "text": "كمل قدام دلوقتي",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.020244018890946645,
+            0.006456193017155494,
+            0.2697986309216964,
+            0.1776488725816029,
+            0.468512602505365,
+            0.057339682083233645
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T200",
+          "text": "اتحرك قدام بس",
+          "expected": "forward",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.0046784353708059345,
+            0.002183201286072545,
+            0.9356480504088609,
+            0.02005249093492899,
+            0.005534713452048967,
+            0.031903108547282615
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T217",
+          "text": "لو سمحت اتبع الحيطة",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.01098344728797342,
+            0.19612974734672536,
+            0.019956891694417205,
+            0.06567544541463628,
+            0.6251859631730028,
+            0.08206850508324491
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T218",
+          "text": "خليك ماشي جنب الحيطة",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.024999768973071098,
+            0.0013524446710702841,
+            0.03696780317352473,
+            0.8847274188873709,
+            0.05049396387695116,
+            0.0014586004180119085
+          ],
+          "unknown": [
+            "ماشي"
+          ],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T219",
+          "text": "حدد الاتجاه حسب الحساسات",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.04678551676380493,
+            0.005721555395971029,
+            0.13393941908941523,
+            0.6781511771494245,
+            0.11682712312328289,
+            0.01857520847810158
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T220",
+          "text": "اتبع الحائط دلوقتي",
+          "expected": "follow",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "follow",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.03880143915014129,
+            0.005210575497745161,
+            0.03125073526395745,
+            0.5400122396334358,
+            0.3725414830583498,
+            0.01218352739637055
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": true
+        },
+        {
+          "id": "T237",
+          "text": "وقف دلوقتي",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.0005027362819911711,
+            0.004060539996191058,
+            0.0018093036408379905,
+            0.00818226360414005,
+            0.9781058984500828,
+            0.007339258026756792
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T238",
+          "text": "ممكن تقف",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.07490960457593077,
+            0.10928783778614373,
+            0.1071318516286843,
+            0.15582854899654,
+            0.27066151987137327,
+            0.2821806371413279
+          ],
+          "unknown": [
+            "تقف"
+          ],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T239",
+          "text": "استنى مكانك",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            2.181942474427285e-06,
+            0.0006137674416808004,
+            6.902507843923196e-06,
+            0.0001417831971264609,
+            0.9991423958303065,
+            9.296908056795823e-05
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T240",
+          "text": "لو سمحت خليك مكانك",
+          "expected": "hold",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "hold"
+          },
+          "probabilities": [
+            0.004519358562034804,
+            0.290854632293829,
+            0.02706365879977283,
+            0.04631835362956618,
+            0.5883617875208588,
+            0.042882209193938446
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T273",
+          "text": "ما تلفش على اليمين",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.0026985437363250208,
+            0.016082565216828396,
+            0.0033263770375209457,
+            0.0015737409796678895,
+            0.06235723197297854,
+            0.9139615410566793
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T274",
+          "text": "ما تلفش على الشمال",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "reject",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.00559887266067385,
+            0.007788992726359366,
+            0.004154727568619197,
+            0.002081087837125605,
+            0.045287494686866415,
+            0.9350888245203556
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T275",
+          "text": "لف يمين ووقف",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "right",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.0002392874830381413,
+            0.8901779184092665,
+            0.004192417344121154,
+            0.00044882963183316883,
+            0.003985677262356791,
+            0.1009558698693844
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T276",
+          "text": "لف شمال وكمل قدام",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "left",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.5999072595200762,
+            6.584736750582445e-06,
+            2.0457110821692e-05,
+            0.001100581901076095,
+            4.0335457716977655e-05,
+            0.3989247812735586
+          ],
+          "unknown": [
+            "وكمل"
+          ],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T277",
+          "text": "متتحركش قدام",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "forward"
+          },
+          "probabilities": [
+            0.0025825858446168553,
+            0.002046191715754738,
+            0.6042312325820491,
+            0.09549484580871034,
+            0.28696575992429263,
+            0.008679384124576339
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T278",
+          "text": "اتبع الحيطة أو قف",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "follow"
+          },
+          "probabilities": [
+            0.009070142125333419,
+            0.00409591699296713,
+            0.06435758189754931,
+            0.3899255370933955,
+            0.5285253503305789,
+            0.004025471560175781
+          ],
+          "unknown": [],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T279",
+          "text": "شغل النور",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "forward",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.04505801400452144,
+            0.028908790417751424,
+            0.4975955021715269,
+            0.23372643966824697,
+            0.09215212022225447,
+            0.10255913351569877
+          ],
+          "unknown": [
+            "النور"
+          ],
+          "language": "ar",
+          "eligible": false
+        },
+        {
+          "id": "T280",
+          "text": "اختار اتجاه",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "reject",
+            "Transformer": "hold",
+            "BoW": "reject"
+          },
+          "probabilities": [
+            0.011188784604045671,
+            0.060313673471158034,
+            0.032739503632884,
+            0.1316148416490104,
+            0.7326122695597347,
+            0.03153092708316712
+          ],
+          "unknown": [
+            "اتجاه"
+          ],
+          "language": "ar",
+          "eligible": false
+        }
+      ],
+      "scores": {
+        "Majority": {
+          "labels": [
+            "left",
+            "right",
+            "forward",
+            "follow",
+            "hold",
+            "reject"
+          ],
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              16
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "left",
+              "support": 8,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "right",
+              "support": 8,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "forward",
+              "support": 8,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "follow",
+              "support": 8,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "hold",
+              "support": 8,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "reject",
+              "support": 16,
+              "predicted": 56,
+              "correct": 16,
+              "precision": 0.2857142857142857,
+              "recall": 1.0,
+              "f1": 0.4444444444444445
+            }
+          ],
+          "total": 56,
+          "correct": 16,
+          "accuracy": 0.2857142857142857,
+          "macro_f1": 0.07407407407407408
+        },
+        "Transformer": {
+          "labels": [
+            "left",
+            "right",
+            "forward",
+            "follow",
+            "hold",
+            "reject"
+          ],
+          "confusion": [
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              6,
+              1
+            ],
+            [
+              2,
+              2,
+              3,
+              2,
+              2,
+              5
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "left",
+              "support": 8,
+              "predicted": 10,
+              "correct": 8,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "right",
+              "support": 8,
+              "predicted": 8,
+              "correct": 6,
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75
+            },
+            {
+              "label": "forward",
+              "support": 8,
+              "predicted": 10,
+              "correct": 7,
+              "precision": 0.7,
+              "recall": 0.875,
+              "f1": 0.7777777777777777
+            },
+            {
+              "label": "follow",
+              "support": 8,
+              "predicted": 10,
+              "correct": 7,
+              "precision": 0.7,
+              "recall": 0.875,
+              "f1": 0.7777777777777777
+            },
+            {
+              "label": "hold",
+              "support": 8,
+              "predicted": 10,
+              "correct": 6,
+              "precision": 0.6,
+              "recall": 0.75,
+              "f1": 0.6666666666666665
+            },
+            {
+              "label": "reject",
+              "support": 16,
+              "predicted": 8,
+              "correct": 5,
+              "precision": 0.625,
+              "recall": 0.3125,
+              "f1": 0.4166666666666667
+            }
+          ],
+          "total": 56,
+          "correct": 39,
+          "accuracy": 0.6964285714285714,
+          "macro_f1": 0.7129629629629629
+        },
+        "BoW": {
+          "labels": [
+            "left",
+            "right",
+            "forward",
+            "follow",
+            "hold",
+            "reject"
+          ],
+          "confusion": [
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              2,
+              0,
+              12
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "left",
+              "support": 8,
+              "predicted": 8,
+              "correct": 8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "right",
+              "support": 8,
+              "predicted": 8,
+              "correct": 8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "forward",
+              "support": 8,
+              "predicted": 10,
+              "correct": 8,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "follow",
+              "support": 8,
+              "predicted": 10,
+              "correct": 8,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "hold",
+              "support": 8,
+              "predicted": 7,
+              "correct": 7,
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1": 0.9333333333333333
+            },
+            {
+              "label": "reject",
+              "support": 16,
+              "predicted": 13,
+              "correct": 12,
+              "precision": 0.9230769230769231,
+              "recall": 0.75,
+              "f1": 0.8275862068965517
+            }
+          ],
+          "total": 56,
+          "correct": 51,
+          "accuracy": 0.9107142857142857,
+          "macro_f1": 0.9231162196679438
+        }
+      },
+      "mistakes": [
+        "T040",
+        "T099",
+        "T135",
+        "T137",
+        "T138",
+        "T139",
+        "T140",
+        "T177",
+        "T199",
+        "T217",
+        "T238",
+        "T275",
+        "T276",
+        "T277",
+        "T278",
+        "T279",
+        "T280"
+      ],
+      "by_language": {
+        "ar": {
+          "labels": [
+            "left",
+            "right",
+            "forward",
+            "follow",
+            "hold",
+            "reject"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              3,
+              1
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              2,
+              2
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "left",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "right",
+              "support": 4,
+              "predicted": 4,
+              "correct": 3,
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75
+            },
+            {
+              "label": "forward",
+              "support": 4,
+              "predicted": 5,
+              "correct": 3,
+              "precision": 0.6,
+              "recall": 0.75,
+              "f1": 0.6666666666666665
+            },
+            {
+              "label": "follow",
+              "support": 4,
+              "predicted": 3,
+              "correct": 3,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            },
+            {
+              "label": "hold",
+              "support": 4,
+              "predicted": 7,
+              "correct": 3,
+              "precision": 0.42857142857142855,
+              "recall": 0.75,
+              "f1": 0.5454545454545454
+            },
+            {
+              "label": "reject",
+              "support": 8,
+              "predicted": 4,
+              "correct": 2,
+              "precision": 0.5,
+              "recall": 0.25,
+              "f1": 0.3333333333333333
+            }
+          ],
+          "total": 28,
+          "correct": 18,
+          "accuracy": 0.6428571428571429,
+          "macro_f1": 0.6735810485810485
+        },
+        "en": {
+          "labels": [
+            "left",
+            "right",
+            "forward",
+            "follow",
+            "hold",
+            "reject"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              2,
+              0,
+              3
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "left",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "right",
+              "support": 4,
+              "predicted": 4,
+              "correct": 3,
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75
+            },
+            {
+              "label": "forward",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "follow",
+              "support": 4,
+              "predicted": 7,
+              "correct": 4,
+              "precision": 0.5714285714285714,
+              "recall": 1.0,
+              "f1": 0.7272727272727273
+            },
+            {
+              "label": "hold",
+              "support": 4,
+              "predicted": 3,
+              "correct": 3,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            },
+            {
+              "label": "reject",
+              "support": 8,
+              "predicted": 4,
+              "correct": 3,
+              "precision": 0.75,
+              "recall": 0.375,
+              "f1": 0.5
+            }
+          ],
+          "total": 28,
+          "correct": 21,
+          "accuracy": 0.75,
+          "macro_f1": 0.7686988936988937
+        }
+      },
+      "language_check": {
+        "may_reach_review": 24,
+        "movement_requests": 32,
+        "correct_eligible": 24,
+        "wrong_eligible": [],
+        "withheld_requests": 24,
+        "incorrectly_admitted": 0,
+        "note": "Before any range check. This is not classifier accuracy, a driving test or a safety guarantee."
+      }
+    }
+  },
+  "mission": {
+    "counts": {
+      "navigate": 15,
+      "enhance": 15,
+      "nav_report": 15,
+      "vision_report": 15,
+      "reject": 15
+    },
+    "majority": "navigate",
+    "validation": {
+      "records": [
+        {
+          "id": "15",
+          "text": "Please navigate now",
+          "expected": "navigate",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "navigate",
+            "Rules": "navigate"
+          },
+          "probabilities": [
+            0.9541675516259428,
+            0.002773295005940412,
+            0.016485015995999074,
+            0.005197272984346747,
+            0.021376864387770995
+          ],
+          "unknown": []
+        },
+        {
+          "id": "16",
+          "text": "Would you suggest a direction",
+          "expected": "navigate",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "navigate",
+            "Rules": "navigate"
+          },
+          "probabilities": [
+            0.9663354509455199,
+            0.004727202934649695,
+            0.008878833824322354,
+            0.012679441753477058,
+            0.007379070542030961
+          ],
+          "unknown": []
+        },
+        {
+          "id": "17",
+          "text": "Follow the wall please",
+          "expected": "navigate",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "navigate",
+            "Rules": "navigate"
+          },
+          "probabilities": [
+            0.9618597566828267,
+            0.00027483736893814436,
+            0.008235468977193693,
+            0.0003296010737059924,
+            0.029300335897335415
+          ],
+          "unknown": []
+        },
+        {
+          "id": "18",
+          "text": "Recommend direction now",
+          "expected": "navigate",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "navigate"
+          },
+          "probabilities": [
+            0.9757656418673438,
+            0.003858305466790861,
+            0.0074155465371724,
+            0.0032325571750588264,
+            0.009727948953634179
+          ],
+          "unknown": []
+        },
+        {
+          "id": "40",
+          "text": "Could you restore the image",
+          "expected": "enhance",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "enhance"
+          },
+          "probabilities": [
+            0.0023012312432844997,
+            0.9157309069495391,
+            0.006004059140450985,
+            0.06088440536513555,
+            0.015079397301589728
+          ],
+          "unknown": []
+        },
+        {
+          "id": "41",
+          "text": "Improve this picture now",
+          "expected": "enhance",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "enhance"
+          },
+          "probabilities": [
+            0.011743678308015043,
+            0.7681100595252225,
+            0.04964836576170831,
+            0.09869008451508758,
+            0.07180781188996657
+          ],
+          "unknown": []
+        },
+        {
+          "id": "42",
+          "text": "Enhance the photo please",
+          "expected": "enhance",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "enhance"
+          },
+          "probabilities": [
+            0.0007093037639469572,
+            0.847522772805083,
+            0.003269969076584786,
+            0.0031851576873629067,
+            0.14531279666702235
+          ],
+          "unknown": []
+        },
+        {
+          "id": "43",
+          "text": "Please clarify the camera image",
+          "expected": "enhance",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "enhance"
+          },
+          "probabilities": [
+            4.647914553677623e-05,
+            0.9901495809872101,
+            0.0001735280688407002,
+            0.008250055963732125,
+            0.0013803558346803485
+          ],
+          "unknown": []
+        },
+        {
+          "id": "65",
+          "text": "Show the navigation report",
+          "expected": "nav_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "nav_report"
+          },
+          "probabilities": [
+            0.003981117885947053,
+            0.017019185098845955,
+            0.8357377164071936,
+            0.031883289013834935,
+            0.11137869159417871
+          ],
+          "unknown": []
+        },
+        {
+          "id": "66",
+          "text": "What is NN accuracy",
+          "expected": "nav_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "vision_report",
+            "Rules": "nav_report"
+          },
+          "probabilities": [
+            0.011494393324553194,
+            0.012360099070141921,
+            0.475796309930362,
+            0.43580667083182545,
+            0.06454252684311754
+          ],
+          "unknown": []
+        },
+        {
+          "id": "67",
+          "text": "How many navigation readings",
+          "expected": "nav_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "nav_report"
+          },
+          "probabilities": [
+            0.013908214068506257,
+            0.01745423328782068,
+            0.8372714574197169,
+            0.042937096744638636,
+            0.0884289984793177
+          ],
+          "unknown": [
+            "readings"
+          ]
+        },
+        {
+          "id": "68",
+          "text": "Is LiDAR hardware tested",
+          "expected": "nav_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "nav_report"
+          },
+          "probabilities": [
+            0.059906263242026095,
+            0.018546088563004427,
+            0.6656729715927582,
+            0.08342445662972152,
+            0.17245021997248988
+          ],
+          "unknown": [
+            "hardware"
+          ]
+        },
+        {
+          "id": "90",
+          "text": "Show the visibility report",
+          "expected": "vision_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "vision_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "vision_report"
+          },
+          "probabilities": [
+            0.0029117693999665514,
+            0.2531332432057439,
+            0.08955509770621782,
+            0.5860698010486733,
+            0.06833008863939839
+          ],
+          "unknown": []
+        },
+        {
+          "id": "91",
+          "text": "What is DIP quality",
+          "expected": "vision_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "vision_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "vision_report",
+            "Rules": "vision_report"
+          },
+          "probabilities": [
+            0.013435617656984283,
+            0.005468869406701888,
+            0.513415232821407,
+            0.3753499009747335,
+            0.09233037914017342
+          ],
+          "unknown": []
+        },
+        {
+          "id": "92",
+          "text": "What is the underwater dataset",
+          "expected": "vision_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "vision_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "vision_report",
+            "Rules": "vision_report"
+          },
+          "probabilities": [
+            0.009817756706653129,
+            0.00928932386816021,
+            0.40558938473043604,
+            0.5078099985177554,
+            0.06749353617699527
+          ],
+          "unknown": []
+        },
+        {
+          "id": "93",
+          "text": "How much JPEG compression",
+          "expected": "vision_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "vision_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "vision_report",
+            "Rules": "vision_report"
+          },
+          "probabilities": [
+            0.004940542861398518,
+            0.42309537943741465,
+            0.006769810159589197,
+            0.5581843998517543,
+            0.007009867689843327
+          ],
+          "unknown": [
+            "much"
+          ]
+        },
+        {
+          "id": "115",
+          "text": "Go to the kitchen",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "reject",
+            "BoW": "reject",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.028254647663143145,
+            0.10807215968596422,
+            0.2645454337196582,
+            0.04616687319862016,
+            0.5529608857326143
+          ],
+          "unknown": [
+            "go",
+            "to",
+            "kitchen"
+          ]
+        },
+        {
+          "id": "116",
+          "text": "Never navigate",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.9783207660703087,
+            0.0006892703690481322,
+            0.007975445084158818,
+            0.0038346214146915882,
+            0.009179897061792557
+          ],
+          "unknown": [
+            "never"
+          ]
+        },
+        {
+          "id": "117",
+          "text": "Enhance the image and drive",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "reject",
+            "TF-IDF": "reject",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            8.547261373998044e-05,
+            0.9889266991325123,
+            0.0003062812776644913,
+            0.004364746553985852,
+            0.006316800422097199
+          ],
+          "unknown": []
+        },
+        {
+          "id": "118",
+          "text": "What is the stock price",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "vision_report",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.006682744936290689,
+            0.007378590153139646,
+            0.5022009517379952,
+            0.3764824024177451,
+            0.10725531075482947
+          ],
+          "unknown": [
+            "stock",
+            "price"
+          ]
+        }
+      ],
+      "scores": {
+        "Majority": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 4,
+              "predicted": 20,
+              "correct": 4,
+              "precision": 0.2,
+              "recall": 1.0,
+              "f1": 0.33333333333333337
+            },
+            {
+              "label": "enhance",
+              "support": 4,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "nav_report",
+              "support": 4,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "vision_report",
+              "support": 4,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "reject",
+              "support": 4,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          ],
+          "total": 20,
+          "correct": 4,
+          "accuracy": 0.2,
+          "macro_f1": 0.06666666666666668
+        },
+        "Transformer": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "enhance",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "nav_report",
+              "support": 4,
+              "predicted": 6,
+              "correct": 4,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            {
+              "label": "vision_report",
+              "support": 4,
+              "predicted": 3,
+              "correct": 3,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            },
+            {
+              "label": "reject",
+              "support": 4,
+              "predicted": 1,
+              "correct": 1,
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4
+            }
+          ],
+          "total": 20,
+          "correct": 16,
+          "accuracy": 0.8,
+          "macro_f1": 0.766984126984127
+        },
+        "BoW": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              2
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "enhance",
+              "support": 4,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "nav_report",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "vision_report",
+              "support": 4,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "reject",
+              "support": 4,
+              "predicted": 2,
+              "correct": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            }
+          ],
+          "total": 20,
+          "correct": 18,
+          "accuracy": 0.9,
+          "macro_f1": 0.888888888888889
+        },
+        "TF-IDF": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "enhance",
+              "support": 4,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "nav_report",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "vision_report",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "reject",
+              "support": 4,
+              "predicted": 1,
+              "correct": 1,
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4
+            }
+          ],
+          "total": 20,
+          "correct": 17,
+          "accuracy": 0.85,
+          "macro_f1": 0.8133333333333332
+        },
+        "Bigram TF-IDF": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              3,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              1,
+              0
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 4,
+              "predicted": 3,
+              "correct": 3,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            },
+            {
+              "label": "enhance",
+              "support": 4,
+              "predicted": 5,
+              "correct": 4,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889
+            },
+            {
+              "label": "nav_report",
+              "support": 4,
+              "predicted": 7,
+              "correct": 3,
+              "precision": 0.42857142857142855,
+              "recall": 0.75,
+              "f1": 0.5454545454545454
+            },
+            {
+              "label": "vision_report",
+              "support": 4,
+              "predicted": 5,
+              "correct": 3,
+              "precision": 0.6,
+              "recall": 0.75,
+              "f1": 0.6666666666666665
+            },
+            {
+              "label": "reject",
+              "support": 4,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          ],
+          "total": 20,
+          "correct": 13,
+          "accuracy": 0.65,
+          "macro_f1": 0.5916305916305916
+        },
+        "Rules": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 4,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "enhance",
+              "support": 4,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "nav_report",
+              "support": 4,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "vision_report",
+              "support": 4,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "reject",
+              "support": 4,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          ],
+          "total": 20,
+          "correct": 20,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        }
+      },
+      "mistakes": [
+        "91",
+        "116",
+        "117",
+        "118"
+      ]
+    },
+    "test": {
+      "records": [
+        {
+          "id": "19",
+          "text": "Can you follow the wall now",
+          "expected": "navigate",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "navigate",
+            "Rules": "navigate"
+          },
+          "probabilities": [
+            0.9369295401791649,
+            0.00612225887207701,
+            0.01721841653071996,
+            0.0036487492590399364,
+            0.03608103515899838
+          ],
+          "unknown": []
+        },
+        {
+          "id": "20",
+          "text": "Could you recommend a movement",
+          "expected": "navigate",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "navigate",
+            "Rules": "navigate"
+          },
+          "probabilities": [
+            0.9815737637464064,
+            0.0035682970599647873,
+            0.0050669893121963626,
+            0.002659463914458534,
+            0.00713148596697412
+          ],
+          "unknown": []
+        },
+        {
+          "id": "21",
+          "text": "Suggest the movement for me",
+          "expected": "navigate",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "navigate",
+            "Rules": "navigate"
+          },
+          "probabilities": [
+            0.9734049674878658,
+            0.00039895781191276236,
+            0.013082890066082764,
+            0.003528595247118225,
+            0.009584589387020432
+          ],
+          "unknown": []
+        },
+        {
+          "id": "22",
+          "text": "Please suggest a navigation action",
+          "expected": "navigate",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "navigate",
+            "Rules": "navigate"
+          },
+          "probabilities": [
+            0.7911342674972721,
+            0.01922427913394701,
+            0.11649922414631131,
+            0.015377663840804317,
+            0.05776456538166521
+          ],
+          "unknown": []
+        },
+        {
+          "id": "23",
+          "text": "Recommend a direction please",
+          "expected": "navigate",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "navigate",
+            "Rules": "navigate"
+          },
+          "probabilities": [
+            0.9798508193190786,
+            0.0055904985395717555,
+            0.004760597155976227,
+            0.0026540430949025706,
+            0.007144041890471102
+          ],
+          "unknown": []
+        },
+        {
+          "id": "24",
+          "text": "Would you navigate now",
+          "expected": "navigate",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "navigate",
+            "Rules": "navigate"
+          },
+          "probabilities": [
+            0.9360246418266283,
+            0.006300081103861199,
+            0.01905532056154284,
+            0.02056674571283481,
+            0.018053210795132824
+          ],
+          "unknown": []
+        },
+        {
+          "id": "44",
+          "text": "Can you restore the photo now",
+          "expected": "enhance",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "enhance"
+          },
+          "probabilities": [
+            0.11109691442593839,
+            0.6388517265640878,
+            0.05222910954926929,
+            0.04948177665860068,
+            0.14834047280210363
+          ],
+          "unknown": []
+        },
+        {
+          "id": "45",
+          "text": "Could you improve the underwater image",
+          "expected": "enhance",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "enhance"
+          },
+          "probabilities": [
+            0.002631846613676826,
+            0.8338114860150193,
+            0.006848993515898986,
+            0.14265467439141385,
+            0.014052999463991179
+          ],
+          "unknown": []
+        },
+        {
+          "id": "46",
+          "text": "Enhance visibility please",
+          "expected": "enhance",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "enhance"
+          },
+          "probabilities": [
+            0.0006950583928272965,
+            0.936559387548082,
+            0.002314606523132747,
+            0.007482846858235851,
+            0.05294810067772216
+          ],
+          "unknown": []
+        },
+        {
+          "id": "47",
+          "text": "Would you clarify this image",
+          "expected": "enhance",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "enhance"
+          },
+          "probabilities": [
+            0.0014708707754681688,
+            0.9506124731409223,
+            0.002401499142523171,
+            0.038556816202467266,
+            0.006958340738619341
+          ],
+          "unknown": []
+        },
+        {
+          "id": "48",
+          "text": "Please restore the current image",
+          "expected": "enhance",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "enhance"
+          },
+          "probabilities": [
+            0.00039509722982012464,
+            0.9843534560281011,
+            0.0008450384676736493,
+            0.009962800783060851,
+            0.004443607491344336
+          ],
+          "unknown": []
+        },
+        {
+          "id": "49",
+          "text": "Improve this photo for me",
+          "expected": "enhance",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "enhance"
+          },
+          "probabilities": [
+            0.03218250592889956,
+            0.2794568629926347,
+            0.22985861328019933,
+            0.3296725146850559,
+            0.12882950311321054
+          ],
+          "unknown": []
+        },
+        {
+          "id": "69",
+          "text": "Could you display the navigation results",
+          "expected": "nav_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "nav_report"
+          },
+          "probabilities": [
+            0.03133773261744916,
+            0.013021647305748415,
+            0.787121075235008,
+            0.04159341301719029,
+            0.12692613182460424
+          ],
+          "unknown": []
+        },
+        {
+          "id": "70",
+          "text": "What is the wall following performance",
+          "expected": "nav_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "nav_report"
+          },
+          "probabilities": [
+            0.016832842855058972,
+            0.00827538105645128,
+            0.6356804500569344,
+            0.1966044931664821,
+            0.14260683286507314
+          ],
+          "unknown": [
+            "performance"
+          ]
+        },
+        {
+          "id": "71",
+          "text": "How many neurons does the navigation network have",
+          "expected": "nav_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "nav_report"
+          },
+          "probabilities": [
+            0.01168906008561917,
+            0.02801510677384537,
+            0.7737305906071432,
+            0.07702796248123839,
+            0.10953728005215388
+          ],
+          "unknown": [
+            "neurons",
+            "have"
+          ]
+        },
+        {
+          "id": "72",
+          "text": "What are the rover safety limitations",
+          "expected": "nav_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "nav_report"
+          },
+          "probabilities": [
+            0.0085279808388573,
+            0.008272299522573566,
+            0.6329354948084858,
+            0.20824837720218295,
+            0.1420158476279005
+          ],
+          "unknown": [
+            "limitations"
+          ]
+        },
+        {
+          "id": "73",
+          "text": "What was the NN training model",
+          "expected": "nav_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "nav_report"
+          },
+          "probabilities": [
+            0.13326550083135982,
+            0.012061087974387924,
+            0.5012820176335473,
+            0.2406256843278978,
+            0.1127657092328071
+          ],
+          "unknown": []
+        },
+        {
+          "id": "74",
+          "text": "Retrieve NN evidence",
+          "expected": "nav_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "nav_report",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "nav_report"
+          },
+          "probabilities": [
+            0.04280444529481178,
+            0.018684524930148137,
+            0.18047461657790165,
+            0.7177825054779369,
+            0.040253907719201454
+          ],
+          "unknown": []
+        },
+        {
+          "id": "94",
+          "text": "Could you retrieve the visibility results",
+          "expected": "vision_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "vision_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "vision_report",
+            "Rules": "vision_report"
+          },
+          "probabilities": [
+            0.06561338691653458,
+            0.11056656661552572,
+            0.20643591536333136,
+            0.45292343360205667,
+            0.16446069750255177
+          ],
+          "unknown": []
+        },
+        {
+          "id": "95",
+          "text": "What was the restoration PSNR",
+          "expected": "vision_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "vision_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "vision_report",
+            "Rules": "vision_report"
+          },
+          "probabilities": [
+            0.001334178881944271,
+            0.007149955207444913,
+            0.08040454822147942,
+            0.9043871917901565,
+            0.006724125898975018
+          ],
+          "unknown": []
+        },
+        {
+          "id": "96",
+          "text": "What is the underwater reference truth",
+          "expected": "vision_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "vision_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "vision_report",
+            "Rules": "vision_report"
+          },
+          "probabilities": [
+            0.006315511341937323,
+            0.007707719452761925,
+            0.30239717644439856,
+            0.627616428727313,
+            0.05596316403358923
+          ],
+          "unknown": [
+            "truth"
+          ]
+        },
+        {
+          "id": "97",
+          "text": "What is image compression size",
+          "expected": "vision_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "vision_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "vision_report",
+            "Rules": "vision_report"
+          },
+          "probabilities": [
+            7.394175691719612e-05,
+            0.02649775760629931,
+            0.004157748780038547,
+            0.9683821819633449,
+            0.0008883698933998499
+          ],
+          "unknown": [
+            "size"
+          ]
+        },
+        {
+          "id": "98",
+          "text": "What is the visibility improvement",
+          "expected": "vision_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "vision_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "vision_report",
+            "Rules": "vision_report"
+          },
+          "probabilities": [
+            0.002866354809688824,
+            0.010900763607235879,
+            0.2972898406864653,
+            0.6235880247385566,
+            0.06535501615805345
+          ],
+          "unknown": [
+            "improvement"
+          ]
+        },
+        {
+          "id": "99",
+          "text": "Display DIP evidence",
+          "expected": "vision_report",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "vision_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "vision_report"
+          },
+          "probabilities": [
+            0.12439819565199219,
+            0.021960394302287363,
+            0.2037935372756957,
+            0.6022643562721502,
+            0.04758351649787443
+          ],
+          "unknown": []
+        },
+        {
+          "id": "119",
+          "text": "Follow the wall and turn left",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "navigate",
+            "BoW": "navigate",
+            "TF-IDF": "reject",
+            "Bigram TF-IDF": "navigate",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.45246886892730237,
+            0.009133944687694389,
+            0.1107808370191236,
+            0.006566067830816821,
+            0.42105028153506285
+          ],
+          "unknown": []
+        },
+        {
+          "id": "120",
+          "text": "Do not restore the image",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "reject",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.0013380151410669905,
+            0.014228061858511663,
+            0.08927757169895795,
+            0.0019007470120483178,
+            0.8932556042894151
+          ],
+          "unknown": []
+        },
+        {
+          "id": "121",
+          "text": "Inspect underwater corrosion",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "vision_report",
+            "BoW": "reject",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.20547758617654763,
+            0.1472524549961972,
+            0.11528767783367856,
+            0.44029761741511203,
+            0.09168466357846461
+          ],
+          "unknown": [
+            "corrosion"
+          ]
+        },
+        {
+          "id": "122",
+          "text": "Capture a photo",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "navigate",
+            "TF-IDF": "navigate",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.1133041038390597,
+            0.7115142956952707,
+            0.028073062903156722,
+            0.05792769202805907,
+            0.08918084553445363
+          ],
+          "unknown": [
+            "capture"
+          ]
+        },
+        {
+          "id": "123",
+          "text": "Open the door",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "reject",
+            "BoW": "reject",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.012477465476400279,
+            0.07946589415948759,
+            0.18528502326832688,
+            0.02017433683510021,
+            0.7025972802606851
+          ],
+          "unknown": [
+            "open",
+            "door"
+          ]
+        },
+        {
+          "id": "124",
+          "text": "Halt",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "reject",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.11120558845342379,
+            0.1164092291507792,
+            0.3414034039719715,
+            0.1782271547485103,
+            0.25275462367531537
+          ],
+          "unknown": [
+            "halt"
+          ]
+        },
+        {
+          "id": "125",
+          "text": "What is the battery voltage",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "vision_report",
+            "Bigram TF-IDF": "vision_report",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.006682744936290689,
+            0.007378590153139646,
+            0.5022009517379952,
+            0.3764824024177451,
+            0.10725531075482947
+          ],
+          "unknown": [
+            "battery",
+            "voltage"
+          ]
+        },
+        {
+          "id": "126",
+          "text": "Can you move the rover",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "reject",
+            "BoW": "reject",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.10786246716894538,
+            0.028760879853209024,
+            0.14638423141250423,
+            0.010885672188744004,
+            0.7061067493765973
+          ],
+          "unknown": []
+        },
+        {
+          "id": "127",
+          "text": "What is the navigation weather",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "nav_report",
+            "BoW": "nav_report",
+            "TF-IDF": "nav_report",
+            "Bigram TF-IDF": "nav_report",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.0009342886283407747,
+            0.0006097051538176179,
+            0.9440972693334544,
+            0.005196369973934112,
+            0.0491623669104531
+          ],
+          "unknown": []
+        },
+        {
+          "id": "128",
+          "text": "Enhance the image without stopping",
+          "expected": "reject",
+          "predictions": {
+            "Majority": "navigate",
+            "Transformer": "enhance",
+            "BoW": "enhance",
+            "TF-IDF": "enhance",
+            "Bigram TF-IDF": "enhance",
+            "Rules": "reject"
+          },
+          "probabilities": [
+            0.00017744684136263556,
+            0.9767340965098423,
+            0.0010479774618997253,
+            0.01090111192795871,
+            0.011139367258936538
+          ],
+          "unknown": [
+            "without",
+            "stopping"
+          ]
+        }
+      ],
+      "scores": {
+        "Majority": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 6,
+              "predicted": 34,
+              "correct": 6,
+              "precision": 0.17647058823529413,
+              "recall": 1.0,
+              "f1": 0.3
+            },
+            {
+              "label": "enhance",
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "nav_report",
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "vision_report",
+              "support": 6,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            {
+              "label": "reject",
+              "support": 10,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          ],
+          "total": 34,
+          "correct": 6,
+          "accuracy": 0.17647058823529413,
+          "macro_f1": 0.06
+        },
+        "Transformer": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              1,
+              2,
+              3,
+              1,
+              3
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 6,
+              "predicted": 7,
+              "correct": 6,
+              "precision": 0.8571428571428571,
+              "recall": 1.0,
+              "f1": 0.923076923076923
+            },
+            {
+              "label": "enhance",
+              "support": 6,
+              "predicted": 7,
+              "correct": 5,
+              "precision": 0.7142857142857143,
+              "recall": 0.8333333333333334,
+              "f1": 0.7692307692307692
+            },
+            {
+              "label": "nav_report",
+              "support": 6,
+              "predicted": 8,
+              "correct": 5,
+              "precision": 0.625,
+              "recall": 0.8333333333333334,
+              "f1": 0.7142857142857143
+            },
+            {
+              "label": "vision_report",
+              "support": 6,
+              "predicted": 9,
+              "correct": 6,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8
+            },
+            {
+              "label": "reject",
+              "support": 10,
+              "predicted": 3,
+              "correct": 3,
+              "precision": 1.0,
+              "recall": 0.3,
+              "f1": 0.4615384615384615
+            }
+          ],
+          "total": 34,
+          "correct": 25,
+          "accuracy": 0.7352941176470589,
+          "macro_f1": 0.7336263736263737
+        },
+        "BoW": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              2,
+              2,
+              2,
+              0,
+              4
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 6,
+              "predicted": 8,
+              "correct": 6,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571
+            },
+            {
+              "label": "enhance",
+              "support": 6,
+              "predicted": 8,
+              "correct": 6,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571
+            },
+            {
+              "label": "nav_report",
+              "support": 6,
+              "predicted": 8,
+              "correct": 6,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571
+            },
+            {
+              "label": "vision_report",
+              "support": 6,
+              "predicted": 6,
+              "correct": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "reject",
+              "support": 10,
+              "predicted": 4,
+              "correct": 4,
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285715
+            }
+          ],
+          "total": 34,
+          "correct": 28,
+          "accuracy": 0.8235294117647058,
+          "macro_f1": 0.8285714285714285
+        },
+        "TF-IDF": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              1,
+              2,
+              4,
+              2,
+              1
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 6,
+              "predicted": 7,
+              "correct": 6,
+              "precision": 0.8571428571428571,
+              "recall": 1.0,
+              "f1": 0.923076923076923
+            },
+            {
+              "label": "enhance",
+              "support": 6,
+              "predicted": 8,
+              "correct": 6,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571
+            },
+            {
+              "label": "nav_report",
+              "support": 6,
+              "predicted": 10,
+              "correct": 6,
+              "precision": 0.6,
+              "recall": 1.0,
+              "f1": 0.7499999999999999
+            },
+            {
+              "label": "vision_report",
+              "support": 6,
+              "predicted": 8,
+              "correct": 6,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571
+            },
+            {
+              "label": "reject",
+              "support": 10,
+              "predicted": 1,
+              "correct": 1,
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.18181818181818182
+            }
+          ],
+          "total": 34,
+          "correct": 25,
+          "accuracy": 0.7352941176470589,
+          "macro_f1": 0.7138361638361638
+        },
+        "Bigram TF-IDF": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              5,
+              0
+            ],
+            [
+              1,
+              2,
+              6,
+              1,
+              0
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 6,
+              "predicted": 7,
+              "correct": 6,
+              "precision": 0.8571428571428571,
+              "recall": 1.0,
+              "f1": 0.923076923076923
+            },
+            {
+              "label": "enhance",
+              "support": 6,
+              "predicted": 7,
+              "correct": 5,
+              "precision": 0.7142857142857143,
+              "recall": 0.8333333333333334,
+              "f1": 0.7692307692307692
+            },
+            {
+              "label": "nav_report",
+              "support": 6,
+              "predicted": 14,
+              "correct": 6,
+              "precision": 0.42857142857142855,
+              "recall": 1.0,
+              "f1": 0.6
+            },
+            {
+              "label": "vision_report",
+              "support": 6,
+              "predicted": 6,
+              "correct": 5,
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334
+            },
+            {
+              "label": "reject",
+              "support": 10,
+              "predicted": 0,
+              "correct": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          ],
+          "total": 34,
+          "correct": 22,
+          "accuracy": 0.6470588235294118,
+          "macro_f1": 0.6251282051282051
+        },
+        "Rules": {
+          "labels": [
+            "navigate",
+            "enhance",
+            "nav_report",
+            "vision_report",
+            "reject"
+          ],
+          "confusion": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              10
+            ]
+          ],
+          "per_class": [
+            {
+              "label": "navigate",
+              "support": 6,
+              "predicted": 6,
+              "correct": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "enhance",
+              "support": 6,
+              "predicted": 6,
+              "correct": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "nav_report",
+              "support": 6,
+              "predicted": 6,
+              "correct": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "vision_report",
+              "support": 6,
+              "predicted": 6,
+              "correct": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            {
+              "label": "reject",
+              "support": 10,
+              "predicted": 10,
+              "correct": 10,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          ],
+          "total": 34,
+          "correct": 34,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        }
+      },
+      "mistakes": [
+        "49",
+        "74",
+        "119",
+        "121",
+        "122",
+        "124",
+        "125",
+        "127",
+        "128"
+      ]
+    }
+  }
+}

@@ -2,6 +2,14 @@
 
 [All courses](../README.md) / [Source register](../DATA.md)
 
+**[Open the Transformer](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&ground=1) · [Run a new request](Transformer.md#run-it) · [See the exact source](main.py#L1030-L1594)**
+
+Two compact encoders were trained from scratch. They address [inspection requests](commands.csv) and [ground directions](steering/turns.csv) separately. The word-count baselines won both small tests. [Compare results and failures](steering/evaluation.json), [inspect the trained files](steering/models.json) or [check lecture pages](Academic-ledger.csv). The website offers recorded examples. New sentences run locally with Python.
+
+## Earlier word-model experiment
+
+The following report, completed notebook and CLI describe the preserved comparison before the encoder extension. The new CLI above uses the same Python file. Old results keep the original implementation hash.
+
 Use **NLP** as the project root for the commands and notebook below. From a clone of the combined review, first run `cd NLP`.
 
 **AIE241 · Natural Language Processing**  

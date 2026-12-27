@@ -4,6 +4,10 @@
 
 [commands.csv](commands.csv) contains English requests authored from the EVIDENCE-AI mission specification. The fixed label order is navigate, enhance, nav_report, vision_report, reject. Row numbering is zero-based after the header. Every training class has 15 examples and every validation class has four. Test support is 6, 6, 6, 6 and 10. No microphone recording or independent operator study is claimed. See [the protocol](protocol.json) and [audit](main.py#L817-L868).
 
+## Ground directions
+
+[turns.csv](steering/turns.csv) contains 280 separately authored typed examples, with English and Egyptian Arabic text, label, split, language, origin and phrase group. These are classroom instructions, independent of the 129 English inspection examples, HuRIC annotations, robot telemetry and images. Use [the fixed protocol](steering/protocol.json) and [validation plan](steering/validation-plan.json). Only 168 rows fit the models. The other 56 validation and 56 test examples have separate roles. The five-class Transformer reuses the original 129 inspection requests. [Source and evaluation instructions](Transformer.md).
+
 ## HuRIC 2.1
 
 The [Human Robot Interaction Corpus](https://github.com/crux82/huric/tree/685c87c8d650cf4f0479843153ca48caa9c7bc46) supplies the original English token, POS and frame annotations. The pinned archive is included locally under [Apache 2.0](HuRIC-LICENSE). The included file is the original archive. Any parsed records, selections and computed results are derived project work. Preserve the original authors’ attribution in the archive README. For a fresh authorized copy use the exact URL in [HuRIC_full_provenance.json](HuRIC_full_provenance.json), save as `HuRIC_full.zip` and verify SHA-256 against that file. Do not unpack or rename entries.

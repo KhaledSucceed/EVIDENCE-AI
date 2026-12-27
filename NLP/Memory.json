@@ -1,0 +1,56 @@
+{
+  "scope": "Three new CPython processes per example on this Windows laptop. Maximum observed peak working set of the actual Python child process before exit, with venv launcher measured separately. Includes Python, imports, loading, calculation and CLI. Excludes browser, training, Pi and devices. OpenBLAS and OMP single-threaded.",
+  "platform": "Windows 10",
+  "python": "Python 3.11.9",
+  "program": "e6e3fd8e3ba3a0fbefef88be0555fae8bd21c6a289e5118c794b590f66a6fcfd",
+  "measurements": {
+    "mission": {
+      "args": [
+        "--inspect-request",
+        "Follow the wall and turn left"
+      ],
+      "runs": [
+        {
+          "peak_working_set_bytes": 40038400,
+          "launcher_peak_bytes": 4444160,
+          "wall_seconds": 0.4268695999926422
+        },
+        {
+          "peak_working_set_bytes": 40042496,
+          "launcher_peak_bytes": 4448256,
+          "wall_seconds": 0.4299971000000369
+        },
+        {
+          "peak_working_set_bytes": 39710720,
+          "launcher_peak_bytes": 4501504,
+          "wall_seconds": 0.4355459999933373
+        }
+      ],
+      "median_peak_MiB": 38.18359375
+    },
+    "steering": {
+      "args": [
+        "--steer",
+        "لف يمين"
+      ],
+      "runs": [
+        {
+          "peak_working_set_bytes": 36913152,
+          "launcher_peak_bytes": 4444160,
+          "wall_seconds": 0.4992099000082817
+        },
+        {
+          "peak_working_set_bytes": 37883904,
+          "launcher_peak_bytes": 4444160,
+          "wall_seconds": 0.39811889998964034
+        },
+        {
+          "peak_working_set_bytes": 37814272,
+          "launcher_peak_bytes": 4702208,
+          "wall_seconds": 0.4062373999913689
+        }
+      ],
+      "median_peak_MiB": 36.0625
+    }
+  }
+}

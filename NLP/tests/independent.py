@@ -12,6 +12,19 @@ from xml.etree import ElementTree as ET
 
 BASE = Path(__file__).resolve().parents[1]
 ROOT = BASE/'NLP' if (BASE/'NLP').is_dir() else BASE
+def verify_extension(root,original):
+    # Remove only the appended section and restore the preceding CLI dispatch
+    # in memory. Each original byte, the extended version and its model set are pinned.
+    program=(root/'main.py').read_bytes()
+    start=program.index(b'\n# 12 | AIE241')
+    tail=program[program.rindex(b"if __name__ == '__main__':"):]
+    prior=program[:start]+tail.replace(b'main_with_transformer()',b'main()')
+    report=json.loads((root/'steering/evaluation.json').read_bytes())
+    return (hashlib.sha256(prior).hexdigest()==original and
+        hashlib.sha256(program).hexdigest()==report['implementation']=='e6e3fd8e3ba3a0fbefef88be0555fae8bd21c6a289e5118c794b590f66a6fcfd' and
+        all(hashlib.sha256((root/'steering'/name).read_bytes()).hexdigest()==oid
+            for name,oid in report['models']['files'].items()))
+
 def data(name):
     return json.loads((ROOT/name).read_bytes())
 def sha(f):
@@ -101,7 +114,7 @@ def pos_check(report):
 def verify():
     report=data('results.json')
     run=data('model.json')
-    require(sha(ROOT/'main.py')==report['implementation'] and sha(ROOT/'model.json')==report['model'],'Model or code changed')
+    require(verify_extension(ROOT,report['implementation']) and sha(ROOT/'model.json')==report['model'],'Model or code changed')
     require(all(sha(ROOT/k)==v for k,v in report['files'].items()),'Inputs changed')
     with (ROOT/'commands.csv').open(encoding='utf-8-sig',newline='') as f:
         rows=list(csv.DictReader(f))
