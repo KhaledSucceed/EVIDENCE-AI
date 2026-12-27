@@ -1,5 +1,13 @@
 # EVIDENCE AI · Inspection robot review
 
+**[Open the interactive presentation →](https://khaledsucceed.github.io/EVIDENCE-AI-Review/)**
+
+[Full journey · 35 stops](https://khaledsucceed.github.io/EVIDENCE-AI-Review/)   /   [DIP · 6](https://khaledsucceed.github.io/EVIDENCE-AI-Review/?present=CSE281)   /   [NN · 10](https://khaledsucceed.github.io/EVIDENCE-AI-Review/?present=AIE231)   /   [NLP · 15](https://khaledsucceed.github.io/EVIDENCE-AI-Review/?present=AIE241)
+
+Scroll or use the arrow keys. Press **E** for source lines, lecture pages, example values and a practice question. Press **M** for the stop list and camera controls. Space plays or pauses the guide. Every course uses the same scenes.
+
+Try [a kernel term](https://khaledsucceed.github.io/EVIDENCE-AI-Review/?present=CSE281#kernel), [the one-centimetre change](https://khaledsucceed.github.io/EVIDENCE-AI-Review/?present=AIE231#turn) or [a missed refusal](https://khaledsucceed.github.io/EVIDENCE-AI-Review/?present=AIE241#refusal). Compare the saved results and export your selection as JSON. The public player uses numeric pixel diagrams and recorded traces. Personal images and fresh requests run only in the local Python workflow.
+
 **A record says turn right. A network says go forward. What can the operator trust?**
 
 This is our pre-discussion review copy. The image, distances and language request have independent sources. A proposed action stays in software. No part of this review accesses hardware or moves a motor.
@@ -41,3 +49,11 @@ For reproducible feedback, record the [commit](https://github.com/KhaledSucceed/
 Each directory has one primary course program, `main.py`. This repository is for review. It does not assert acceptance of an academic topic, a grade, individual contribution or a hardware demonstration. Wall following is a candidate. Mission Intelligence uses word features and a separate rule check. Both topics still need academic confirmation. The image study uses a restricted archive. Numerical results and instructions for an authorised rerun are included. No course PDF or private image is redistributed.
 
 See the [data and source register](DATA.md) for origins, split definitions and the limits of these results. OpenAI Codex assisted with implementation, testing, analysis, review materials and documentation. Team members must independently verify every claim and accurately identify their own work.
+
+## How the review plays
+
+[Camera and renderer](Studio/dive/inside/cinema.mjs) · [Shared route](Studio/dive/inside/route.mjs) · [Read-only controls](Studio/dive/inside/review.mjs) · [Narrative and evidence](Studio/dive/inside/reading-room.mjs) · [Data checks](Studio/dive/inside/review-bank.mjs)
+
+To preview a clean copy, run `python -m http.server 8000 --bind 127.0.0.1` from this folder and open `http://127.0.0.1:8000/`. The page needs a secure origin or loopback to check the data. It has no camera, upload or command endpoint. A browser without WebGL can still read the measurements. The public deployment follows the approved public branch. The private development history stays separate.
+
+Rendering uses [Three.js](Studio/vendor/three/LICENSE), [DM Sans](Studio/fonts/DMSans-OFL.txt) and [Instrument Serif](Studio/fonts/InstrumentSerif-OFL.txt). Their licenses cover the named rendering resources. Dataset terms are in [DATA.md](DATA.md).
