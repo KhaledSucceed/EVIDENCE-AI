@@ -74,7 +74,15 @@ class Review(unittest.TestCase):
                 a=m.scientific_trace(q,False)
                 self.assertEqual([x['id'] for x in a['passages']], [key])
                 self.assertIsNone(a['proposal'])
-                self.assertIn('results.json',a['passages'][0]['source']) if (BASE/'NN/results.json').exists() else self.assertIn('evidence.json',a['passages'][0]['source'])
+                family='NN' if key.startswith('nav_') else 'DIP'
+                # The test suite can live in ROOT/tests or next to NLP/main.py.
+                # Determine the sibling path separately for each source family.
+                sibling=Path(m.__file__).resolve().parents[1]/family/'results.json'
+                origin=family+'/results.json' if sibling.is_file() else 'NLP/evidence.json:'+family
+                leaf={'nav_accuracy':'selected','nav_model':'counts,selected','nav_limit':'protocol',
+                      'vision_quality':'summary.all','vision_data':'protocol',
+                      'vision_compression':'engineering_study.compression'}[key]
+                self.assertEqual(a['passages'][0]['source'],origin+':'+leaf)
         self.assertIn('1,092'.replace(',',''),actual[0]['text'])
         self.assertIn('600',actual[3]['text'])
 
