@@ -349,6 +349,18 @@ def final(seed=SEED):
            data='Lpipe, EduardoLawson1/Lpipe on Hugging Face, CC BY 4.0')
 
 
+def strip_notes(path):
+    """Remove the exporter's debugging notes. They hold file paths from the machine that ran it."""
+    import onnx
+    m = onnx.load(str(path))
+    g = m.graph
+    for part in (m, g, *g.node, *g.input, *g.output, *g.value_info, *g.initializer, *m.functions, *(n for f in m.functions for n in f.node)):
+        part.ClearField('metadata_props')
+        part.ClearField('doc_string')
+    onnx.checker.check_model(m)
+    onnx.save(m, str(path))
+
+
 def export(net, name, small, threshold, start, **about):
     """Save weights, an ONNX file and a card under runs/final, then compare the saved files on the given frames."""
     import hashlib
@@ -371,6 +383,7 @@ def export(net, name, small, threshold, start, **about):
     torch.save(net.state_dict(), FINAL / f'{name}.pt')
     torch.onnx.export(whole, (torch.tensor(small[:1]),), str(FINAL / f'{name}.onnx'), input_names=['rgb'], output_names=['pipe'],
                       dynamo=True, external_data=False, verbose=False)
+    strip_notes(FINAL / f'{name}.onnx')
     # Compare the saved files, not the objects in memory.
     again = network('atto')
     again.load_state_dict(torch.load(FINAL / f'{name}.pt', weights_only=True))

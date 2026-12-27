@@ -102,7 +102,7 @@ For reproducible feedback, record the [commit](https://github.com/KhaledSucceed/
 
 ## Underwater pipe research
 
-A separate study compares ways to find pipes in underwater images. It is not one of the three courses, the website does not use it, and no Raspberry Pi has run it. Read the [results and limits](docs/Underwater-plan.md) or the [evaluation script](hardware/training/rgb/blocks_eval.py).
+A separate study compares ways to find pipes in underwater images. It is not one of the three courses, the website does not use it, and no Raspberry Pi has run it. Read the [results and limits](docs/Underwater-plan.md), see the [evaluation script](hardware/training/rgb/blocks_eval.py) or [run a saved model](hardware/training/rgb/models/README.md).
 
 ## Where things live
 

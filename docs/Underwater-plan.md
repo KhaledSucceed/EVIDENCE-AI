@@ -153,7 +153,7 @@ One Atto was trained on all 714 Lpipe frames with the plain recipe: seed 231, on
 - **Unseen pipe-free frames:** it flagged 4.7% of tiles in the 247 SeaClear frames and 1.7% of graded tiles in the 144 diver frames. The murky Marseille site was worst, at 15.6%. These frames were picked by hand, and they say nothing about pipe found.
 - **ONNX matches PyTorch.** All 45,696 pipe decisions agree and scores differ by at most 0.0000064.
 - **Cost on one Apple M5 core:** 14 ms for the network, 16 ms with reading and resizing, 131 MiB of RAM. No Raspberry Pi has been measured.
-- Repeating the training on the same Mac gives identical weights. The folder is ignored by Git, so the files exist only on this machine.
+- Repeating the training on the same Mac gives identical weights. The [models folder](../hardware/training/rgb/models/README.md) holds both ONNX files and their cards. The exporter's notes were removed from those copies, so their checksums differ from a local export. Scores are identical. The PyTorch files are not included.
 
 `python -B blocks_eval.py final` rebuilds it. That needs the three saved baseline runs, `onnx`, `onnxscript` and `onnxruntime`.
 
