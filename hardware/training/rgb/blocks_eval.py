@@ -339,15 +339,22 @@ def held_out_threshold(d, seeds=(231, 232, 233)):
 
 def final(seed=SEED):
     """One Atto on all of Lpipe with the plain recipe. No held-out score exists for this model."""
-    import hashlib
-    import onnxruntime
-    import timm
-    import torch
     d, kept = load(), []
     threshold, macro = held_out_threshold(d)
     start = time.time()
     tuned_fit('atto', d, np.arange(len(d['y'])), [1], seed, keep=kept)
-    net = kept[0]
+    export(kept[0], 'atto', d['small'], threshold, start, seed=seed, training_frames=len(d['y']),
+           threshold_source='best mean macro-F1 on held-out blocks, three seeds of the same recipe', held_out_macro_f1_at_threshold=macro,
+           accuracy_note='This model has seen every Lpipe block. Its own accuracy is unmeasured.',
+           data='Lpipe, EduardoLawson1/Lpipe on Hugging Face, CC BY 4.0')
+
+
+def export(net, name, small, threshold, start, **about):
+    """Save weights, an ONNX file and a card under runs/final, then compare the saved files on the given frames."""
+    import hashlib
+    import onnxruntime
+    import timm
+    import torch
 
     class Station(torch.nn.Module):
         """Takes one 256-pixel RGB frame as bytes, so scaling cannot be done wrongly outside."""
@@ -361,27 +368,24 @@ def final(seed=SEED):
             return self.net((rgb.permute(0, 3, 1, 2).float() / 255 - self.mean) / self.std).sigmoid().view(1, 8, 8)
     whole = Station().eval()
     FINAL.mkdir(parents=True, exist_ok=True)
-    torch.save(net.state_dict(), FINAL / 'atto.pt')
-    torch.onnx.export(whole, (torch.tensor(d['small'][:1]),), str(FINAL / 'atto.onnx'), input_names=['rgb'], output_names=['pipe'],
+    torch.save(net.state_dict(), FINAL / f'{name}.pt')
+    torch.onnx.export(whole, (torch.tensor(small[:1]),), str(FINAL / f'{name}.onnx'), input_names=['rgb'], output_names=['pipe'],
                       dynamo=True, external_data=False, verbose=False)
     # Compare the saved files, not the objects in memory.
     again = network('atto')
-    again.load_state_dict(torch.load(FINAL / 'atto.pt', weights_only=True))
+    again.load_state_dict(torch.load(FINAL / f'{name}.pt', weights_only=True))
     whole.net = again.eval()
-    session = onnxruntime.InferenceSession(str(FINAL / 'atto.onnx'), providers=['CPUExecutionProvider'])
+    session = onnxruntime.InferenceSession(str(FINAL / f'{name}.onnx'), providers=['CPUExecutionProvider'])
     with torch.no_grad():
-        a = np.concatenate([whole(torch.tensor(x[None])).numpy() for x in d['small']])
-    b = np.concatenate([session.run(None, {'rgb': x[None]})[0] for x in d['small']])
+        a = np.concatenate([whole(torch.tensor(x[None])).numpy() for x in small])
+    b = np.concatenate([session.run(None, {'rgb': x[None]})[0] for x in small])
     sha = lambda f: hashlib.sha256((FINAL / f).read_bytes()).hexdigest()
-    card = dict(model=BACKBONES['atto'], parameters=sum(p.numel() for p in net.parameters()), seed=seed, epochs=1,
-                training_frames=len(d['y']), input='uint8 RGB, 1 x 256 x 256 x 3, resized to 512 then 256 with INTER_AREA',
-                output='pipe score per tile, 1 x 8 x 8, rows from the top', threshold=threshold,
-                threshold_source='best mean macro-F1 on held-out blocks, three seeds of the same recipe', held_out_macro_f1_at_threshold=macro,
-                accuracy_note='This model has seen every Lpipe block. Its own accuracy is unmeasured.',
+    card = dict(model=BACKBONES['atto'], parameters=sum(p.numel() for p in net.parameters()), epochs=1,
+                input='uint8 RGB, 1 x 256 x 256 x 3, resized to 512 then 256 with INTER_AREA',
+                output='pipe score per tile, 1 x 8 x 8, rows from the top', threshold=threshold, **about,
                 onnx_max_difference=float(abs(a - b).max()), onnx_changed_flags=int(((a >= threshold) != (b >= threshold)).sum()), tiles_compared=int(a.size),
-                sha256={f: sha(f) for f in ('atto.pt', 'atto.onnx')}, versions=dict(torch=torch.__version__, timm=timm.__version__, onnxruntime=onnxruntime.__version__),
-                data='Lpipe, EduardoLawson1/Lpipe on Hugging Face, CC BY 4.0', seconds=round(time.time() - start, 1))
-    (FINAL / 'atto.json').write_text(json.dumps(card, indent=2))
+                sha256={f: sha(f) for f in (f'{name}.pt', f'{name}.onnx')}, versions=dict(torch=torch.__version__, timm=timm.__version__, onnxruntime=onnxruntime.__version__), seconds=round(time.time() - start, 1))
+    (FINAL / f'{name}.json').write_text(json.dumps(card, indent=2))
     print(json.dumps(card, indent=2))
 
 

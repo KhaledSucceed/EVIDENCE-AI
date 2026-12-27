@@ -149,13 +149,104 @@ One Atto was trained on all 714 Lpipe frames with the plain recipe: seed 231, on
 | `atto.json` | Threshold, checksums, versions and data source |
 
 - **Threshold 0.68.** It gives the best mean macro-F1 on the held-out blocks over three seeds. Models of this recipe caught 52% of pipe tiles and flagged 7.7% of empty tiles there. The threshold was chosen on those same scores, so expect slightly worse.
-- **This exact model has no accuracy score.** It has seen every Lpipe block.
+- **It has no accuracy score on Lpipe,** because it has seen every block. Its one outside score is under Test on another pipe.
 - **Unseen pipe-free frames:** it flagged 4.7% of tiles in the 247 SeaClear frames and 1.7% of graded tiles in the 144 diver frames. The murky Marseille site was worst, at 15.6%. These frames were picked by hand, and they say nothing about pipe found.
 - **ONNX matches PyTorch.** All 45,696 pipe decisions agree and scores differ by at most 0.0000064.
 - **Cost on one Apple M5 core:** 14 ms for the network, 16 ms with reading and resizing, 131 MiB of RAM. No Raspberry Pi has been measured.
 - Repeating the training on the same Mac gives identical weights. The folder is ignored by Git, so the files exist only on this machine.
 
 `python -B blocks_eval.py final` rebuilds it. That needs the three saved baseline runs, `onnx`, `onnxscript` and `onnxruntime`.
+
+## Test on another pipe
+
+The saved Atto was scored once on SubPipeMini, with nothing tuned or retrained. The frames, tile rule, threshold and measures were written down before scoring. The original network was added afterwards for comparison, at its own threshold of 0.24.
+
+643 camera frames with pipe masks, from one vehicle pass of 7.5 minutes over a pipe half buried in sand. Brackets give 95% ranges from resampling 15-second blocks.
+
+| Measure | Original network | Saved Atto | Same recipe on held-out Lpipe |
+| --- | ---: | ---: | ---: |
+| Pipe tiles caught | 0.251 | 0.119 (0.095–0.144) | 0.525 |
+| Empty tiles flagged | 0.224 | 0.008 (0.005–0.010) | 0.077 |
+| Precision of flags | 0.260 | 0.823 (0.756–0.877) | |
+| Average precision | 0.234 | 0.527 (0.471–0.574) | 0.598 |
+| Precision at 80% recall | 0.240 | 0.362 (0.311–0.412) | 0.413 |
+| Pipe frames with a correct flag | 0.245 | 0.628 | |
+
+Random flags would score 0.239 on average precision here, because 23.9% of graded tiles are pipe. That share differs from Lpipe, so the last column is a rough guide only.
+
+- **Atto carries over in part.** Its ranking is well above chance and above the original network in every resample range. The original network is at chance.
+- **It misses 88% of pipe tiles at 0.68.** The threshold chosen on Lpipe is too strict for this pipe. Lowering it now would be tuning on the test.
+- **Its flags are usually right,** about four in five.
+- **Pipe-free frames are too few to judge.** It flagged at least one tile in 9 of 14.
+- Four frames with empty masks were left out before scoring because they may show pipe. The other 14 empty masks show bare sand.
+- No frame resembles an Lpipe frame under the project's similarity rule.
+- This is one pipe on one day. These frames have now been used, so they cannot serve as an untouched test again.
+
+The dataset is [SubPipe](https://zenodo.org/records/12666132) by OceanScan-MST, CC BY 4.0. The archive matches its official MD5. The script that ran the single test is not in the repository.
+
+### Training on both sets
+
+Fresh Atto copies were trained on Lpipe plus part of SubPipeMini and tested on the rest. SubPipeMini was split into three stretches of about 150 seconds. Each copy trained on two, thinned to one frame every 2 seconds, and was tested on the third with a gap of at least 10 seconds. Thresholds never used the test stretch. The rule was written in [subpipe_eval.py](../hardware/training/rgb/subpipe_eval.py) before any fit. All figures are means of three seeds. To repeat it, put `SubPipeMini.zip` in `datasets/subpipemini`, then run the steps `frames`, `fit` for each seed, and `report`.
+
+| Held-back SubPipeMini | Lpipe only | Both sets |
+| --- | ---: | ---: |
+| Precision at 80% recall | 0.353 | 0.872 |
+| Average precision | 0.491 | 0.910 |
+| Pipe tiles caught | 0.137 | 0.888 |
+| Empty tiles flagged | 0.018 | 0.065 |
+| Precision of flags | 0.705 | 0.816 |
+| Macro-F1 | 0.549 | 0.898 |
+
+| Held-out Lpipe blocks | Lpipe only | Both sets |
+| --- | ---: | ---: |
+| Precision at 80% recall | 0.413 | 0.439 |
+| Average precision | 0.598 | 0.631 |
+
+- **It passes,** in all three stretches and for every seed. Lpipe does not get worse on average. Blocks 2, 4 and 5 gain, while block 1 slips from 0.397 to 0.353 in precision at 80% recall.
+- **This is the same pipe, water and vehicle pass.** It shows that a short labeled sample from a site helps a lot at that site. It does not show accuracy on another pipe.
+- **Position alone does not explain it.** The pipe is usually in the same part of the frame. Guessing from position scores 0.320, 0.942 and 0.574 in average precision by stretch. On mirrored frames that guess drops to 0.156–0.228, while Atto keeps 0.859–0.927 (one seed). Swapping the frame halves costs Atto more, down to 0.715 in stretch 3.
+- The first column averages three seeds and three stretches, so it differs slightly from the single test of the saved Atto above.
+- The copies used for this test are not saved.
+
+### Second saved Atto
+
+`atto-both.onnx`, `atto-both.pt` and `atto-both.json` sit beside the first model in `runs/final`. This one was trained on all 714 Lpipe frames and 184 SubPipeMini frames, seed 231, same recipe. The first Atto is unchanged. Neither is released.
+
+- **Threshold 0.68.** It gives the best mean macro-F1 on held-out Lpipe blocks and SubPipeMini stretches, both sets weighted equally. Models of this recipe caught 59% of pipe tiles and flagged 8.1% of empty ones on Lpipe, and 84% and 4.9% on SubPipeMini. The threshold was chosen on those same scores.
+- **It raises more false alarms at sites it has not seen.** Neither model trained on these frames:
+
+| Empty tiles flagged at 0.68 | First Atto | Second Atto |
+| --- | ---: | ---: |
+| 247 SeaClear frames | 0.047 | 0.205 |
+| SeaClear's worst site, Marseille | 0.156 | 0.575 |
+| 144 diver frames | 0.017 | 0.065 |
+
+- **Use it only for the SubPipeMini site.** For unknown sites the first Atto is the safer candidate. SubPipeMini has almost no pipe-free frames, which may be why the second model flags murky seabed. The next test supports that. False alarms also vary a lot by seed.
+- ONNX matches PyTorch: all 86,848 decisions agree. One Apple M5 core takes 16 ms per image with reading and resizing, using 130 MiB.
+- `python -B subpipe_eval.py final` rebuilds it.
+
+### Adding pipe-free frames to both sets
+
+The 247 SeaClear and 144 diver frames were added to the second Atto's training data. Each of five SeaClear sites and the diver footage was held back in turn. The rule was written in `subpipe_eval.py` before any fit. Means of three seeds, each version at its own threshold: 0.68 without the frames, 0.56 with them.
+
+| Empty tiles flagged on held-back sites | Lpipe only | Both sets | Both sets plus pipe-free |
+| --- | ---: | ---: | ---: |
+| Mean of six sites | 0.037 | 0.131 | 0.064 |
+| Marseille, the worst site | 0.101 | 0.354 | 0.157 |
+| Diver footage | 0.017 | 0.098 | 0.138 |
+
+| Held-back pipe | Both sets | Both sets plus pipe-free |
+| --- | ---: | ---: |
+| Lpipe, precision at 80% recall | 0.439 | 0.462 |
+| Lpipe, pipe tiles caught | 0.595 | 0.572 |
+| SubPipeMini, precision at 80% recall | 0.872 | 0.825 |
+| SubPipeMini, pipe tiles caught | 0.843 | 0.837 |
+
+- **It fails the rule, on one of six conditions.** False alarms fell by half and at five of six sites. Precision at 80% recall on SubPipeMini fell by 0.047, and the limit was 0.03.
+- **It still flags more than Lpipe alone,** 6.4% against 3.7%. The Lpipe column was added after scoring, for reference.
+- **Diver footage got worse** when no diver frame was in training.
+- **Without the frames, false alarms depend heavily on the seed:** 21.0%, 14.5% and 3.8%. With them, 6.2%, 6.0% and 7.0%. The saved second Atto is the first of those seeds, the worst of the three.
+- No model from this test is saved.
 
 ## What the saved result says
 
@@ -231,13 +322,13 @@ The context features did not pass. The pretrained networks did.
 ## Next steps
 
 1. Get the gain from averaging three models into a single Atto. Training changes, extra pipe-free frames and preprocessing did not fix the false alarms.
-2. Get pipe footage from another source and score the chosen model on it once.
+2. Done: the saved Atto was scored once on SubPipeMini. See Test on another pipe.
 3. Done: one Atto is trained on all five blocks and exported. See Saved candidate.
 4. Measure memory and time on the physical Pi before any release decision.
 
 ## Candidate footage
 
-Checked on 27 December 2026 from dataset records and pages. SeaClear and the diver camera images have been downloaded and tried, as described above. The others have not been inspected. Sizes are compressed.
+Checked on 27 December 2026 from dataset records and pages. SeaClear, the diver camera images and the masked SubPipeMini frames have been used, as described above. The others have not been inspected. Sizes are compressed.
 
 Pipe-free training frames, in suggested order:
 

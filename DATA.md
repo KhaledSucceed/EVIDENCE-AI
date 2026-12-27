@@ -22,11 +22,12 @@ The original [HuRIC corpus and terms](app/NLP/DATA.md) cover the separate part-o
 
 ## Underwater pipe research
 
-This work is separate from the three courses. [Results and limits](docs/Underwater-plan.md) · [Script](hardware/training/rgb/blocks_eval.py). No images, masks or model weights are included.
+This work is separate from the three courses. [Results and limits](docs/Underwater-plan.md) · [Lpipe script](hardware/training/rgb/blocks_eval.py) · [SubPipeMini script](hardware/training/rgb/subpipe_eval.py). No images, masks or model weights are included.
 
 - **Lpipe.** [EduardoLawson1/Lpipe](https://huggingface.co/datasets/EduardoLawson1/Lpipe), CC BY 4.0, revision `e099d1ac29efe35e63459b8131b068c3903717fd`. 714 of its 716 images are used. The dataset page does not say who filmed them.
 - **Diver detection, camera part.** [Zenodo 10220989](https://zenodo.org/records/10220989), CC BY 4.0. 144 frames were tried in training.
 - **SeaClear.** [4TU.ResearchData](https://doi.org/10.4121/4f1dff25-e157-4399-a5d4-478055461689), CC BY 4.0. 247 frames from an unofficial copy were tried in training.
+- **SubPipeMini.** [Zenodo 12666132](https://zenodo.org/records/12666132), CC BY 4.0. 643 masked frames were used for testing, and 184 of them for training in a second experiment. SubPipe is a public dataset of a submarine outfall pipeline, property of Oceanscan-MST. This dataset was acquired with a Light Autonomous Underwater Vehicle by Oceanscan-MST, within the scope of Challenge Camp 1 of the H2020 REMARO project.
 
 ## Review boundaries
 
