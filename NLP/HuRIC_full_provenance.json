@@ -1,0 +1,16 @@
+{
+  "commit": "685c87c8d650cf4f0479843153ca48caa9c7bc46",
+  "source": "https://codeload.github.com/crux82/huric/zip/685c87c8d650cf4f0479843153ca48caa9c7bc46",
+  "sha256": "8cd74ab1e78b22f8b2edf3aba3af93acc28e67394989edb877399a07c7200f64",
+  "english_hrc_files": 656,
+  "release_counts": {
+    "Release1": 83,
+    "Release2": 42,
+    "Robocup": 167,
+    "Rockin1": 116,
+    "Rockin2": 120,
+    "S4R": 87,
+    "Simpleset": 41
+  },
+  "license": "Apache-2.0"
+}

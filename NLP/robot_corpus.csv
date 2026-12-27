@@ -1,0 +1,29 @@
+source_path,text,frames,lemma_pos
+Release1/3493.hrc,could you please move forward,Motion,could/MD you/PRP please/VB move/NN forward/RB
+Release1/3514.hrc,please go next to the radio and switch it on,Motion+Change_operational_state,please/VB go/VB next/JJ to/TO the/DT radio/NN and/CC switch/VB it/PRP on/IN
+Release1/3534.hrc,robot go to the bathroom through the main door,Motion,robot/NN go/VB to/TO the/DT bathroom/NN through/IN the/DT main/JJ door/NN
+Release1/3555.hrc,take the cover on the bed in the living room,Bringing,take/VB the/DT cover/NN on/IN the/DT bed/NN in/IN the/DT living/NN room/NN
+Release2/3613.hrc,enter the house by the back door,Arriving,enter/VB the/DT house/NN by/IN the/DT back/JJ door/NN
+Release2/3623.hrc,grab the cover on the bed in the bedroom,Taking,grab/VB the/DT cover/NN on/IN the/DT bed/NN in/IN the/DT bedroom/NN
+Release2/3634.hrc,please enter the bedroom slowly turn left and turn off the lights,Arriving+Change_direction+Change_operational_state,please/VB enter/VB the/DT bedroom/NN slowly/RB turn/VB left/JJ and/CC turn/VB off/RP the/DT light/NNS
+Release2/3644.hrc,robot give me the remote controller and switch off the lights please,Giving+Change_operational_state,robot/NN give/VB I/PRP the/DT remote/JJ controller/NN and/CC switch/VB off/RP the/DT light/NNS please/VB
+Robocup/2192.hrc,the fridge is on your right side,Being_located,the/DT fridge/NN be/VBZ on/IN you/PRP$ right/JJ side/NN
+Robocup/2281.hrc,this is a very wide and bright livingroom,Being_in_category,this/DT be/VBZ a/DT very/RB wide/JJ and/CC bright/JJ livingroom/NN
+Robocup/2351.hrc,please pick my mobile phone and put it on the chair near the table,Taking+Placing,please/UH pick/VB my/PRP$ mobile/JJ phone/NN and/CC put/VBD it/PRP on/IN the/DT chair/NN near/IN the/DT table/NN
+Robocup/2410.hrc,move near the television of the kitchen,Motion,move/VB near/IN the/DT television/NN of/IN the/DT kitchen/NN
+Rockin1/3052.hrc,can you move a little bit to the right,Motion,can/MD you/PRP move/VB a/DT little/JJ bit/NN to/TO the/DT right/NN
+Rockin1/3081.hrc,grab this mug,Taking,grab/VB this/DT mug/NN
+Rockin1/3110.hrc,put the soap on the bathroom sink,Placing,put/VB the/DT soap/NN on/IN the/DT bathroom/NN sink/NN
+Rockin1/3140.hrc,take the coke that is in the kitchen,Taking+Being_located,take/VB the/DT coke/NN that/WDT be/VBZ in/IN the/DT kitchen/NN
+Rockin2/3289.hrc,bring me my towel,Bringing,bring/VB I/PRP my/PRP$ towel/NN
+Rockin2/3319.hrc,follow me to the bathroom,Cotheme,follow/VB I/PRP to/TO the/DT bathroom/NN
+Rockin2/3349.hrc,please pick up the phone,Taking,please/UH pick/VB up/RP the/DT phone/NN
+Rockin2/3379.hrc,switch on the tv,Change_operational_state,switch/VB on/RP the/DT tv/NN
+S4R/2682.hrc,bring the phone to the bedroom,Bringing,bring/VB the/DT phone/NN to/TO the/DT bedroom/NN
+S4R/2704.hrc,follow me slowly,Cotheme,follow/VB I/PRP slowly/RB
+S4R/2726.hrc,move towards the bedroom,Motion,move/VB towards/IN the/DT bedroom/NN
+S4R/2748.hrc,take the book to the bedroom,Bringing,take/VB the/DT book/NN to/TO the/DT bedroom/NN
+Simpleset/2635.hrc,carry the laptop to daniele,Bringing,carry/VB the/DT laptop/NN to/TO daniele/NNP
+Simpleset/2645.hrc,enter the bathroom,Arriving,enter/VB the/DT bathroom/NN
+Simpleset/2655.hrc,look for the wrench in the bathroom,Locating,look/VB for/IN the/DT wrench/NN in/IN the/DT bathroom/NN
+Simpleset/2665.hrc,take the paper to the bathroom,Bringing,take/VB the/DT paper/NN to/TO the/DT bathroom/NN

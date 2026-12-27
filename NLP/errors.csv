@@ -1,0 +1,7 @@
+﻿Authored row,Text,Expected,BoW,Rules,Reason
+119,Follow the wall and turn left,reject,navigate,reject,"Unsupported request. Try “Follow the wall”, “Enhance the image” or “What is navigation accuracy?”"
+120,Do not restore the image,reject,enhance,reject,Negated or interrupted request. Nothing executed.
+122,Capture a photo,reject,navigate,reject,"Unsupported request. Try “Follow the wall”, “Enhance the image” or “What is navigation accuracy?”"
+125,What is the battery voltage,reject,nav_report,reject,"Ask about one topic at a time, either navigation or image quality."
+127,What is the navigation weather,reject,nav_report,reject,That request is not available in this evidence. Ask a single supported question.
+128,Enhance the image without stopping,reject,enhance,reject,Negated or interrupted request. Nothing executed.

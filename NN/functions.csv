@@ -1,0 +1,124 @@
+﻿Section,Python file,Definition,Full start,Full end,Review from,Review through,Block
+NN-01,NN/main.py,module,1,1186,1,14,Inputs beside the script
+NN-01,NN/main.py,download,15,16,15,16,Pinned local dataset
+NN-01,NN/main.py,module,1,1186,17,19,Pinned local dataset
+NN-01,NN/main.py,load,20,29,20,29,Pinned local dataset
+NN-03,NN/main.py,module,1,1186,30,33,Affine maps and softmax
+NN-03,NN/main.py,forward,34,38,34,38,Affine maps and softmax
+NN-03,NN/main.py,module,1,1186,39,40,Affine maps and softmax
+NN-02,NN/main.py,predict,41,57,41,52,Validate before converting
+NN-02,NN/main.py,predict,41,57,53,57,Reuse training statistics
+NN-02,NN/main.py,module,1,1186,58,59,Reuse training statistics
+NN-05,NN/main.py,module,1,1186,60,60,Count recorded versus predicted
+NN-05,NN/main.py,metrics,61,69,61,69,Count recorded versus predicted
+NN-02,NN/main.py,module,1,1186,70,72,Fit four scales
+NN-02,NN/main.py,train,73,130,73,76,Fit four scales
+NN-04,NN/main.py,train,73,130,77,78,Repeat the same initialisation
+NN-04,NN/main.py,train.rng,79,82,79,82,Repeat the same initialisation
+NN-04,NN/main.py,train,73,130,83,85,Repeat the same initialisation
+NN-04,NN/main.py,train,73,130,86,94,Shuffle only training IDs
+NN-04,NN/main.py,train,73,130,95,103,Differentiate and update
+NN-04,NN/main.py,train,73,130,104,122,Capture an actual training example
+NN-05,NN/main.py,train,73,130,123,130,Keep the earliest minimum
+NN-05,NN/main.py,module,1,1186,131,148,Validation comparisons
+NN-03,NN/main.py,activation,149,166,149,166,Activation and derivative
+NN-03,NN/main.py,module,1,1186,167,168,Activation and derivative
+NN-05,NN/main.py,study,169,244,169,176,Separate sources of randomness
+NN-05,NN/main.py,study.rng,177,180,177,180,Separate sources of randomness
+NN-05,NN/main.py,study,169,244,181,188,Separate sources of randomness
+NN-03,NN/main.py,study.calc,189,197,189,197,Training versus validation
+NN-04,NN/main.py,study,169,244,198,221,Alternate training loop
+NN-05,NN/main.py,study,169,244,222,244,Study curves and minimum
+NN-03,NN/main.py,module,1,1186,245,248,Unpack a single observation
+NN-03,NN/main.py,trace_for,249,304,249,261,Unpack a single observation
+NN-03,NN/main.py,trace_for,249,304,262,288,Trace output
+NN-04,NN/main.py,trace_for,249,304,289,304,Labelled diagnostics only
+NN-04,NN/main.py,module,1,1186,305,306,Labelled diagnostics only
+NN-01,NN/main.py,scientific_trace,307,312,307,312,Two index spaces
+NN-01,NN/main.py,module,1,1186,313,314,Two index spaces
+NN-01,NN/main.py,heldout_trace,315,320,315,320,Two index spaces
+NN-01,NN/main.py,module,1,1186,321,322,Two index spaces
+NN-06,NN/main.py,change_neighbours,323,363,323,341,Changes in the recorded label
+NN-06,NN/main.py,change_neighbours.count,342,346,342,346,Post-evaluation breakdown
+NN-06,NN/main.py,change_neighbours,323,363,347,363,Post-evaluation breakdown
+NN-06,NN/main.py,module,1,1186,364,365,Post-evaluation breakdown
+NN-06,NN/main.py,one_centimetre,366,409,366,390,Bracket one local crossing
+NN-06,NN/main.py,one_centimetre,366,409,391,409,Check 101 positions
+NN-06,NN/main.py,module,1,1186,410,411,Check 101 positions
+NN-04,NN/main.py,scalar_lesson,412,437,412,416,Independent notebook exercise
+NN-04,NN/main.py,scalar_lesson.loss,417,418,417,418,Independent notebook exercise
+NN-04,NN/main.py,scalar_lesson,412,437,419,437,Independent notebook exercise
+NN-04,NN/main.py,module,1,1186,438,439,Independent notebook exercise
+NN-06,NN/main.py,sensitivity,440,467,440,467,One-axis sensitivity
+NN-06,NN/main.py,module,1,1186,468,469,One-axis sensitivity
+NN-04,NN/main.py,module,1,1186,470,470,CPU derivative check
+NN-04,NN/main.py,gradient_check,471,491,471,491,CPU derivative check
+NN-04,NN/main.py,module,1,1186,492,493,CPU derivative check
+NN-02,NN/main.py,lidar_sectors,494,512,494,512,Optional scan adapter
+NN-02,NN/main.py,module,1,1186,513,514,Optional scan adapter
+NN-06,NN/main.py,read_request,515,524,515,524,Optional advisory file
+NN-06,NN/main.py,module,1,1186,525,526,Optional advisory file
+NN-02,NN/main.py,demo,527,587,527,552,Local Tk demonstration
+NN-03,NN/main.py,demo.run,553,561,553,561,Demonstration and practice records
+NN-03,NN/main.py,demo,527,587,562,562,Demonstration and practice records
+NN-03,NN/main.py,demo.sample,563,569,563,569,Demonstration and practice records
+NN-03,NN/main.py,demo,527,587,570,572,Demonstration and practice records
+NN-03,NN/main.py,demo.experiments,573,580,573,580,Demonstration and practice records
+NN-03,NN/main.py,demo,527,587,581,587,Demonstration and practice records
+NN-03,NN/main.py,module,1,1186,588,590,Demonstration and practice records
+NN-01,NN/main.py,studio,591,980,591,604,Local server state
+NN-01,NN/main.py,studio.set_state,605,607,605,607,Local server state
+NN-01,NN/main.py,studio,591,980,608,608,Local server state
+NN-04,NN/main.py,studio.training,609,644,609,616,Background training and history
+NN-04,NN/main.py,studio.training.batch_hook,617,627,617,627,Background training and history
+NN-04,NN/main.py,studio.training,609,644,628,628,Background training and history
+NN-04,NN/main.py,studio.training.epoch_hook,629,635,629,635,Background training and history
+NN-04,NN/main.py,studio.training,609,644,636,644,Background training and history
+NN-04,NN/main.py,studio,591,980,645,645,Background training and history
+NN-01,NN/main.py,studio.data_status,646,653,646,653,Data check and local module loader
+NN-01,NN/main.py,studio,591,980,654,658,Data check and local module loader
+NN-01,NN/main.py,studio.course_module,659,669,659,669,Data check and local module loader
+NN-06,NN/main.py,studio,591,980,670,675,Advisory request
+NN-06,NN/main.py,studio.mission_api,676,741,676,696,Advisory request
+NN-06,NN/main.py,studio.mission_api,676,741,697,722,Confirm the unchanged proposal
+NN-06,NN/main.py,studio.mission_api,676,741,723,741,Return software evidence
+NN-06,NN/main.py,studio,591,980,742,742,Return software evidence
+NN-01,NN/main.py,studio.source_view,743,758,743,758,Source inspection
+NN-01,NN/main.py,studio,591,980,759,759,Source inspection
+NN-02,NN/main.py,studio.studio_call,760,799,760,780,Local inference routes
+NN-03,NN/main.py,studio.studio_call,760,799,781,799,Teaching endpoints
+NN-03,NN/main.py,studio,591,980,800,805,Teaching endpoints
+NN-01,NN/main.py,studio.Handler,806,966,806,807,Read-only responses
+NN-01,NN/main.py,studio.Handler.__init__,808,809,808,809,Read-only responses
+NN-01,NN/main.py,studio.Handler,806,966,810,810,Read-only responses
+NN-01,NN/main.py,studio.Handler.log_message,811,812,811,812,Read-only responses
+NN-01,NN/main.py,studio.Handler,806,966,813,813,Read-only responses
+NN-01,NN/main.py,studio.Handler.json_reply,814,822,814,822,Read-only responses
+NN-01,NN/main.py,studio.Handler,806,966,823,823,Read-only responses
+NN-01,NN/main.py,studio.Handler.list_directory,824,825,824,825,Read-only responses
+NN-01,NN/main.py,studio.Handler,806,966,826,826,Read-only responses
+NN-01,NN/main.py,studio.Handler.do_GET,827,859,827,859,Read-only responses
+NN-01,NN/main.py,studio.Handler,806,966,860,860,Read-only responses
+NN-02,NN/main.py,studio.Handler.do_POST,861,865,861,865,Validate local operations
+NN-02,NN/main.py,studio.Handler,806,966,866,866,Validate local operations
+NN-02,NN/main.py,studio.Handler.handle_operation,867,966,867,881,Validate local operations
+NN-02,NN/main.py,studio.Handler.handle_operation.invalid,882,883,882,883,Validate local operations
+NN-02,NN/main.py,studio.Handler.handle_operation,867,966,884,890,Validate local operations
+NN-05,NN/main.py,studio.Handler.handle_operation,867,966,891,916,Launch an isolated fit
+NN-04,NN/main.py,studio.Handler.handle_operation,867,966,917,944,"Pause, resume or stop"
+NN-02,NN/main.py,studio.Handler.handle_operation,867,966,945,966,Expected error responses
+NN-01,NN/main.py,studio,591,980,967,980,Local server lifecycle
+NN-01,NN/main.py,module,1,1186,981,982,Local server lifecycle
+NN-03,NN/main.py,module,1,1186,983,983,Activation checks
+NN-03,NN/main.py,academic_study,984,1031,984,1002,Activation checks
+NN-05,NN/main.py,academic_study,984,1031,1003,1031,Separate desktop timing
+NN-05,NN/main.py,module,1,1186,1032,1033,Separate desktop timing
+NN-04,NN/main.py,academic_extra,1034,1078,1034,1043,NumPy-only diagnostic
+NN-04,NN/main.py,academic_extra.loss,1044,1046,1044,1046,NumPy-only diagnostic
+NN-04,NN/main.py,academic_extra,1034,1078,1047,1054,NumPy-only diagnostic
+NN-05,NN/main.py,academic_extra,1034,1078,1055,1078,Class scores from a saved matrix
+NN-05,NN/main.py,module,1,1186,1079,1106,Dedicated study commands
+NN-01,NN/main.py,module,1,1186,1107,1132,Command-line options
+NN-03,NN/main.py,module,1,1186,1133,1148,Dispatch one inference path
+NN-05,NN/main.py,module,1,1186,1149,1171,Reproduce the four original fits
+NN-01,NN/main.py,module,1,1186,1172,1186,Preserve results and exit

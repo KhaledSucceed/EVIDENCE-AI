@@ -1,0 +1,1035 @@
+"""CSE281 | Underwater visibility for human inspection.
+DIP FULL Lec..pdf: pp.332-334 intensity/channel operations; 419-446 smoothing;
+65-69 unsharp; 136-150 FFT; 233-241 JPEG; 461 MSE/PSNR/SSIM.
+"""
+import argparse, csv, io, json, base64, math
+from pathlib import Path
+from zipfile import ZipFile
+import cv2, numpy as np
+HERE = Path(__file__).resolve().parent
+cv2.setNumThreads(1)
+# Data contract. Work on the existing private archive, never on presentation images.
+
+
+def dataset_path():
+    import os
+    if os.environ.get('EVIDENCE_DIP_DATA'):
+        return Path(os.environ['EVIDENCE_DIP_DATA'])
+    local = HERE / 'dataset.zip'
+    if local.is_file():
+        return local
+    paths = HERE.parent / 'paths.local.json'
+    if paths.exists():
+        return Path(json.loads(paths.read_text('utf8'))['DIP'])
+    raise FileNotFoundError('Set EVIDENCE_DIP_DATA to the authorized local sample archive.')
+
+
+class Dataset:
+
+    def __init__(self):
+        self.z = ZipFile(dataset_path())
+        self.rows = list(csv.DictReader(io.StringIO(self.z.read('sample/test_set_index.csv').decode())))
+        if len(self.rows) != 900 or len(set((r['file'] for r in self.rows))) != 900:
+            raise ValueError('The sample archive must contain 900 distinct indexed pairs.')
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        self.z.close()
+
+    def image(self, name, folder):
+        image = cv2.imdecode(
+            np.frombuffer(self.z.read('sample/' + folder + '/' + name), np.uint8),
+            cv2.IMREAD_COLOR
+        )
+        return require_image(image)
+
+    def pair(self, r):
+        image = self.image(r['file'], 'test_set')
+        ref = self.image(r['stem'] + '.jpg', 'images')
+        if image.shape != ref.shape:
+            raise ValueError('Input and reference geometry differ before resizing.')
+        return (image, ref)
+
+
+def require_image(a):
+    if not isinstance(a, np.ndarray) or a.dtype != np.uint8 or a.ndim != 3 or (a.shape[2] != 3) or (not a.size):
+        raise ValueError('Expected a nonempty uint8 image with three BGR channels.')
+    return a
+
+
+# 01 | Point mappings in BGR channel order. Truncate only after mapping and clipping.
+def adjust(a, gain, offset):
+    """Point operation. Parameters are scalars or exactly three values in B,G,R order."""
+    require_image(a)
+
+    def channel_parameter(v):
+        values = np.asarray(v)
+        if values.shape not in ((), (3,)) or values.dtype.kind not in 'iuf' or (not np.isfinite(values).all()) or (abs(values.astype(float)) > 1000000.0).any():
+            raise ValueError('Use a finite scalar or one finite number per BGR channel, magnitude at most 1e6.')
+        return values.astype(np.float32)
+    mapped = a.astype(np.float32) * channel_parameter(gain) + channel_parameter(offset)
+    return np.clip(mapped, 0, 255).astype(np.uint8)
+
+
+def enhance(a, mode='Neutral', presets=None):
+    require_image(a)
+    if not isinstance(mode, str):
+        raise ValueError('Expected a named restoration method')
+    if mode == 'Original':
+        return a.copy()
+    if mode == 'Neutral':
+        lo, hi = (float(a.min()), float(a.max()))
+        return a.copy() if hi == lo else adjust(a, 255 / (hi - lo), -lo * 255 / (hi - lo))
+    if mode == 'Mean':
+        return cv2.blur(a, (3, 3))
+    if mode == 'Gaussian':
+        return cv2.GaussianBlur(a, (3, 3), 0)
+    if mode == 'Median':
+        return cv2.medianBlur(a, 3)
+    if mode == 'Sharpen':
+        return cv2.addWeighted(a, 2.0, cv2.GaussianBlur(a, (5, 5), 0), -1.0, 0)
+    if mode == 'FFT low-pass':
+        raise ValueError('Use grayscale frequency diagnostics; color FFT is historical exploratory work only')
+    if presets is None:
+        presets = json.loads((HERE / 'results.json').read_text())['presets']
+    if mode not in presets:
+        raise ValueError('Unsupported restoration mode')
+    q = presets[mode]
+    if not isinstance(q, dict) or q.get('filter') not in (
+        'Original', 'Mean', 'Gaussian', 'Median', 'Sharpen'
+    ) or (not {'gain', 'offset'} <= set(q)):
+        raise ValueError('Invalid preset or recursive filter')
+    return enhance(adjust(a, q['gain'], q['offset']), q['filter'])
+# Course methods for inspecting and preserving visual evidence; not all are restoration stages.
+# DIP PDF pp.335-352 histogram, 15-45 edges, 115-129 frequency, 184 threshold,
+# 205-206 K-means, 224-228 lossless, 230-241 bit planes / JPEG.
+
+
+# 02 | Separate grayscale diagnostics, excluded from the calibrated colour presets.
+def frequency(a, kind, cut=0.15):
+    if kind not in (
+        'Ideal LPF', 'Ideal HPF', 'Butterworth LPF', 'Butterworth HPF', 'Gaussian LPF',
+        'Gaussian HPF', 'High boost'
+    ):
+        raise ValueError('Unknown grayscale frequency filter')
+    if type(cut) not in (int, float) or not 0 < cut <= 1:
+        raise ValueError('Normalized cutoff must be in (0,1].')
+    if not isinstance(a, np.ndarray) or a.dtype != np.uint8 or (not a.size) or (a.ndim != 2):
+        require_image(a)
+    h, w = a.shape[:2]
+    y, x = np.ogrid[:h, :w]
+    d2 = (x - w // 2) ** 2 + (y - h // 2) ** 2
+    d0 = max(1, min(h, w) * cut)
+    low = (d2 <= d0 * d0).astype(float) if 'Ideal' in kind else 1 / (1 + (d2 / (d0 * d0)) ** 2) if 'Butterworth' in kind else np.exp(-d2 / (2 * d0 * d0))
+    H = 1 - low if 'HPF' in kind else low
+    if 'High boost' in kind:
+        H = 1 + 1.5 * (1 - low)
+        # DIP p.71: f+k(f-blurred), k>1
+    gray = cv2.cvtColor(a, cv2.COLOR_BGR2GRAY) if a.ndim == 3 else a
+    result = np.clip(
+        np.fft.ifft2(np.fft.ifftshift(np.fft.fftshift(np.fft.fft2(gray)) * H)).real,
+        0,
+        255
+    ).astype(np.uint8)
+    return cv2.cvtColor(result, cv2.COLOR_GRAY2BGR)
+
+
+def diagnostics(a, mode):
+    require_image(a)
+    gray = cv2.cvtColor(a, cv2.COLOR_BGR2GRAY)
+
+    def bgr(g):
+        return cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
+    if mode == 'Histogram':
+        h = np.bincount(gray.ravel(), minlength=256)
+        canvas = np.zeros((256, 512, 3), np.uint8)
+        for i, n in enumerate(h):
+            cv2.line(
+                canvas,
+                (2 * i, 255),
+                (2 * i, 255 - int(n / max(h.max(), 1) * 245)),
+                (235, 210, 80),
+                2
+            )
+        return canvas
+    if mode == 'Spectrum':
+        z = np.log1p(np.abs(np.fft.fftshift(np.fft.fft2(gray))))
+        return bgr(cv2.normalize(z, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8))
+    if mode == 'Sobel':
+        x = cv2.Sobel(gray, cv2.CV_32F, 1, 0)
+        y = cv2.Sobel(gray, cv2.CV_32F, 0, 1)
+        return bgr(np.clip(np.hypot(x, y), 0, 255).astype(np.uint8))
+    if mode == 'Prewitt':
+        k = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]], np.float32)
+        x = cv2.filter2D(gray, cv2.CV_32F, k)
+        y = cv2.filter2D(gray, cv2.CV_32F, k.T)
+        return bgr(np.clip(np.hypot(x, y), 0, 255).astype(np.uint8))
+    if mode == 'Laplacian':
+        return bgr(cv2.convertScaleAbs(cv2.Laplacian(gray, cv2.CV_32F)))
+    if mode == 'Canny':
+        return bgr(cv2.Canny(gray, 50, 150))
+    if mode == 'Iterative threshold':
+        t = float(gray.mean())
+        for _ in range(100):
+            a1 = gray[gray > t]
+            a2 = gray[gray <= t]
+            if not a1.size or not a2.size:
+                break
+            new = (float(a1.mean()) + float(a2.mean())) / 2
+            if abs(new - t) < 0.5:
+                t = new
+                break
+            t = new
+        return bgr((gray > t).astype(np.uint8) * 255)
+    if mode == 'K-means regions':
+        # Deterministic intensity clustering (not a defect detector).
+        c = np.array([0.0, 127.0, 255.0])
+        v = gray.astype(float)
+        for _ in range(30):
+            ids = np.argmin(abs(v[..., None] - c), axis=2)
+            new = np.array([v[ids == i].mean() if np.any(ids == i) else c[i] for i in range(3)])
+            if np.max(abs(new - c)) < 0.5:
+                c = new
+                break
+            c = new
+        return bgr(c[np.argmin(abs(v[..., None] - c), axis=2)].astype(np.uint8))
+    if mode == 'Bit plane MSB':
+        return bgr((gray >> 7) * 255)
+    if mode == 'DCT spectrum':
+        co = cv2.dct(gray.astype(np.float32))
+        return bgr(cv2.normalize(np.log1p(abs(co)), None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8))
+    if mode not in DIAGNOSTICS:
+        raise ValueError('Unknown diagnostic')
+    return frequency(a, mode)
+DIAGNOSTICS = [
+    'Histogram', 'Spectrum', 'Sobel', 'Prewitt', 'Laplacian', 'Canny', 'Iterative threshold',
+    'K-means regions', 'Bit plane MSB', 'DCT spectrum', 'Ideal LPF', 'Butterworth LPF',
+    'Gaussian LPF', 'Ideal HPF', 'Butterworth HPF', 'Gaussian HPF', 'High boost'
+]
+
+
+def compression(a):
+    # RLE round-trip, pp.224-225; JPEG rate/quality, pp.233-241. RLE stores uint8 value+uint32 count.
+    require_image(a)
+    flat = a.ravel()
+    bound = np.r_[0, np.flatnonzero(flat[1:] != flat[:-1]) + 1, len(flat)]
+    counts = np.diff(bound)
+    values = flat[bound[:-1]]
+    if not np.array_equal(np.repeat(values, counts), flat):
+        raise ValueError('RLE round-trip mismatch')
+    rows = [dict(
+        method='RLE',
+        bytes=int(5 * len(values)),
+        ratio=float(a.nbytes / (5 * len(values))),
+        exact=True
+    )]
+    for q in (30, 60, 90):
+        ok, buf = cv2.imencode('.jpg', a, [cv2.IMWRITE_JPEG_QUALITY, q])
+        if not ok:
+            raise ValueError('JPEG encode failed')
+        b = cv2.imdecode(buf, 1)
+        rows.append(dict(
+            method=f'JPEG {q}',
+            bytes=int(buf.nbytes),
+            ratio=float(a.nbytes / buf.nbytes),
+            mse=quality(a, b)[0],
+            psnr=quality(a, b)[1],
+            ssim=quality(a, b)[2]
+        ))
+    return rows
+
+
+def engineering_study():
+    # Ten development source images, 3 degradations each at one severity: evaluate restoration and transmission tradeoffs.
+    d = Dataset()
+    ids = sorted({r['stem'] for r in d.rows})[:20]
+    ids = ids[::2]
+    presets = json.loads((HERE / 'results.json').read_text())['presets']
+    rows = []
+    compress = []
+    edge = []
+    freq_rows = []
+    for stem in ids:
+        for kind in ('blue', 'green', 'cloudy'):
+            candidates = [r for r in d.rows if r['stem'] == stem and r['water'] == kind]
+            r = candidates[len(candidates) // 2]
+            x, y = d.pair(r)
+            a = cv2.resize(x, (320, 180))
+            b = cv2.resize(y, (320, 180))
+            cal = adjust(a, presets[kind]['gain'], presets[kind]['offset'])
+            out = enhance(a, kind, presets)
+            methods = {
+                'Raw': a,
+                'Intensity only': cal,
+                'Selected preset': out,
+                'Mean': enhance(cal, 'Mean'),
+                'Gaussian': enhance(cal, 'Gaussian'),
+                'Median': enhance(cal, 'Median'),
+                'Unsharp': enhance(cal, 'Sharpen')
+            }
+            for name, im in methods.items():
+                rows.append(dict(stem=stem, kind=kind, method=name, quality=quality(b, im)))
+            gray_ref = cv2.cvtColor(cv2.cvtColor(b, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+            for name in ('Ideal LPF', 'Butterworth LPF', 'Gaussian LPF', 'High boost'):
+                freq_rows.append(dict(
+                    stem=stem,
+                    kind=kind,
+                    method=name,
+                    quality=quality(gray_ref, frequency(cal, name))
+                ))
+            # Edge-map MSE is taught MSE on taught Sobel outputs, not a new perceptual metric.
+            ref = diagnostics(b, 'Sobel')
+            edge.append(dict(
+                stem=stem,
+                kind=kind,
+                raw_mse=quality(ref, diagnostics(a, 'Sobel'))[0],
+                restored_mse=quality(ref, diagnostics(out, 'Sobel'))[0]
+            ))
+            if kind == 'cloudy':
+                compress.extend((dict(stem=stem, **row) for row in compression(out)))
+    summary = {n: np.mean(
+        [r['quality'] for r in rows if r['method'] == n],
+        axis=0
+    ).tolist() for n in methods}
+    return dict(
+        protocol='10 development source images (20 available, every second ID), 3 variant families, middle severity; controlled comparison at 320x180. No new independent test or water clarity claim. Diagnostics are optional inspection views, not defects. Compression ratios relative to raw pixel bytes.',
+        measurements=len(rows),
+        summary=summary,
+        rows=rows,
+        edge_mse={
+            'raw': float(np.mean([r['raw_mse'] for r in edge])),
+            'restored': float(np.mean([r['restored_mse'] for r in edge]))
+        },
+        compression=compress,
+        grayscale_frequency={
+            'protocol': 'All references converted to grayscale; separate from color restoration comparisons.',
+            'measurements': len(freq_rows),
+            'rows': freq_rows,
+            'summary': {n: np.mean(
+                [r['quality'] for r in freq_rows if r['method'] == n],
+                axis=0
+            ).tolist() for n in ('Ideal LPF', 'Butterworth LPF', 'Gaussian LPF', 'High boost')}
+        }
+    )
+
+
+# 03 | Measure only corresponding image pairs. Preserve the geometry and channel range.
+def quality(a, b):
+    """CSE281 p.461, matched 8-bit BGR arrays. None denotes +infinity for exact PSNR
+    and unavailable local-window SSIM if a dimension is smaller than seven pixels."""
+    from skimage.metrics import structural_similarity
+    if require_image(a).shape != require_image(b).shape:
+        raise ValueError('A reference must have the same geometry as the comparison image.')
+    mse = float(np.mean((a.astype(np.float32) - b.astype(np.float32)) ** 2))
+    psnr = 10 * math.log10(255 ** 2 / mse) if mse else None
+    ssim = float(structural_similarity(
+        a, b, channel_axis=2, data_range=255
+    )) if min(a.shape[:2]) >= 7 else None
+    return (mse, psnr, ssim)
+
+
+def new_run():
+    """Allocate an independent output directory for the selected experiment."""
+    from datetime import datetime, timezone
+    path = HERE / 'runs' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
+    path.mkdir(exist_ok=False, parents=True)
+    return path
+
+
+def write_image(path, image, settings=()):
+    """Encode in memory, then save exclusively so an earlier result cannot be replaced."""
+    path = Path(path)
+    encoded, data = cv2.imencode(path.suffix, require_image(image), list(settings))
+    if not encoded:
+        raise OSError('Could not encode the selected format.')
+    with path.open('xb') as stream:
+        stream.write(data.tobytes())
+
+
+def save_result(filename, payload):
+    # Keep every run. Never overwrite calibration, reference results or the private dataset.
+    path = new_run() / filename
+    path.write_text(json.dumps(payload, indent=2, allow_nan=False), 'utf8')
+    return path
+
+
+# 04 | Fit on development sources. Keep all variants of a given source together.
+def evaluate(output=None):
+    d = Dataset()
+    ids = sorted({r['stem'] for r in d.rows})
+    dev = set(ids[:20])
+    fit = [r for r in d.rows if r['stem'] in dev]
+    test = [r for r in d.rows if r['stem'] not in dev]
+    presets = {}
+    summary = {}
+    for kind in ('blue', 'green', 'cloudy'):
+        pairs = [d.pair(r) for r in fit if r['water'] == kind]
+        a = np.concatenate([x[::8, ::8].reshape(-1, 3) for x, y in pairs]).astype(np.float32)
+        b = np.concatenate([y[::8, ::8].reshape(-1, 3) for x, y in pairs]).astype(np.float32)
+        gs = []
+        bs = []
+        for j in range(3):
+            best = (float('inf'), 1, 0)
+            for g in (0.6, 0.8, 1, 1.2, 1.5, 2, 2.5):
+                for off in range(-150, 101, 10):
+                    loss = np.mean((np.clip(a[:, j] * g + off, 0, 255) - b[:, j]) ** 2)
+                    if loss < best[0]:
+                        best = (loss, g, off)
+            gs.append(best[1])
+            bs.append(best[2])
+        errors = {k: [] for k in ['Original', 'Mean', 'Gaussian', 'Median', 'Sharpen']}
+        for x, y in pairs:
+            a = adjust(cv2.resize(x, (320, 180)), gs, bs)
+            b = cv2.resize(y, (320, 180))
+            for k in errors:
+                errors[k].append(float(np.mean((enhance(a, k).astype(np.float32) - b.astype(np.float32)) ** 2)))
+        presets[kind] = {
+            'gain': gs,
+            'offset': bs,
+            'filter': min(errors, key=lambda k: np.mean(errors[k])),
+            'dev_filter_mse': {k: float(np.mean(v)) for k, v in errors.items()}
+        }
+    rows = []
+    for r in test:
+        x, y = d.pair(r)
+        a = cv2.resize(x, (320, 180))
+        b = cv2.resize(y, (320, 180))
+        q = enhance(a, r['water'], presets)
+        rows.append({
+            'file': r['file'],
+            'water': r['water'],
+            'level': r['level'],
+            'before': quality(b, a),
+            'after': quality(b, q)
+        })
+    for kind in ('blue', 'green', 'cloudy', 'all'):
+        s = [r for r in rows if r['water'] == kind or kind == 'all']
+        summary[kind] = {
+            'n': len(s),
+            'before': np.mean([r['before'] for r in s], 0).tolist(),
+            'after': np.mean([r['after'] for r in s], 0).tolist()
+        }
+    result = {
+        'presets': presets,
+        'summary': summary,
+        'rows': rows,
+        'protocol': f'{len(fit)} development variants of 20 originals, {len(test)} held-out variants of 40 originals; previously exposed team benchmark, not independent field data. 320x180 metrics. Known degradation family for evaluation; operator selects preset on live image. Original underwater images are reference, not clear-water truth. No human study.',
+        'source': 'Team sample.zip, upstream SubPipe lineage not verified.',
+        'metric_order': ['MSE', 'PSNR dB', 'SSIM']
+    }
+    old = json.loads((HERE / 'results.json').read_text()) if (HERE / 'results.json').exists() else {}
+    result.update({k: v for k, v in old.items() if k == 'engineering_study'})
+    save_result('paired.json', result) if output is None else Path(output).write_text(
+        json.dumps(result, indent=2, allow_nan=False),
+        'utf8'
+    )
+    d.z.close()
+    return summary
+
+
+def scientific_trace():
+    """Trace one actual development image with the taught 3x3 mean kernel.
+    DIP PDF pp.419-446. This is a diagnostic example, not new quality evidence."""
+    d = Dataset()
+    r = d.rows[0]
+    a, b = d.pair(r)
+    g = cv2.cvtColor(a, cv2.COLOR_BGR2GRAY)
+    y, x = (g.shape[0] // 2, g.shape[1] // 2)
+    pixels = g[y - 1:y + 2, x - 1:x + 2].astype(float)
+    kernel = np.ones((3, 3)) / 9
+    out = cv2.blur(g, (3, 3))
+    return dict(
+        source='Team image ' + r['file'],
+        course='DIP PDF pp.419-446',
+        center_xy=[x, y],
+        pixels=pixels.tolist(),
+        kernel=kernel.tolist(),
+        products=(pixels * kernel).tolist(),
+        exact_sum=float((pixels * kernel).sum()),
+        opencv_uint8_output=int(out[y, x]),
+        note='Actual source pixels. Integer output uses OpenCV rounding. Grayscale teaching example; deployed color restoration is separate.'
+    )
+
+
+def png_uri(image):
+    ok, buf = cv2.imencode('.png', require_image(image))
+    if not ok:
+        raise ValueError('Unable to encode the processed image.')
+    return 'data:image/png;base64,' + base64.b64encode(buf.tobytes()).decode('ascii')
+
+
+# 05 | Local application inputs. Without a matched reference, omit all paired metrics.
+def read_upload(payload):
+    """Accept an explicit local JPEG or PNG only. Do not store the upload."""
+    if not isinstance(payload, str) or not payload or len(payload) > 4000000:
+        raise ValueError('Choose a PNG or JPEG under 3 MB.')
+    try:
+        raw = base64.b64decode(payload, validate=True)
+        if not raw.startswith((b'\x89PNG\r\n\x1a\n', b'\xff\xd8\xff')):
+            raise ValueError('Expected a PNG or JPEG.')
+        image = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
+    except (ValueError, cv2.error) as exc:
+        raise ValueError('Cannot read that local PNG or JPEG.') from exc
+    if image is None or image.shape[0] * image.shape[1] > 12000000:
+        raise ValueError('Invalid image or more than 12 megapixels.')
+    return image
+
+
+def pixel_trace(a, calibrated, out, mode, x, y, gain, offset):
+    """Live BGR point and spatial operation on the actual selected source."""
+    h, w = a.shape[:2]
+    if type(x) is not int or type(y) is not int or (not 0 <= x < w) or (not 0 <= y < h):
+        raise ValueError('Select a pixel inside the input.')
+    trace = dict(
+        x=x,
+        y=y,
+        order='BGR',
+        before=a[y, x].tolist(),
+        adjusted=calibrated[y, x].tolist(),
+        after=out[y, x].tolist(),
+        gain=gain,
+        offset=offset,
+        filter=mode
+    )
+    if mode in ('Mean', 'Gaussian', 'Median'):
+        padded = cv2.copyMakeBorder(
+            calibrated,
+            1,
+            1,
+            1,
+            1,
+            cv2.BORDER_REPLICATE if mode == 'Median' else cv2.BORDER_REFLECT_101
+        )
+        tile = padded[y:y + 3, x:x + 3]
+        trace.update(patch=tile.tolist(), border='replicate' if mode == 'Median' else 'reflect-101')
+        if mode in ('Mean', 'Gaussian'):
+            k = np.full((3, 3), 1 / 9) if mode == 'Mean' else np.outer([1, 2, 1], [1, 2, 1]) / 16
+            trace.update(kernel=k.tolist(), exact=(tile * k[:, :, None]).sum((0, 1)).tolist())
+        else:
+            trace.update(exact=np.median(tile, axis=(0, 1)).tolist())
+    return trace
+
+
+def stage_outputs(image, cfg):
+    """Hold the input constant and include or omit each fixed correction.
+    Count values outside the byte range before clipping. A channel at 0 or
+    255 is not, by itself, evidence that an out-of-range value was clipped.
+    """
+    require_image(image)
+    mapped = (image.astype(np.float32) * np.asarray(cfg['gain'], dtype=np.float32)
+              + np.asarray(cfg['offset'], dtype=np.float32))
+    point = adjust(image, cfg['gain'], cfg['offset'])
+    space = enhance(image, cfg['filter'])
+    both = enhance(point, cfg['filter'])
+    low = (mapped < 0).sum((0, 1)).tolist()
+    high = (mapped > 255).sum((0, 1)).tolist()
+    return dict(input=image, point=point, spatial=space, both=both), dict(
+        below=low, above=high, channels=int(image.size), order='BGR'
+    )
+
+
+def locked_stages():
+    """CSE281, pp. 332–334, 419–446 and 461. Post-hoc. No preset selection."""
+    import hashlib, platform, sys, skimage
+    from datetime import datetime, timezone
+    start = datetime.now(timezone.utc)
+    def sha(path):
+        with path.open('rb') as stream:
+            return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+    archive = dataset_path()
+    baseline_path = HERE / 'results.json'
+    base = json.loads(baseline_path.read_bytes())
+    versions = {str(path.name):sha(path) for path in (archive, baseline_path, Path(__file__))}
+    if len(base['rows']) != 600:
+        raise ValueError('The pinned test manifest has changed.')
+    rows = []
+    with Dataset() as dataset:
+        lookup = {entry['file']:entry for entry in dataset.rows}
+        for i, case in enumerate(base['rows']):
+            name = case['file']
+            water = case['water']
+            original = lookup[name]
+            if original['water'] != water or case['level'] != original['level']:
+                raise ValueError('The pair no longer matches the original manifest.')
+            source, ref = (cv2.resize(im, (320, 180)) for im in dataset.pair(original))
+            stages, clipped = stage_outputs(source, base['presets'][water])
+            if not np.array_equal(stages['both'], enhance(source, water, base['presets'])):
+                raise ValueError('Two-stage output changed.')
+            scores = {key:quality(ref, value) for key, value in stages.items()}
+            for key, baseline in [('input','before'),('both','after')]:
+                if not np.allclose(scores[key], case[baseline], rtol=0, atol=1e-10):
+                    raise ValueError('Baseline mismatch on case '+str(i))
+            rows.append(dict(index=i, source=name, stem=original['stem'], water=water,
+                level=case['level'], clipped=clipped, scores=scores,
+                value_sha256={k:hashlib.sha256(v.tobytes()).hexdigest() for k,v in stages.items()}))
+
+    def group(observed):
+        names = ['input','point','spatial','both']
+        array = np.array([[r['scores'][k] for k in names] for r in observed])
+        if not np.isfinite(array).all():
+            raise ValueError('An exact or unavailable measurement needs a separate comparison policy.')
+        counts = {}
+        for s,t in ((0,1),(0,2),(0,3),(1,3),(2,3)):
+            delta = array[:,t,:] - array[:,s,:]
+            counts[names[s]+'_to_'+names[t]] = dict(
+                mean_change=delta.mean(0).tolist(), psnr_lower=int((delta[:,1] < 0).sum()),
+                psnr_equal=int((delta[:,1] == 0).sum()), ssim_lower=int((delta[:,2] < 0).sum())
+            )
+        return dict(n=len(observed), sources=len({r['stem'] for r in observed}),
+                    means=dict(zip(names,array.mean(0).tolist())), comparisons=counts,
+                    clipped_values=sum(sum(r['clipped']['below'])+sum(r['clipped']['above']) for r in observed),
+                    total_values=sum(r['clipped']['channels'] for r in observed))
+
+    groups = {water+'-'+level:group([r for r in rows if r['water']==water and r['level']==level])
+              for water in base['presets'] for level in ('0.2','0.4','0.6','0.8','1.0')}
+    if any(g['n'] != 40 or g['sources'] != 40 for g in groups.values()):
+        raise ValueError('Expected 40 sources at each setting.')
+    return dict(start=start.isoformat(), end=datetime.now(timezone.utc).isoformat(),
+        command=[sys.executable,'-B','DIP/main.py','--stages'],
+        runtime=[platform.platform(),platform.python_version(),np.__version__,cv2.__version__,skimage.__version__],
+        source_sha256=versions, protocol='Post-hoc comparison. Existing, fixed development presets. '
+        'Same 320 by 180 paired BGR references. Input, channel adjustment only, spatial filter only, '
+        'then adjustment followed by filtering. No settings selected from held-out results.',
+        limits='The 600 variants share 40 underwater sources. Neither fidelity nor clipping measures human recognition.',
+        order=['MSE','PSNR dB','SSIM'],presets=base['presets'],all=group(rows),groups=groups,rows=rows)
+
+
+def inspect_image(q):
+    """Live, same-geometry comparison. Reference scores exist only for archive pairs."""
+    if 'stages' in q and (q['stages'] is not True or 'case' not in q or 'mode' in q):
+        raise ValueError('Stage comparison requires a test pair and its locked preset.')
+    r = json.loads((HERE / 'results.json').read_text('utf8'))
+    presets = r['presets']
+    ref = None
+    index = None
+    details = None
+    if 'image_base64' in q:
+        if 'case' in q:
+            raise ValueError('Choose an upload or an archive case, not both.')
+        a = read_upload(q['image_base64'])
+        source = 'Local upload · no reference available'
+        if max(a.shape[:2]) > 1280:
+            scale = 1280 / max(a.shape[:2])
+            a = cv2.resize(
+                a,
+                (max(1, round(a.shape[1] * scale)), max(1, round(a.shape[0] * scale))),
+                interpolation=cv2.INTER_AREA
+            )
+    elif 'case' in q:
+        index = q['case']
+        if type(index) is not int or not 0 <= index < len(r['rows']):
+            raise ValueError('Select a zero-based test image between 0 and 599.')
+        details = r['rows'][index]
+        with Dataset() as data:
+            record = next((row for row in data.rows if row['file'] == details['file']), None)
+            if record is None:
+                raise ValueError('Image missing from the verified index.')
+            u, v = data.pair(record)
+        a, ref = (cv2.resize(im, (320, 180)) for im in (u, v))
+        source = record['file']
+    else:
+        a = cv2.imread(str(HERE.parent / 'Evidence_R2' / 'input.png'))
+        if a is None:
+            raise FileNotFoundError('The original demonstration image is unavailable.')
+        source = 'R2 recorded input · unpaired display'
+    mode = q.get('mode', details['water'] if details else 'Neutral')
+    if not isinstance(mode, str) or mode not in [
+        'Original', 'Neutral', 'Mean', 'Gaussian', 'Median', 'Sharpen', *presets
+    ]:
+        raise ValueError('Unsupported visibility method.')
+    cfg = presets.get(mode, dict(gain=[1] * 3, offset=[0] * 3, filter=mode))
+    if mode == 'Neutral':
+        lo, hi = (int(a.min()), int(a.max()))
+        if hi != lo:
+            cfg = dict(
+                gain=[255 / (hi - lo)] * 3,
+                offset=[-lo * 255 / (hi - lo)] * 3,
+                filter='Original'
+            )
+    calibrated = adjust(a, cfg['gain'], cfg['offset'])
+    after = enhance(a, mode, presets)
+    h, w = a.shape[:2]
+    trace = pixel_trace(
+        a, calibrated, after, cfg['filter'], q.get('x', w // 2), q.get('y', h // 2), cfg['gain'],
+        cfg['offset']
+    )
+    response = dict(
+        type='image',
+        source=source,
+        case=index,
+        mode=mode,
+        width=w,
+        height=h,
+        channel_order='BGR in Python, RGB in the browser',
+        before=png_uri(a),
+        after=png_uri(after),
+        trace=trace,
+        paired=ref is not None,
+        note='Human inspection only. No object detection or field visibility claim.'
+    )
+    if ref is not None:
+        response.update(
+            reference=png_uri(ref),
+            family=details['water'],
+            severity=details['level'],
+            metric_names=['MSE', 'PSNR dB', 'SSIM'],
+            metrics=dict(before=quality(ref, a), after=quality(ref, after)),
+            reference_note='Original underwater frame. The paired input was synthetically degraded.'
+        )
+        if q.get('stages') is True:
+            views, clipped = stage_outputs(a, cfg)
+            response['stages'] = dict(
+                point=png_uri(views['point']), spatial=png_uri(views['spatial']),
+                scores={key:quality(ref, views[key]) for key in ('point','spatial')},
+                clipped=clipped
+            )
+    return response
+
+
+def read_request(path, intent, target):
+    """Optional integration. Standalone inference does not require the NLP project."""
+    import importlib.util
+    module = HERE.parent / 'NLP' / 'main.py'
+    if not module.is_file():
+        raise ValueError('Reviewing an advisory file requires the local mission interface.')
+    spec = importlib.util.spec_from_file_location('evidence_request', module)
+    interface = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(interface)
+    return interface.read_advisory_file(path, intent, target)
+
+
+def demo():
+    import tkinter as tk
+    from tkinter import ttk, filedialog
+    root = tk.Tk()
+    root.title('EVIDENCE-AI | Underwater visibility')
+    root.geometry('1100x720')
+    root.configure(bg='#111827')
+    d = Dataset()
+    state = {'i': 0, 'input': None, 'ref': None, 'out': None}
+    stats = json.loads((HERE / 'results.json').read_text())
+    mode = tk.StringVar(value='cloudy')
+    tk.Label(
+        root,
+        text='Underwater Vision | Human inspection',
+        font=('Arial', 24, 'bold'),
+        fg='white',
+        bg='#111827'
+    ).pack(pady=15)
+    bar = ttk.Frame(root)
+    bar.pack()
+    ttk.Label(bar, text='Operator-selected preset:').pack(side='left')
+    c = ttk.Combobox(
+        bar,
+        textvariable=mode,
+        values=[
+            'blue', 'green', 'cloudy', 'Neutral', 'Original', 'Mean', 'Gaussian', 'Median', 'Sharpen'
+        ],
+        state='readonly',
+        width=18
+    )
+    c.pack(side='left', padx=8)
+    panel = ttk.Frame(root)
+    panel.pack(pady=10)
+    views = []
+    for j, title in enumerate(['Raw camera image', 'Restored view']):
+        ttk.Label(panel, text=title, font=('Arial', 14, 'bold')).grid(row=0, column=j)
+        v = ttk.Label(panel)
+        v.grid(row=1, column=j, padx=5)
+        views.append(v)
+    label = tk.Label(root, fg='white', bg='#111827', wraplength=1000, font=('Arial', 12))
+    label.pack(pady=8)
+
+    def show():
+        a = state['input']
+        b = enhance(a, mode.get(), stats['presets'])
+        state['out'] = b
+        for v, x in zip(views, [a, b]):
+            x = cv2.resize(x, (520, 293))
+            im = tk.PhotoImage(data=base64.b64encode(cv2.imencode('.png', x)[1]).decode())
+            v.configure(image=im)
+            v.image = im
+        msg = 'No reference: human visual review only.'
+        if state['ref'] is not None:
+            a_small = cv2.resize(a, (320, 180))
+            ref_small = cv2.resize(state['ref'], (320, 180))
+            q = quality(ref_small, a_small)
+            z = quality(ref_small, enhance(a_small, mode.get(), stats['presets']))
+            msg = f'Paired reference PSNR: {q[1]:.2f} → {z[1]:.2f} dB | SSIM: {q[2]:.3f} → {z[2]:.3f}. Reference is itself underwater.'
+        label.config(text=msg)
+
+    def next_image():
+        r = d.rows[state['i'] % len(d.rows)]
+        state['i'] += 17
+        state['input'], state['ref'] = d.pair(r)
+        mode.set(r['water'])
+        show()
+
+    def upload():
+        p = filedialog.askopenfilename()
+        a = cv2.imread(p) if p else None
+        if a is not None:
+            state.update(input=a, ref=None)
+            show()
+
+    def camera():
+        cap = cv2.VideoCapture(0)
+        ok, a = cap.read()
+        cap.release()
+        if ok:
+            state.update(input=a, ref=None)
+            show()
+        else:
+            label.config(text='Camera unavailable. Upload a file or use the real sample.')
+
+    def save():
+        p = filedialog.asksaveasfilename(defaultextension='.jpg')
+        if p:
+            from tkinter import messagebox
+            try:
+                write_image(p, state['out'], [cv2.IMWRITE_JPEG_QUALITY, 90])
+            except (OSError, ValueError, cv2.error) as error:
+                messagebox.showwarning('Unable to save', str(error))
+    for name, fn in [
+        ('Next sample', next_image),
+        ('Open image', upload),
+        ('Capture camera', camera),
+        ('Save evidence', save)
+    ]:
+        ttk.Button(bar, text=name, command=fn).pack(side='left', padx=3)
+    tools = ttk.Frame(root)
+    tools.pack(pady=6)
+    diag = tk.StringVar(value='Histogram')
+    ttk.Label(tools, text='Inspection diagnostics:').pack(side='left')
+    ttk.Combobox(
+        tools, textvariable=diag, values=DIAGNOSTICS, state='readonly', width=23
+    ).pack(side='left', padx=5)
+
+    def inspect():
+        w = tk.Toplevel(root)
+        w.title(diag.get() + ' — restored image')
+        im = diagnostics(state['out'], diag.get())
+        im = cv2.resize(im, (640, 360))
+        photo = tk.PhotoImage(data=base64.b64encode(cv2.imencode('.png', im)[1]).decode())
+        v = ttk.Label(w, image=photo)
+        v.image = photo
+        v.pack()
+        ttk.Label(w, text='Diagnostic view; not an automatic defect diagnosis.').pack(pady=6)
+
+    def evidence():
+        w = tk.Toplevel(root)
+        w.title('Evidence compression')
+        t = tk.Text(w, width=85, height=24)
+        t.pack()
+        t.insert('end', json.dumps(compression(state['out']), indent=2))
+        t.configure(state='disabled')
+    ttk.Button(tools, text='Inspect restored image', command=inspect).pack(side='left', padx=4)
+    ttk.Button(tools, text='Compression comparison', command=evidence).pack(side='left', padx=4)
+    c.bind('<<ComboboxSelected>>', lambda _: show())
+    next_image()
+    root.mainloop()
+
+
+# 06 | Teaching experiments on development images. Write all outputs in fresh folders.
+def academic_study():
+    """Independent development diagnostics; DIP PDF pp.194-196, 225-228, 461."""
+    import heapq, time
+    from collections import deque, Counter
+    study = engineering_study()
+    directory = new_run()
+    d = Dataset()
+    stem = sorted({r['stem'] for r in d.rows})[0]
+    row = next((r for r in d.rows if r['stem'] == stem and r['water'] == 'cloudy'))
+    src, ref = d.pair(row)
+    src = cv2.resize(src, (320, 180))
+    out = enhance(src, 'cloudy')
+    gray = cv2.cvtColor(out, cv2.COLOR_BGR2GRAY)
+
+    def grow(im, seed, t):
+        h, w = im.shape
+        mask = np.zeros((h, w), bool)
+        q = deque([seed])
+        mask[seed] = True
+        value = int(im[seed])
+        while q:
+            i, j = q.popleft()
+            for u, v in [(i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)]:
+                if 0 <= u < h and 0 <= v < w and (not mask[u, v]) and (abs(int(im[u, v]) - value) <= t):
+                    mask[u, v] = True
+                    q.append((u, v))
+        return mask
+    toy = np.array([[10, 11, 100], [11, 12, 100], [90, 90, 90]], np.uint8)
+    if grow(toy, (0, 0), 3).sum() != 4:
+        raise ArithmeticError('Region example must contain four pixels.')
+    masks = {}
+    seed = (gray.shape[0] // 2, gray.shape[1] // 2)
+    for t in (5, 15, 30):
+        m = grow(gray, seed, t)
+        masks[str(t)] = int(m.sum())
+        vis = out.copy()
+        vis[m] = (vis[m].astype(float) * 0.4 + np.array([40, 200, 120]) * 0.6).astype(np.uint8)
+        write_image(directory / f'region_{t}.png', vis)
+    if not masks['5'] <= masks['15'] <= masks['30']:
+        raise ArithmeticError('The regions must be monotone in the threshold.')
+
+    def huffman(a):
+        counts = Counter(map(int, a.ravel()))
+        heap = []
+        uid = 0
+        for symbol, n in sorted(counts.items()):
+            heapq.heappush(heap, (n, uid, symbol))
+            uid += 1
+        while len(heap) > 1:
+            n, _, a1 = heapq.heappop(heap)
+            m, _, a2 = heapq.heappop(heap)
+            heapq.heappush(heap, (n + m, uid, (a1, a2)))
+            uid += 1
+        tree = heap[0][2]
+        codes = {}
+
+        def visit(t, p):
+            if isinstance(t, int):
+                codes[t] = p or '0'
+            else:
+                visit(t[0], p + '0')
+                visit(t[1], p + '1')
+        visit(tree, '')
+        bits = ''.join((codes[int(v)] for v in a.ravel()))
+        rev = {v: k for k, v in codes.items()}
+        buf = ''
+        dec = []
+        for b in bits:
+            buf += b
+            if buf in rev:
+                dec.append(rev[buf])
+                buf = ''
+        if buf or not np.array_equal(np.array(dec, np.uint8), a.ravel()):
+            raise ArithmeticError('The prefix-code reconstruction did not match the input.')
+        return {
+            'symbols': len(codes),
+            'raw_bits': a.size * 8,
+            'encoded_payload_bits': len(bits),
+            'payload_ratio': a.size * 8 / len(bits),
+            'exact': True,
+            'note': 'Payload only; codebook and container overhead excluded.'
+        }
+    hf = huffman(gray)
+    huffman(np.full((3, 3), 7, np.uint8))
+    write_image(directory / 'development_restored.png', out)
+    return {
+        'artifacts': directory.relative_to(HERE).as_posix(),
+        'source': 'DIP FULL Lec..pdf pp.194-196,225-228,461; filtering and Fourier pp.115-150,419-446',
+        'development_comparisons': study,
+        'region_growing': {
+            'source_image': row['file'],
+            'seed': seed,
+            'pixels': gray.size,
+            'region_pixels': masks,
+            'toy_expected_4': True,
+            'limitation': 'Seed-relative 4-neighbor intensity only; no segmentation ground truth or defect claim.'
+        },
+        'huffman': hf
+    }
+
+
+def academic_extra():
+    """DIP pp.455-461 and 469-501: isolated noise/filter tradeoffs."""
+    rng = np.random.default_rng(42)
+    d = Dataset()
+    stems = sorted({r['stem'] for r in d.rows})[:5]
+    rows = []
+    for stem in stems:
+        row = next((r for r in d.rows if r['stem'] == stem))
+        _, ref = d.pair(row)
+        ref = cv2.resize(ref, (320, 180))
+        a = ref.astype(float)
+        mask = rng.random(a.shape[:2])
+        salt = ref.copy()
+        salt[mask < 0.05] = 0
+        salt[mask > 0.95] = 255
+        noises = {
+            'salt_pepper': salt,
+            'gaussian': np.clip(a + rng.normal(0, 25, a.shape), 0, 255).astype(np.uint8),
+            'speckle': np.clip(a * (1 + rng.normal(0, 0.12, a.shape)), 0, 255).astype(np.uint8)
+        }
+        for noise, im in noises.items():
+            methods = {
+                'Noisy': im,
+                'Mean': cv2.blur(im, (3, 3)),
+                'Gaussian': cv2.GaussianBlur(im, (3, 3), 0),
+                'Median': cv2.medianBlur(im, 3),
+                'Min': cv2.erode(im, np.ones((3, 3), np.uint8)),
+                'Max': cv2.dilate(im, np.ones((3, 3), np.uint8))
+            }
+            for m, res in methods.items():
+                rows.append({'stem': stem, 'noise': noise, 'method': m, 'metrics': quality(ref, res)})
+    summary = {n: {m: np.mean(
+        [r['metrics'] for r in rows if r['noise'] == n and r['method'] == m],
+        0
+    ).tolist() for m in methods} for n in noises}
+    return {
+        'protocol': 'Five development references, synthetic 10% impulse, Gaussian sigma 25 and multiplicative speckle sigma .12; deterministic seed 42. Not new underwater field evidence or a model-selection change.',
+        'rows': rows,
+        'summary': summary,
+        'metrics': ['MSE', 'PSNR', 'SSIM']
+    }
+import sys as _academic_sys
+
+
+if __name__ == '__main__' and _academic_sys.argv[1:] == ['--academic-extra']:
+    print(json.dumps(academic_extra(), indent=2, allow_nan=False))
+    raise SystemExit(0)
+
+
+if __name__ == '__main__' and _academic_sys.argv[1:] == ['--stages']:
+    result = locked_stages()
+    print(save_result('stages.json', result))
+    print(json.dumps(result['all'], indent=2, allow_nan=False))
+    raise SystemExit(0)
+
+
+if __name__ == '__main__' and _academic_sys.argv[1:] == ['--academic-study']:
+    print(json.dumps(academic_study(), indent=2, allow_nan=False))
+    raise SystemExit(0)
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser()
+    p.add_argument('--evaluate', action='store_true')
+    p.add_argument('--study', action='store_true')
+    p.add_argument('--trace', action='store_true')
+    p.add_argument('--image')
+    p.add_argument('--request', type=Path)
+    p.add_argument('--mode', default='Neutral')
+    p.add_argument('--output', default='restored.jpg')
+    a = p.parse_args()
+    if a.request:
+        read_request(a.request, 'enhance', 'image')
+        if not a.image or a.study or a.evaluate or a.trace:
+            raise ValueError('Request requires an input image in inference mode only')
+    if a.trace:
+        print(json.dumps(scientific_trace(), indent=2))
+    elif a.study:
+        study = engineering_study()
+        r = json.loads((HERE / 'results.json').read_text())
+        r['engineering_study'] = study
+        save_result('engineering.json', r)
+        print(json.dumps(
+            {k: v for k, v in study.items() if k not in ('rows', 'compression')},
+            indent=2
+        ))
+    elif a.evaluate:
+        print(json.dumps(evaluate(), indent=2))
+    elif a.image:
+        im = cv2.imread(a.image)
+        if im is None:
+            raise ValueError('Cannot decode input image')
+        if Path(a.output).exists():
+            raise ValueError('Choose a new output filename to preserve existing files.')
+        write_image(a.output, enhance(im, a.mode))
+        print(a.output)
+    else:
+        demo()

@@ -1,0 +1,150 @@
+{
+  "dataset": {
+    "source": "https://github.com/bugsNburgers/wall-following-robot/blob/main/data/sensor_readings_4.csv",
+    "original": "https://archive.ics.uci.edu/dataset/194/wall",
+    "doi": "10.24432/C57C8W",
+    "license": "CC BY 4.0",
+    "git_blob_sha": "7241b698dc48b0d61ad3f41e6fd19ec19d109ef1",
+    "rows": 5456,
+    "class_counts": [
+      2205,
+      826,
+      2097,
+      328
+    ],
+    "class_order": [
+      "Move-Forward",
+      "Slight-Right-Turn",
+      "Sharp-Right-Turn",
+      "Slight-Left-Turn"
+    ],
+    "partition_sizes": [
+      3273,
+      1091,
+      1092
+    ],
+    "train_mean": [
+      1.2751652917812422,
+      0.6610873816070882,
+      1.9215627864344629,
+      1.2517042468683184
+    ],
+    "train_std": [
+      0.6125970758857658,
+      0.30336073227429133,
+      0.5818043447360453,
+      0.8002371126823568
+    ]
+  },
+  "frozen_model_full_test": {
+    "accuracy": 0.9807692307692307,
+    "loss": 0.05379826437098046,
+    "confusion": [
+      [
+        411,
+        7,
+        11,
+        0
+      ],
+      [
+        0,
+        148,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        405,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        107
+      ]
+    ],
+    "incorrect": 21,
+    "false_forward": 2
+  },
+  "independent_training_audit": {
+    "runtime": "JavaScript numerical audit, not Python execution",
+    "configs": [
+      {
+        "hidden": 0,
+        "lr": 0.02,
+        "epochs": 80,
+        "l2": 0,
+        "selected_epoch": 80,
+        "val_accuracy": 0.9587534372135655,
+        "val_loss": 0.2017153836176493
+      },
+      {
+        "hidden": 12,
+        "lr": 0.02,
+        "epochs": 100,
+        "l2": 0,
+        "selected_epoch": 98,
+        "val_accuracy": 0.9871677360219981,
+        "val_loss": 0.04254969300409529
+      },
+      {
+        "hidden": 12,
+        "lr": 0.02,
+        "epochs": 100,
+        "l2": 0.001,
+        "selected_epoch": 84,
+        "val_accuracy": 0.9725022914757103,
+        "val_loss": 0.07363112478057697
+      },
+      {
+        "hidden": 24,
+        "lr": 0.015,
+        "epochs": 100,
+        "l2": 0,
+        "selected_epoch": 94,
+        "val_accuracy": 0.9835013748854262,
+        "val_loss": 0.04881226890065612
+      }
+    ],
+    "selected_hidden": 12,
+    "selected_epoch": 98,
+    "selected_test": {
+      "accuracy": 0.9807692307692307,
+      "loss": 0.05379826443102455,
+      "confusion": [
+        [
+          411,
+          7,
+          11,
+          0
+        ],
+        [
+          0,
+          148,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          405,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          107
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "Dataset fetched and processed via GitHub connector runtime; full CSV not copied into Python environment or patch.",
+    "Native Python training reproduction remains pending. The 12 supplementary configurations were not rerun in this turn.",
+    "Previously exposed test partition; not a newly independent validation.",
+    "Ultrasonic dataset, not physically tested on LiDAR rover; advisory only."
+  ]
+}

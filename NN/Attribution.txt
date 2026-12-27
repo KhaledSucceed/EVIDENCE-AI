@@ -1,0 +1,7 @@
+Freire, Veloso and Barreto (2009), Wall-Following Robot Navigation Data. UCI Machine Learning Repository, DOI 10.24432/C57C8W. CC BY 4.0 as recorded in the project. The supplied, unmodified sensor_readings_4.csv has no header. Each line contains front, left, right and back in metres, then the action. Row numbers count from zero. Record 5064 is file line 5065. results.json supplies the fixed class order, means, deviations and nine-decimal weights. reproduction.json preserves unrounded training results. sample.csv and the 24 cases in results.json are teaching aids.
+https://doi.org/10.24432/C57C8W
+Source mirror recorded in main.py line 12 and the project dataset register.
+https://raw.githubusercontent.com/bugsNburgers/wall-following-robot/main/data/sensor_readings_4.csv
+https://creativecommons.org/licenses/by/4.0/
+CSV SHA-256  1160f2fe37393298a359e82fdc3375601ef3022281f7bb2205ff7d27671c7b22
+No modification to the included CSV.

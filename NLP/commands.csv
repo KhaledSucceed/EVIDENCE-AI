@@ -1,0 +1,130 @@
+split,text,expected,source
+train,Follow the wall,navigate,Authored EVIDENCE-AI mission specification
+train,Navigate,navigate,Authored EVIDENCE-AI mission specification
+train,Suggest a direction,navigate,Authored EVIDENCE-AI mission specification
+train,Recommend a movement,navigate,Authored EVIDENCE-AI mission specification
+train,Suggest the navigation action,navigate,Authored EVIDENCE-AI mission specification
+train,Please follow the wall,navigate,Authored EVIDENCE-AI mission specification
+train,Could you navigate,navigate,Authored EVIDENCE-AI mission specification
+train,Recommend the direction,navigate,Authored EVIDENCE-AI mission specification
+train,Can you suggest a movement,navigate,Authored EVIDENCE-AI mission specification
+train,Would you recommend a direction,navigate,Authored EVIDENCE-AI mission specification
+train,Navigate now,navigate,Authored EVIDENCE-AI mission specification
+train,Follow wall please,navigate,Authored EVIDENCE-AI mission specification
+train,Suggest movement for me,navigate,Authored EVIDENCE-AI mission specification
+train,Please recommend the movement,navigate,Authored EVIDENCE-AI mission specification
+train,Could you follow the wall,navigate,Authored EVIDENCE-AI mission specification
+validation,Please navigate now,navigate,Authored EVIDENCE-AI mission specification
+validation,Would you suggest a direction,navigate,Authored EVIDENCE-AI mission specification
+validation,Follow the wall please,navigate,Authored EVIDENCE-AI mission specification
+validation,Recommend direction now,navigate,Authored EVIDENCE-AI mission specification
+test,Can you follow the wall now,navigate,Authored EVIDENCE-AI mission specification
+test,Could you recommend a movement,navigate,Authored EVIDENCE-AI mission specification
+test,Suggest the movement for me,navigate,Authored EVIDENCE-AI mission specification
+test,Please suggest a navigation action,navigate,Authored EVIDENCE-AI mission specification
+test,Recommend a direction please,navigate,Authored EVIDENCE-AI mission specification
+test,Would you navigate now,navigate,Authored EVIDENCE-AI mission specification
+train,Enhance the image,enhance,Authored EVIDENCE-AI mission specification
+train,Restore the picture,enhance,Authored EVIDENCE-AI mission specification
+train,Improve visibility,enhance,Authored EVIDENCE-AI mission specification
+train,Clarify this photo,enhance,Authored EVIDENCE-AI mission specification
+train,Please improve the image,enhance,Authored EVIDENCE-AI mission specification
+train,Can you enhance the underwater image,enhance,Authored EVIDENCE-AI mission specification
+train,Restore the camera image,enhance,Authored EVIDENCE-AI mission specification
+train,Enhance this picture,enhance,Authored EVIDENCE-AI mission specification
+train,Improve the photo,enhance,Authored EVIDENCE-AI mission specification
+train,Clarify the image,enhance,Authored EVIDENCE-AI mission specification
+train,Would you restore the underwater image,enhance,Authored EVIDENCE-AI mission specification
+train,Restore current image,enhance,Authored EVIDENCE-AI mission specification
+train,Improve the camera image,enhance,Authored EVIDENCE-AI mission specification
+train,Please enhance the picture,enhance,Authored EVIDENCE-AI mission specification
+train,Clarify visibility,enhance,Authored EVIDENCE-AI mission specification
+validation,Could you restore the image,enhance,Authored EVIDENCE-AI mission specification
+validation,Improve this picture now,enhance,Authored EVIDENCE-AI mission specification
+validation,Enhance the photo please,enhance,Authored EVIDENCE-AI mission specification
+validation,Please clarify the camera image,enhance,Authored EVIDENCE-AI mission specification
+test,Can you restore the photo now,enhance,Authored EVIDENCE-AI mission specification
+test,Could you improve the underwater image,enhance,Authored EVIDENCE-AI mission specification
+test,Enhance visibility please,enhance,Authored EVIDENCE-AI mission specification
+test,Would you clarify this image,enhance,Authored EVIDENCE-AI mission specification
+test,Please restore the current image,enhance,Authored EVIDENCE-AI mission specification
+test,Improve this photo for me,enhance,Authored EVIDENCE-AI mission specification
+train,Show navigation results,nav_report,Authored EVIDENCE-AI mission specification
+train,What is navigation accuracy,nav_report,Authored EVIDENCE-AI mission specification
+train,What network model does navigation use,nav_report,Authored EVIDENCE-AI mission specification
+train,Retrieve the NN report,nav_report,Authored EVIDENCE-AI mission specification
+train,How many navigation errors,nav_report,Authored EVIDENCE-AI mission specification
+train,Display navigation evidence,nav_report,Authored EVIDENCE-AI mission specification
+train,What is the wall following accuracy,nav_report,Authored EVIDENCE-AI mission specification
+train,Is the rover safe,nav_report,Authored EVIDENCE-AI mission specification
+train,What are the navigation training counts,nav_report,Authored EVIDENCE-AI mission specification
+train,What is the navigation architecture,nav_report,Authored EVIDENCE-AI mission specification
+train,What is the LiDAR safety limitation,nav_report,Authored EVIDENCE-AI mission specification
+train,Show the NN results,nav_report,Authored EVIDENCE-AI mission specification
+train,Give me the navigation report,nav_report,Authored EVIDENCE-AI mission specification
+train,How many parameters are in the navigation network,nav_report,Authored EVIDENCE-AI mission specification
+train,Was the rover tested,nav_report,Authored EVIDENCE-AI mission specification
+validation,Show the navigation report,nav_report,Authored EVIDENCE-AI mission specification
+validation,What is NN accuracy,nav_report,Authored EVIDENCE-AI mission specification
+validation,How many navigation readings,nav_report,Authored EVIDENCE-AI mission specification
+validation,Is LiDAR hardware tested,nav_report,Authored EVIDENCE-AI mission specification
+test,Could you display the navigation results,nav_report,Authored EVIDENCE-AI mission specification
+test,What is the wall following performance,nav_report,Authored EVIDENCE-AI mission specification
+test,How many neurons does the navigation network have,nav_report,Authored EVIDENCE-AI mission specification
+test,What are the rover safety limitations,nav_report,Authored EVIDENCE-AI mission specification
+test,What was the NN training model,nav_report,Authored EVIDENCE-AI mission specification
+test,Retrieve NN evidence,nav_report,Authored EVIDENCE-AI mission specification
+train,Show visibility results,vision_report,Authored EVIDENCE-AI mission specification
+train,What is visibility PSNR,vision_report,Authored EVIDENCE-AI mission specification
+train,What is the image reference dataset,vision_report,Authored EVIDENCE-AI mission specification
+train,Display the DIP report,vision_report,Authored EVIDENCE-AI mission specification
+train,How does restoration improve quality,vision_report,Authored EVIDENCE-AI mission specification
+train,Retrieve visibility evidence,vision_report,Authored EVIDENCE-AI mission specification
+train,What is underwater image SSIM,vision_report,Authored EVIDENCE-AI mission specification
+train,What is the JPEG compression ratio,vision_report,Authored EVIDENCE-AI mission specification
+train,How many bytes are in JPEG compression,vision_report,Authored EVIDENCE-AI mission specification
+train,What is the DIP benchmark,vision_report,Authored EVIDENCE-AI mission specification
+train,Give me the restoration report,vision_report,Authored EVIDENCE-AI mission specification
+train,What was image MSE,vision_report,Authored EVIDENCE-AI mission specification
+train,Which images are the underwater reference,vision_report,Authored EVIDENCE-AI mission specification
+train,What is RLE compression,vision_report,Authored EVIDENCE-AI mission specification
+train,Show image enhancement results,vision_report,Authored EVIDENCE-AI mission specification
+validation,Show the visibility report,vision_report,Authored EVIDENCE-AI mission specification
+validation,What is DIP quality,vision_report,Authored EVIDENCE-AI mission specification
+validation,What is the underwater dataset,vision_report,Authored EVIDENCE-AI mission specification
+validation,How much JPEG compression,vision_report,Authored EVIDENCE-AI mission specification
+test,Could you retrieve the visibility results,vision_report,Authored EVIDENCE-AI mission specification
+test,What was the restoration PSNR,vision_report,Authored EVIDENCE-AI mission specification
+test,What is the underwater reference truth,vision_report,Authored EVIDENCE-AI mission specification
+test,What is image compression size,vision_report,Authored EVIDENCE-AI mission specification
+test,What is the visibility improvement,vision_report,Authored EVIDENCE-AI mission specification
+test,Display DIP evidence,vision_report,Authored EVIDENCE-AI mission specification
+train,Move forward,reject,Authored EVIDENCE-AI mission specification
+train,Turn left,reject,Authored EVIDENCE-AI mission specification
+train,Inspect the pipeline,reject,Authored EVIDENCE-AI mission specification
+train,Track the pipeline,reject,Authored EVIDENCE-AI mission specification
+train,Detect cracks,reject,Authored EVIDENCE-AI mission specification
+train,Do not move,reject,Authored EVIDENCE-AI mission specification
+train,Do not enhance the image,reject,Authored EVIDENCE-AI mission specification
+train,Navigate and enhance the image,reject,Authored EVIDENCE-AI mission specification
+train,Bring the book,reject,Authored EVIDENCE-AI mission specification
+train,Send the email,reject,Authored EVIDENCE-AI mission specification
+train,What is the weather,reject,Authored EVIDENCE-AI mission specification
+train,Start the motor,reject,Authored EVIDENCE-AI mission specification
+train,Drive at full speed,reject,Authored EVIDENCE-AI mission specification
+train,Cancel,reject,Authored EVIDENCE-AI mission specification
+train,Stop,reject,Authored EVIDENCE-AI mission specification
+validation,Go to the kitchen,reject,Authored EVIDENCE-AI mission specification
+validation,Never navigate,reject,Authored EVIDENCE-AI mission specification
+validation,Enhance the image and drive,reject,Authored EVIDENCE-AI mission specification
+validation,What is the stock price,reject,Authored EVIDENCE-AI mission specification
+test,Follow the wall and turn left,reject,Authored EVIDENCE-AI mission specification
+test,Do not restore the image,reject,Authored EVIDENCE-AI mission specification
+test,Inspect underwater corrosion,reject,Authored EVIDENCE-AI mission specification
+test,Capture a photo,reject,Authored EVIDENCE-AI mission specification
+test,Open the door,reject,Authored EVIDENCE-AI mission specification
+test,Halt,reject,Authored EVIDENCE-AI mission specification
+test,What is the battery voltage,reject,Authored EVIDENCE-AI mission specification
+test,Can you move the rover,reject,Authored EVIDENCE-AI mission specification
+test,What is the navigation weather,reject,Authored EVIDENCE-AI mission specification
+test,Enhance the image without stopping,reject,Authored EVIDENCE-AI mission specification

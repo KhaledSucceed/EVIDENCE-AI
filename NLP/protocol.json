@@ -1,0 +1,61 @@
+{
+  "title": "Mission Intelligence • fixed comparison for the review edition",
+  "previously_observed": true,
+  "objective": "Predict one of five authored request labels. Compare that suggestion with an independently bounded interpretation. Software only.",
+  "classes": [
+    "navigate",
+    "enhance",
+    "nav_report",
+    "vision_report",
+    "reject"
+  ],
+  "sample": "Do not repartition. Use 75 authored rows for fitting, 20 for selection and the same 34 earlier test rows only for reporting. Previously examined test cases are regression evidence. Do not tune on them.",
+  "baseline": "Most frequent training label. On a tie take the first class in the fixed class list. Count the four other ties explicitly.",
+  "factors": {
+    "BoW": [
+      1,
+      false
+    ],
+    "TF-IDF": [
+      1,
+      true
+    ],
+    "Bigram TF-IDF": [
+      2,
+      true
+    ]
+  },
+  "controls": {
+    "epochs": 180,
+    "seed": 42,
+    "learning_rate": 0.3,
+    "batch": "all 75 training rows, no shuffle",
+    "model": "One linear text classifier, five outputs",
+    "optimizer": "Gradient descent, no momentum",
+    "loss": "Cross-entropy",
+    "precision": "float32",
+    "device": "CPU"
+  },
+  "choice": "Choose the earliest epoch at the lowest validation cross-entropy for each model. Choose the representation with lowest validation loss. Evaluate all locked alternatives for a descriptive controlled comparison. Vocabulary and document frequencies come from training only.",
+  "features": "Lowercase English word tokens with internal apostrophes. Retain function words and negation. Use original wording for features. Apply aliases to the grammar branch only. BoW uses counts. TF-IDF divides by all terms of the matching order including out-of-vocabulary terms, then multiplies by log10(training documents / documents containing the term).",
+  "output": "Record actual feature values, model parameters, per-class scores and probabilities. Output labels index the matrix in the order given. Truth in rows. Precision or recall with zero denominator is recorded as zero for the five-class macro mean.",
+  "interface": "Validate the input. Expose the learned suggestion alongside the restricted grammar. A positive rule check is required even if the classifier predicts an action. The classifier grants no permission and supplies no sensor data. Software confirmation applies to one unchanged request. Reports only look up data. No motor output.",
+  "corpus": "Use annotated HuRIC XML tokens and original POS labels. Hold out each original release. Remove matching lowercase token sequences from all other releases before each fit. Compare the most common training tag, Unigram with Default backoff and Bigram with both backups. Pool counts before division. The live POS display fits on the available corpus excluding matches to its input. It does not supply features to intent classification.",
+  "source_challenge": {
+    "eligibility": "Exactly one original frame and exactly one command. Exclude exact matches to authored texts or prior 28-sentence sample from the independent subset. Keep repeated source sequences separately identified. Report distinct sequences as well as rows.",
+    "unsupported_only": [
+      "Bringing",
+      "Taking",
+      "Placing",
+      "Giving",
+      "Closure",
+      "Attaching",
+      "Releasing",
+      "Manipulation",
+      "Change_operational_state"
+    ],
+    "rationale": "Physical transfer, object manipulation and device operation are absent from the supported contract. Preserve the original frame and test the refusal policy. No new intent annotation is attributed to HuRIC. Motion, Cotheme and destination requests cannot establish a wall-following command, so do not infer a positive navigation label."
+  },
+  "audit": "Count split and label frequencies, raw and token duplicates, adjacent pairs, repeated wording after removing courtesy wrappers for audit only, exact alias collapses, unknown terms and shared term occurrences. Inspect accepted and rejected examples on validation. Freeze before test scoring. None of these diagnostics proves independent speakers.",
+  "sources": "NLP Full Lec..pdf pp. 48–62, 68, 96–104, 149, 158, 212–213, 243, 265–272, 295, 303–311. AIE241 final discussion guide pp. 2–5. Protocol details and aliases are project choices."
+}

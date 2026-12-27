@@ -1,0 +1,507 @@
+{
+  "source": "UCI Wall-Following Robot Navigation Data, CC BY 4.0, Freire, Veloso, Barreto (2009), DOI 10.24432/C57C8W; mirror bugsNburgers/wall-following-robot data/sensor_readings_4.csv",
+  "git_blob_sha": "7241b698dc48b0d61ad3f41e6fd19ec19d109ef1",
+  "counts": [
+    3273,
+    1091,
+    1092
+  ],
+  "mean": [
+    1.2751652917812397,
+    0.6610873816070859,
+    1.9215627864344704,
+    1.2517042468683135
+  ],
+  "std": [
+    0.6125970758857654,
+    0.30336073227429217,
+    0.5818043447360455,
+    0.8002371126823581
+  ],
+  "classes": [
+    "Move-Forward",
+    "Slight-Right-Turn",
+    "Sharp-Right-Turn",
+    "Slight-Left-Turn"
+  ],
+  "configurations": [
+    {
+      "hidden": 0,
+      "lr": 0.02,
+      "l2": 0,
+      "epoch": 80,
+      "val_loss": 0.20171538361764904,
+      "val_accuracy": 0.9587534372135655,
+      "test_accuracy": 0.913003663003663
+    },
+    {
+      "hidden": 12,
+      "lr": 0.02,
+      "l2": 0,
+      "epoch": 98,
+      "val_loss": 0.04254969300409368,
+      "val_accuracy": 0.9871677360219981,
+      "test_accuracy": 0.9807692307692307
+    },
+    {
+      "hidden": 12,
+      "lr": 0.02,
+      "l2": 0.001,
+      "epoch": 84,
+      "val_loss": 0.07363112478057592,
+      "val_accuracy": 0.9725022914757103,
+      "test_accuracy": 0.9642857142857143
+    },
+    {
+      "hidden": 24,
+      "lr": 0.015,
+      "l2": 0,
+      "epoch": 94,
+      "val_loss": 0.04881226890065639,
+      "val_accuracy": 0.9835013748854264,
+      "test_accuracy": 0.9826007326007326
+    }
+  ],
+  "selected": {
+    "hidden": 12,
+    "epoch": 98,
+    "test_accuracy": 0.9807692307692307,
+    "test_loss": 0.053798264431026054,
+    "confusion": [
+      [
+        411,
+        7,
+        11,
+        0
+      ],
+      [
+        0,
+        148,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        405,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        107
+      ]
+    ],
+    "weights": [
+      1.379820869,
+      -4.483762836,
+      0.091202601,
+      -3.133343619,
+      -0.011688003,
+      -0.551440828,
+      0.178715349,
+      -1.55531239,
+      2.080565363,
+      2.618424151,
+      0.017213266,
+      -2.782949175,
+      2.80284771,
+      1.926258089,
+      1.359643535,
+      -1.549935233,
+      -0.119251949,
+      1.952951291,
+      3.860521753,
+      0.662563992,
+      1.969272051,
+      -2.892316274,
+      1.950394739,
+      -1.410370624,
+      -0.176019025,
+      0.028334917,
+      -0.261353863,
+      -0.041364736,
+      -0.002293877,
+      0.245005383,
+      -0.095169576,
+      -0.152120865,
+      0.042471403,
+      -0.201285992,
+      0.029290822,
+      -0.175338898,
+      0.384234749,
+      0.187477339,
+      0.034052178,
+      0.359775167,
+      0.111889963,
+      -0.535697344,
+      0.033154082,
+      -0.42455686,
+      0.44991001,
+      0.543975685,
+      0.120409403,
+      0.33505142,
+      0.263119167,
+      -0.777691393,
+      0.852702717,
+      -0.493690501,
+      -0.134799672,
+      0.220715513,
+      2.463511169,
+      0.81457381,
+      3.942917509,
+      3.269216227,
+      1.308050599,
+      -0.626166676,
+      -1.784045455,
+      -1.378262844,
+      1.651954768,
+      1.462421128,
+      -1.420675837,
+      -1.500433084,
+      4.088998968,
+      -1.115254499,
+      0.709978897,
+      -1.346116667,
+      0.108518684,
+      0.456529389,
+      -1.064213828,
+      -0.956517799,
+      2.923797235,
+      -0.970500811,
+      -0.040701344,
+      -0.089958216,
+      0.123088157,
+      -0.068041031,
+      -1.263146919,
+      -0.429117179,
+      1.592032966,
+      0.347316614,
+      1.750891288,
+      -3.813532394,
+      0.581542159,
+      1.325279181,
+      0.61281619,
+      -1.334385702,
+      1.170113292,
+      -0.286045211,
+      2.501098973,
+      -1.934901281,
+      -2.739164406,
+      2.048722979,
+      0.223949,
+      4.084753777,
+      -2.452943506,
+      -1.789023393,
+      0.619028017,
+      -1.963573879,
+      0.611479641,
+      0.838624443,
+      -1.063024958,
+      -0.728035751,
+      2.612576959,
+      -0.959968653,
+      1.525968189,
+      -0.683610943,
+      0.061378349,
+      -1.017544813
+    ]
+  },
+  "sample": [
+    [
+      4386,
+      2.274,
+      0.44,
+      1.872,
+      1.434,
+      1
+    ],
+    [
+      4432,
+      1.818,
+      1.43,
+      1.977,
+      1.883,
+      3
+    ],
+    [
+      4477,
+      1.032,
+      0.82,
+      1.321,
+      2.454,
+      0
+    ],
+    [
+      4523,
+      0.766,
+      0.826,
+      1.322,
+      0.823,
+      2
+    ],
+    [
+      4568,
+      0.88,
+      0.601,
+      1.686,
+      1.238,
+      2
+    ],
+    [
+      4614,
+      0.82,
+      0.529,
+      2.45,
+      5,
+      2
+    ],
+    [
+      4659,
+      1.553,
+      0.729,
+      1.393,
+      0.629,
+      0
+    ],
+    [
+      4705,
+      1.118,
+      0.562,
+      1.616,
+      1.077,
+      0
+    ],
+    [
+      4750,
+      1.125,
+      0.464,
+      1.776,
+      0.57,
+      1
+    ],
+    [
+      4796,
+      0.966,
+      0.647,
+      2.086,
+      1.577,
+      0
+    ],
+    [
+      4841,
+      0.997,
+      0.78,
+      2.892,
+      1.602,
+      0
+    ],
+    [
+      4887,
+      0.944,
+      0.364,
+      2.649,
+      0.866,
+      1
+    ],
+    [
+      4932,
+      2.2,
+      0.575,
+      2.108,
+      0.71,
+      0
+    ],
+    [
+      4978,
+      1.523,
+      0.484,
+      1.812,
+      1.07,
+      1
+    ],
+    [
+      5023,
+      1.363,
+      0.483,
+      1.831,
+      0.578,
+      1
+    ],
+    [
+      5069,
+      0.811,
+      0.727,
+      1.53,
+      0.791,
+      2
+    ],
+    [
+      5114,
+      1.545,
+      0.753,
+      1.617,
+      0.713,
+      0
+    ],
+    [
+      5160,
+      0.574,
+      0.516,
+      2.59,
+      1.37,
+      2
+    ],
+    [
+      5205,
+      0.828,
+      0.483,
+      1.446,
+      0.444,
+      2
+    ],
+    [
+      5251,
+      2.82,
+      0.623,
+      1.647,
+      0.891,
+      0
+    ],
+    [
+      5296,
+      1.836,
+      1.488,
+      1.916,
+      1.865,
+      3
+    ],
+    [
+      5342,
+      1.163,
+      2.429,
+      1.274,
+      2.277,
+      3
+    ],
+    [
+      5387,
+      0.823,
+      0.844,
+      1.28,
+      2.604,
+      2
+    ],
+    [
+      5433,
+      0.91,
+      0.776,
+      1.359,
+      0.748,
+      0
+    ]
+  ],
+  "protocol": "Full data accessed through GitHub connector; training performed using manual forward/backward SGD with momentum in JavaScript. Python NumPy port below; full CSV not bundled due download failure. Chronological splits; adjacent readings and same environment limit generalization. No collision avoidance certification. All four test results are exploratory; selection by validation cross-entropy only.",
+  "navigation_study": {
+    "protocol": "12 full-data JavaScript executions via connector on same pinned 5456-row CSV; training 3273, validation 1091, 70 epochs, 12 hidden neurons, seed 42. Best validation CE, no new test evaluation. Python study implements same equations; full replay unavailable locally because CSV download blocked. Frozen selected model unchanged. Gradient norms recorded over all parameters (not per layer).",
+    "experiments": [
+      {
+        "name": "ReLU",
+        "epoch": 68,
+        "validation_loss": 0.052200363400884034,
+        "validation_accuracy": 0.9871677360219981,
+        "first_epoch_gradient_norm": 0.22876877741462803,
+        "last_epoch_gradient_norm": 0.34504221892507686
+      },
+      {
+        "name": "Tanh",
+        "epoch": 68,
+        "validation_loss": 0.04815884576988537,
+        "validation_accuracy": 0.9917506874427131,
+        "first_epoch_gradient_norm": 0.27923673389214454,
+        "last_epoch_gradient_norm": 0.25102164998520565
+      },
+      {
+        "name": "Sigmoid",
+        "epoch": 69,
+        "validation_loss": 0.10174987872828024,
+        "validation_accuracy": 0.9835013748854262,
+        "first_epoch_gradient_norm": 0.27928376044348857,
+        "last_epoch_gradient_norm": 0.13160389437472297
+      },
+      {
+        "name": "Leaky ReLU",
+        "epoch": 68,
+        "validation_loss": 0.052160809742555665,
+        "validation_accuracy": 0.9871677360219981,
+        "first_epoch_gradient_norm": 0.22913954737561085,
+        "last_epoch_gradient_norm": 0.345076784371111
+      },
+      {
+        "name": "ELU",
+        "epoch": 68,
+        "validation_loss": 0.05542402388771738,
+        "validation_accuracy": 0.9862511457378552,
+        "first_epoch_gradient_norm": 0.2781898219734996,
+        "last_epoch_gradient_norm": 0.282632201682142
+      },
+      {
+        "name": "SiLU",
+        "epoch": 68,
+        "validation_loss": 0.052601189044049854,
+        "validation_accuracy": 0.9853345554537122,
+        "first_epoch_gradient_norm": 0.20730020104599284,
+        "last_epoch_gradient_norm": 0.3161795876675188
+      },
+      {
+        "name": "Dropout",
+        "epoch": 57,
+        "validation_loss": 0.06440976570228978,
+        "validation_accuracy": 0.9825847846012832,
+        "first_epoch_gradient_norm": 0.2290894963414187,
+        "last_epoch_gradient_norm": 0.4441154871109696
+      },
+      {
+        "name": "L1",
+        "epoch": 68,
+        "validation_loss": 0.06054495829503627,
+        "validation_accuracy": 0.9835013748854262,
+        "first_epoch_gradient_norm": 0.22574563582194365,
+        "last_epoch_gradient_norm": 0.31851009467357955
+      },
+      {
+        "name": "L2",
+        "epoch": 67,
+        "validation_loss": 0.07773489990467336,
+        "validation_accuracy": 0.9835013748854262,
+        "first_epoch_gradient_norm": 0.22802628044939033,
+        "last_epoch_gradient_norm": 0.30010083333225634
+      },
+      {
+        "name": "Adam",
+        "epoch": 68,
+        "validation_loss": 0.06487841672446759,
+        "validation_accuracy": 0.9798350137488543,
+        "first_epoch_gradient_norm": 0.31660917715796316,
+        "last_epoch_gradient_norm": 0.2965056731600159
+      },
+      {
+        "name": "Batch 32",
+        "epoch": 68,
+        "validation_loss": 0.03771161565857673,
+        "validation_accuracy": 0.9890009165902841,
+        "first_epoch_gradient_norm": 0.30184374610788656,
+        "last_epoch_gradient_norm": 0.47912099058640456
+      },
+      {
+        "name": "Learning rate .005",
+        "epoch": 69,
+        "validation_loss": 0.10303395579856561,
+        "validation_accuracy": 0.9807516040329972,
+        "first_epoch_gradient_norm": 0.26690016989368626,
+        "last_epoch_gradient_norm": 0.2798782794111899
+      }
+    ]
+  }
+}
