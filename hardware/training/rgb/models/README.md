@@ -13,6 +13,18 @@ Each model looks at one underwater color image and scores an 8 × 8 grid of tile
 - **`atto-both.onnx` raises more false alarms elsewhere.** On pipe-free SeaClear frames it flagged 20.5% of tiles, against 4.7% for `atto.onnx`.
 - Neither has been tested on a third pipe.
 
+## Recall and precision of `atto-both`
+
+The saved file has trained on all the labeled footage, so these scores come from copies trained the same way and tested on parts held back from them. Means of three seeds.
+
+| Threshold | Lpipe recall | Lpipe precision | SubPipeMini recall | SubPipeMini precision |
+| --- | ---: | ---: | ---: | ---: |
+| 0.50 | 69% | 51% | 89% | 81% |
+| **0.68, saved** | **59%** | **58%** | **84%** | **85%** |
+| 0.80 | 51% | 65% | 79% | 88% |
+
+A lower threshold finds more pipe and raises more false alarms. Expect lower precision where little pipe is in view.
+
 The `.json` file beside each model holds its threshold, checksum, training details and versions.
 
 ## Run one

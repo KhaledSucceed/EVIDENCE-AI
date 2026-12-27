@@ -225,6 +225,23 @@ Fresh Atto copies were trained on Lpipe plus part of SubPipeMini and tested on t
 - ONNX matches PyTorch: all 86,848 decisions agree. One Apple M5 core takes 16 ms per image with reading and resizing, using 130 MiB.
 - `python -B subpipe_eval.py final` rebuilds it.
 
+#### Recall and precision
+
+Copies trained the same way, each scored only on footage held back from it. Lpipe is the mean of five blocks (714 images) and SubPipeMini the mean of three stretches (643 images), over three seeds.
+
+| Threshold | Lpipe recall | Lpipe precision | SubPipeMini recall | SubPipeMini precision |
+| --- | ---: | ---: | ---: | ---: |
+| 0.30 | 0.796 | 0.438 | 0.939 | 0.751 |
+| 0.50 | 0.693 | 0.512 | 0.893 | 0.813 |
+| **0.68, saved** | **0.595** | **0.584** | **0.843** | **0.854** |
+| 0.80 | 0.509 | 0.647 | 0.791 | 0.875 |
+| 0.90 | 0.408 | 0.714 | 0.713 | 0.900 |
+
+- At 0.68, 92% of Lpipe pipe images and 96% of SubPipeMini pipe images get at least one correct flag.
+- **Lpipe varies by scene.** Precision runs from 0.124 in block 3, mostly divers, fish and coral, to 0.907 in block 5.
+- **Precision depends on how much pipe is in view.** Nearly every SubPipeMini image shows pipe, so expect lower precision on mostly empty footage.
+- The saved file has trained on all of this footage. On it, the file reaches 0.907 recall and 0.756 precision on Lpipe, and 0.975 and 0.742 on SubPipeMini. Those are not fair scores.
+
 ### Adding pipe-free frames to both sets
 
 The 247 SeaClear and 144 diver frames were added to the second Atto's training data. Each of five SeaClear sites and the diver footage was held back in turn. The rule was written in `subpipe_eval.py` before any fit. Means of three seeds, each version at its own threshold: 0.68 without the frames, 0.56 with them.
