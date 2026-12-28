@@ -32,7 +32,7 @@ export function sourceReading(owner,panel,button,pause){
    const timeout=setTimeout(()=>{if(live===token)abort.abort()},11000);
    try{
      const file=await request('source',{course:'NLP'},abort.signal);
-     const expected='e6e3fd8e3ba3a0fbefef88be0555fae8bd21c6a289e5118c794b590f66a6fcfd';
+     const expected='f484f407e9b27dd198b86599a1d372ee9d708d6e869b70f22daf9725c37c4eea';
      if(file.sha256!==expected||await checksum(new TextEncoder().encode(file.source))!==expected)
         throw Error('This file has changed. Review the matching revision before using line numbers.');
      if(token!==live||!sheet.open)return;

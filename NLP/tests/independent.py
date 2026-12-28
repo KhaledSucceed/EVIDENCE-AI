@@ -16,6 +16,13 @@ def verify_extension(root,original):
     # Remove only the appended section and restore the preceding CLI dispatch
     # in memory. Each original byte, the extended version and its model set are pinned.
     program=(root/'main.py').read_bytes()
+    if hashlib.sha256(program).hexdigest()!='f484f407e9b27dd198b86599a1d372ee9d708d6e869b70f22daf9725c37c4eea':
+        return False
+    left,begin,body=program.partition(b'# CP50 LANGUAGE BEGIN\n')
+    _,end,tail=body.partition(b'# CP50 LANGUAGE END\n\n\n')
+    if not begin or not end:
+        return False
+    program=left+tail
     start=program.index(b'\n# 12 | AIE241')
     tail=program[program.rindex(b"if __name__ == '__main__':"):]
     prior=program[:start]+tail.replace(b'main_with_transformer()',b'main()')

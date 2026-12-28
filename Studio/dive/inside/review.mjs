@@ -463,7 +463,7 @@ export async function start(){
  let motion=!prefs.matches,settings=defaults(),courseTrack=itinerary(settings),i=fromAddress(),p=i,playing=false,fly=null,clock=0,frame=null,proof,mode='',tip='',dirty=true;
  let previous=performance.now(),committed=0,elapsed=0,cinema=null,dead=false,pending=0;
  let currentHash=location.hash,landing=null;
- const cinemaImport=import('./cinema.mjs?v=47').then(lib=>({lib}),error=>({error}));
+ const cinemaImport=import('./cinema.mjs?v=50').then(lib=>({lib}),error=>({error}));
  const ctx=await loadBank(status),{o,api,bank}=ctx;
  let lesson=null,returnTo=null;
  const params=new URLSearchParams(location.search);
@@ -484,6 +484,35 @@ export async function start(){
  // and one animation clock. Only the selected text crosses the view boundary.
  const groundButton=$('transformer'),enabled=!course||course==='AIE241';
  let ground=null,opening=false;
+ let field=null,entering=false;
+ const fieldButton=$('fieldStart');
+ const fieldKind=()=>i>=2&&i<=7?'pipe':i>=18&&i<=32?'language':null;
+ function markField(){
+   const kind=fieldKind();
+   fieldButton.hidden=!kind;
+   if(!kind)return;
+   const title=kind==='pipe'?'PipeFollow':'Try text';
+   if(fieldButton.textContent!==title)fieldButton.textContent=title;
+   fieldButton.title=(kind==='pipe'?'Inspect the pipe and compare 900 measurements':'Try a new sentence on the saved classifiers')+' · B';
+ }
+ async function openField(kind=fieldKind(),view){
+    if(!kind||entering||sheet.open||opening||ground?.active||field?.active)return;
+    if(course&&(kind==='pipe'?course!=='CSE281':course!=='AIE241'))return;
+    entering=true;playback(false);fieldButton.setAttribute('aria-busy','true');
+    try{
+      if(!field){
+        const {fieldLab}=await import('./field.mjs?v=50');
+        field=fieldLab({settings,get motion(){return motion},get cinema(){return cinema},get reading(){return dead||!cinema}},()=>{
+          previous=performance.now();frame=null;dirty=true;
+          (fieldButton.hidden?$('proof'):fieldButton).focus({preventScroll:true})
+        })
+      }
+      if(!sheet.open&&!ground?.active)field.open(kind,view);
+    }catch(error){fieldButton.textContent='Retry lab';console.warn('Study unavailable',error)}
+    finally{entering=false;fieldButton.removeAttribute('aria-busy')}
+ }
+ fieldButton.onclick=()=>openField();
+
  groundButton.hidden=!enabled;
  function closeReview(){
    previous=performance.now();frame=null;dirty=true;
@@ -496,7 +525,7 @@ export async function start(){
    returnTo=null
  }
  async function openReview(){
-   if(!enabled||sheet.open||opening||ground?.active)return;
+   if(!enabled||sheet.open||opening||ground?.active||field?.active||entering)return;
    returnTo=document.activeElement?.matches('[data-do="encode"]')?document.activeElement:groundButton;
    opening=true;playback(false);groundButton.setAttribute('aria-busy','true');
    try{
@@ -541,6 +570,7 @@ export async function start(){
  }
  function acceptAddress(){
    if(location.hash===currentHash)return;
+   if(field?.active)field.close();
    if(ground?.active)ground.close();
    currentHash=location.hash;
    if(sheet.open)sheet.close();
@@ -581,7 +611,7 @@ export async function start(){
     syncStudy();
     const comparing=!!proof.bands;
     scene.classList.toggle('comparing',comparing);
-    $('testMe').hidden=!proof.topic;
+    $('testMe').hidden=!proof.topic;markField();
     const [one,two]=proof.title.split('*');
     scene.dataset.i=i;scene.dataset.side=t.side;
     const heading=esc(one)+'<br><em>'+esc(two)+'</em>';
@@ -789,7 +819,7 @@ export async function start(){
     if(!playing){playAt=i>=last?first:i;p=playAt;scrollTo(0,courseTrack.offset(p))}
     playback(!playing)
  }
- function animate(t){if(ground?.active)ground.frame(t);else move(t);requestAnimationFrame(animate)}
+ function animate(t){if(field?.active)field.frame(t);else if(ground?.active)ground.frame(t);else move(t);requestAnimationFrame(animate)}
  switchStop(i);
  const result=await cinemaImport;
  try{
@@ -828,7 +858,7 @@ export async function start(){
    }
  });
  document.addEventListener('keydown',e=>{
-    if(e.defaultPrevented||ground?.active||sheet.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea,[contenteditable]'))return;
+    if(e.defaultPrevented||field?.active||entering||ground?.active||sheet.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea,[contenteditable]'))return;
     const key=e.key.toLowerCase();
     if(['arrowdown','arrowright','pagedown'].includes(key))advance(1);
     else if(['arrowup','arrowleft','pageup'].includes(key))advance(-1);
@@ -838,6 +868,7 @@ export async function start(){
     else if(key==='e')openProof();
     else if(key==='t'&&proof.topic)testMe();
     else if(key==='g'&&enabled)openReview();
+    else if(key==='b'&&fieldKind())openField();
     else if(key==='p')paperView('cast');
     else if(key==='h')pass();
     else if(key==='m')openMenu();
@@ -866,7 +897,7 @@ export async function start(){
  });
  // Read-only inspection for the presenter and acceptance tests.
  Object.defineProperty(window,'reviewState',{get:()=>({
-   edition:'CP47',compare:o.recheck?studies[o.review]:null,lens:o.recheck?cinema?.view.returnLens??null:null,
+   edition:'CP50',baseEdition:'CP47',field:field?.inspect()??null,compare:o.recheck?studies[o.review]:null,lens:o.recheck?cinema?.view.returnLens??null:null,
    review:ground?.inspect()??null,
    id:shots[i].id,i,p,course,first,last,playing,motion,markerCount:[...$('markers').children].filter(x=>!x.hidden).length,
    graphics:cinema?{at:cinema.view.at,camera:cinema.view.camera?.slice(),calls:cinema.view.calls,triangles:cinema.view.triangles,renderer:cinema.view.renderer,
@@ -874,6 +905,8 @@ export async function start(){
    input:o.index,case:bank.frame.id,request:o.mKey,epoch:o.epoch,settings:{...settings},motor_output:false
  })});
  addressBar();layout();move(performance.now());requestAnimationFrame(animate);
- if(enabled&&new URLSearchParams(location.search).get("ground")==="1")openReview();
+ const labKind=params.get('lab');
+ if(['language','pipe'].includes(labKind))openField(labKind,params.get('view'));
+ else if(enabled&&params.get('ground')==='1')openReview();
  else if(params.get('practice')==='1'&&proof.topic)testMe();
 }

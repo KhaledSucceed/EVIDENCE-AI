@@ -1,0 +1,222 @@
+/* Shared visual instrument on top of the existing WebGL canvas. */
+#fieldStart{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;flex:none;
+ min-height:35px;padding:6px 12px;border:1px solid #a9f9e963;color:#adfae0;
+ background:linear-gradient(110deg,#164640de,#0f292bd9);border-radius:40px;font:620 13px/1.12 DM,Field,sans-serif}
+#fieldStart:after{content:"↗";font-size:14px}
+#fieldStart:hover,#fieldStart:focus-visible{color:#062324;background:#b6f9e7}
+#fieldStart[hidden],#fieldLab [hidden]{display:none!important}
+#story .legend:has(#fieldStart:not([hidden])) #chapter{letter-spacing:.085em}
+#story .legend:has(#fieldStart:not([hidden])) #chapter:before{display:none}
+#story .legend:has(#fieldStart:not([hidden])) #fieldStart{margin-left:auto}
+#storyArea #fieldStart{margin:0 0 7px;float:right}
+#fieldLab{
+ --teal:#a5f5dc;--gold:#ffc387;--ink:#051a20;--ice:#f7f5e9;--mist:#bed0cf;--stroke:#bddfd836;
+ --outer:clamp(24px,4.35vw,96px);--fs:clamp(14px,1.06vw,18px);
+ --print:Instrument,Reef,Georgia,serif;
+ position:fixed;inset:0;width:100%;height:100%;min-width:0;max-width:none;max-height:none;
+ color:var(--ice);font:450 var(--fs)/1.42 DM,Field,Arial,sans-serif;letter-spacing:0;
+ padding:0 var(--outer);margin:0;border:none;border-radius:0;overflow:hidden;box-shadow:none;
+ background:linear-gradient(270deg,#031319 0%,#05161bf9 35%,#06161b9c 43%,transparent 55%),
+    linear-gradient(0deg,#041419f7 0%,transparent 26%,transparent 77%,#041419f2);
+ color-scheme:dark;text-align:left;font-variant-numeric:tabular-nums;
+}
+#fieldLab[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0}
+#fieldLab::backdrop{background:transparent;backdrop-filter:none}
+#fieldLab :is(div,button,span,select,form,input,dialog){box-sizing:border-box}
+#fieldLab button,#fieldLab select,#fieldLab input{
+ font:550 .96em/1.25 DM,Field,Arial,sans-serif;letter-spacing:0;color:var(--ice);background:#0c272ef0;
+ border:1px solid var(--stroke);padding:.56em .91em;min-height:40px;min-width:0;max-width:100%;
+ width:auto;box-shadow:none;border-radius:22px;transition:background .2s,color .2s,border-color .2s;touch-action:manipulation;
+}
+#fieldLab button,#fieldLab select{cursor:pointer}
+#fieldLab select{padding-right:1.4em;overflow:hidden;text-overflow:ellipsis}
+#fieldLab button:disabled{opacity:.47;cursor:default}
+#fieldLab button:enabled:hover,#fieldLab select:hover{color:var(--teal);border-color:var(--teal)}
+#fieldLab :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#fieldLab button[aria-pressed=true]:not(#fMotion),#fieldLab #fRun{
+ background:var(--teal);color:#07332e;border-color:transparent
+}
+#fieldLab a{color:var(--teal);text-underline-offset:3px;text-decoration:underline;text-decoration-thickness:1px}
+#fieldLab :is(h2,h3,p){margin:0;max-width:none;padding:0;letter-spacing:0;color:inherit;text-transform:none}
+#fieldLab .fTop,#fieldLab .fBar,#fieldLab .fIdentity,#fieldLab .fRow,#fieldLab .fSwitch,#fieldLab #fForm,#fieldLab .fCompare,
+#fieldLab .fLayers,#fieldLab .fLevels,#fieldLab #fLegend,#fieldLab .fFigBar,#fieldLab .fCaseLine{
+ display:flex;gap:.58em;align-items:center;justify-content:space-between;min-width:0
+}
+#fieldLab .fTop,#fieldLab .fBar{position:relative;z-index:2;padding:clamp(10px,2.05vh,25px) 0}
+#fieldLab .fTop{border-bottom:1px solid var(--stroke);padding-top:max(env(safe-area-inset-top),clamp(10px,2vh,23px))}
+#fieldLab .fIdentity{gap:1.2em;font-weight:550;font-size:1.1em}
+#fieldLab .fIdentity b,#fieldLab .fKicker,#fieldLab #fLegend{font-size:.78em;letter-spacing:.13em;color:var(--teal);text-transform:uppercase;font-weight:650}
+#fieldLab .fIdentity span{border-left:1px solid var(--stroke);padding-left:1em}
+#fieldLab .fSwitch,#fieldLab .fLevels{border-radius:40px;gap:0;border:1px solid var(--stroke);background:#041c24e3;padding:3px}
+#fieldLab .fSwitch button,#fieldLab .fLevels button{border:0;flex:auto;min-height:36px;white-space:nowrap;background:none}
+#fieldLab #fExit,#fieldLab .fBar button{background:none}
+#fieldLab #fExit span{margin-right:.9em}
+#fieldLab .fBar{justify-content:flex-end;border-top:1px solid var(--stroke);padding-bottom:max(env(safe-area-inset-bottom),clamp(10px,2vh,23px))}
+#fieldLab #fProof{color:var(--teal)}
+#fieldLab #fPrivacy{flex:1;color:var(--mist);font-size:.9em;margin-left:.8em}
+#fieldLab .fDeck{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(355px,1fr);gap:clamp(25px,5.2vw,124px);min-height:0}
+#fieldLab #fBench{display:grid;min-width:0;min-height:0;grid-template-rows:auto minmax(0,1fr) auto;
+ padding:clamp(12px,3.5vh,48px) 0 clamp(10px,3.4vh,39px)}
+#fieldLab #fLegend{font-size:.78em;color:var(--mist);min-height:1.2em;gap:1em;letter-spacing:.085em}
+#fieldLab #fLegend span:last-child{color:var(--teal);text-align:right}
+#fieldLab #fLegend i{display:inline-block;background:var(--teal);width:.75em;height:.75em;border-radius:50%;margin-right:.3em}
+#fieldLab #fLegend i.fGold{background:var(--gold)}
+#fieldLab #fGlass{position:relative;width:100%;height:100%;cursor:grab;touch-action:none;isolation:isolate;outline-offset:-2px;min-height:0}
+#fieldLab #fGlass:active{cursor:grabbing}
+#fieldLab #fMarks{position:absolute;inset:0;pointer-events:none}
+#fieldLab #fMarks button{position:absolute;top:0;left:0;pointer-events:auto;min-height:26px;line-height:1.1;padding:4px 7px;
+ font-size:.9em;color:var(--teal);background:#04171ed9;border:none;border-radius:6px;
+ white-space:nowrap;max-width:26%;overflow:hidden;text-overflow:ellipsis;z-index:1}
+#fieldLab #fMarks .raw{color:var(--gold)}
+#fieldLab #fMarks .on{outline:1px solid currentColor;z-index:2;background:#04171ef5;color:var(--gold)}
+#fieldLab[data-mode=study] #fMarks .on:not(.raw){color:var(--teal)}
+#fieldLab #fStill{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#fieldLab #fBelow{display:grid;gap:.7em;min-width:0}
+#fieldLab .fLayers{justify-content:center;align-items:flex-end}
+#fieldLab .fLayers label{display:grid;color:var(--mist);gap:.25em;min-width:0;font-size:.94em}
+#fieldLab .fLayers label:nth-child(2),#fieldLab .fLayers label:nth-child(3){flex:1.5;max-width:34%}
+#fieldLab .fLayers select{width:100%;font-size:1em}
+#fieldLab .fFootnote{font-size:.9em;color:var(--mist);text-align:center;line-height:1.38}
+#fieldLab #fSide{align-self:center;max-height:100%;min-width:0;overflow:auto;padding:20px 5px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7faba4 #0e262d}
+#fieldLab #fSide::-webkit-scrollbar,#fieldLab #fPaper::-webkit-scrollbar{display:block;width:4px}
+#fieldLab #fSide::-webkit-scrollbar-thumb,#fieldLab #fPaper::-webkit-scrollbar-thumb{background:#7faba4}
+#fieldLab h2,#fieldLab h3{font-family:var(--print);font-weight:400;font-size:clamp(44px,4.74vw,87px);line-height:1;letter-spacing:-.032em;margin:.19em 0 .42em;text-wrap:balance}
+#fieldLab h2 em{color:var(--teal)}
+#fieldLab .fKicker span{color:var(--gold);margin:0 .3em}
+#fieldLab .fLead,#fieldLab .fNarrate{color:var(--mist);font-size:1.04em;line-height:1.49}
+#fieldLab .fLead{margin-bottom:1.05em}
+#fieldLab .fNarrate b{color:var(--ice);font-weight:560}
+#fieldLab .fRow>*:first-child,#fieldLab #fForm input{flex:1}
+#fieldLab .fRow button,#fieldLab #fForm button{flex:none}
+#fieldLab #fForm{margin-top:.7em}
+#fieldLab #fText{font-size:1.08em;font-weight:460;letter-spacing:0;border-radius:12px;background:#04171d}
+#fieldLab #fTune{display:flex;align-items:center;gap:1em;margin-top:1em;color:var(--mist);font-size:.96em}
+#fieldLab #fTune label{white-space:nowrap}
+#fieldLab #fT{color:var(--teal);font-weight:600}
+#fieldLab #fThreshold{width:65px;flex:1;padding:0;min-height:32px;background:none;accent-color:var(--teal);border:none}
+#fieldLab #fDecision{display:grid;margin-top:1.1em;gap:1.07em}
+#fieldLab .fNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em;padding:1.06em 0;
+ border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);font-size:.92em;color:var(--mist)}
+#fieldLab .fNumbers strong{display:block;font:520 1.48em/1.4 DM,Field,sans-serif;letter-spacing:-.02em;color:var(--ice);white-space:nowrap}
+#fieldLab .fNumbers div:nth-child(2) strong{color:var(--teal)}
+#fieldLab .fScores,#fieldLab .fResult{display:grid;grid-template-columns:1fr 1.34fr auto;column-gap:.7em;row-gap:.6em;
+ align-items:baseline;color:var(--mist);font-size:1em}
+#fieldLab .fScores b,#fieldLab .fResult b{font-weight:540;text-align:right;color:var(--ice)}
+#fieldLab .fScores strong{color:var(--gold);font-weight:600;text-align:right}
+#fieldLab .fScores strong:last-child{color:var(--teal)}
+#fieldLab .fResult{grid-template-columns:auto 1fr}
+#fieldLab .fVerdict{padding-left:1.04em;border-left:2px solid var(--teal);overflow-wrap:anywhere}
+#fieldLab .fVerdict.hold{border-color:var(--gold)}
+#fieldLab .fVerdict b{display:block;color:var(--teal);font-weight:630;margin-bottom:.22em}
+#fieldLab .hold b{color:var(--gold)}
+#fieldLab .fVerdict p,#fieldLab .fSmall,#fieldLab .fCompare{color:var(--mist)}
+#fieldLab .fSmall{font-size:.92em}
+#fieldLab .fCompare{font-size:.96em;overflow-wrap:anywhere}
+#fieldLab .fCompare button{flex:none}
+#fieldLab .fCompare bdi{color:var(--ice)}
+#fieldLab .fCompare b{color:var(--teal);padding-left:.5em}
+#fieldLab .fOmit{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;color:var(--gold);font-size:.96em;overflow-wrap:anywhere}
+#fieldLab #fWarning{color:var(--gold);margin:.7em 0}
+#fieldLab #fLoading{position:absolute;inset:16% 0;z-index:1;background:#06171cf0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px;gap:16px;text-align:center}
+#fieldLab #fFigures{position:fixed;inset:0 0 0 auto;margin:0;padding:0;border:none;border-left:1px solid var(--stroke);
+ background:#061b21;color:var(--ice);width:clamp(560px,52vw,860px);height:100%;max-width:100%;max-height:none;border-radius:0;overflow:hidden}
+#fieldLab #fFigures[open]{display:flex;flex-direction:column}
+#fieldLab #fFigures::backdrop{background:#021219bc;backdrop-filter:blur(7px)}
+#fieldLab .fFigBar{padding:24px 6%;border-bottom:1px solid var(--stroke)}
+#fieldLab #fFigTitle{font-size:2.15em;margin:0}
+#fieldLab #fPaper{overflow-y:auto;overscroll-behavior:contain;padding:1.25em 6% 5em;line-height:1.56;overflow-wrap:anywhere}
+#fieldLab #fPaper p{margin:.8em 0;color:#c8dedc}
+#fieldLab #fPaper h3{color:var(--teal);font-size:2em;margin:1.2em 0 .6em}
+#fieldLab #fPaper h3:first-child{margin-top:.24em}
+#fieldLab #fPaper code{color:var(--gold);display:inline-block;max-width:100%;white-space:normal;margin-right:.5em}
+#fieldLab .fTable{max-width:100%;overflow:auto;margin:1.15em 0}
+#fieldLab table{width:100%;border-collapse:collapse;font-size:.94em}
+#fieldLab :is(td,th){padding:7px;text-align:right;border-bottom:1px solid var(--stroke)}
+#fieldLab :is(td,th):first-child{text-align:left}
+#fieldLab th{color:var(--teal);font-weight:600}
+@media(max-height:680px) and (min-width:761px){
+ #fieldLab{--outer:3.6vw;--fs:14px}
+ #fieldLab .fDeck{gap:3.9vw;grid-template-columns:minmax(0,1.39fr) minmax(365px,1fr)}
+ #fieldLab .fTop,#fieldLab .fBar{padding:7px 0}
+ #fieldLab #fSide{padding:10px 5px}
+ #fieldLab h2{font-size:clamp(35px,4.2vw,56px);margin:.15em 0 .32em}
+ #fieldLab #fDecision{gap:.72em;margin-top:.92em}
+ #fieldLab .fNumbers{padding:.75em 0}
+ #fieldLab #fBench{padding:12px 0}
+ #fieldLab :is(button,select,input){min-height:36px;padding:7px 12px}
+ #fieldLab .fSwitch button,#fieldLab .fLevels button{min-height:32px}
+ #fieldLab .fNarrate,#fieldLab .fLead{font-size:1em;line-height:1.38}
+ #fieldLab #fBelow{gap:.5em}
+ #fieldLab #fTune{margin-top:.6em}
+}
+@media(max-width:900px){
+ #fieldLab .fIdentity span,#fieldLab #fExit span{display:none}
+ #fieldLab #fExit{font-size:22px;line-height:1;padding:5px 12px}
+ #fieldLab .fLayers{font-size:.9em}
+}
+@media(max-width:760px){
+ #fieldLab{--outer:4.4vw;--fs:14px;background:linear-gradient(0deg,#04181f 0%,#04181ffb 54%,transparent 73%,transparent 86%,#05181dee 95%)}
+ #fieldLab .fTop{padding:calc(7px + env(safe-area-inset-top)) 0 7px}
+ #fieldLab .fTop .fIdentity{gap:0;font-size:14px}
+ #fieldLab .fSwitch button,#fieldLab .fLevels button{padding:7px 11px;font-size:13px;min-height:34px}
+ #fieldLab .fDeck{grid-template-columns:1fr;grid-template-rows:minmax(0,43%) minmax(0,57%);gap:0}
+ #fieldLab #fBench{padding:9px 0 5px}
+ #fieldLab #fLegend{font-size:10px;gap:7px;letter-spacing:.066em}
+ #fieldLab #fLegend span{max-width:70%}
+ #fieldLab #fSide{align-self:stretch;padding:10px 4px 16px}
+ #fieldLab #fBelow{gap:6px}
+ #fieldLab .fFootnote{font-size:12px;line-height:1.27}
+ #fieldLab .fLayers{font-size:13px;gap:.43em}
+ #fieldLab .fLayers button,#fieldLab .fLayers select{padding:6px 10px;min-height:36px}
+ #fieldLab .fLayers label{font-size:12px;gap:1px}
+ #fieldLab h2{font-size:clamp(33px,9vw,48px);margin:.08em 0 .38em}
+ #fieldLab .fKicker{display:none}
+ #fieldLab #fDecision{margin-top:.84em;gap:.78em}
+ #fieldLab .fNumbers{font-size:12px;padding:.75em 0}
+ #fieldLab .fLead,#fieldLab .fNarrate{font-size:14px;line-height:1.35}
+ #fieldLab #fTune,#fieldLab #fForm{margin-top:.56em}
+ #fieldLab #fPrivacy{display:none}
+ #fieldLab .fBar{justify-content:space-between;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));gap:4px}
+ #fieldLab .fBar button{font-size:12px;padding:7px 9px;min-height:38px}
+ #fieldLab #fText{font-size:16px}
+ #fieldLab #fMarks button{font-size:12px;min-height:22px;padding:3px 4px}
+ #story .legend:has(#fieldStart:not([hidden])){gap:5px}
+ #story .legend #fieldStart{font-size:12px;min-height:38px;padding:6px 9px}
+ #fieldLab #fFigTitle{font-size:1.85em}
+ #fieldLab .fFigBar{padding:14px 5%}
+}
+@media(max-width:370px),(max-height:720px) and (max-width:760px){
+ #fieldLab .fFootnote{display:none}
+ #fieldLab .fBar button{font-size:11.5px;padding:5px 7px}
+ #fieldLab .fSwitch button{padding:7px 8px}
+ #fieldLab .fTop .fIdentity{font-size:12px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #fieldLab .fDeck{grid-template-columns:minmax(0,1.2fr) minmax(316px,1fr);grid-template-rows:1fr;gap:20px}
+ #fieldLab{--outer:2vw;--fs:13px;background:linear-gradient(270deg,#05171c 36%,transparent 64%)}
+ #fieldLab #fSide{align-self:stretch}
+ #fieldLab .fFootnote,#fieldLab .fKicker{display:none}
+ #fieldLab h2{font-size:34px}
+ #fieldLab #fBench{padding:6px 0}
+ #fieldLab .fTop,#fieldLab .fBar{padding:3px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ #fieldLab *,#fieldLab{animation:none!important;transition:none!important}
+}
+
+#fieldLab textarea#fText{display:block;flex:1;resize:none;min-width:0;max-width:100%;border:1px solid #bad8d94f;
+  color:var(--ice);font:470 15px/1.23 DM,Field,Arial,sans-serif;box-sizing:border-box;min-height:54px;padding:7px 12px;
+  overflow-y:auto;field-sizing:content;max-height:90px;white-space:pre-wrap}
+#fieldLab #fBelow[inert]{opacity:.45}
+#fieldLab #fGlass[inert] #fMarks{visibility:hidden}
+#fieldLab #fPrivacy{line-height:1.2}
+@media(max-width:760px){
+ #fieldLab textarea#fText{font-size:16px;min-height:56px}
+ #fieldLab[data-mode=study] .fDeck{grid-template-rows:39% 61%}
+ #fieldLab[data-mode=study] #fDecision{gap:.6em}
+ #fieldLab[data-mode=study] #fSide{padding-bottom:7px}
+ #fieldLab #fMarks button{max-width:21%;padding:3px 5px}
+}
+
+#fieldLab[data-mode=study] #fMarks button{padding-inline:2px;min-width:0;font-variant-numeric:tabular-nums}
+#fieldLab #fMarks button{box-sizing:border-box;min-height:24px;min-width:0}

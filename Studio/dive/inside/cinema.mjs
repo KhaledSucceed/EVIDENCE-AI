@@ -659,11 +659,12 @@ export function makeCinema(canvas,onProblem){
      links:edgeTracks.length,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures});
    return notes
  }
- let board;
+ const boards=new Map();
  function drawReview(build,state){
    resize(state.settings);
    if(!width||!height)return;
-   if(!board)board=build(scene.environment);
+   if(!boards.has(build))boards.set(build,build(scene.environment));
+   const board=boards.get(build);
    const {space,eye,pose}=board.draw(state,width,height);
    renderer.render(space,eye);
    return {...pose,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}

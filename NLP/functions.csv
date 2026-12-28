@@ -1,112 +1,167 @@
 ﻿Section,Python file,Definition,Full start,Full end,Review from,Review through,Block
-NLP-01,NLP/main.py,module,1,1035,1,28,Labels and course map
+NLP-01,NLP/main.py,module,1,1784,1,28,Labels and course map
 NLP-01,NLP/main.py,digest,29,30,29,30,Local records
-NLP-01,NLP/main.py,module,1,1035,31,32,Local records
+NLP-01,NLP/main.py,module,1,1784,31,32,Local records
 NLP-01,NLP/main.py,read,33,34,33,34,Local records
-NLP-01,NLP/main.py,module,1,1035,35,36,Local records
+NLP-01,NLP/main.py,module,1,1784,35,36,Local records
 NLP-01,NLP/main.py,save,37,43,37,43,Local records
-NLP-01,NLP/main.py,module,1,1035,44,45,Local records
+NLP-01,NLP/main.py,module,1,1784,44,45,Local records
 NLP-01,NLP/main.py,read_csv,46,48,46,48,Local records
-NLP-01,NLP/main.py,module,1,1035,49,50,Local records
+NLP-01,NLP/main.py,module,1,1784,49,50,Local records
 NLP-01,NLP/main.py,commands,51,53,51,53,Preserve row IDs
-NLP-01,NLP/main.py,module,1,1035,54,55,Preserve row IDs
+NLP-01,NLP/main.py,module,1,1784,54,55,Preserve row IDs
 NLP-01,NLP/main.py,corpus,56,57,56,57,Preserve row IDs
-NLP-01,NLP/main.py,module,1,1035,58,59,Preserve row IDs
+NLP-01,NLP/main.py,module,1,1784,58,59,Preserve row IDs
 NLP-01,NLP/main.py,protocol,60,64,60,64,Preserve row IDs
-NLP-01,NLP/main.py,module,1,1035,65,66,Preserve row IDs
+NLP-01,NLP/main.py,module,1,1784,65,66,Preserve row IDs
 NLP-01,NLP/main.py,token_input,67,76,67,76,Reject invalid text
-NLP-01,NLP/main.py,module,1,1035,77,78,Reject invalid text
+NLP-01,NLP/main.py,module,1,1784,77,78,Reject invalid text
 NLP-01,NLP/main.py,tokenize,79,80,79,80,Reject invalid text
-NLP-01,NLP/main.py,module,1,1035,81,81,Reject invalid text
+NLP-01,NLP/main.py,module,1,1784,81,81,Reject invalid text
 NLP-02,NLP/main.py,terms,82,85,82,85,Terms and vocabulary
-NLP-02,NLP/main.py,module,1,1035,86,87,Terms and vocabulary
+NLP-02,NLP/main.py,module,1,1784,86,87,Terms and vocabulary
 NLP-02,NLP/main.py,fit_words,88,90,88,90,Terms and vocabulary
-NLP-02,NLP/main.py,module,1,1035,91,92,Terms and vocabulary
+NLP-02,NLP/main.py,module,1,1784,91,92,Terms and vocabulary
 NLP-02,NLP/main.py,vectorise,93,111,93,111,Build one vector
-NLP-02,NLP/main.py,module,1,1035,112,113,Build one vector
+NLP-02,NLP/main.py,module,1,1784,112,113,Build one vector
 NLP-02,NLP/main.py,representation,114,117,114,117,Return a feature record
-NLP-02,NLP/main.py,module,1,1035,118,119,Return a feature record
+NLP-02,NLP/main.py,module,1,1784,118,119,Return a feature record
 NLP-04,NLP/main.py,metrics,120,140,120,140,Count by actual and predicted label
-NLP-04,NLP/main.py,module,1,1035,141,142,Count by actual and predicted label
+NLP-04,NLP/main.py,module,1,1784,141,142,Count by actual and predicted label
 NLP-04,NLP/main.py,fit_classifier,143,182,143,152,Protect the training boundary
 NLP-02,NLP/main.py,fit_classifier,143,182,153,154,Input tensors for fitting
 NLP-02,NLP/main.py,fit_classifier.arrays,155,157,155,157,Input tensors for fitting
 NLP-02,NLP/main.py,fit_classifier,143,182,158,160,Input tensors for fitting
 NLP-03,NLP/main.py,fit_classifier,143,182,161,172,One linear layer
 NLP-04,NLP/main.py,fit_classifier,143,182,173,182,Choose on validation
-NLP-04,NLP/main.py,module,1,1035,183,184,Choose on validation
+NLP-04,NLP/main.py,module,1,1784,183,184,Choose on validation
 NLP-04,NLP/main.py,course_lab,185,199,185,199,Compare fitted alternatives
-NLP-04,NLP/main.py,module,1,1035,200,200,Compare fitted alternatives
-NLP-03,NLP/main.py,module,1,1035,201,202,Load frozen coefficients
+NLP-04,NLP/main.py,module,1,1784,200,200,Compare fitted alternatives
+NLP-03,NLP/main.py,module,1,1784,201,202,Load frozen coefficients
 NLP-03,NLP/main.py,saved,203,209,203,209,Load frozen coefficients
-NLP-03,NLP/main.py,module,1,1035,210,211,Load frozen coefficients
+NLP-03,NLP/main.py,module,1,1784,210,211,Load frozen coefficients
 NLP-03,NLP/main.py,predict,212,230,212,230,A score for each class
-NLP-03,NLP/main.py,module,1,1035,231,232,A score for each class
+NLP-03,NLP/main.py,module,1,1784,231,232,A score for each class
 NLP-03,NLP/main.py,learned_intent,233,235,233,235,Two levels of detail
-NLP-03,NLP/main.py,module,1,1035,236,237,Two levels of detail
+NLP-03,NLP/main.py,module,1,1784,236,237,Two levels of detail
 NLP-03,NLP/main.py,language_features,238,240,238,240,Two levels of detail
-NLP-03,NLP/main.py,module,1,1035,241,241,Two levels of detail
-NLP-02,NLP/main.py,module,1,1035,242,245,Evidence fields as inputs
+NLP-03,NLP/main.py,module,1,1784,241,241,Two levels of detail
+NLP-02,NLP/main.py,module,1,1784,242,245,Evidence fields as inputs
 NLP-02,NLP/main.py,evidence_documents,246,331,246,281,Evidence fields as inputs
 NLP-02,NLP/main.py,evidence_documents,246,331,282,331,Six named records
-NLP-02,NLP/main.py,module,1,1035,332,334,Six named records
+NLP-02,NLP/main.py,module,1,1784,332,334,Six named records
 NLP-02,NLP/main.py,retrieve,335,352,335,352,Inspect matching terms
-NLP-03,NLP/main.py,module,1,1035,353,355,An empty action on refusal
+NLP-03,NLP/main.py,module,1,1784,353,355,An empty action on refusal
 NLP-03,NLP/main.py,_rejected,356,365,356,365,An empty action on refusal
-NLP-05,NLP/main.py,module,1,1035,366,383,Domain and focus words
+NLP-05,NLP/main.py,module,1,1784,366,383,Domain and focus words
 NLP-05,NLP/main.py,_question,384,422,384,422,Read the whole question
-NLP-05,NLP/main.py,module,1,1035,423,424,Read the whole question
+NLP-05,NLP/main.py,module,1,1784,423,424,Read the whole question
 NLP-05,NLP/main.py,_report,425,438,425,438,Read-only answers
-NLP-05,NLP/main.py,module,1,1035,439,440,Read-only answers
+NLP-05,NLP/main.py,module,1,1784,439,440,Read-only answers
 NLP-03,NLP/main.py,strict_mission,441,513,441,464,An independent decision path
 NLP-03,NLP/main.py,strict_mission,441,513,465,513,Which response is allowed?
-NLP-03,NLP/main.py,module,1,1035,514,515,Which response is allowed?
-NLP-01,NLP/main.py,module,1,1035,516,569,Recognised variants
+NLP-03,NLP/main.py,module,1,1784,514,515,Which response is allowed?
+NLP-01,NLP/main.py,module,1,1784,516,569,Recognised variants
 NLP-06,NLP/main.py,mission,570,636,570,609,Recheck the request
 NLP-06,NLP/main.py,mission.correction,610,615,610,615,Recheck the request
 NLP-06,NLP/main.py,mission,570,636,616,636,Recheck the request
-NLP-06,NLP/main.py,module,1,1035,637,638,Recheck the request
+NLP-06,NLP/main.py,module,1,1784,637,638,Recheck the request
 NLP-06,NLP/main.py,confirmed_request,639,651,639,651,Explicit confirmation
-NLP-06,NLP/main.py,module,1,1035,652,653,Explicit confirmation
+NLP-06,NLP/main.py,module,1,1784,652,653,Explicit confirmation
 NLP-06,NLP/main.py,read_advisory_file,654,685,654,659,Re-read a software proposal
 NLP-06,NLP/main.py,read_advisory_file.no_repeat,660,666,660,666,Re-read a software proposal
 NLP-06,NLP/main.py,read_advisory_file,654,685,667,685,Re-read a software proposal
-NLP-06,NLP/main.py,module,1,1035,686,689,Re-read a software proposal
+NLP-06,NLP/main.py,module,1,1784,686,689,Re-read a software proposal
 NLP-05,NLP/main.py,huric_rows,690,712,690,712,Read original HuRIC annotations
-NLP-05,NLP/main.py,module,1,1035,713,714,Read original HuRIC annotations
+NLP-05,NLP/main.py,module,1,1784,713,714,Read original HuRIC annotations
 NLP-05,NLP/main.py,taggers,715,722,715,722,Backoff taggers
-NLP-05,NLP/main.py,module,1,1035,723,724,Backoff taggers
+NLP-05,NLP/main.py,module,1,1784,723,724,Backoff taggers
 NLP-05,NLP/main.py,pos_evaluation,725,760,725,760,One release held out
-NLP-05,NLP/main.py,module,1,1035,761,762,One release held out
+NLP-05,NLP/main.py,module,1,1784,761,762,One release held out
 NLP-05,NLP/main.py,full_huric_pos_evaluation,763,764,763,764,Separate annotation display
-NLP-05,NLP/main.py,module,1,1035,765,767,Separate annotation display
+NLP-05,NLP/main.py,module,1,1784,765,767,Separate annotation display
 NLP-05,NLP/main.py,fitted_tags,768,770,768,770,Separate annotation display
-NLP-05,NLP/main.py,module,1,1035,771,772,Separate annotation display
+NLP-05,NLP/main.py,module,1,1784,771,772,Separate annotation display
 NLP-05,NLP/main.py,live_tags,773,779,773,779,Separate annotation display
-NLP-05,NLP/main.py,module,1,1035,780,781,Separate annotation display
+NLP-05,NLP/main.py,module,1,1784,780,781,Separate annotation display
 NLP-04,NLP/main.py,class_for,782,787,782,787,Match response categories
-NLP-04,NLP/main.py,module,1,1035,788,789,Match response categories
+NLP-04,NLP/main.py,module,1,1784,788,789,Match response categories
 NLP-04,NLP/main.py,challenge,790,814,790,814,Challenge with existing frames
-NLP-04,NLP/main.py,module,1,1035,815,816,Challenge with existing frames
+NLP-04,NLP/main.py,module,1,1784,815,816,Challenge with existing frames
 NLP-01,NLP/main.py,audit_splits,817,868,817,820,Cross-split wording
 NLP-01,NLP/main.py,audit_splits.canonical,821,827,821,827,Cross-split wording
 NLP-01,NLP/main.py,audit_splits.alias,828,834,828,834,Cross-split wording
 NLP-01,NLP/main.py,audit_splits,817,868,835,837,Cross-split wording
 NLP-01,NLP/main.py,audit_splits.bucket,838,842,838,842,Cross-split wording
 NLP-01,NLP/main.py,audit_splits,817,868,843,868,Cross-split wording
-NLP-01,NLP/main.py,module,1,1035,869,870,Cross-split wording
+NLP-01,NLP/main.py,module,1,1784,869,870,Cross-split wording
 NLP-04,NLP/main.py,evaluate,871,892,871,892,Evaluate unchanged predictors
-NLP-04,NLP/main.py,module,1,1035,893,894,Evaluate unchanged predictors
+NLP-04,NLP/main.py,module,1,1784,893,894,Evaluate unchanged predictors
 NLP-06,NLP/main.py,reasons,895,906,895,906,Explain a disagreement
-NLP-06,NLP/main.py,module,1,1035,907,908,Explain a disagreement
+NLP-06,NLP/main.py,module,1,1784,907,908,Explain a disagreement
 NLP-03,NLP/main.py,scientific_trace,909,928,909,928,Read both paths together
-NLP-03,NLP/main.py,module,1,1035,929,930,Read both paths together
+NLP-03,NLP/main.py,module,1,1784,929,930,Read both paths together
 NLP-04,NLP/main.py,results,931,937,931,937,Freeze the result record
-NLP-04,NLP/main.py,module,1,1035,938,939,Freeze the result record
+NLP-04,NLP/main.py,module,1,1784,938,939,Freeze the result record
 NLP-04,NLP/main.py,summarise,940,946,940,946,Freeze the result record
-NLP-04,NLP/main.py,module,1,1035,947,948,Freeze the result record
+NLP-04,NLP/main.py,module,1,1784,947,948,Freeze the result record
 NLP-03,NLP/main.py,print_trace,949,964,949,964,Inspect a console result
-NLP-03,NLP/main.py,module,1,1035,965,966,Inspect a console result
+NLP-03,NLP/main.py,module,1,1784,965,966,Inspect a console result
 NLP-04,NLP/main.py,main,967,1025,967,1000,Select a reproducible run
 NLP-06,NLP/main.py,main,967,1025,1001,1025,A new request
-NLP-06,NLP/main.py,module,1,1035,1026,1035,A new request
+NLP-06,NLP/main.py,module,1,1784,1026,1027,A new request
+NLP-01,NLP/main.py,module,1,1784,1028,1036,Two text tasks and the frozen data contract
+NLP-01,NLP/main.py,transformer_protocol,1037,1048,1037,1048,Two text tasks and the frozen data contract
+NLP-01,NLP/main.py,module,1,1784,1049,1050,Two text tasks and the frozen data contract
+NLP-02,NLP/main.py,turn_tokens,1051,1064,1051,1064,Word and turn tokens
+NLP-02,NLP/main.py,module,1,1784,1065,1066,Word and turn tokens
+NLP-02,NLP/main.py,text_units,1067,1075,1067,1075,Word and turn tokens
+NLP-02,NLP/main.py,module,1,1784,1076,1077,Word and turn tokens
+NLP-01,NLP/main.py,transformer_rows,1078,1090,1078,1090,Splits and duplicate checks
+NLP-01,NLP/main.py,module,1,1784,1091,1092,Splits and duplicate checks
+NLP-01,NLP/main.py,check_turn_splits,1093,1115,1093,1115,Splits and duplicate checks
+NLP-01,NLP/main.py,module,1,1784,1116,1117,Splits and duplicate checks
+NLP-04,NLP/main.py,module,1,1784,1118,1121,Validation-only fitting and selection
+NLP-04,NLP/main.py,encoder_designs,1122,1126,1122,1126,Validation-only fitting and selection
+NLP-04,NLP/main.py,module,1,1784,1127,1128,Validation-only fitting and selection
+NLP-04,NLP/main.py,fit_text_model,1129,1253,1129,1253,Validation-only fitting and selection
+NLP-04,NLP/main.py,module,1,1784,1254,1255,Validation-only fitting and selection
+NLP-04,NLP/main.py,train_transformers,1256,1275,1256,1275,Validation-only fitting and selection
+NLP-04,NLP/main.py,module,1,1784,1276,1279,Validation-only fitting and selection
+NLP-03,NLP/main.py,_normalised_exp,1280,1283,1280,1283,Attention and classifier scores
+NLP-03,NLP/main.py,module,1,1784,1284,1285,Attention and classifier scores
+NLP-03,NLP/main.py,_forward_text,1286,1326,1286,1326,Attention and classifier scores
+NLP-03,NLP/main.py,module,1,1784,1327,1328,Attention and classifier scores
+NLP-04,NLP/main.py,selected_text_model,1329,1356,1329,1356,Checkpoint and training evidence
+NLP-04,NLP/main.py,module,1,1784,1357,1359,Checkpoint and training evidence
+NLP-04,NLP/main.py,text_checkpoint,1360,1366,1360,1366,Checkpoint and training evidence
+NLP-04,NLP/main.py,module,1,1784,1367,1368,Checkpoint and training evidence
+NLP-03,NLP/main.py,transformer_trace,1369,1375,1369,1375,Forward trace
+NLP-03,NLP/main.py,module,1,1784,1376,1377,Forward trace
+NLP-06,NLP/main.py,module,1,1784,1378,1405,Full wording check for ground simulation
+NLP-06,NLP/main.py,turn_guard,1406,1423,1406,1423,Full wording check for ground simulation
+NLP-06,NLP/main.py,module,1,1784,1424,1425,Full wording check for ground simulation
+NLP-06,NLP/main.py,ground_language,1426,1430,1426,1430,Full wording check for ground simulation
+NLP-06,NLP/main.py,module,1,1784,1431,1431,Full wording check for ground simulation
+NLP-04,NLP/main.py,module,1,1784,1432,1432,Reproduce both held-out tests
+NLP-04,NLP/main.py,compare_transformers,1433,1492,1433,1492,Reproduce both held-out tests
+NLP-04,NLP/main.py,module,1,1784,1493,1497,Reproduce both held-out tests
+NLP-06,NLP/main.py,inspection_language,1498,1519,1498,1519,Inspection check and discussion commands
+NLP-06,NLP/main.py,module,1,1784,1520,1521,Inspection check and discussion commands
+NLP-06,NLP/main.py,encoder_command,1522,1563,1522,1563,Inspection check and discussion commands
+NLP-06,NLP/main.py,module,1,1784,1564,1565,Inspection check and discussion commands
+NLP-06,NLP/main.py,main_with_transformer,1566,1585,1566,1585,Inspection check and discussion commands
+NLP-06,NLP/main.py,module,1,1784,1586,1586,Inspection check and discussion commands
+NLP-02,NLP/main.py,module,1,1784,1587,1597,Practice pairs and control words
+NLP-02,NLP/main.py,discussion_policy,1598,1622,1598,1622,Practice pairs and control words
+NLP-02,NLP/main.py,module,1,1784,1623,1624,Practice pairs and control words
+NLP-06,NLP/main.py,discussion_gate,1625,1653,1625,1653,Separate review decision
+NLP-06,NLP/main.py,module,1,1784,1654,1655,Separate review decision
+NLP-03,NLP/main.py,discussion_models,1656,1665,1656,1665,Frozen classifications
+NLP-03,NLP/main.py,module,1,1784,1666,1667,Frozen classifications
+NLP-03,NLP/main.py,discussion_trace,1668,1691,1668,1691,Frozen classifications
+NLP-03,NLP/main.py,module,1,1784,1692,1693,Frozen classifications
+NLP-04,NLP/main.py,discussion_study,1694,1739,1694,1739,Held-out scores and extra comparisons
+NLP-04,NLP/main.py,module,1,1784,1740,1741,Held-out scores and extra comparisons
+NLP-06,NLP/main.py,discussion_command,1742,1765,1742,1765,Run a new input
+NLP-06,NLP/main.py,module,1,1784,1766,1784,Run a new input

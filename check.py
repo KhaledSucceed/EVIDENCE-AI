@@ -12,6 +12,115 @@ def require(test,message):
 def csv_rows(name):
     with (ROOT/name).open(encoding='utf-8-sig',newline='')as f:return list(csv.DictReader(f))
 
+LIVE={'NLP':'f484f407e9b27dd198b86599a1d372ee9d708d6e869b70f22daf9725c37c4eea','DIP':'a56b5052f9078ccf39b93f9f711ba8ac61743259feba915204555a1b1cc1e92c'}
+PREVIOUS={'NLP':'e6e3fd8e3ba3a0fbefef88be0555fae8bd21c6a289e5118c794b590f66a6fcfd','DIP':'038e27df7114d49c3fbbf92a881c73006cdfe95bc151c5a6703bd1e6b5659f0d'}
+
+
+def check_insertion(course):
+    """Verify today's live source AND recover the historical source by excluding one addition."""
+    buf=(ROOT/course/'main.py').read_bytes()
+    require(hashlib.sha256(buf).hexdigest()==LIVE[course],course+' live source')
+    marker={'NLP':b'LANGUAGE','DIP':b'PIPEFOLLOW'}[course]
+    start,begin,insert=buf.partition(b'# CP50 '+marker+b' BEGIN\n')
+    _,end,tail=insert.partition(b'# CP50 '+marker+b' END\n\n\n')
+    require(begin and end and hashlib.sha256(start+tail).hexdigest()==PREVIOUS[course],
+            course+' prior implementation')
+
+
+def field_records():
+    for course in LIVE:
+        check_insertion(course)
+    pipe=json.loads((ROOT/'DIP/pipe-study.json').read_bytes())
+    lang=json.loads((ROOT/'NLP/language-study.json').read_bytes())
+    require(pipe['source']==LIVE['DIP'] and lang['implementation']==LIVE['NLP'],'Study sources')
+    require(pipe['motor_output'] is lang['motor_output'] is False,'No output')
+    require(len(pipe['records'])==900 and pipe['sources']==60 and
+            {row['id'] for row in pipe['records']}==set(range(900)),'DIP variants')
+    conditions=Counter((r['water'],r['level']) for r in pipe['records'])
+    require(conditions=={(water,level):60 for water in ('blue','green','cloudy')
+                         for level in ('0.2','0.4','0.6','0.8','1.0')},'DIP conditions')
+    for name,mid,bottom,valid in [('raw',315,203,329),('filtered',361,230,377)]:
+        rows=[r[name] for r in pipe['records']]
+        require((sum(r['middle'] for r in rows),sum(r['bottom'] for r in rows),
+                 sum(r['x'] is not None for r in rows))==(mid,bottom,valid),name+' totals')
+        require(all((r['x'] is None)==(r['mid'] is None)==(r['reason']!='one_region') and
+                    (r['x'] is not None or not (r['bottom'] or r['middle'])) for r in rows),name+' holds')
+        expected=Counter(r['reason'] for r in rows)
+        expected.update(rows=900,middle=mid,bottom=bottom)
+        require(expected==pipe['totals'][name],name+' breakdown')
+    print('CSE281   900 variants, 60 source frames. Midpoint passes 315 to 361. Bottom passes 203 to 230.')
+    require(all(not v['reading']['motor_output'] for v in pipe['fixtures'].values()),'Probe output')
+    require(pipe['fixtures']['two']['original_x']==319.5 and
+            pipe['fixtures']['two']['reading']['reason']=='multiple_regions','Earlier midpoint failure')
+    saved=json.loads((ROOT/'NLP/steering/evaluation.json').read_bytes())
+    for task in ('mission','steering'):
+        rows=lang[task]['observations']
+        for k,name in [('counts','BoW'),('encoder','Transformer')]:
+            require(lang[task]['scores'][k]==saved[task]['test']['scores'][name],task+' scores')
+            require(all(r['id']==original['id'] and r[k]==original['predictions'][name] and
+                        r['expected']==original['expected'] for r,original in
+                        zip(rows,saved[task]['test']['records'],strict=True)),task+' individual labels')
+        require(all(not r['decision']['motor_output'] and not r['decision']['human_confirmed'] and
+                    (r['decision']['advisory'] is None or r['decision']['matched']==r['decision']['advisory']==r['encoder'])
+                    for r in rows),task+' review')
+        withheld=[r for r in rows if not r['decision']['advisory']]
+        require(all(r in withheld for r in rows if r['expected'] in ('reject','hold')),task+' required holds')
+    require(len(lang['practice'])==4 and all(p['pair'][1]['decision']['reason']=='negation'
+            and p['omit_not']['words']==['do']+p['pair'][0]['encoder']['words'] for p in lang['practice']),
+            'Four practice pairs')
+    print('AIE241   Both frozen classifier studies and four unscored practice pairs verified.')
+
+
+def replay_field():
+    import importlib.util,math
+    def agree(x,y):
+        if type(x)!=type(y):return False
+        if type(x) is float:return math.isclose(x,y,rel_tol=0,abs_tol=1e-10)
+        if type(x) is dict:return x.keys()==y.keys() and all(agree(x[k],y[k]) for k in y)
+        if type(x) is list:return len(x)==len(y) and all(agree(a,b) for a,b in zip(x,y))
+        return x==y
+    def load(course):
+        spec=importlib.util.spec_from_file_location('verified_'+course,ROOT/course/'main.py')
+        module=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+    n=load('NLP')
+    current=n.discussion_study()
+    stored=json.loads((ROOT/'NLP/language-study.json').read_bytes())
+    require(stored.pop('policy')==n.discussion_policy(),'Shared pattern table')
+    for key,row in stored.pop('examples').items():
+        require(any(r['id']==key and r['text']==row['text'] and r['expected']==row['expected']
+                    for r in n.transformer_rows(row['task'],row['split'])),'Example source')
+    require(agree(current,stored),'Replayed language study')
+    for text,task,reason in [('Improve the picture','mission','agreement'),
+        ('Do not suggest a navigation action now','mission','negation'),
+        ('Show the restoration results for me','mission','disagreement'),
+        ('لف يمين ووقف','steering','compound'),('لف يمين','steering','agreement'),
+        ('Go to Mars','mission','unknown'),('Stop','mission','stop')]:
+        result=n.discussion_trace(text,task,detail=False)
+        require(result['decision']['reason']==reason and not result['motor_output'],'Language example '+text)
+    print('AIE241   Reproduced all 90 held-out decisions plus the unscored comparisons.')
+    d=load('DIP')
+    stored=json.loads((ROOT/'DIP/pipe-study.json').read_bytes())
+    for key,fixture in stored['fixtures'].items():
+        result,stages=d.pipe_stages(d.pipe_fixture(key),'bright')
+        require(agree(result,fixture['reading']) and stages['signed'][0].tolist()==fixture['signed'] and
+                d.np.flatnonzero(stages['edges'][0]).tolist()==fixture['edges'],'Synthetic fixture '+key)
+    m=d.np.zeros((360,640),d.np.uint8)
+    m[180:230,50:80]=255
+    m[280:,50:80]=255
+    require(d.pipe_measure(m)['reason']=='disconnected','Disconnected region')
+    m[180:,0:80]=255
+    require(d.pipe_measure(m)['reason']=='clipped_region','Clipped region')
+    m[:]=0
+    m[:,200:300]=255
+    m[225:245,240:255]=0
+    require(d.pipe_measure(m)['reason']=='split_region','Split region')
+    require(not d.pipe_score(dict(x=100,mid=100),m,125)['bottom'] and
+            d.pipe_score(dict(x=100,mid=100),m,124.9)['bottom'],'Strict bottom boundary')
+    print('CSE281   Replayed all five synthetic images and checked four measurement boundaries.')
+
+
 def encoders():
     import gzip
     root=ROOT/'NLP'
@@ -19,7 +128,7 @@ def encoders():
     report=json.loads((study/'evaluation.json').read_bytes())
     def hash_file(file):
         return hashlib.sha256(file.read_bytes()).hexdigest()
-    require(report['implementation']==hash_file(root/'main.py') and report['motor_output'] is False,'Encoder source')
+    require(report['implementation']==PREVIOUS['NLP'] and report['motor_output'] is False,'Encoder source')
     pinned=json.loads((study/'models.json').read_bytes())
     require(report['models']==pinned and pinned['test_examples_used']==0,'Selection record')
     require(pinned['schedule']==hash_file(study/'validation-plan.json') and
@@ -76,7 +185,10 @@ def replay():
             if isinstance(x,dict):return x.keys()==y.keys() and all(close(x[k],y[k]) for k in x)
             if isinstance(x,list):return len(x)==len(y) and all(close(a,b) for a,b in zip(x,y))
             return type(x) is type(y) and x==y
-        require(close(saved,fresh),'Recomputed validation and test results')
+        require(fresh['implementation']==LIVE['NLP'] and saved['implementation']==PREVIOUS['NLP'],
+                'Current and historical encoder implementations')
+        require(close({k:v for k,v in saved.items() if k!='implementation'},
+                      {k:v for k,v in fresh.items() if k!='implementation'}),'Recomputed validation and test results')
         print('AIE241   Saved evaluation reproduced (floating-point tolerance 1e-10).')
 
 def verify():
@@ -110,6 +222,7 @@ def verify():
     print('CSE281   600 stored comparisons, 472 joint gains and 45 joint losses. No paired images opened.')
 
     encoders()
+    field_records()
 
 def run(course,*args):
     p=subprocess.run([sys.executable,'-I','-B','-X','utf8',ROOT/course/'main.py',*args],cwd=ROOT,
@@ -118,6 +231,7 @@ def run(course,*args):
 
 def demos():
     replay()
+    replay_field()
     baseline=run('NN','--record','5064')
     changed=run('NN','--readings','0.890','0.692','1.573','1.375')
     require(baseline['actual']=='Sharp-Right-Turn'and baseline['predicted']=='Move-Forward' and

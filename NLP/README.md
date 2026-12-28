@@ -1,8 +1,12 @@
 # Mission Intelligence
 
+**[Type a new request](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language#refusal)** · **[Try an Egyptian Arabic turn](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&view=steering#request)** · [Practice pairs, held-out errors and course references](Transformer.md#what-happens-when-we-remove-not)
+
+The **Try text** lab runs both classifiers in your tab. Inspect the proposed label and the separate decision. **Transformer** opens the recorded training study. The report and notebook below cover the earlier word-model comparison. The lab, its rehearsal inputs and its decisions are a separate extension.
+
 [All courses](../README.md) / [Source register](../DATA.md)
 
-**[Open the Transformer](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&ground=1) · [Run a new request](Transformer.md#run-it) · [See the exact source](main.py#L1030-L1594)**
+**[Open the Transformer](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&ground=1) · [Run a new request](Transformer.md#run-it) · [See the exact source](main.py#L1030-L1585)**
 
 Two compact encoders were trained from scratch. They address [inspection requests](commands.csv) and [ground directions](steering/turns.csv) separately. The word-count baselines won both small tests. [Compare results and failures](steering/evaluation.json), [inspect the trained files](steering/models.json) or [check lecture pages](Academic-ledger.csv). The website offers recorded examples. New sentences run locally with Python.
 

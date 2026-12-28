@@ -327,7 +327,7 @@ export function groundLesson(owner,leave){
     state.zoom=state.brightness=1;$('Zoom').value=$('Light').value='1';
     task.value=i>32&&!seed?.inspection?'steering':'mission';
     $('Byline').textContent=owner.speaker();
-    state.task=task.value;state.graphics=null;previous=0;pose=null;offline=!!owner.reading;
+    state.task=task.value;state.graphics=null;state.motion=motion();previous=0;pose=null;offline=!!owner.reading;
     document.documentElement.dataset.ground='on';document.body.dataset.ground='on';
     panel.showModal();measure();redraw('request',true);start(seed)
  }
@@ -338,9 +338,11 @@ export function groundLesson(owner,leave){
     window.scrollTo(0,scrollAt);
     $('Inspect').replaceChildren();$('Visual').replaceChildren();text.value='';leave()
  }
+ document.addEventListener('visibilitychange',()=>{previous=0});
  function frame(now){
     if(!panel.open)return;
-    const step=previous?Math.min(.065,(now-previous)*.001):0;previous=now;
+    const elapsed=previous?Math.max(0,(now-previous)*.001):0;
+    const step=Math.min(.065,elapsed);previous=now;
     if(document.hidden)return;
     state.motion=motion();
     if(state.motion)state.time+=step;
@@ -351,7 +353,8 @@ export function groundLesson(owner,leave){
       dirty=true
     }
     if(state.playing){
-      state.move=state.motion?Math.min(1,state.move+step/2.55):1;
+      // Only the confirmed animation follows elapsed time. No sensor values or epochs are synthesized.
+       state.move=state.motion?Math.min(1,state.move+Math.min(.5,elapsed)/2.55):1;
       if(state.move===1)state.playing=false;
       dirty=true;updateControls()
     }
@@ -395,5 +398,5 @@ export function groundLesson(owner,leave){
    inspect(){return !panel.open?null:{stage:state.stage,language:task.value,selected:state.index,
      ready:!!raw,proposed:raw?.proposed,model:raw?.encoder.label,epoch:state.epoch,
      confirmed:!!raw?.human_confirmed,mayReview:!!raw?.ticket,playing:state.playing,
-     motion:state.motion,progress:state.move,pose:pose?structuredClone(pose):null,motor_output:false}}}
+     motion:motion(),progress:state.move,pose:pose?structuredClone(pose):null,motor_output:false}}}
 }

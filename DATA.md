@@ -8,6 +8,8 @@ A team-supplied archive contains 300 original underwater files. The recorded ind
 
 [Stage measurements](DIP/stages.csv) use case numbers starting at zero. [Stored results](DIP/results.json) include the operator settings and summary. The team has not verified upstream provenance or permission to redistribute the photographs. Use an authorised local copy for the full comparison. A new input does not acquire reference scores.
 
+**PipeFollow.** The separate [900-variant table](DIP/pipe-study.json) contains numeric records and five synthetic strip probes. The 900 simulated-water variants use 60 test sources and compare two settings under the [team scoring convention](DIP/README.md#how-many-passes). No new test data was collected. The earlier 600 image-quality pairs draw on the same archive. Do not combine their denominators or treat repeated conditions as independent photographs. The archive and the masks stay private.
+
 ## AIE231 · Neural Networks
 
 Freire, Veloso and Barreto (2009), [Wall-Following Robot Navigation Data](https://doi.org/10.24432/C57C8W), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We include the complete, unmodified four-reading file from the [recorded mirror](https://github.com/bugsNburgers/wall-following-robot/blob/main/data/sensor_readings_4.csv). [Attribution and checksum](NN/Attribution.txt).
@@ -20,7 +22,7 @@ The [English command file](NLP/commands.csv) has 75 training, 20 validation and 
 
 The original [HuRIC corpus and terms](NLP/DATA.md) cover the separate part-of-speech and language-boundary analyses. HuRIC does not supply the five intent labels in the authored file. See [provenance](NLP/HuRIC_full_provenance.json) and [Apache 2.0](NLP/HuRIC-LICENSE).
 
-The separate [280 ground requests](NLP/steering/turns.csv) are authored English and Egyptian Arabic text. [The two Transformer studies](NLP/Transformer.md) compare recorded baselines and use their own fixed splits. [Their measured results](NLP/steering/evaluation.json) include the mistakes. The 12 extra browser examples have no test score.
+The separate [280 ground requests](NLP/steering/turns.csv) are authored English and Egyptian Arabic text. [The two Transformer studies](NLP/Transformer.md) compare recorded baselines and use their own fixed splits. [Their measured results](NLP/steering/evaluation.json) include the mistakes. The 12 extra replay examples have no test score. The [new discussion lab](NLP/language-study.json) also includes four separate, unscored inspection pairs. Its language checks were evaluated on previously examined inputs. Live typed sentences are processed in browser memory and have no reference label.
 
 ## Review boundaries
 

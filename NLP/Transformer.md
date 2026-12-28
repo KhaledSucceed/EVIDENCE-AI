@@ -1,10 +1,71 @@
 # AIE241 · Robot language understanding
 
-[Open the 3D Transformer study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&ground=1) · [Source](main.py#L1030-L1594) · [Course pages and line map](Academic-ledger.csv) · [Saved evaluation](steering/evaluation.json)
+## What happens when we remove *not*?
+
+[Try a new English request](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language#refusal) · [Try English or Egyptian Arabic turns](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&view=steering#request) · [Inspect the saved numbers](language-study.json)
+
+**What the robot needs to know.** Is the operator asking for a navigation suggestion, an image enhancement, one of two reports, or something outside those tasks? A single word can reverse the instruction. The lab sends the original token sequence to both classifiers. It does not correct spelling or call an online model.
+
+1. **Predict first.** Start with “Do not suggest a navigation action now”. The intended class is reject. The word-count model chooses navigate at 81.54%. The Transformer chooses navigate at 57.79%. An independent full-request check finds the negation and withholds the suggestion. Both classification mistakes remain visible.
+2. **Change the input.** Choose **Try the pair** to remove “do not” together. Then restore the negative version, select **not** as the key and press **Omit word**. Only this occurrence is removed and later positions move left. The altered sequence receives scores only. It never enters the decision step.
+3. **Inspect a single calculation.** Select a head, query and key. Each ribbon uses the attention value for that query and key. **Values & sources** shows the query–key dot products, row Softmax and weighted contributions to the first value coordinate. The heads are concatenated and projected. Shared feed-forward layers process each position. A linear layer reads position one and produces label scores. Attention alone does not establish a reason for a prediction.
+4. **Test unfamiliar wording.** Type your own request and press **Run**. Try a second input that changes a single condition. A refusal, an unfamiliar word, a compound request or a disagreement cannot produce an action. The lab accepts a deliberately narrow set of explicit commands. The earlier question-and-evidence interface remains available separately.
+
+### Controlled inference comparison
+
+These are four extra rehearsal pairs. We checked all eight token sequences against the original 129 requests. They were neither used to train the models nor added to the test score. The inputs share vocabulary with the study. The last column removes only **not**, keeping **do**. The entries are the frozen Transformer’s Softmax percentages for **reject**.
+
+| Affirmative input | Original | With “do not” | After omitting “not” |
+| --- | ---: | ---: | ---: |
+| Suggest a navigation action now | 1.14% | 25.18% | 15.35% |
+| Improve the picture | 2.77% | 88.67% | 91.69% |
+| Display the navigation report now | 7.66% | 73.09% | 77.20% |
+| Show the restoration results for me | 10.51% | 49.37% | 49.91% |
+
+The Transformer predicted reject on three of the four negative requests. The word counts predicted reject on none. **Removing “not” alone changed zero of the four Transformer top labels.** This comparison cannot establish general understanding of negation. The altered phrases may also be unnatural. On the fourth affirmative input the Transformer predicts a navigation report instead of an image report. The separate screen withholds the conflicting suggestion.
+
+### Two studies, three decisions
+
+| Existing held-out study | Word counts | Transformer | Expected holds admitted by the lab | Supported requests also withheld |
+| --- | ---: | ---: | ---: | ---: |
+| English inspection | 28/34 | 25/34 | 0/10 | 10/24 |
+| English and Egyptian Arabic ground turns | 51/56 | 39/56 | 0/24 | 8/32 |
+
+The first two columns measure classification. The last two describe the new interface on already examined examples. We designed this check after inspecting errors, so these counts are regression observations. They do not provide an independent estimate for new users. Raw rejection recall in the inspection test is 3/10 for the Transformer and 4/10 for word counts. We did not retrain, relabel, tune a threshold or change a split.
+
+In ground mode, **لف يمين** is a training example (T161). **لف يمين ووقف** is a test example (T275). The Transformer predicts right at 89.02% for T275. The extra instruction blocks review. These examples come from different splits and are not a controlled test pair.
+
+### Reproduce the new lab
+
+From the repository root with [the inference packages](requirements.txt) installed, use an output path that does not already exist.
+
+~~~sh
+python NLP/main.py --language "Do not suggest a navigation action now"
+python NLP/main.py --language "Improve the picture" --detail --output inspection.json
+python NLP/main.py --language "لف يمين ووقف" --task steering
+python NLP/main.py --language-study --output contrast.json
+~~~
+
+The browser computes the same forward pass using verified local copies of the published tensors. Only static study assets are fetched. Words stay in your tab unless you choose **Export**, which writes a local file containing the typed request. The comparison file includes the two studies and practice records. The published JSON also includes the shared pattern table and the four labelled teaching examples.
+
+| What to defend | Source | Course material |
+| --- | --- | --- |
+| Typed input and token limits | [Tokenizers](main.py#L1051-L1075) | NLP Full Lec..pdf pp. 48–62, 68 |
+| Count vector, weights, bias and scores | [Vector](main.py#L93-L111) · [Prediction](main.py#L212-L230) | pp. 265–272, 149, 212–213 |
+| Position vectors, attention, heads and classification | [Forward pass](main.py#L1286-L1326) | pp. 126–130, 143–160, 169 |
+| Wording, refusal and agreement | [Full patterns and decisions](main.py#L1598-L1653) | pp. 48–61. The patterns and the review policy are project choices. |
+| Identical models and comparison | [Traces](main.py#L1656-L1691) · [Results](main.py#L1694-L1739) | pp. 101–104 and final discussion guide pp. 3–4 |
+| Test a new request | [CLI](main.py#L1742-L1775) · [Browser calculation](../Studio/dive/inside/field-data.mjs) | Final discussion guide p. 4 |
+
+AI assistance was used to implement and test this discussion lab, prepare the extra demonstrations and draft these notes. No individual contribution or project approval is inferred.
+
+## Replay the recorded Transformer study
+
+[Open the 3D Transformer study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&ground=1) · [Source](main.py#L1030-L1585) · [Course pages and line map](Academic-ledger.csv) · [Saved evaluation](steering/evaluation.json)
 
 Use **Request → Attention → Training → Errors → Review**. Switch **Inspection** to **Ground turns** for the separate bilingual experiment. Pick **لف يمين** first. Then pick **لف يمين ووقف**. The second classifier also chooses right. The full-text check blocks the compound command. Compare training example T161 with test example T275 without treating their scores as a paired experiment. Press **Back** to return to the same story stop.
 
-The browser replays 129 + 280 authored examples and 12 extra unscored examples. It reads losslessly compressed Python results, stored training records, five recorded sets of distances and two paired image score records. Search matches exact examples. Your text stays in the tab. The source button verifies the Python file before displaying its lines. Confirmation authorizes only a browser animation or display of recorded scores. Every outcome has `motor_output=false`.
+The **Transformer** replay panel shows 129 + 280 authored examples and 12 extra unscored examples. It reads losslessly compressed Python results, stored training records, five recorded sets of distances and two paired image score records. Search matches exact examples. Your text stays in the tab. The source button verifies the Python file before displaying its lines. Confirmation authorizes only a browser animation or display of recorded scores. Every outcome has `motor_output=false`.
 
 | Separate test | Split (train / validation / test) | Transformer | Word counts | Selected encoder |
 |---|---|---|---|---|

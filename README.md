@@ -6,7 +6,18 @@ A robot approaches a turn. Its log says **sharp right**. The network says **forw
 
 The image, the four distance readings and the request come from independent sources. The operator reviews a simulated response. No motors or cameras are connected to this website.
 
-## CP47 · Try it before the discussion
+## CP50 · Challenge the robot
+
+**[Try a new sentence](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language#refusal)** · **[Egyptian Arabic turns](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&view=steering#request)** · **[Inspect two possible pipes](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe#exceptions)** · **[Read the 900 measurements](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&view=study#exceptions)**
+
+1. **Ask for a navigation suggestion, then negate it.** Both classifiers make the same mistake on the opening example. Select **Try the pair** to compare the two sentences. **Omit word** removes one token and recomputes the scores without changing the original decision. The classifiers run locally from the frozen weights. [How to explain the failure](NLP/Transformer.md#what-happens-when-we-remove-not).
+2. **Point to the pipe.** A previous reading at x = 319.5 falls in the gap between two strips. Select **Mask** to see why the new check declines to report a centre. Then switch to **900 trials** and compare [three real test variants](DIP/README.md#three-cases-to-demonstrate). The measurements come from 60 underwater originals with simulated water conditions. No original frames or masks are published.
+
+At a DIP or NLP stop, press **B** or choose **PipeFollow** or **Try text**. Drag to orbit, step with the arrow keys and open **Values & sources** for the calculations. **Export** saves to your device. A language export contains your typed sentence. **Escape** returns to the same stop.
+
+The model and the manual review rules have separate outputs. A hold has a cost. The inspection screen withheld all 10 expected refusals and also withheld 10 of 24 supported requests. It is a deliberately limited teaching interface. The original scores and the earlier replay are unchanged.
+
+## CP47 · Earlier comparisons
 
 **[Compare the turn](https://khaledsucceed.github.io/EVIDENCE-AI/?compare=turn#return)** · **[Inspect the pixel](https://khaledsucceed.github.io/EVIDENCE-AI/?compare=image#return)** · **[Challenge a request](https://khaledsucceed.github.io/EVIDENCE-AI/?compare=request#return)**
 
@@ -20,7 +31,7 @@ At any of the 31 course stops, choose **Test me** or press **T**. Attempt the qu
 
 ## Explore the Transformer
 
-**[Open the interactive study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&ground=1)** or press **G** in the full or NLP presentation. The same player can replay both trained encoders. For a new sentence, use [Python and the stored weights](NLP/Transformer.md#run-it). No account or hardware is needed for the browser study.
+**[Open the interactive study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&ground=1)** or press **G** in the full or NLP presentation. The same player can replay both trained encoders. For a new sentence, choose **Try text** in the NLP chapter or use [Python and the stored weights](NLP/Transformer.md#run-it). No account or hardware is needed for the browser study.
 
 1. Start with **Follow the wall**. In Attention choose **wall**. Head 1 assigns it 40.33% of this row.
 2. Try **Compound**. In Errors inspect test 119. The classifier favors navigation, the request is withheld.
@@ -39,7 +50,7 @@ At any of the 31 course stops, choose **Test me** or press **T**. Attempt the qu
 
 Scroll or use the arrows. **M** opens the menu, **E** opens the calculation, lecture pages and source lines. **Space** pauses or resumes the guide. Use the controls on screen to try a change, reset it or export the selected record.
 
-The site presents recorded results and numeric image diagrams. Run the [image program](DIP/), [navigation experiment](NN/) or [language interface](NLP/) in Python for new inputs. The earlier word-model study, [NLP report](NLP/Mission-Intelligence.pdf) and [executed notebook](NLP/Mission-Intelligence.ipynb) are in the NLP folder. The Transformer experiments have their own [evidence guide](NLP/Transformer.md).
+The site combines saved evidence with new text inference in the browser. The [image program](DIP/), [navigation experiment](NN/) and [language interface](NLP/) also accept new inputs in Python. The earlier word-model study, [NLP report](NLP/Mission-Intelligence.pdf) and [executed notebook](NLP/Mission-Intelligence.ipynb) are in the NLP folder. The Transformer experiments have their own [evidence guide](NLP/Transformer.md).
 
 ## Find your part
 
@@ -138,7 +149,7 @@ Keep original photographs, course documents, personal information and private re
 
 ## How the review plays
 
-[Camera and renderer](Studio/dive/inside/cinema.mjs) · [Shared route](Studio/dive/inside/route.mjs) · [Read-only controls](Studio/dive/inside/review.mjs) · [Narrative and evidence](Studio/dive/inside/reading-room.mjs) · [Data checks](Studio/dive/inside/review-bank.mjs)
+[Camera and renderer](Studio/dive/inside/cinema.mjs) · [Shared route](Studio/dive/inside/route.mjs) · [Read-only controls](Studio/dive/inside/review.mjs) · [Narrative and evidence](Studio/dive/inside/reading-room.mjs) · [Data checks](Studio/dive/inside/review-bank.mjs) · [Shared experiment controls](Studio/dive/inside/field.mjs) · [Local browser inference](Studio/dive/inside/field-data.mjs) · [Image optics](Studio/dive/inside/field-optics.mjs)
 
 To preview a clean copy, run `python -m http.server 8000 --bind 127.0.0.1` from this folder and open `http://127.0.0.1:8000/`. The page needs a secure origin or loopback to check the data. It has no camera, upload or command endpoint. A browser without WebGL can still read the measurements.
 

@@ -996,6 +996,321 @@ if __name__ == '__main__' and _academic_sys.argv[1:] == ['--academic-study']:
     raise SystemExit(0)
 
 
+# CP50 PIPEFOLLOW BEGIN
+# Companion to the team's two measurements. This block has no hardware interface.
+PIPE_REVISION = '14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c'
+PIPE_CASES = {'two': (180, 460), 'center': (320,), 'blank': (), 'left': (180,), 'right': (460,)}
+PIPE_WINDOWS = (101, 321)
+
+
+def pipe_fixture(name):
+    """Controlled geometry only. These images contain no course or field photographs."""
+    if name not in PIPE_CASES:
+        raise ValueError('Unknown strip fixture.')
+    frame = np.full((360, 640, 3), (56, 39, 27), np.uint8)
+    for x in PIPE_CASES[name]:
+        frame[:, x-24:x+25] = (208, 220, 225)
+    return frame
+
+
+def pipe_threshold(detail):
+    """DIP Lec10 p.17. Keep the two groups and every measured update."""
+    lo, hi = float(detail.min()), float(detail.max())
+    threshold = (lo + hi) / 2
+    steps = []
+    for _ in range(256):
+        upper = detail > threshold
+        count = int(upper.sum())
+        if not count or count == detail.size:
+            return None, steps
+        above = float(detail[upper].mean(dtype=np.float64))
+        below = float(detail[~upper].mean(dtype=np.float64))
+        new = (above + below) / 2
+        steps.append(dict(T=threshold, G1=count, G2=detail.size-count,
+                          mean1=above, mean2=below, next_T=new))
+        if abs(new - threshold) < 0.01:
+            return new, steps
+        threshold = new
+    raise ValueError('The iterative threshold did not settle.')
+
+
+def pipe_runs(row):
+    """Inclusive boundaries of each separate foreground interval in one binary row."""
+    padded = np.pad((row != 0).astype(np.int8), 1)
+    changes = np.diff(padded)
+    return [[int(l), int(r)] for l, r in zip(np.flatnonzero(changes == 1),
+                                           np.flatnonzero(changes == -1) - 1)]
+
+
+def pipe_measure(mask):
+    """Project reporting rule. Never average different bands or extrapolate off screen."""
+    h, w = mask.shape
+    mid, bottom = h // 2, h - 1
+    rows = [dict(y=y, spans=pipe_runs(mask[y])) for y in (mid, bottom)]
+    # Lec10 pp.28–29. Grow through equal foreground neighbours only, once per
+    # region touching the bottom row. Multiple complete crossings veto a reading.
+    area = mask[mid:].copy()
+    candidates = []
+    for start, _ in rows[1]['spans']:
+        if area[-1, start] != 255:
+            continue
+        cv2.floodFill(area, None, (start, h-mid-1), 127, flags=4)
+        if 127 in area[0]:
+            candidates.append(area == 127)
+            if len(candidates) > 1:
+                break
+        area[area == 127] = 0
+    chosen = None
+    if len(candidates) > 1:
+        reason = 'multiple_regions'
+    elif not candidates:
+        reason = 'disconnected' if all(r['spans'] for r in rows) else 'missing_region'
+    else:
+        region = candidates[0]
+        changes = np.count_nonzero(region[:, 1:] & ~region[:, :-1], axis=1)
+        if np.any(changes + region[:, 0] != 1):
+            reason = 'split_region'
+        elif region[:, 0].any() or region[:, -1].any():
+            reason = 'clipped_region'
+        else:
+            chosen = [pipe_runs(row)[0] for row in (region[0], region[-1])]
+            reason = 'one_region'
+    return dict(rows=rows, reason=reason, crossing=chosen, status='review' if chosen else 'hold',
+                mid=sum(chosen[0])/2 if chosen else None,
+                x=sum(chosen[1])/2 if chosen else None,
+                human_confirmed=False, motor_output=False)
+
+
+def pipe_stages(frame, polarity='dark', threshold=None, windows=PIPE_WINDOWS):
+    """Return a numeric trace and separate local-only images, never a steering command."""
+    require_image(frame)
+    h, w = frame.shape[:2]
+    if min(h, w) < 16 or max(h, w) > 4096:
+        raise ValueError('Each image dimension must be between 16 and 4096 pixels.')
+    if polarity not in ('dark', 'bright'):
+        raise ValueError('Select dark or bright.')
+    narrow, broad = windows
+    if not all(type(k) is int and 0 < k <= 511 and k % 2 for k in windows) or narrow >= broad:
+        raise ValueError('Choose two increasing odd filter widths between 1 and 511.')
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    # Lab 7 slide 16. Canny reveals changes in the input. It does not name a pipe.
+    blurred = cv2.GaussianBlur(gray, (5, 5), 1.4)
+    edges = cv2.Canny(blurred, 49, 98)
+    # FULL Lec pp.419–431, 65–69. Mean smoothing and the signed unsharp mask.
+    smooth = cv2.blur(gray.astype(np.float32), (narrow, narrow), borderType=cv2.BORDER_REPLICATE)
+    background = cv2.blur(smooth, (broad, broad), borderType=cv2.BORDER_REPLICATE)
+    signed = smooth - background
+    detail = np.maximum(signed if polarity == 'bright' else -signed, 0)
+    steps = []
+    if threshold is None:
+        threshold, steps = pipe_threshold(detail)
+    elif not np.isfinite(threshold) or not 0 <= threshold <= 255:
+        raise ValueError('Threshold must be between 0 and 255.')
+    mask = (detail > threshold).astype(np.uint8)*255 if threshold is not None else np.zeros_like(gray)
+    result = dict(size=[w, h], polarity=polarity, widths=list(windows), threshold=threshold,
+                  iterations=steps, canny_pixels=int(np.count_nonzero(edges)),
+                  foreground=int(np.count_nonzero(mask)), **pipe_measure(mask))
+    return result, dict(frame=frame, gray=gray, edges=edges, smooth=smooth, signed=signed, mask=mask)
+
+
+def pipe_prefilter(image):
+    """Team M4 median, then M3 sharpening with k=0.5, isolated from the other branches."""
+    clean = enhance(image, 'Median')
+    return cv2.addWeighted(clean, 1.5, cv2.GaussianBlur(clean, (5, 5), 0), -0.5, 0)
+
+
+def pipe_score(reading, truth, true_x):
+    """Mirror the team's two separate checks. No read counts as a miss in both."""
+    mid, bottom = reading['mid'], reading['x']
+    if mid is None or bottom is None:
+        return dict(bottom=False, middle=False)
+    col = round(mid)
+    return dict(bottom=abs(bottom-true_x) < 25,
+                middle=bool(0 <= col < truth.shape[1] and truth[truth.shape[0]//2, col] > 0))
+
+
+class PipeSample:
+    """Read the team sample directory or its zip in place. Never extract or execute files."""
+    def __init__(self, path):
+        self.path = Path(path)
+        self.z = None
+        if self.path.is_dir():
+            self.root = self.path.resolve()
+        else:
+            self.z = ZipFile(self.path)
+            names = self.z.namelist()
+            matches = [n for n in names if n.split('/')[-1] == 'ground_truth.csv']
+            if len(matches) != 1 or len(set(names)) != len(names):
+                self.close()
+                raise ValueError('Expected exactly one team sample without duplicate paths.')
+            self.prefix = matches[0][:-len('ground_truth.csv')]
+
+    def close(self):
+        if self.z:
+            self.z.close()
+
+    def read(self, name):
+        import re
+        if not re.fullmatch(r'(?:images/|test_set/|masks/)?[A-Za-z0-9_-][A-Za-z0-9_.-]*', name):
+            raise ValueError('Invalid sample filename.')
+        if self.z:
+            key = self.prefix+name
+            if self.z.getinfo(key).file_size > 8_000_000:
+                raise ValueError('Oversized input in the sample.')
+            return self.z.read(key)
+        src = (self.root/name).resolve()
+        if not src.is_relative_to(self.root) or src.stat().st_size > 8_000_000:
+            raise ValueError('Invalid input in the sample.')
+        return src.read_bytes()
+
+    def rows(self, name):
+        return list(csv.DictReader(io.StringIO(self.read(name).decode('utf-8-sig'))))
+
+    def picture(self, name, mask=False):
+        a = cv2.imdecode(np.frombuffer(self.read(name), np.uint8), 0 if mask else 1)
+        if a is None or a.shape[:2] != (360, 640):
+            raise ValueError('This comparison expects aligned 640 × 360 frames and masks.')
+        return a
+
+    def index(self, development=False):
+        source = self.rows('ground_truth.csv')
+        gt = {r['stem']: r for r in source}
+        if len(gt) != len(source):
+            raise ValueError('Duplicate reference in the sample.')
+        if development:
+            return [r for r in source if r['split'] == 'train' and r['valid'] == '1']
+        index = self.rows('test_set_index.csv')
+        ids = [r['stem'] for r in source if r['split'] == 'test' and r['valid'] == '1']
+        selected = [ids[i] for i in np.linspace(0, len(ids)-1, min(60, len(ids))).astype(int)]
+        conditions = [(w, level) for w in ('blue', 'green', 'cloudy')
+                      for level in ('0.2', '0.4', '0.6', '0.8', '1.0')]
+        expected = {(s, w, level) for s in selected for w, level in conditions}
+        if (len(ids) < 60 or len(index) != 900 or len({r['file'] for r in index}) != 900 or
+                {(r['stem'], r['water'], r['level']) for r in index} != expected):
+            raise ValueError('Expected 60 distinct valid test sources and 15 variants each.')
+        for r in index:
+            if r['file'] != f"{r['stem']}_{r['water']}_{r['level']}.jpg":
+                raise ValueError('The file and condition do not match.')
+            r['x_bottom'] = float(gt[r['stem']]['x_bottom'])
+            if not math.isfinite(r['x_bottom']):
+                raise ValueError('Missing bottom reference.')
+        return index
+
+
+def pipe_evaluation(sample, development=False):
+    """Return anonymous measurements only. Never use reference pixels to propose a location."""
+    from collections import Counter
+    import hashlib
+    reader = PipeSample(sample)
+    modes = ([(str(n)+'/'+str(b), (n, b)) for n, b in
+              [(31, 181), (61, 181), (91, 181), (91, 241), (101, 321)]]
+             if development else [('raw', PIPE_WINDOWS), ('filtered', PIPE_WINDOWS)])
+    totals = {name: Counter() for name, _ in modes}
+    records = []
+    try:
+        rows = reader.index(development)
+        if not rows:
+            raise ValueError('No eligible sample rows.')
+        for index, r in enumerate(rows):
+            src = reader.picture('images/'+r['stem']+'.jpg' if development else 'test_set/'+r['file'])
+            truth = reader.picture('masks/'+r['stem']+'.png', True)
+            record = dict(id=index, water=r.get('water'), level=r.get('level'))
+            for mode, window in modes:
+                frame = pipe_prefilter(src) if mode == 'filtered' else src
+                reading, _ = pipe_stages(frame, 'dark', windows=window)
+                score = pipe_score(reading, truth, float(r['x_bottom']))
+                totals[mode].update(dict(rows=1, **score))
+                totals[mode][reading['reason']] += 1
+                if not development:
+                    record[mode] = dict(reason=reading['reason'], x=reading['x'], mid=reading['mid'],
+                                        threshold=reading['threshold'], canny=reading['canny_pixels'],
+                                        foreground=reading['foreground'], **score)
+            if not development:
+                records.append(record)
+        return dict(revision=PIPE_REVISION, opencv=cv2.__version__, numpy=np.__version__,
+                    source=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                    scope='training originals' if development else 'indexed water variants',
+                    sources=len({r['stem'] for r in rows}), measurements=len(rows),
+                    windows=None if development else list(PIPE_WINDOWS),
+                    totals=totals, records=records, motor_output=False)
+    finally:
+        reader.close()
+
+
+def pipe_picture(frame, polarity, threshold=None, include_images=False):
+    """Private file interchange. Opt in to including pixels only on your own computer."""
+    reading, stages = pipe_stages(frame, polarity, threshold)
+    out = dict(format='pipefollow-1', origin='local', reading=reading, motor_output=False)
+    if include_images:
+        out['pictures'] = {
+            name: png_uri(im if im.ndim == 3 else cv2.cvtColor(im, cv2.COLOR_GRAY2BGR))
+            for name, im in stages.items() if name in ('frame', 'gray', 'edges', 'mask')
+        }
+    return out
+
+
+def pipe_command(args):
+    from zipfile import BadZipFile
+    p = argparse.ArgumentParser(description='PipeFollow · read-only image analysis. No hardware commands.')
+    choice = p.add_mutually_exclusive_group(required=True)
+    choice.add_argument('--pipe-sample', type=Path, help='Sample directory or zip')
+    choice.add_argument('--pipe-image', type=Path)
+    choice.add_argument('--pipe-case', choices=PIPE_CASES)
+    choice.add_argument('--pipe-index', type=int, help='Private local example 0–899 from EVIDENCE_DIP_DATA')
+    p.add_argument('--development', action='store_true', help='Training originals only')
+    p.add_argument('--polarity', choices=['bright', 'dark'])
+    p.add_argument('--threshold', type=float)
+    p.add_argument('--include-pixels', action='store_true', help='Embed images for local viewing only')
+    p.add_argument('--output', type=Path, help='Must be a new local .json file')
+    a = p.parse_args(args)
+    try:
+        if a.include_pixels and not a.output:
+            raise ValueError('Use a new local output file for pictures.')
+        if a.pipe_sample:
+            if a.include_pixels or a.polarity or a.threshold is not None:
+                raise ValueError('The sample comparison uses locked settings and exports no images.')
+            out = pipe_evaluation(a.pipe_sample, a.development)
+        else:
+            if a.development:
+                raise ValueError('Use --development only with --pipe-sample.')
+            if a.pipe_case:
+                frame = pipe_fixture(a.pipe_case)
+            elif a.pipe_image:
+                frame = cv2.imread(str(a.pipe_image), cv2.IMREAD_COLOR)
+            else:
+                if not 0 <= a.pipe_index < 900:
+                    raise ValueError('Use a case number from 0 to 899.')
+                sample = PipeSample(dataset_path())
+                try:
+                    row = sample.index()[a.pipe_index]
+                    frame = sample.picture('test_set/'+row['file'])
+                finally:
+                    sample.close()
+            out = pipe_picture(frame, a.polarity or ('bright' if a.pipe_case else 'dark'),
+                               a.threshold, a.include_pixels)
+            if a.pipe_case:
+                out.update(origin='synthetic', case=a.pipe_case)
+        payload = json.dumps(out, allow_nan=False, separators=(',', ':'))
+        if a.output:
+            if a.output.suffix.lower() != '.json':
+                raise ValueError('Choose a new .json output file.')
+            with a.output.open('x', encoding='utf8') as f:
+                f.write(payload+'\n')
+            print('Saved local trace.' if not a.pipe_sample else json.dumps(out['totals']))
+        else:
+            print(payload)
+    except (ValueError, OSError, KeyError, BadZipFile, cv2.error) as exc:
+        p.error(str(exc))
+
+
+if __name__ == '__main__' and any(arg.split('=')[0] in
+                                  ('--pipe-case', '--pipe-image', '--pipe-sample', '--pipe-index')
+                                  for arg in _academic_sys.argv[1:]):
+    pipe_command(_academic_sys.argv[1:])
+    raise SystemExit(0)
+# CP50 PIPEFOLLOW END
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--evaluate', action='store_true')

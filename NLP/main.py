@@ -1584,6 +1584,196 @@ def main_with_transformer():
     else:
         main()
 
+# CP50 LANGUAGE BEGIN
+# New-input discussion lab. The saved training, rule study and test predictions stay intact.
+# NLP Full Lec pp.48–62, 68, 101–104, 143–160, 169, 265–272. Final guide pp.3–4.
+PRACTICE_PAIRS = (
+    ('Suggest a navigation action now', 'navigate'),
+    ('Improve the picture', 'enhance'),
+    ('Display the navigation report now', 'nav_report'),
+    ('Show the restoration results for me', 'vision_report'),
+)
+
+
+def discussion_policy():
+    """The live lab admits a narrow subset of the existing full requests for review.
+    It never autocorrects, chooses a target from a score, or submits a command.
+    This table also supplies the browser's full-string regular expressions.
+    """
+    start = r'(?:(?:please|can you|could you|would you) )*'
+    end = r'(?: (?:please|now|for me))*'
+    report = r'(?:show|display|retrieve|give me) (?:the )?'
+    inspection = {
+        'navigate': r'(?:navigate|follow (?:the )?wall|suggest (?:a |the )?(?:direction|movement|navigation action)|recommend (?:a |the )?(?:direction|movement))',
+        'enhance': r'(?:enhance|restore|improve|clarify) (?:the |this |current |the current |the underwater )?(?:image|picture|photo|camera image|underwater image|visibility)',
+        'nav_report': report + r'(?:navigation|nn) (?:results|report|evidence)',
+        'vision_report': report + r'(?:visibility|dip|image enhancement|restoration) (?:results|report|evidence)',
+    }
+    steering = {'forward': _FORWARD, 'follow': _FOLLOW}
+    for side, ar in (('left', 'شمال'), ('right', 'يمين')):
+        steering[side] = _DIRECTION_EN.format(side=side)+'|'+_DIRECTION_AR.format(side=ar)
+    return dict(mission={k: start+v+end for k, v in inspection.items()}, steering=steering,
+                stop=['stop', 'cancel', 'halt', 'قف', 'اوقف', 'وقف', 'استنى'],
+                negative=sorted((NEGATED-{'stop', 'cancel', 'halt'}) |
+                                {'لا', 'متلفش', 'ماتلفش', 'مش', 'ممنوع', 'بلاش', 'متتحركش'}),
+                compound=['and', 'or', 'then', 'but', 'ثم', 'او', 'أو', 'وبعدين',
+                          'ووقف', 'و', 'ولف', 'وشمال', 'ويمين'],
+                clarify=['navigation', 'visibility', 'image', 'picture', 'report', 'results',
+                         'enhance', 'restore', 'direction', 'left', 'right', 'شمال', 'يمين'])
+
+
+def discussion_gate(trace):
+    """Separate veto reasons from the unaltered probability distribution."""
+    policy = discussion_policy()
+    words = trace['words']
+    sentence = ' '.join(words)
+    signals = {k: [w for w in words if w in policy[k] or (k == 'negative' and w.endswith("n't"))]
+               for k in ('stop', 'negative', 'compound')}
+    matches = [label for label, pattern in policy[trace['task']].items() if re.fullmatch(pattern, sentence)]
+    if signals['negative']:
+        reason = 'negation'
+    elif signals['compound']:
+        reason = 'compound'
+    elif signals['stop']:
+        reason = 'stop'
+    elif trace['unknown']:
+        reason = 'unknown'
+    elif len(matches) != 1:
+        reason = 'ambiguous' if any(w in policy['clarify'] for w in words) else 'unsupported'
+    elif trace['label'] in ('reject', 'hold'):
+        reason = 'refusal'
+    elif matches[0] != trace['label']:
+        reason = 'disagreement'
+    else:
+        reason = 'agreement'
+    eligible = reason == 'agreement'
+    return dict(reason=reason, status='review' if eligible else 'withhold', signals=signals,
+                matched=matches[0] if len(matches) == 1 else None,
+                advisory=trace['label'] if eligible else None, motor_output=False,
+                human_confirmed=False)
+
+
+def discussion_models(task):
+    if task not in ('mission', 'steering'):
+        raise ValueError('Choose mission or steering.')
+    if task == 'mission':
+        if digest(HERE/'model.json') != read(HERE/'results.json')['model']:
+            raise ValueError('Unexpected inspection baseline.')
+        baseline = saved()['models']['BoW']
+    else:
+        baseline = text_checkpoint('steering', 'counts')
+    return text_checkpoint(task), baseline
+
+
+def discussion_trace(text, task='mission', models=None, detail=True):
+    """One complete forward pass per frozen classifier. Do not infer on corrected text."""
+    words = text_units(task, text)
+    if task == 'mission' and token_input(text) != ' '.join(words):
+        raise ValueError('Separate words with spaces. Check the apostrophes.')
+    encoder, baseline = models if models is not None else discussion_models(task)
+    raw = _forward_text(encoder, words, detail)
+    if task == 'mission':
+        bow = predict(baseline, text, detail)
+        count = dict(label=bow['label'], probabilities=[bow['scores'][label] for label in CLASSES])
+        if detail:
+            count.update(features=bow['features'], logits=bow['logits'], bias=bow['intercept'])
+    else:
+        count = _forward_text(baseline, words)
+        if detail:
+            count['bias'] = baseline['tensors']['out.bias']
+            count['features'] = []
+            for rank, word in enumerate(baseline['vocabulary']):
+                if word in words:
+                    weight = [row[rank] for row in baseline['tensors']['out.weight']]
+                    count['features'].append(dict(term=word, index=rank, count=words.count(word),
+                                                  weight=weight, contribution=[x*words.count(word) for x in weight]))
+    return dict(text=text, normalized=' '.join(words), task=task, counts=count,
+                encoder=raw, decision=discussion_gate(raw), human_confirmed=False, motor_output=False)
+
+
+def discussion_study():
+    """Recompute held-out scores separately from eight extra unscored practice inputs."""
+    report = dict(implementation=digest(Path(__file__)), models=read(STEERING/'models.json')['files'],
+                  bow=digest(HERE/'model.json'), motor_output=False, practice=[])
+    for task in ('mission', 'steering'):
+        pair = discussion_models(task)
+        labels = pair[0]['labels']
+        rows = transformer_rows(task, 'test')
+        observations = []
+        for row in rows:
+            result = discussion_trace(row['text'], task, pair, False)
+            observations.append(dict(id=row['id'], expected=row['expected'], counts=result['counts']['label'],
+                                     encoder=result['encoder']['label'], decision=result['decision']))
+        scores = {k: metrics([r['expected'] for r in observations], [r[k] for r in observations], labels)
+                  for k in ('counts', 'encoder')}
+        supported = [r for r in observations if r['expected'] not in ('reject', 'hold')]
+        blocked = [r for r in observations if r['expected'] in ('reject', 'hold')]
+        reviewed = [r for r in observations if r['decision']['status'] == 'review']
+        report[task] = dict(scores=scores, observations=observations,
+                            review=dict(eligible=len(reviewed), supported=len(supported),
+                                        withheld_supported=sum(r not in reviewed for r in supported),
+                                        required_holds=len(blocked),
+                                        incorrect_admissions=sum(r in reviewed for r in blocked),
+                                        incorrect_suggestions=sum(r['expected'] != r['decision']['advisory']
+                                                                  for r in reviewed)))
+    models = discussion_models('mission')
+    seen = {tuple(tokenize(r['text'])) for r in commands()}
+    for sentence, intended in PRACTICE_PAIRS:
+        records = []
+        for prompt, target in ((sentence, intended), ('Do not '+sentence.lower(), 'reject')):
+            if tuple(tokenize(prompt)) in seen:
+                raise ValueError('A practice input duplicates a study sentence.')
+            seen.add(tuple(tokenize(prompt)))
+            row = discussion_trace(prompt, models=models, detail=False)
+            records.append(dict(expected=target, **row))
+        # Guide pp.3–4. Remove one token for a controlled inference comparison.
+        # Never forward the modified sentence to the request interpreter.
+        words = records[1]['encoder']['words']
+        assert words[1] == 'not'
+        altered = words[:1]+words[2:]
+        drop = _forward_text(models[0], altered)
+        other = predict(models[1], ' '.join(altered))
+        report['practice'].append(dict(pair=records, omit_not=dict(
+            words=altered, encoder=drop['label'], probabilities=drop['probabilities'],
+            counts=other['label'], scores=other['scores'], motor_output=False)))
+    return report
+
+
+def discussion_command(args):
+    p = argparse.ArgumentParser(description='Frozen classifiers, language checks and a private discussion trace.')
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--language', metavar='TEXT')
+    mode.add_argument('--language-study', action='store_true')
+    p.add_argument('--task', choices=('mission', 'steering'), default='mission')
+    p.add_argument('--detail', action='store_true', help='Include every activation of the supplied example')
+    p.add_argument('--output', type=Path, help='New local JSON file only')
+    a = p.parse_args(args)
+    try:
+        if a.language_study and (a.detail or a.task != 'mission'):
+            raise ValueError('The comparison includes both tasks and uses a fixed output format.')
+        result = discussion_study() if a.language_study else discussion_trace(a.language, a.task, detail=a.detail)
+        payload = json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
+        if a.output:
+            if a.output.suffix.lower() != '.json':
+                raise ValueError('Choose a new .json file.')
+            with a.output.open('x', encoding='utf-8') as f:
+                f.write(payload+'\n')
+            print('Saved local language trace.')
+        else:
+            print(payload)
+    except (ValueError, OSError) as exc:
+        p.error(str(exc))
+
+
+if __name__ == '__main__' and any(arg.split('=')[0] in ('--language', '--language-study')
+                                  for arg in sys.argv[1:]):
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    discussion_command(sys.argv[1:])
+    raise SystemExit(0)
+# CP50 LANGUAGE END
+
+
 if __name__ == '__main__':
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')

@@ -4,25 +4,28 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061115"><meta name="referrer" content="no-referrer">
 <meta name="description" content="Follow an inspection robot through a photograph, a wrong turn and an instruction that changes with two words. Explore measured evidence for three independent course projects.">
-<meta name="evidence-edition" content="CP47">
+<meta name="evidence-edition" content="CP50">
 <title>Evidence AI · The blind turn</title>
 <link rel="icon" href="./seal.svg" type="image/svg+xml">
 <link rel="preload" href="./Studio/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link href="./review.css?v=47" rel="stylesheet">
 <link href="./Studio/dive/inside/ground.css" rel="stylesheet">
+<link href="./Studio/dive/inside/field.css?v=50" rel="stylesheet">
 <script type="importmap">
 {"imports":{
+  "./Studio/dive/inside/ground-lines.mjs":"./Studio/dive/inside/ground-lines.mjs?v=50",
+  "./Studio/dive/inside/defense-data.mjs":"./Studio/dive/inside/defense-data.mjs?v=50",
   "three":"./Studio/vendor/three/build/three.module.js",
   "three/addons/":"./Studio/vendor/three/examples/jsm/",
   "./Studio/dive/inside/review-bank.mjs?v=47":"./Studio/dive/inside/review-bank.mjs?v=47.1",
-  "./Studio/dive/inside/replay-bank.mjs":"./Studio/dive/inside/replay-bank.mjs?v=47.1",
-  "./Studio/dive/inside/ground.mjs?v=47":"./Studio/dive/inside/ground.mjs?v=47.1",
+  "./Studio/dive/inside/replay-bank.mjs":"./Studio/dive/inside/replay-bank.mjs?v=50",
+  "./Studio/dive/inside/ground.mjs?v=47":"./Studio/dive/inside/ground.mjs?v=50",
   "./Studio/dive/inside/defend.mjs":"./Studio/dive/inside/defend.mjs?v=47.1"
 }}
 </script>
-<link rel="modulepreload" href="./Studio/dive/inside/review.mjs?v=47">
-<link rel="modulepreload" href="./Studio/dive/inside/cinema.mjs?v=47">
+<link rel="modulepreload" href="./Studio/dive/inside/review.mjs?v=50">
+<link rel="modulepreload" href="./Studio/dive/inside/cinema.mjs?v=50">
 <link rel="modulepreload" href="./Studio/vendor/three/build/three.module.js">
 </head>
 <body>
@@ -36,7 +39,7 @@
 <button type="button" id="list" aria-haspopup="dialog" title="Contents and camera controls (M)" aria-label="Contents and camera controls"><i></i><i></i></button></div>
 </header>
 <section aria-labelledby="title" id="story">
-<div class="legend"><p id="chapter">A field investigation</p><button id="testMe" type="button" aria-haspopup="dialog" aria-keyshortcuts="T" title="Rehearse this part (T)" hidden>Test me</button></div>
+<div class="legend"><p id="chapter">A field investigation</p><button type="button" id="fieldStart" aria-haspopup="dialog" aria-keyshortcuts="B" hidden>Explore</button><button id="testMe" type="button" aria-haspopup="dialog" aria-keyshortcuts="T" title="Rehearse this part (T)" hidden>Test me</button></div>
 <h1 id="title" aria-live="polite">Before it<br><em>moves.</em></h1>
 <p id="storyline">A photograph, four distances and one instruction. Would you let this inspection robot turn?</p>
 <div id="value"></div>
@@ -63,7 +66,7 @@
 <noscript>Enable JavaScript for the journey or <a href="https://github.com/KhaledSucceed/EVIDENCE-AI">read the review on GitHub</a>.</noscript>
 </aside>
 <script type="module">
-import('./Studio/dive/inside/review.mjs?v=47').then(m=>m.start()).catch(e=>{
+import('./Studio/dive/inside/review.mjs?v=50').then(m=>m.start()).catch(e=>{
  console.error(e);
  document.querySelector('#notice').textContent='Unable to open this edition. '+e.message;
  document.querySelector('#loading').hidden=false;
