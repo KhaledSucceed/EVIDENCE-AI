@@ -1,5 +1,6 @@
 /* Oral defense uses the existing course ledgers. Load code only on demand. */
 import {escape as esc} from './route.mjs';
+import {read} from './replay-bank.mjs';
 const tree='https://github.com/KhaledSucceed/EVIDENCE-AI/blob/main/';
 function worked(r,label){
   const cited=esc(r.lecture)+' · PDF pp. '+esc(r.pages);
@@ -52,11 +53,7 @@ export async function attachDefense(speakers,el,id,topic,signal){
     el.querySelectorAll('[data-role-case]').forEach(btn=>btn.addEventListener('click',()=>show(btn.dataset.roleCase),{signal}));
     let pending;
     async function original(){
-      const res=await fetch('./'+kind+'/main.py',{credentials:'omit',signal:AbortSignal.any([signal,AbortSignal.timeout(15000)])});
-      if(!res.ok)throw Error();
-      const bytes=await res.arrayBuffer();
-      const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
-      if(signal.aborted||Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!==defense.sources[kind])throw Error();
+      const bytes=await read(kind+'/main.py',defense.sources[kind],signal);
       return new TextDecoder().decode(bytes).split(/\r?\n/)
     }
     el.querySelectorAll('.oralPython').forEach((box,ix)=>{

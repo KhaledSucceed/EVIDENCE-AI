@@ -11,7 +11,19 @@
 <link rel="preload" href="./Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link href="./review.css?v=47" rel="stylesheet">
 <link href="./Studio/dive/inside/ground.css" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"./Studio/vendor/three/build/three.module.js","three/addons/":"./Studio/vendor/three/examples/jsm/"}}</script>
+<script type="importmap">
+{"imports":{
+  "three":"./Studio/vendor/three/build/three.module.js",
+  "three/addons/":"./Studio/vendor/three/examples/jsm/",
+  "./Studio/dive/inside/review-bank.mjs?v=47":"./Studio/dive/inside/review-bank.mjs?v=47.1",
+  "./Studio/dive/inside/replay-bank.mjs":"./Studio/dive/inside/replay-bank.mjs?v=47.1",
+  "./Studio/dive/inside/ground.mjs?v=47":"./Studio/dive/inside/ground.mjs?v=47.1",
+  "./Studio/dive/inside/defend.mjs":"./Studio/dive/inside/defend.mjs?v=47.1"
+}}
+</script>
+<link rel="modulepreload" href="./Studio/dive/inside/review.mjs?v=47">
+<link rel="modulepreload" href="./Studio/dive/inside/cinema.mjs?v=47">
+<link rel="modulepreload" href="./Studio/vendor/three/build/three.module.js">
 </head>
 <body>
 <div id="track"></div>

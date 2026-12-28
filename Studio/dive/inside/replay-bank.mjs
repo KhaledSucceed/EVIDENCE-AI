@@ -11,14 +11,53 @@ export async function checksum(bytes){
  const digest=await crypto.subtle.digest('SHA-256',bytes);
  return [...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('')
 }
-async function read(path,hash,signal){
+// The clock measures stalled transfers. Bytes that are still arriving should
+// never be discarded just because a connection is slow. One bounded retry is
+// reserved for transport failures. A cancelled lesson must stay cancelled.
+export async function read(path,hash,signal,progress){
  const url=new URL(path,root);
  if(url.origin!==location.origin||!url.pathname.startsWith(root.pathname))throw Error('Invalid evidence address.');
- const res=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
- if(!res.ok)throw Error('This file could not be loaded. Reopen the shared link.');
- const bytes=await res.arrayBuffer();
- if(await checksum(bytes)!==hash)throw Error('A different version of this file is cached. Refresh the page.');
- return bytes
+ for(let attempt=0;attempt<2;attempt++){
+   stopped(signal);
+   const controller=new AbortController(),cancel=()=>controller.abort();
+   let idle,received=0,bytes,retryable=true;
+   const tick=()=>{
+     clearTimeout(idle);idle=setTimeout(cancel,45000);
+     progress?.(received,attempt)
+   };
+   signal?.addEventListener('abort',cancel,{once:true});
+   try{
+     tick();
+     const res=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',
+       cache:attempt?'reload':'default'});
+     if(!res.ok){
+       retryable=res.status>=500||[408,429].includes(res.status);
+       throw Error('HTTP '+res.status+' · '+path)
+     }
+     const reader=res.body?.getReader();
+     if(!reader)bytes=await res.arrayBuffer();
+     else{
+       const chunks=[];
+       while(true){
+         const {done,value}=await reader.read();
+         if(done)break;
+         chunks.push(value);received+=value.byteLength;tick()
+       }
+       bytes=await new Blob(chunks).arrayBuffer()
+     }
+   }catch(error){
+     stopped(signal);
+     if(!retryable)throw error;
+     if(attempt)throw Error('Interrupted loading '+path+'. Check your connection and retry.');
+     continue
+   }finally{
+     clearTimeout(idle);signal?.removeEventListener('abort',cancel)
+   }
+   stopped(signal);
+   if(await checksum(bytes)!==hash)throw Error('A different version of this file is cached. Refresh the page.');
+   stopped(signal);
+   return bytes
+ }
 }
 async function index(signal){
  if(!current){

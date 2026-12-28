@@ -122,16 +122,15 @@ export function groundLesson(owner,leave){
    running=true;availability();
    note('Reading the selected checkpoints…');
    aborter=new AbortController();
-   const watchdog=setTimeout(()=>aborter?.abort(),16000);
    try{
       const next=catalog??await post({operation:'catalogue'},aborter.signal);
       if(here!==sequence)return;
       if(!next.tasks?.mission?.runs||!next.tasks?.steering?.runs)throw Error('Refresh to restore the two model records.');
       catalog=next;populate(seed);running=false;redraw('request',true);
-      clearTimeout(watchdog);await analyse(false,seed?.stage)
+      await analyse(false,seed?.stage)
    }catch(e){
       if(here===sequence){running=false;availability();note(e.name==='AbortError'?'Timeout. Retry data.':e.message,'bad')}
-   }finally{clearTimeout(watchdog)}
+   }
  }
  async function analyse(confirm=false,section='request'){
     if(running)return;
@@ -148,7 +147,6 @@ export function groundLesson(owner,leave){
     if(confirm){body.confirmed=true;body.ticket=raw.ticket}
     running=true;availability();note(confirm?'Checking the unchanged request…':'Reading the words…');
     clearTimeout(timer);aborter=new AbortController();
-    const deadline=setTimeout(()=>aborter?.abort(),16000);
     try{
        const result=await post(body,aborter.signal);
        if(id!==sequence||!panel.open)return;
@@ -176,7 +174,7 @@ export function groundLesson(owner,leave){
     }catch(e){
        if(id!==sequence)return;
        forget();redraw('request',true);note(e.name==='AbortError'?'No reply. Replay again.':e.message,'bad')
-    }finally{clearTimeout(deadline)}
+    }
  }
  function page(delta){
     if(!raw||running)return;
