@@ -1,7 +1,8 @@
 import {fixed,pct,plus,escape as esc,shots,chapters,names,axes,colours,course,firstView,finalView,screenOptions} from './route.mjs';
 import {models,methods,short,title as intent,taggers,snapshot,splits,posSample,chosen} from './request.mjs';
 import {argmax,updateValue} from './measure.mjs';
-import {ids} from './review-bank.mjs';
+import {ids} from './review-bank.mjs?v=47';
+import {compare} from './recheck.mjs';
 const root='https://github.com/KhaledSucceed/EVIDENCE-AI';
 const link=(s,t)=>'<a rel="noopener" target="_blank" href="'+root+(s?'/blob/main/'+s:'')+'">'+esc(t)+' ↗</a>';
 const btn=(k,t,c='')=>'<button type="button" class="'+c+'" data-do="'+k+'">'+esc(t)+'</button>';
@@ -27,7 +28,7 @@ export function read(state,i){
    provenance='Independent recorded examples · advisory software';
    copy=i===0?'A photograph. Four distances. One instruction. Before the inspection robot turns, find the mistake that could send it the wrong way.':'The lens takes us to an archived underwater case. The measurements survive here. The private photograph stays on the presentation machine.';
    value=i?'320 × 180 pixels  ·  Case 12 at the start':'Scroll to investigate  /  35 stops';
-   controls=i?btn('next','Inspect the pixel →','primary'):action
+   controls=i?btn('next','Inspect the pixel →','primary'):action+btn('compare','Compare at the turn')
  }
  if(i>=2&&i<=7){
    const z=colours[ch],pos=r.patch.flat()[o.tap],w=r.kernel.flat()[o.tap],m=f.metrics[o.stage];
@@ -216,19 +217,22 @@ export function read(state,i){
    provenance='Engineering review · separate saved inputs';
    copy=i===33?'The image, distances and words came from different records. A language rule may offer a proposal. The measurements cannot give it permission.':'The robot stays still. Inspect the three records again. What would you want to know before trusting its next turn?';
    value=i===33?'No device connected  /  motor_output = false':review[o.review].join('  /  ');
-   controls=i===33?btn('gate','Review the rule')+btn('next','Return to the robot →'):pick('review','Review record',['DIP','NN','NLP'],o.review)+btn('restart','Start again ↺');
+   controls=i===33?btn('gate','Review the rule')+btn('next','Return to the robot →'):pick('review','Review record',['DIP','NN','NLP'],o.review)+btn('compare','Compare','primary')+btn('restart','Start again ↺');
    review.forEach(([name,v])=>e(name,v));e('Execution','None · motor_output = false');
    data={case:f.id,input:point.raw,request:q.input,suggestion:q.predicted,rule:q.decision.rule_label,human_confirmed:false,motor_output:false}
  }
  const title=(i===13&&record.actual===record.predicted?'A matching*turn.':heading[i]);
  const number=num(i-firstView+1)+' / '+num(finalView-firstView+1);
- return {i,title,copy,value,controls,caption,rows,data,evidence,provenance,topic:src,notes:b.lessons[t.id]??[],number,chapter:reference?courses.code+'   /   '+(i===31?'Saved requests':t.name):i===0?'The inspection robot':courses.alias+'  /  '+t.name}
+ const base={i,title,copy,value,controls,caption,rows,data,evidence,provenance,topic:src,notes:b.lessons[t.id]??[],number,chapter:reference?courses.code+'   /   '+(i===31?'Saved requests':t.name):i===0?'The inspection robot':courses.alias+'  /  '+t.name};
+ return i===34&&o.recheck?compare(state,base):base
 }
 const menuLinks='<div class="tools"><a href="./">Full journey</a><a href="?present=CSE281">DIP</a><a href="?present=AIE231">NN</a><a href="?present=AIE241">NLP</a></div>';
 export function evidencePage(f){
  const t=f.topic,source=t?.course+'/main.py',shot=shots[f.i];
  let h='<h2 id="sheetTitle">'+esc(f.i===31?'Two saved requests':t?.title||'The inspection record')+'</h2><div class="eyebrow">'+esc(f.provenance)+'</div>';
+ if(t)h+='<details id="practice"><summary>Rehearse this part</summary></details>';
  h+='<p class="reading">'+esc(f.copy)+'</p>';
+ if(f.bands)h+='<div class="tools">'+link(f.evidence,'View the recorded values')+'</div>';
  if(t)h+='<p>'+esc(t.lecture)+'</p><p class="meta">'+esc(t.pdf)+' · pp. '+t.pages.join(', ')+(t.lab?' · '+esc(t.lab.book)+' · cell '+t.lab.cell:'')+'</p>';
  if(f.rows.length)h+='<dl>'+f.rows.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>';
  if(t){
@@ -248,7 +252,8 @@ export function evidencePage(f){
 }
 export function directory(i,s,motion){
  let h='<h2 id="sheetTitle">Choose a <em>stop.</em></h2>'+menuLinks+
-   '<p class="meta">Scroll, use the arrows or press Space for guided playback. E opens the evidence. M opens this menu. Esc returns to the scene.</p><div class="routegrid">';
+   '<p class="meta">CP47 · Scroll or use the arrows. Space plays the journey. E opens Evidence. Press T at a course stop to rehearse or G to explore the Transformer in the NLP or full route. Esc returns to the scene.</p>'+
+   (!course?'<div class="tools">'+btn('compare','Compare at the turn')+'</div>':'')+'<div class="routegrid">';
  for(const t of shots.slice(firstView,finalView+1))h+='<button data-jump="'+t.i+'" '+(i===t.i?'aria-current="step"':'')+'><b>'+num(t.i-firstView+1)+'</b> '+esc(t.i===31?'Saved requests':t.name)+'</button>';
  h+='</div><h3>Presentation controls</h3><div class="tools">'+btn('motion',motion?'Reduce motion':'Allow motion')+btn('reset','Restore baseline')+'</div>';
  for(const k of ['speed','pace','damping','zoom','yaw','tilt','light','res','spread','links','fold','filament']){

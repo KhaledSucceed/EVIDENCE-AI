@@ -86,10 +86,10 @@ export async function loadBank(status){
    o.mAttempts[0]={draft:q.input,answer:q,issue:'',expect:q.expected||''};o.mAttempts[1]={draft:m.traces.negated.input,answer:m.traces.negated,issue:'',expect:''};o.mSlot=0;
  }
  function reset(){
-    Object.assign(o,example());setFrame(12);setRow(5064);choose('0');o.metricCase=0;o.epoch=98
+    Object.assign(o,example());o.recheck=null;setFrame(12);setRow(5064);choose('0');o.metricCase=0;o.epoch=98
  }
  reset();
- const api={ds,ready:key=>bank[key]??null,plotSample:()=>null,
+  const api={ds,ready:key=>bank[key]??null,plotSample:()=>null,sweepAt:j=>sweep[j],
    active(i){return i===15||i===16?fromHistory(h,o,i):i===17&&o.metres?bank.trial:bank.record}
  };
  return {bank,o,api,choose,setFrame,setRow,setSweep,reset}

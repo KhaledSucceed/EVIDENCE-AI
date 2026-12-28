@@ -153,3 +153,63 @@ dialog{padding:0 6vw 62px}#paper{font-size:15px}#paper .routegrid{grid-template-
 @media(prefers-reduced-motion:no-preference){
  #speaker{transition:border-color .18s}
 }
+
+/* Keep the comparison controls inside the existing camera composition. */
+.legend,.lensMode,.lensWork,.oralBody .row{display:flex;gap:8px;align-items:center}
+.legend{justify-content:space-between;max-width:100%}
+#testMe{pointer-events:auto;flex:none;min-height:36px;font-size:13px;padding:6px 13px;color:var(--aqua);border-color:#93edda63}
+.comparing #value{display:flex;flex-wrap:wrap;gap:3px 14px}
+.comparing #value b{font-weight:600;white-space:nowrap}
+.comparing #value b+b{color:var(--aqua)}
+#outcome{font-variant-numeric:tabular-nums;font-size:clamp(13px,1.06vw,17px);margin-top:6px;line-height:1.4;color:#e7edee}
+.comparing #interaction{flex-direction:column;align-items:stretch;gap:9px}
+.lensMode,.lensWork{gap:6px;min-width:0}
+#interaction .lensMode button,#interaction .lensWork :is(select,button){font-size:inherit;padding:8px 12px}
+#interaction .lensMode :last-child{margin-left:auto}
+.lensWork select{min-width:0}
+#interaction .lensWork .range{flex:auto;gap:7px;font-variant-numeric:tabular-nums}
+#interaction .lensWork input{min-width:0;width:0;flex:1;touch-action:pan-y;min-height:38px;margin:0}
+#interaction .lensWork output{white-space:nowrap;font-variant-numeric:tabular-nums}
+#scene .lensMode [aria-pressed=true],#practice [aria-pressed=true]{background:var(--aqua);color:var(--sea)}
+#practice{margin:18px 0 24px;border-bottom:1px solid var(--line)}
+#practice>summary{font-size:clamp(18px,2vw,23px);color:var(--aqua);line-height:1.45}
+#practice>summary span{display:inline-block;font-size:13px;color:var(--gold);padding-left:10px}
+#practice .oralBody{padding-bottom:24px}
+#practice h4{font:normal 32px/1.12 Instrument,serif;margin:0 0 12px;color:var(--paper)}
+#practice .oralCase,#practice .oralExercise{margin-top:20px;padding:0 0 0 16px;border-left:2px solid #88d5c358}
+#practice .oralCap,#practice .oralRef,#practice .oralScope,#practice .oralRanges{font-size:13px;line-height:1.52;color:var(--muted)}
+#practice .oralCap{color:var(--aqua);letter-spacing:.04em;margin-bottom:7px}
+#practice .oralPrompt{font-size:18px;line-height:1.42;color:var(--gold)}
+#practice .oralNumber{font-variant-numeric:tabular-nums;color:var(--aqua)}
+#practice summary{min-height:44px;scroll-margin:82px}
+#practice .oralLines a{display:block;margin:15px 0 5px;font-size:13px}
+#practice pre{margin:0 0 8px;padding:12px 10px;tab-size:4;white-space:pre;scrollbar-width:thin}
+#practice pre::-webkit-scrollbar{display:block;height:8px;width:8px}
+#practice pre::-webkit-scrollbar-thumb{background:#22646b;border-radius:8px}
+#practice :is(.row,.oralLines){flex-wrap:wrap}
+@media(min-width:701px) and (max-height:670px){
+ .comparing #title{font-size:min(5vw,9vh)}
+ .comparing #story{width:37.5vw}
+ .comparing #storyline{line-height:1.35}
+}
+@media(max-width:900px){
+ #interaction .lensMode button,#interaction .lensWork :is(select,button){padding-inline:9px}
+ .lensMode,.lensWork{gap:5px}
+ #testMe{font-size:12px;padding:5px 10px}
+}
+@media(max-width:700px){
+ #testMe{min-height:40px}
+ .comparing #title{font-size:min(11.6vw,5.6vh)}
+ .comparing #value{gap:4px 12px}
+ .comparing #storyline{line-height:1.35}
+ #interaction .lensMode button,#interaction .lensWork :is(select,button){min-height:42px}
+ #practice .oralCase,#practice .oralExercise{padding-left:10px}
+}
+@media(max-width:370px),(min-width:701px) and (max-width:849px){
+ .comparing #interaction{font-size:12px}
+ #interaction .lensMode button,#interaction .lensWork :is(select,button){padding-inline:6px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .comparing #interaction,.comparing #outcome{margin-top:4px}
+ .comparing #interaction .lensMode button,.comparing #interaction .lensWork :is(button,select){min-height:32px}
+}

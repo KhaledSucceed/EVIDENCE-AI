@@ -327,7 +327,7 @@ export function groundLesson(owner,leave){
     returnFocus=document.activeElement;scrollAt=window.scrollY;forget();
     base=null;context=null;state.angle=state.pitch=state.rear=state.focus=state.time=0;
     state.zoom=state.brightness=1;$('Zoom').value=$('Light').value='1';
-    task.value=i>32?'steering':'mission';
+    task.value=i>32&&!seed?.inspection?'steering':'mission';
     $('Byline').textContent=owner.speaker();
     state.task=task.value;state.graphics=null;previous=0;pose=null;offline=!!owner.reading;
     document.documentElement.dataset.ground='on';document.body.dataset.ground='on';

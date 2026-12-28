@@ -1,7 +1,9 @@
 // Public, read-only entry for the common 35-stop camera. No network transport to Python.
 import {shots,course,firstView as first,finalView as last,itinerary,clamp,defaults,escape as esc} from './route.mjs';
-import {loadBank} from './review-bank.mjs';
-import {read,directory,evidencePage} from './reading-room.mjs';
+import {loadBank} from './review-bank.mjs?v=47';
+import {read,directory,evidencePage} from './reading-room.mjs?v=47';
+import {studies,begin,finish,changeLook,inLens} from './recheck.mjs';
+import {attachDefense} from './defend.mjs';
 import {address} from './topology.mjs';
 import {chosen} from './request.mjs';
 const $=id=>document.getElementById(id);
@@ -448,7 +450,7 @@ function fromPaste(text,code){
    const item=readingFor(q,layout===five);
    return {...q,slot:byline(item.slot)+' · Cue '+item.cue+' · L'+item.line}
  }
- return {prepare,sync,hand,hold,set,editor,annotate,note,button:btn,swap,reset(){held=null;manual=''},get shared(){return !!seats[current]?.[1]},get reading(){return byline(selected)}}
+ return {prepare,sync,hand,hold,set,editor,annotate,note,button:btn,swap,reset(){held=null;manual=''},get shared(){return !!seats[current]?.[1]},get reading(){return byline(selected)},get slot(){return selected},get alternate(){return layout===five}}
 }
 
 const ease=x=>x*x*(3-2*x);
@@ -461,8 +463,21 @@ export async function start(){
  let motion=!prefs.matches,settings=defaults(),courseTrack=itinerary(settings),i=fromAddress(),p=i,playing=false,fly=null,clock=0,frame=null,proof,mode='',tip='',dirty=true;
  let previous=performance.now(),committed=0,elapsed=0,cinema=null,dead=false,pending=0;
  let currentHash=location.hash,landing=null;
- const cinemaImport=import('./cinema.mjs').then(lib=>({lib}),error=>({error}));
+ const cinemaImport=import('./cinema.mjs?v=47').then(lib=>({lib}),error=>({error}));
  const ctx=await loadBank(status),{o,api,bank}=ctx;
+ let lesson=null,returnTo=null;
+ const params=new URLSearchParams(location.search);
+ const initialStudy=studies.indexOf(params.get('compare'));
+ if(!course&&initialStudy>=0&&(!location.hash||i===34)){
+   i=p=34;begin(o,initialStudy)
+ }
+ function syncStudy(){
+   const url=new URL(location.href),v=o.recheck?studies[o.review]:null;
+   if(url.searchParams.get('compare')===v)return;
+   if(v)url.searchParams.set('compare',v);
+   else url.searchParams.delete('compare');
+   history.replaceState(null,'',url.pathname+url.search+url.hash)
+ }
  stage.prepare(bank.lessons);
  const drawCtx={o,api,settings,edits:{}};
  // Attach the existing CP44 Studio to this public route. Keep one renderer
@@ -477,22 +492,25 @@ export async function start(){
       link.searchParams.delete('ground');
       history.replaceState(null,'',link.pathname+link.search+link.hash)
    }
-   groundButton.focus({preventScroll:true})
+   (returnTo?.isConnected?returnTo:groundButton).focus({preventScroll:true});
+   returnTo=null
  }
  async function openReview(){
    if(!enabled||sheet.open||opening||ground?.active)return;
+   returnTo=document.activeElement?.matches('[data-do="encode"]')?document.activeElement:groundButton;
    opening=true;playback(false);groundButton.setAttribute('aria-busy','true');
    try{
      if(!ground){
-       const lib=await import('./ground.mjs');
+       const lib=await import('./ground.mjs?v=47');
        const host={api,settings,get motion(){return motion},get cinema(){return cinema},
            get reading(){return dead||!cinema},speaker(){return stage.button.dataset.assigned==='yes'?stage.button.lastChild.textContent:''}};
        ground=lib.groundLesson(host,closeReview)
      }
      if(sheet.open)return;
-     const message=i>=18&&i<=32&&i!==28?chosen(o,bank.mission,i)?.input:null;
+     const plate=i===34&&o.recheck&&o.review===2?inLens(ctx):null;
+     const message=plate?plate.message.input:i>=18&&i<=32&&i!==28?chosen(o,bank.mission,i)?.input:null;
      const section=({21:'attention',22:'attention',23:'attention',24:'attention',25:'learn',26:'evidence',27:'evidence',32:'review'})[i]||'request';
-     ground.open(i,message?{text:message,stage:section}:null)
+     ground.open(i,message?{text:message,stage:section,inspection:!!plate}:null)
    }catch(error){
      groundButton.textContent='Retry model';
      groundButton.title='Loading failed. Check your connection and try again.';
@@ -541,6 +559,7 @@ export async function start(){
    dirty=true
  }
  function switchStop(next){
+    if(next!==34&&o.recheck)finish(o);
     i=next;stage.sync(i,p,null);
     if(i===17&&o.index!==5064){ctx.setRow(5064)}
     if(i===18&&!['0','negated'].includes(o.mKey))ctx.choose('0');
@@ -559,14 +578,28 @@ export async function start(){
  }
  function refresh(keep=false){
     const t=shots[i];proof=read(ctx,i);
+    syncStudy();
+    const comparing=!!proof.bands;
+    scene.classList.toggle('comparing',comparing);
+    $('testMe').hidden=!proof.topic;
     const [one,two]=proof.title.split('*');
     scene.dataset.i=i;scene.dataset.side=t.side;
     const heading=esc(one)+'<br><em>'+esc(two)+'</em>';
     if($('title').innerHTML!==heading)$('title').innerHTML=heading;
     $('chapter').textContent=proof.chapter;
-    $('storyline').textContent=proof.copy;$('value').textContent=proof.value;
+    $('storyline').textContent=proof.copy;
+    if(comparing)$('value').innerHTML=proof.bands;
+    else $('value').textContent=proof.value;
+    $('outcome').hidden=!comparing;
+    $('outcome').textContent=comparing?proof.caption:'';
     const focused=document.activeElement,hasFocus=$('interaction').contains(focused),key=focused?.dataset?.key,what=focused?.dataset?.do;
     if(keep){
+       if(comparing){
+         const slider=$('interaction').querySelector('input[type=range]');
+         const next=document.createElement('template');next.innerHTML=proof.controls;
+         const label=next.content.querySelector('input[type=range]')?.getAttribute('aria-valuetext');
+         if(slider&&label){slider.setAttribute('aria-valuetext',label);slider.nextElementSibling.textContent=label}
+       }
        // Retain the focused slider and its pointer capture throughout a drag.
        const flip=$('interaction').querySelector('[data-do="flip"]');
        if(flip)flip.textContent=o.metres?'90 cm':'89 cm'
@@ -578,9 +611,9 @@ export async function start(){
        }
     }
     $('count').textContent=proof.number;$('readout').textContent=course||'Inspection robot';
-    $('caption').textContent=tip||proof.caption;
+    $('caption').textContent=tip||(comparing?'Select the lens to change study · No motor output':proof.caption);
     $('back').disabled=i===first;$('next').disabled=i===last;
-    if(i===last&&!$('interaction').querySelector('[data-do="restart"]')){
+    if(i===last&&!comparing&&!$('interaction').querySelector('[data-do="restart"]')){
        const b=document.createElement('button');b.textContent='Replay ↺';b.dataset.do='restart';$('interaction').appendChild(b)
     }
     frame=null;dirty=true
@@ -599,7 +632,8 @@ export async function start(){
    document.body.classList.add('reading');$('caption').textContent=tip;dirty=true;
    $('lens').setAttribute('data-fallback',String(reason?.message||reason))
  }
- function paperView(next){
+ function paperView(next,practice=false){
+   lesson?.abort();lesson=null;
    playback(false);mode=next;
    $('sheetTag').textContent=next==='evidence'?proof.number+'   /   Evidence · '+stage.reading:next==='cast'?'Presenter settings':'Presentation director';
    if(next==='cast')stage.editor(paper,(dest,role)=>{sheet.close();seek(dest,true);stage.set(role)});
@@ -613,6 +647,11 @@ export async function start(){
        paper.querySelector('h2').after(b)
      }
    }
+   if(next==='evidence'&&proof.topic){
+      const el=$('practice');lesson=new AbortController();
+      if(practice)el.open=true;
+      attachDefense(stage,el,shots[i].id,proof.topic,lesson.signal)
+   }
    if(next==='evidence'&&proof.data)$('raw').addEventListener('toggle',()=>{
       if($('raw').open)$('raw').querySelector('pre').textContent=JSON.stringify(proof.data,null,2)
    });
@@ -621,12 +660,22 @@ export async function start(){
  }
  const openMenu=()=>paperView('menu');
  const openProof=()=>paperView('evidence');
+ const testMe=()=>{if(proof.topic)paperView('evidence',true)};
  function save(){
    const out={stop:shots[i].id,source:proof.provenance,measurement:proof.value,selection:proof.data,course_reference:proof.topic,software_review:true,motor_output:false};
    const link=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
    link.href=u;link.download='Evidence-'+shots[i].id+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(u),2500)
  }
  function run(k){
+   if(k==='compare'&&!course){
+     if(sheet.open)sheet.close();
+     if(i!==34)seek(34,true);
+     playback(false);begin(o,o.review);refresh();$('interaction').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});return
+   }
+   if(k==='exitLens'){finish(o);refresh();$('interaction').querySelector('[data-do=compare]')?.focus({preventScroll:true});return}
+   if(k==='encode'){openReview();return}
+   if(k==='row5064'){ctx.setRow(5064);refresh();return}
+   if(/^lens[012]$/.test(k)){change('review',Number(k.at(-1)));return}
    if(k==='export'){save();return}
    if(k==='proof'){openProof();return}
    if(k==='motion'){motion=!motion;openMenu();return}
@@ -654,6 +703,8 @@ export async function start(){
    if(typeof k!=='string')return;
    playback(false);
    const n=Number(v);
+    if(k==='jump'&&Number.isInteger(n)){seek(n,true);return}
+    if(changeLook(o,k,n)){refresh(keep);return}
    switch(k){
     case 'case':ctx.setFrame(n);break;
     case 'row':ctx.setRow(n);break;
@@ -719,6 +770,7 @@ export async function start(){
       $('story').style.opacity=alpha;$('shade').style.opacity=1-transit*.78;
       $('story').style.pointerEvents='none';
       $('interaction').style.pointerEvents=alpha>.5?'auto':'none';
+       $('testMe').style.pointerEvents=alpha>.5?'auto':'none';
       tape.style.transform='scaleX('+clamp((1+p-first)/(last-first+1))+')';
       if(location.hash.slice(1)!==shots[i].id&&(!fly||fraction<.02)&&t-committed>180){addressBar();committed=t}
       if(!frame)frame=$('story').getBoundingClientRect();
@@ -750,11 +802,12 @@ export async function start(){
  $('loading').hidden=true;
  $('back').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);$('play').onclick=toggle;
  $('list').onclick=$('count').onclick=openMenu;$('proof').onclick=openProof;
+ $('testMe').onclick=testMe;
  const pass=()=>{if(stage.shared){playback(false);stage.hand();dirty=true}};
  stage.button.onclick=()=>paperView('cast');
  stage.swap.onclick=pass;
  $('close').onclick=()=>sheet.close();
- sheet.addEventListener('close',()=>{dirty=true;mode='';frame=null});
+ sheet.addEventListener('close',()=>{if(!sheet.open){lesson?.abort();lesson=null;dirty=true;mode='';frame=null}});
  sheet.addEventListener('click',e=>{if(e.target===sheet&&e.clientX<sheet.getBoundingClientRect().left)sheet.close()});
  document.addEventListener('click',e=>{
    const el=e.target.closest('[data-do],[data-jump]');if(!el)return;
@@ -775,7 +828,7 @@ export async function start(){
    }
  });
  document.addEventListener('keydown',e=>{
-    if(ground?.active||sheet.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea,[contenteditable]'))return;
+    if(e.defaultPrevented||ground?.active||sheet.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea,[contenteditable]'))return;
     const key=e.key.toLowerCase();
     if(['arrowdown','arrowright','pagedown'].includes(key))advance(1);
     else if(['arrowup','arrowleft','pageup'].includes(key))advance(-1);
@@ -783,10 +836,12 @@ export async function start(){
     else if(key==='end')seek(last,true);
     else if(key===' '&&!e.target.closest('button,a'))toggle();
     else if(key==='e')openProof();
+    else if(key==='t'&&proof.topic)testMe();
     else if(key==='g'&&enabled)openReview();
     else if(key==='p')paperView('cast');
     else if(key==='h')pass();
     else if(key==='m')openMenu();
+    else if(key==='escape'&&o.recheck)run('exitLens');
     else if(key==='escape')playback(false);
     else return;
     e.preventDefault()
@@ -811,6 +866,7 @@ export async function start(){
  });
  // Read-only inspection for the presenter and acceptance tests.
  Object.defineProperty(window,'reviewState',{get:()=>({
+   edition:'CP47',compare:o.recheck?studies[o.review]:null,lens:o.recheck?cinema?.view.returnLens??null:null,
    review:ground?.inspect()??null,
    id:shots[i].id,i,p,course,first,last,playing,motion,markerCount:[...$('markers').children].filter(x=>!x.hidden).length,
    graphics:cinema?{at:cinema.view.at,camera:cinema.view.camera?.slice(),calls:cinema.view.calls,triangles:cinema.view.triangles,renderer:cinema.view.renderer,
@@ -819,4 +875,5 @@ export async function start(){
  })});
  addressBar();layout();move(performance.now());requestAnimationFrame(animate);
  if(enabled&&new URLSearchParams(location.search).get("ground")==="1")openReview();
+ else if(params.get('practice')==='1'&&proof.topic)testMe();
 }

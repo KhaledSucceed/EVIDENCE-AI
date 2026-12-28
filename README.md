@@ -6,6 +6,18 @@ A robot approaches a turn. Its log says **sharp right**. The network says **forw
 
 The image, the four distance readings and the request come from independent sources. The operator reviews a simulated response. No motors or cameras are connected to this website.
 
+## CP47 · Try it before the discussion
+
+**[Compare the turn](https://khaledsucceed.github.io/EVIDENCE-AI/?compare=turn#return)** · **[Inspect the pixel](https://khaledsucceed.github.io/EVIDENCE-AI/?compare=image#return)** · **[Challenge a request](https://khaledsucceed.github.io/EVIDENCE-AI/?compare=request#return)**
+
+1. Move the front distance from **89.11** to **89.12 cm**. Watch the two rings change places. Only **90.00 cm** is the original measurement for record 5064. The other positions are fixed-model evaluations with no observed label.
+2. Choose **Image**, then switch between cases **12** and **0**. The split lens magnifies one measured RGB sample. The scores compare the whole image with its paired reference. Case 0 loses on both measures.
+3. Choose **Request** and **Negation**. Compare the word model with the rule, then open **Transformer** on that same sentence. Close the replay to return to the lens. **Evidence → Download JSON** saves the current comparison.
+
+**[Practice DIP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&practice=1#exposure)** · **[Practice NN](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231&practice=1#turn)** · **[Practice NLP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&practice=1#refusal)**
+
+At any of the 31 course stops, choose **Test me** or press **T**. Attempt the question, reveal the calculation, then open **Inspect the evidence → Show the code**. The player checks the exact course program against its SHA-256 before showing the numbered excerpt. The 19 sections are rehearsal choices. No names or assignments are bundled.
+
 ## Explore the Transformer
 
 **[Open the interactive study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&ground=1)** or press **G** in the full or NLP presentation. The same player can replay both trained encoders. For a new sentence, use [Python and the stored weights](NLP/Transformer.md#run-it). No account or hardware is needed for the browser study.

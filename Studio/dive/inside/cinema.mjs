@@ -12,7 +12,7 @@ import {picture} from './picture.mjs';
 import {signals,hiddenPosition} from './neurons.mjs';
 import {elbow,lossCenter} from './anatomy.mjs';
 import {language} from './language.mjs';
-import {operator} from './operator.mjs';
+import {operator} from './operator.mjs?v=47';
 import {checkpoints} from './crossings.mjs';
 import {engrave} from './casting.mjs';
 
@@ -440,6 +440,7 @@ export function makeCinema(canvas,onProblem){
    data.bench=mobileBench(data,[cx,cy],d,inside,[az,el,roll]);
    const outer=p<18?data:{...data,p:p>32?p-10:18};
    review?.draw(outer);
+   view.returnLens=outer.returnLens??null;
    // Keep the camera, scientific state and picking in sync. When the
    // full-screen iris is opaque, only its surface can reach the viewer.
    const hiddenScene=aperture&&!outer.path?.exterior&&shutterAmount(outer.p,outer.seam)===1;
