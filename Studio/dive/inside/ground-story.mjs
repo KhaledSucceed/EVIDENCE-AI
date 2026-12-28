@@ -142,7 +142,7 @@ export function writeStory($,model,esc){
    $('Samples').innerHTML=tasks[kind].slice(1).map((x,j)=>`<button type="button" data-sample="${esc(x)}">${mission?['Compound','Enhance','Report'][j]:esc(x)}</button>`).join('')+
      `<button type="button" data-sample="${esc(initialText(kind))}">${mission?'Follow':esc(initialText(kind))}</button>`
  }
- reference('48–49, 62, 68',mission?'67–80, 1498–1519':'1051–1066, 1406–1430');
+ reference('48–49, 62, 68',mission?'67–80, 1506–1527':'1051–1066, 1414–1438');
  glass.replaceChildren();out.replaceChildren();
  if(!r)return;
  const t=r.encoder,m=t.labels.indexOf(t.label),unknown=t.unknown.length;
@@ -174,7 +174,7 @@ export function writeStory($,model,esc){
    glass.innerHTML=`<div class="gFiber"><span>Head ${s.head+1} &nbsp; / &nbsp; ${reveal(t.words[s.query],esc)} → ${reveal(t.words[s.word],esc)}</span>
        <b>${pct(row[s.word])}</b></div><div id="gNames">${t.words.map((w,j)=>`<button tabindex="-1" data-attend="${j}" class="gPointer" aria-label="Select key ${esc(w)}" data-selected="${j===s.word}"><bdi>${esc(w)}</bdi></button>`).join('')}</div><div class="gQuery">Query &nbsp; ${reveal(t.words[s.query],esc)}</div>`;
    $('Hint').textContent='Key order · gold marks your selection';
-   reference('148–153, 157–160','1187–1200, 1286–1326')
+   reference('148–153, 157–160','1195–1208, 1294–1334')
  }else if(s.stage==='learn'){
    $('Heading').textContent='How it learned.';
    out.innerHTML=`<p class="gNote">${a.parameters.toLocaleString('en')} parameter entries · ${a.design.heads} heads · ${a.design.width} coordinates · hidden width ${a.design.hidden}. One compact encoder trained from scratch.</p>
@@ -185,7 +185,7 @@ export function writeStory($,model,esc){
    <p class="gNote">The smallest validation loss chose rate ${a.runs[a.selected].rate} and epoch ${a.epoch} across three designs. The two runs here belong to the chosen design. Scrubbing reads saved measurements. Predictions use the frozen checkpoint.</p>`;
    glass.innerHTML=`<div class="gChart"><div class="gKey">Cross-entropy <span>Train</span><b>Validation</b></div><div id="gPlot"></div></div>`;
    $('Hint').textContent='300 measured updates · training only';
-   trainingData($,model);reference('161, 212–213','1209–1275')
+   trainingData($,model);reference('161, 212–213','1217–1283')
  }else if(s.stage==='evidence'){
    const score=a.scores.test,modelScore=score.Transformer;
    $('Heading').textContent='Where it failed.';
@@ -207,7 +207,7 @@ export function writeStory($,model,esc){
       <div>Transformer ${esc(failure.saved.Transformer)}${comparison?' · '+other+' '+esc(comparison):''} · Expected ${esc(failure.expected)}</div>
       <button data-sample="${esc(failure.text)}">Replay this case →</button></div>`;
    $('Hint').textContent=matched?'The other test errors are listed separately.':'A withheld mistake still counts as an error';
-   reference('101–104, 265–272','1433–1492')
+   reference('101–104, 265–272','1441–1500')
  }else{
    const condition=r.condition,reply=r.response,image=reply?.image;
    $('Heading').textContent=r.human_confirmed?'You confirmed.':reply?'Read the record.':r.confirmation_required?'Your decision.':'Why we stopped.';
@@ -230,6 +230,6 @@ export function writeStory($,model,esc){
    $('Direction').innerHTML=image?'':`<span>${r.human_confirmed?'Simulation':r.response?'Read only':r.confirmation_required?'Proposed':'Withheld'}</span><strong>${esc(r.direction||r.proposed||'No action')}</strong>`;
    if(image)glass.innerHTML=`<div class="gPair"><label>Pair ${image.case} · ${esc(image.family)}<p>PSNR · dB<br>${number(image.scores.before[1],2)} → ${number(image.scores.after[1],2)}</p></label><label>Level ${esc(image.level)}<p>SSIM<br>${number(image.scores.before[2],4)} → ${number(image.scores.after[2],4)}</p></label></div>`;
    $('Hint').textContent=image?'CSE281 · independent image pipeline':r.direction?'Simulated range review · no device':'Human review · software only';
-   reference('48–49, 62, 101',mission?'1498–1519':'1406–1430')
+   reference('48–49, 62, 101',mission?'1506–1527':'1414–1438')
  }
 }

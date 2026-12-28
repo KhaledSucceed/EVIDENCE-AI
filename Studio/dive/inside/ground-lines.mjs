@@ -32,7 +32,7 @@ export function sourceReading(owner,panel,button,pause){
    const timeout=setTimeout(()=>{if(live===token)abort.abort()},11000);
    try{
      const file=await request('source',{course:'NLP'},abort.signal);
-     const expected='f484f407e9b27dd198b86599a1d372ee9d708d6e869b70f22daf9725c37c4eea';
+     const expected='d3d605d4a1203b4936c205df0a90abf3d72e619cba43caa554f7572ccacf52e9';
      if(file.sha256!==expected||await checksum(new TextEncoder().encode(file.source))!==expected)
         throw Error('This file has changed. Review the matching revision before using line numbers.');
      if(token!==live||!sheet.open)return;
@@ -46,7 +46,7 @@ export function sourceReading(owner,panel,button,pause){
        for(let n=first;n<=last;n++){
           const line=document.createElement('span'),number=document.createElement('b');
           number.textContent=n;line.append(number,document.createTextNode(src[n-1]+'\n'));
-          if([1194,1299,1304,1305,1306,1506,1406,1499,1511,1427].includes(n))line.className='gFocus';
+          if([1202,1307,1312,1313,1314,1514,1414,1507,1519,1435].includes(n))line.className='gFocus';
           pre.append(line)
        }
        frag.append(h,pre)

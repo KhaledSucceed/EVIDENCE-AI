@@ -1,6 +1,70 @@
 # AIE241 · Robot language understanding
 
+## The paired experiment
+
+[Try an inspection request](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation#live-request) · [Try a ground direction](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation&view=steering#request) · [Open a known error](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation&pick=MC012-negative#refusal) · [All raw results](negation/evaluation.json)
+
+Ask the audience to predict what happens **before review**. A decision to withhold on its own tells us little about the classifier.
+
+| Authored example | Inspection encoder with paired training | What to check |
+| --- | --- | --- |
+| Suggest a navigation action now | navigate 95.91% | Affirmative demonstration |
+| Do not suggest a navigation action now | reject 99.83% | The archived encoder had preferred navigate at 57.79%. Its reject probability was 25.18%. Only the fitted model changes between the two predictions on this row. |
+| Do suggest a navigation action now | nav_report 98.66% | Omit just “not”. This leaves “Do” in the text and changes token positions. The result differs from the first sentence. |
+| Never restore this blurry frame | enhance 61.13% | The new challenge expects reject. The independent review catches this mistake. It still counts as an error. |
+
+**Original**, **Refit control** and **Paired** select the weights behind the attention view and the training replay. Choose a head, query and key. Use **Omit word** to recompute a different input. An attention weight alone does not establish why the label changed. The main score comparison stays visible, and the separate review always reads the paired encoder. **Try positive** switches to the authored partner. **Restore word** clears the omission. A new request has no reference answer. It is never added to training.
+
+### What changed in training
+
+We kept the architecture previously selected for each task, used the existing supervised training code and fitted fresh parameters. We added **32 affirmative/negative pairs for training and eight for validation per task**. These are separate labelled examples, with no new loss or inference-time negation feature. We fit the vocabulary solely on each arm’s training inputs. The expanded vocabulary and additional training examples can both affect predictions. This exercise cannot isolate the influence of a single token.
+
+| Task | Paired training | Validation | Original test | Vocabulary | Selected rate and epoch | Validation loss |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| Inspection · English | 139 | 36 | 34 | 108 | 0.3 at 51 | 0.501902 |
+| Ground simulation · English and Egyptian Arabic | 232 | 72 | 56 | 157 | 0.3 at 62 | 0.784513 |
+
+For each new arm, seed 42 and two learning rates (0.1 and 0.3) give 300 recorded epochs per rate. Choose the lowest validation loss. The original checkpoints retain their original validation splits. The refit control uses only the old training rows with the expanded validation set. The paired word-count model sees the same additional rows as the paired encoder. [Protocol](negation/protocol.json) · [Batches and fitting](main.py#L1817-L1864) · [Training loop](main.py#L1146-L1261) · [Forward pass](main.py#L1294-L1334)
+
+### Does the change transfer to another wording?
+
+The extra challenge contains 24 newly written pairs per task. Every pair includes a supported request and a prohibition. Count the raw top label, before any rule. “Both” requires the two labels of **one pair** to be correct together. Accuracy is shown as a count over all 48 challenge sentences. The last column uses the earlier test set as a regression check. It was already examined, and was excluded from fitting and checkpoint selection.
+
+| Task | Model | Affirmative /24 | Negative /24 | Both /24 | Challenge /48 | Macro F1 | Earlier test |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Inspection | Original | 13 | 8 | 1 | 21 | 0.442 | 25/34 |
+| Inspection | Refit control | 13 | 8 | 1 | 21 | 0.442 | 25/34 |
+| Inspection | Paired encoder | 15 | 22 | 14 | 37 | 0.681 | 26/34 |
+| Inspection | Paired word counts | 21 | 22 | 19 | 43 | 0.883 | 29/34 |
+| Ground | Original | 12 | 9 | 2 | 21 | 0.418 | 39/56 |
+| Ground | Refit control | 12 | 11 | 3 | 23 | 0.445 | 40/56 |
+| Ground | Paired encoder | 13 | 22 | 12 | 35 | 0.560 | 42/56 |
+| Ground | Paired word counts | 19 | 19 | 15 | 38 | 0.669 | 49/56 |
+
+The paired encoders reject more prohibitions. Word counts have more correct answers overall on each task. The ground encoder gets **3 of 12** Egyptian Arabic affirmatives right, compared with 10 of 12 English affirmatives. It gets 11 of 12 prohibitions right in each language. The ground challenge contains no example labelled `hold`. Its fixed six-class macro average retains that class with F1 of zero. Read [per-class counts and confusion matrices](negation/evaluation.json) before drawing conclusions.
+
+These are small authored exercises with repeated vocabulary. Every challenge sentence is separate from fitting, vocabulary construction and selection. Similar phrasings and familiar tasks remain. Neither result establishes general language understanding or a safe controller. [Inference before review](main.py#L1906-L1915) · [Review rules](main.py#L1633-L1661) · [Checks, pairs and evaluation](main.py#L1917-L1999)
+
+### Replay and reproduce CP51
+
+Run from the repository root in UTF-8 with the [inference packages](requirements.txt). The evaluation command recomputes predictions from all saved models. Give each output a new path. The final three lines are optional CPU refitting steps for the training environment. They leave the published checkpoints unchanged.
+
+~~~sh
+python -X utf8 NLP/main.py --negation "Do not suggest a navigation action now" --detail
+python -X utf8 NLP/main.py --task steering --negation "متلفش يمين"
+python -X utf8 NLP/main.py --evaluate-negation --output replay-pairs.json
+python -m pip install -r NLP/requirements-training.txt
+python -X utf8 NLP/main.py --fit-negation new-models
+python -X utf8 NLP/main.py --models new-models --evaluate-negation --output new-results.json
+~~~
+
+Two CPU fits in the recorded environment yielded identical files for each of the six fitted models. [Model hashes](negation/models.json) · [Training examples](negation/train.csv) · [Validation examples](negation/validation.csv) · [Challenge](negation/challenge.csv). On the website, **Training** steps through losses and the recorded **out.weight[0,0]** update. It never fabricates intermediate epochs. The live prediction uses the selected checkpoint throughout.
+
+**Course trace.** NLP Full Lec..pdf pp. 48–62 and 68 cover tokens, pp. 126–130, 143–161 and 169 cover vectors, attention and classification, pp. 212–213 cover training and validation, pp. 265–272 cover word features, and pp. 101–104 cover evaluation. The AIE241 discussion guide pp. 2–4 motivate the baseline, error analysis and live input. The phrases, pair counts, split sizes, rates, grouping and review decisions are project choices. AI assistance contributed to authored data, implementation, evaluation, the interface, testing and writing. No student contributions or approval are inferred.
+
 ## What happens when we remove *not*?
+
+This section reproduces CP50 with the original checkpoints. Its scores describe the earlier models. Use **Negation** in the shared lab to switch to CP51.
 
 [Try a new English request](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language#refusal) · [Try English or Egyptian Arabic turns](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&view=steering#request) · [Inspect the saved numbers](language-study.json)
 
@@ -52,10 +116,10 @@ The browser computes the same forward pass using verified local copies of the pu
 | --- | --- | --- |
 | Typed input and token limits | [Tokenizers](main.py#L1051-L1075) | NLP Full Lec..pdf pp. 48–62, 68 |
 | Count vector, weights, bias and scores | [Vector](main.py#L93-L111) · [Prediction](main.py#L212-L230) | pp. 265–272, 149, 212–213 |
-| Position vectors, attention, heads and classification | [Forward pass](main.py#L1286-L1326) | pp. 126–130, 143–160, 169 |
-| Wording, refusal and agreement | [Full patterns and decisions](main.py#L1598-L1653) | pp. 48–61. The patterns and the review policy are project choices. |
-| Identical models and comparison | [Traces](main.py#L1656-L1691) · [Results](main.py#L1694-L1739) | pp. 101–104 and final discussion guide pp. 3–4 |
-| Test a new request | [CLI](main.py#L1742-L1775) · [Browser calculation](../Studio/dive/inside/field-data.mjs) | Final discussion guide p. 4 |
+| Position vectors, attention, heads and classification | [Forward pass](main.py#L1294-L1334) | pp. 126–130, 143–160, 169 |
+| Wording, refusal and agreement | [Full patterns and decisions](main.py#L1606-L1661) | pp. 48–61. The patterns and the review policy are project choices. |
+| Identical models and comparison | [Traces](main.py#L1664-L1699) · [Results](main.py#L1702-L1747) | pp. 101–104 and final discussion guide pp. 3–4 |
+| Test a new request | [CLI](main.py#L1750-L1783) · [Browser calculation](../Studio/dive/inside/field-data.mjs) | Final discussion guide p. 4 |
 
 AI assistance was used to implement and test this discussion lab, prepare the extra demonstrations and draft these notes. No individual contribution or project approval is inferred.
 
@@ -104,12 +168,12 @@ The first command with --inspect-request yields navigate, navigation and motor_o
 |---|---|
 | Where did the labels come from? | NLP/commands.csv has 129 authored English requests. NLP/steering/turns.csv has 280 separately authored examples. Neither table was extracted from HuRIC. |
 | What are the splits? | NLP/protocol.json and NLP/steering/protocol.json. Keep their train, validation and test columns fixed. |
-| How are indices built? | 67–82, 1051–1090 and 1142–1163. Training vocabulary only. The unknown word vector is zero. A position can still contribute. |
-| Where is the model? | 1165–1200. Read the full forward pass, including padding exclusion. 1286–1326 recomputes it in NumPy and exposes intermediate tensors. |
-| Where does learning happen? | 1210–1275. Only training loss enters backward. The choice uses validation loss. See NLP/steering/validation-plan.json for the design comparison. |
+| How are indices built? | 67–82, 1051–1090 and 1150–1171. Training vocabulary only. The unknown word vector is zero. A position can still contribute. |
+| Where is the model? | 1173–1208. Read the full forward pass, including padding exclusion. 1294–1334 recomputes it in NumPy and exposes intermediate tensors. |
+| Where does learning happen? | 1218–1283. Only training loss enters backward. The choice uses validation loss. See NLP/steering/validation-plan.json for the design comparison. |
 | Which weights? | NLP/steering/mission-encoder.json, steering-encoder.json and steering-counts.json. Each stores tensors, both run histories, vocabulary and split IDs. NLP/model.json belongs to the older mission comparisons. |
 | Which results? | NLP/steering/evaluation.json contains per-row predictions, confusion matrices and errors. NLP/results.json is the earlier study and retains its earlier source hash. Reproduction.json identifies the extension and both replays. |
-| How is a request formed? | 1498–1519 for the inspection result. 1406–1430 for the separate steering veto. A suggestion can be withheld. Confirmation in the web study is simulation only. |
+| How is a request formed? | 1506–1527 for the inspection result. 1414–1438 for the separate steering veto. A suggestion can be withheld. Confirmation in the web study is simulation only. |
 | What if a new command contains an unknown word? | Try "Follow the painted wall". Inspect the unknown list and compare it with the rule and result. Do not use this input to tune the test scores. |
 
 ## Make a fresh training run

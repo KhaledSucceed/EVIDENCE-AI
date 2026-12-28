@@ -162,3 +162,97 @@ export function measured(study,water,metric){
     return {level,total:rows.length,raw:count('raw'),filtered:count('filtered'),held:rows.filter(r=>r.filtered.x==null).length};
   });
 }
+
+
+// CP51 reuses the two original forward paths. There is no negation shortcut.
+const pairSHA='64d30dcd8dcd8b21d6151a7437751760be2b9ba81e5220606aa7664e3f0cff37';
+const pipeSHA='7c39cf00642e7d20273a8531d086f59d0069198e5fa714b0472ae7950dbaed1b';
+export async function pairedStudy(task){
+  if(!['mission','steering'].includes(task))throw Error('Select a study.');
+  const [source,report]=await Promise.all([languageStudy(),verified('NLP/negation/evaluation.json',pairSHA)]);
+  const taskReport=report[task];
+  const arms=['archived','original_training','paired_encoder','paired_counts'];
+  const tensors=await Promise.all(arms.map(k=>{
+    const old=k==='archived',file=task+'-'+(old?'encoder':k)+'.json';
+    return verified('NLP/'+(old?'steering/':'negation/')+file,(old?source.models:report.models)[file]);
+  }));
+  const models=Object.fromEntries(arms.map((key,i)=>[key,tensors[i]]));
+  const examples={},pairs={};
+  for(const split of ['practice','challenge','regression']){
+    for(const row of taskReport[split]?.cases??[]){
+      const id=split==='practice'?'P'+row.id:row.id;
+      examples[id]={...row,id,split};
+      if(row.pair!=null)(pairs[split+row.pair]??=[]).push(id);
+    }
+  }
+  for(const ids of Object.values(pairs)){
+    if(ids.length!==2)throw Error('Incomplete request pair.');
+    examples[ids[0]].partner=ids[1];examples[ids[1]].partner=ids[0];
+  }
+  for(const [arm,m] of Object.entries(models)){
+    if(m.task!==task||m.test_rows_used_for_fitting_or_selection!==0||
+       m.epoch!==taskReport.runs[arm].epoch||m.rate!==taskReport.runs[arm].rate||
+       (arm!=='archived'&&m.extension!==report.lock))throw Error('Unexpected training record.');
+  }
+  const checkpoints={archived:source.models[task+'-encoder.json']};
+  for(const arm of arms.slice(1))checkpoints[arm]=report.models[task+'-'+arm+'.json'];
+  return {task,models,counts:models.paired_counts,study:{policy:source.policy,examples,checkpoints,
+     comparison:taskReport,manifest:pairSHA}};
+}
+export function evaluatePair(text,data,arm='paired_encoder'){
+  const words=textUnits(text,data.task),raw={};
+  for(const key of ['archived','original_training','paired_encoder']){
+    const result=encode(data.models[key],words);
+    result.model=data.task+'/'+key; // The optics cache has to change even if the input did not.
+    raw[key]=result;
+  }
+  const counts={...baseline(data.counts,words,raw.paired_encoder.labels),labels:data.counts.labels};
+  const decision=languageGate(raw.paired_encoder,data.study.policy);
+  return {text,normalized:words.join(' '),task:data.task,raw,counts,encoder:raw[arm],decision,
+          policyInput:'paired_encoder',motor_output:false,human_confirmed:false};
+}
+export async function recoveryStudy(){
+  const [original,recovery]=await Promise.all([pipeStudy(),verified('DIP/pipe-recovery.json',pipeSHA)]);
+  if(recovery.parent!==manifest['DIP/pipe-study.json']||recovery.motor_output!==false||
+     recovery.records.length!==original.records.length||recovery.records.some((r,i)=>
+       r.id!==i||original.records[i].filtered.reason!==r.prior))throw Error('Image pairs do not match.');
+  return {...original,recovery,manifest:pipeSHA};
+}
+export function outcome(row){
+  if(row.x==null)return 'held';
+  if(row.middle&&row.bottom)return 'both';
+  return row.middle?'middle_only':row.bottom?'bottom_only':'neither';
+}
+export function recoveredPoints(study,water,metric){
+  const check=r=>metric==='both'?r.middle&&r.bottom:metric==='readings'?r.x!=null:r[metric];
+  return measured(study,water,'middle').map(({level,total})=>{
+    const rows=study.records.filter(r=>r.water===water&&r.level===level);
+    const latest=rows.map(r=>study.recovery.records[r.id]);
+    return {level,total,raw:rows.filter(r=>check(r.filtered)).length,filtered:latest.filter(check).length,
+            held:latest.filter(r=>r.x==null).length};
+  });
+}
+
+
+// Measured frame colours and references made from training photographs only.
+// The test label is deliberately unavailable to the distance calculation.
+const swatchHash='57816ce07818536ce378fdbb5bc5f8a5f8538ec41f7eb705318c786026705a71',waterHash='8519752dee4a586a4393796b636dd6c9215bcee8820adb71d8ab6cfadc6c1d99';
+export async function colourStudy(){
+  const [source,bank,water]=await Promise.all([pipeStudy(),
+    verified('DIP/water-colours.json',swatchHash),verified('DIP/water-study.json',waterHash)]);
+  if(water.references!==swatchHash||water.parent!==manifest['DIP/pipe-study.json']||
+     bank.n!==191*640*360||bank.conditions.length!==15||water.motor_output!==false||
+     water.records.length!==source.records.length||water.records.some((z,i)=>z.id!==i||z.match!==(z.closest===source.records[i].water)))
+    throw Error('Colour references do not match the training archive.');
+  const refs=bank.conditions.map(({water,level,sums})=>({water,level,rgb:sums.map(v=>v/bank.n)}));
+  return {...source,refs,water,manifest:waterHash};
+}
+export function compareRGB(rgb,refs){
+  if(rgb.length!==3||rgb.some(x=>!Number.isFinite(x)||x<0||x>255))throw Error('Enter three channel means from 0 to 255.');
+  const comparisons=refs.map(ref=>{
+    const squared=rgb.map((v,j)=>(v-ref.rgb[j])**2);
+    return {...ref,squared,distance:Math.sqrt(squared.reduce((a,b)=>a+b,0))};
+  }).sort((a,b)=>a.distance-b.distance);
+  const tie=comparisons[0].distance===comparisons[1].distance;
+  return {rgb,comparisons,closest:tie?null:comparisons[0].water,reference_level:tie?null:comparisons[0].level,motor_output:false};
+}

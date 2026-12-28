@@ -6,6 +6,15 @@ A robot approaches a turn. Its log says **sharp right**. The network says **forw
 
 The image, the four distance readings and the request come from independent sources. The operator reviews a simulated response. No motors or cameras are connected to this website.
 
+## CP51 · When should the robot stop?
+
+1. [Compare a photograph’s mean colour with 15 references](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=colour&pick=3#exposure). Predict the water type, then reveal the simulation. [Case 5](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=colour&pick=5#exposure) looks closer to the wrong type. Try changing one channel. Edited means never enter the scores.
+2. [Find the pipe in case 3](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=3&focus=rows#relief). Where did x = 180 and x = 126 come from? Contrast [a wrong reading](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=225&focus=rows#relief) with [a withheld reading](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=44#relief). The new pass recovered 458 of 523 missing positions, but only 285 of the recovered positions pass both checks. [Image evidence and limitations](DIP/README.md#the-523-holds)
+3. [Change the words and the weights](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation#live-request). The original encoder suggests navigation for “Do not suggest a navigation action now”. The paired encoder rejects it **before** review. Now try [the counterexample](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation&pick=MC012-negative#refusal). The model misses the prohibition. A separate rule withholds the suggestion. [How the models learned](NLP/Transformer.md#the-paired-experiment)
+4. [Compare the independent steering simulation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation&view=steering#request). The new encoder rejects 11 of 12 authored Egyptian Arabic prohibitions but recognises just 3 of 12 affirmative requests. **Word counts score higher overall on both challenges.** The simulation never controls a car.
+
+Use **Training** for two saved runs, one validation choice and actual epoch measurements. **Values & sources** shows calculations, references and failure cases. The original studies, test splits and models remain available below. The three course routes remain cuts of the same 35-stop story.
+
 ## CP50 · Challenge the robot
 
 **[Try a new sentence](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language#refusal)** · **[Egyptian Arabic turns](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&view=steering#request)** · **[Inspect two possible pipes](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe#exceptions)** · **[Read the 900 measurements](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&view=study#exceptions)**
@@ -54,22 +63,24 @@ The site combines saved evidence with new text inference in the browser. The [im
 
 ## Find your part
 
-Expand your course. Choose two sections in order of preference and reply privately. Open a topic to rehearse its first scene. Use the line links to show the code, then explain one input, one result and one limitation. A cue is a speaking point. Several cues may share a scene. Each route has a 12-minute rehearsal budget.
+Expand your course. Check the current speaking order privately. A section describes what to present, not who wrote the code. Open a topic to rehearse its first scene. Use the line links to show the code, then explain one input, one result and one limitation. A cue is a speaking point. Several cues may share a scene. Each route has a 12-minute rehearsal budget.
 
 <details>
 <summary><strong>CSE281 · DIP</strong> · 7 sections · 12 cues · 6 stops</summary>
 
-| Part | Open your first scene | Cues | Time | Start in main.py |
-| --- | --- | --- | --- | --- |
-| DIP-01 | [The inspection question](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#exposure) | 1–2 | 1:35 | [48](DIP/main.py#L48) · [621](DIP/main.py#L621) |
-| DIP-02 | [Source identity and split](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#exposure) | 3 | 1:35 | [361](DIP/main.py#L361) |
-| DIP-03 | [One pixel in three channels](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#planes) | 4 | 1:45 | [72](DIP/main.py#L72) |
-| DIP-04 | [The nine-pixel calculation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#kernel) | 5 | 1:45 | [508](DIP/main.py#L508) |
-| DIP-05 | [Preset choice and reference scores](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#relief) | 6–7 | 1:50 | [391](DIP/main.py#L391) · [325](DIP/main.py#L325) |
-| DIP-06 | [Failures behind the average](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#relief) | 8–9 | 1:45 | [407](DIP/main.py#L407) · [569](DIP/main.py#L569) |
-| DIP-07 | [Stage comparison and operator review](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#exceptions) | 10–12 | 1:45 | [630](DIP/main.py#L630) · [559](DIP/main.py#L559) · [673](DIP/main.py#L673) |
+These seven PipeFollow tasks use the original cue numbers as handoff points. The original visibility lecture remains a separate experiment. A team-file link identifies the implementation. Only the techniques mapped to lecture pages in the [image guide](DIP/README.md) are used in this course comparison.
 
-[All cue actions, course references and handoffs](DIP/cues.csv) · [Function index](DIP/functions.csv) · [Run this course](DIP/)
+| Part | PipeFollow speaking task | Cues | Time | Show the evidence |
+| --- | --- | --- | --- | --- |
+| DIP-01 | M1 · Water simulation and noise | 1–2 | 1:35 | [Conditions](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m1_simulator.py#L19-L35) · [900 variants](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&view=study#exposure) |
+| DIP-02 | [M2 · Colour and water type](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=colour&pick=3#exposure) | 3 | 1:35 | [Colour comparison](DIP/main.py#L1549-L1605) |
+| DIP-03 | M3 · Contrast and sharpening | 4 | 1:45 | [Unsharp mask](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m3_contrast.py#L23-L25) · [Measured branch](DIP/main.py#L1116-L1119) |
+| DIP-04 | M4 · Denoising and dehazing | 5 | 1:45 | [Median only](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m4_denoise_dehaze.py#L6-L8) · [Joint comparison](DIP/pipe-study.json) |
+| DIP-05 | [M5 · Edges and line finding](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=3&focus=rows#relief) | 6–7 | 1:50 | [Edge map](DIP/main.py#L1084-L1113) · [Read two rows](DIP/main.py#L1045-L1081) |
+| DIP-06 | [M6 · Segmentation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=44&focus=region#relief) | 8–9 | 1:45 | [Split and check](DIP/main.py#L1321-L1402) · [Score](DIP/main.py#L1122-L1129) |
+| DIP-07 | M7 · Frequency and compression | 10–12 | 1:45 | [Spectrum](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m7_freq_compress.py#L20-L23) · [DCT and quantization](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m7_freq_compress.py#L38-L52) |
+
+[Earlier visibility cues](DIP/cues.csv) · [Function index](DIP/functions.csv) · [Run this course](DIP/)
 
 </details>
 
@@ -138,6 +149,8 @@ For reproducible feedback, record the [commit](https://github.com/KhaledSucceed/
 Each directory has one primary course program, `main.py`. This repository is for review. It does not assert acceptance of an academic topic, a grade, individual contribution or a hardware demonstration. Wall following is a candidate. Mission Intelligence uses word features and a separate rule check. Both topics still need academic confirmation. The image study uses a restricted archive. Numerical results and instructions for an authorised rerun are included. No course PDF or private image is redistributed.
 
 See the [data and source register](DATA.md) for origins, split definitions and the limits of these results. OpenAI Codex assisted with implementation, testing, analysis, review materials and documentation. Team members must independently verify every claim and accurately identify their own work.
+
+The public view uses section numbers. Load a single course list with **P** in the public player or **M** in the private studio. **H** switches speakers at shared stops. Keep any presenter file off GitHub. Exports contain the experiment and any text entered in this tab, so check them before sharing.
 
 ## Work together on GitHub
 

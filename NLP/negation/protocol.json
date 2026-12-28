@@ -1,0 +1,25 @@
+{
+  "edition": "CP51",
+  "task": "Five English inspection labels and a separate six-label ground simulation",
+  "input": "Additional supervised project examples authored with AI assistance. Each pair contains one supported request and one negated request labelled reject. Terms, speakers and topics repeat. No external corpus or measured driver commands.",
+  "files": {
+    "train": "1341e943f53f2322700625bd106b0da78bc2540fda68b6494530ecb59065dc6f",
+    "validation": "9aa3d308371528f8ff30d1b77c839d623695326868e851d1de8aa4e73accd502"
+  },
+  "original_protocol": "71434918f081ba43fa945244354006a43936581794b7976f2753927b38721de8",
+  "designs": {
+    "mission": "wide",
+    "steering": "medium"
+  },
+  "experiments": [
+    "original_training",
+    "paired_encoder",
+    "paired_counts"
+  ],
+  "comparison": "Use the original selected architecture for each task, the same full batch optimizer, seed 42, 300 epochs per learning rate 0.1 and 0.3. Refit the old training condition as a control. All three arms select by minimum loss on the same original validation examples plus the 16 additional validation rows for that task. Ties prefer earlier epoch then rate order. The paired encoder is the new candidate by design. No test grades select a model.",
+  "outcome": "Report raw top label, accuracy, per-class precision, recall, F1 and confusion before any veto. Report the number of newly written pairs with both forms correct and each form separately. Prior tests and previously seen questions are regression evidence. Keep the new challenge out of fitting, vocabulary and selection. No rule labels or manually adjusted scores at prediction time.",
+  "pages": {
+    "NLP Full Lec..pdf": "48–62, 68, 101–104, 126–130, 143–161, 169, 212–213, 265–272",
+    "AIE241 project discussion guide": "pp. 2–4"
+  }
+}

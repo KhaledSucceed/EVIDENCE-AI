@@ -1311,6 +1311,328 @@ if __name__ == '__main__' and any(arg.split('=')[0] in
 # CP50 PIPEFOLLOW END
 
 
+# CP51 RECOVERY BEGIN
+# Use the team input after M4 and M3. The CP50 result is always evaluated first.
+# The two window sizes, row domain and number of levels are project choices.
+RECOVERY_STEPS = ((251, 157, 3), (171, 91, 4))
+RECOVERY_PARENT = '4f528339fcfa0abdd53eb97dbc6500d08bb06bd6991ad2b58f7bb19f1ccd30d4'
+
+
+def darker_levels(row, levels):
+    """Lec10 pp.15–17. Repeat the existing two-group calculation inside G2."""
+    keep = row
+    updates = []
+    # Review guard. Less than one intensity level of range after smoothing.
+    if float(row.max()-row.min()) < 1:
+        return None, updates
+    for _ in range(levels):
+        cutoff, steps = pipe_threshold(keep)
+        if cutoff is None:
+            return None, updates
+        last = steps[-1]
+        updates.append(dict(start=round(steps[0]['T'], 5), iterations=len(steps),
+                            T=round(last['T'], 5), high=last['G1'], low=last['G2'],
+                            mean1=round(last['mean1'], 5), mean2=round(last['mean2'], 5),
+                            next_T=round(cutoff, 5)))
+        keep = keep[keep <= cutoff]
+        if not keep.size:
+            return None, updates
+    return cutoff, updates
+
+
+def pipe_band(frame, window):
+    """FULL Lec pp.372, 419–431. Box average on G, with replicated borders."""
+    width, height, levels = window
+    green = cv2.blur(frame[:, :, 1].astype(np.float32), (width, height),
+                     borderType=cv2.BORDER_REPLICATE)
+    mask = np.zeros(green.shape, np.uint8)
+    mid, bottom = len(green)//2, len(green)-1
+    traces = []
+    empty = 0
+    for y in range(mid, bottom+1):
+        cutoff, steps = darker_levels(green[y], levels)
+        if cutoff is not None:
+            mask[y] = (green[y] <= cutoff).astype(np.uint8)*255
+        else:
+            empty += 1
+        if y in (mid, bottom):
+            traces.append(dict(y=y, levels=steps, complete=cutoff is not None))
+    # The same connected, unsplit, unclipped crossing must still be present.
+    measurement = pipe_measure(mask)
+    return dict(window=list(window), thresholds=traces, empty_rows=empty,
+                **measurement), dict(green=green, mask=mask)
+
+
+def recover_filtered(frame, original, windows=RECOVERY_STEPS):
+    """Never override an existing reading or choose between two crossings."""
+    passes = []
+    pixels = {}
+    chosen = original
+    for window in windows:
+        if chosen['x'] is not None or chosen['reason'] == 'multiple_regions':
+            break
+        chosen, pixels = pipe_band(frame, window)
+        passes.append(chosen)
+    source = ('held' if chosen['x'] is None else
+              'original' if not passes else 'pass'+str(len(passes)))
+    return dict(source=source, reason=chosen['reason'], mid=chosen['mid'], x=chosen['x'],
+                status=chosen['status'], attempts=passes, motor_output=False,
+                human_confirmed=False), pixels
+
+
+def pipe_recovery(frame, include_images=False):
+    """Return the two readings for one local 640 × 360 input. No mask required."""
+    require_image(frame)
+    if frame.shape != (360, 640, 3):
+        raise ValueError('Use a 640 × 360 colour frame. This experiment does not resize inputs.')
+    filtered = pipe_prefilter(frame)
+    original, views = pipe_stages(filtered)
+    new, pixels = recover_filtered(filtered, original)
+    result = dict(format='pipe-recovery-1', origin='local', original=original,
+                  recovery=new, motor_output=False, human_confirmed=False)
+    if include_images:
+        merged = dict(frame=frame, filtered=filtered, previous=views['mask'],
+                      final=pixels.get('mask', views['mask']))
+        if 'green' in pixels:
+            merged['green'] = np.rint(pixels['green']).clip(0, 255).astype(np.uint8)
+        result['pictures'] = {
+            k: png_uri(im if im.ndim == 3 else cv2.cvtColor(im, cv2.COLOR_GRAY2BGR))
+            for k, im in merged.items()
+        }
+    return result
+
+
+def pipe_outcome(row):
+    if row['x'] is None:
+        return 'held'
+    if row['middle'] and row['bottom']:
+        return 'both'
+    return 'middle_only' if row['middle'] else 'bottom_only' if row['bottom'] else 'neither'
+
+
+def recovery_totals(rows):
+    """Report the two reference checks separately, including misses and holds."""
+    from collections import Counter
+    counts = Counter(pipe_outcome(r) for r in rows)
+    return dict(total=len(rows), readings=len(rows)-counts['held'],
+                middle=counts['middle_only']+counts['both'],
+                bottom=counts['bottom_only']+counts['both'],
+                **{k: counts[k] for k in ('both', 'middle_only', 'bottom_only', 'neither', 'held')})
+
+
+def recovery_evaluation(sample, extra=False):
+    """Pair by the locked numeric index. Read reference pixels only after localization."""
+    import hashlib
+    from collections import Counter
+    baseline = (HERE/'pipe-study.json').read_bytes()
+    if hashlib.sha256(baseline).hexdigest() != RECOVERY_PARENT:
+        raise ValueError('The reference CP50 table changed.')
+    prior = json.loads(baseline)['records']
+    reader = PipeSample(sample)
+    before, records = [], []
+    ids = {}
+    try:
+        rows = reader.index()
+        if extra:
+            indexed = {r['stem'] for r in rows}
+            rows = [
+                r for r in reader.rows('ground_truth.csv') if r['split'] == 'test'
+                and r['valid'] == '1' and r['stem'] not in indexed]
+            if len(rows) != 27:
+                raise ValueError('Expected 27 additional valid test originals.')
+        for i, row in enumerate(rows):
+            name = row['stem']
+            key = ids.setdefault(name, len(ids)+1)
+            src = reader.picture('images/'+name+'.jpg' if extra else 'test_set/'+row['file'])
+            trace = pipe_recovery(src)
+            first, next_read = trace['original'], trace['recovery']
+            truth = reader.picture('masks/'+name+'.png', True)
+            x = float(row['x_bottom'])
+            if not math.isfinite(x):
+                raise ValueError('Non-finite reference value.')
+            old = dict(x=first['x'], mid=first['mid'], reason=first['reason'],
+                       threshold=first['threshold'], canny=first['canny_pixels'],
+                       foreground=first['foreground'], **pipe_score(first, truth, x))
+            if not extra and (prior[i]['id'] != i or prior[i]['filtered'] != old or
+                              any(prior[i][k] != row[k] for k in ('level', 'water'))):
+                raise ValueError('Previous measurement does not match row '+str(i)+'.')
+            before.append(old)
+            attempts = []
+            for a in next_read['attempts']:
+                # Only two rows of scalar evidence. Neither images nor masks are exported.
+                attempts.append(dict(reason=a['reason'], empty=a['empty_rows'],
+                                     bounds=a['crossing'],
+                                     rows=[[list(u.values()) for u in r['levels']]
+                                           for r in a['thresholds']]))
+            current = dict(id=i, group=key, source=next_read['source'], prior=first['reason'],
+                           mid=next_read['mid'], x=next_read['x'], reason=next_read['reason'],
+                           **pipe_score(next_read, truth, x))
+            if not extra:
+                current['attempts'] = attempts
+            if old['x'] is not None and any(current[k] != old[k] for k in
+                                            ('x', 'mid', 'middle', 'bottom', 'reason')):
+                raise ValueError('A previous reading changed.')
+            records.append(current)
+    finally:
+        reader.close()
+    recovered = [v for v in records if v['prior'] != 'one_region']
+    return dict(edition='CP51', parent=RECOVERY_PARENT, revision=PIPE_REVISION,
+                input='additional test originals' if extra else 'indexed water variants',
+                sources=len(ids), opencv=cv2.__version__, numpy=np.__version__,
+                steps=[list(v) for v in RECOVERY_STEPS], motor_output=False,
+                columns=['start', 'iterations', 'T', 'high', 'low', 'mean1', 'mean2', 'next_T'],
+                rows=[180, 359], before=recovery_totals(before), after=recovery_totals(records),
+                prior_holds=recovery_totals(recovered),
+                prior_reasons={k: recovery_totals([r for r in recovered if r['prior'] == k])
+                               for k in sorted({r['prior'] for r in recovered})},
+                remaining=Counter(r['reason'] for r in recovered if r['x'] is None),
+                by_pass=Counter(r['source'] for r in recovered),
+                records=records if not extra else [])
+
+
+def recovery_command(args):
+    from zipfile import BadZipFile
+    parser = argparse.ArgumentParser(description='Paired recovery study. No steering actions.')
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument('--recovery-sample', type=Path)
+    choice.add_argument('--recovery-frame', type=Path)
+    choice.add_argument('--recovery-index', type=int)
+    parser.add_argument('--additional', action='store_true')
+    parser.add_argument('--include-pixels', action='store_true')
+    parser.add_argument('--output', type=Path)
+    a = parser.parse_args(args)
+    try:
+        if a.include_pixels and (a.recovery_sample or not a.output):
+            raise ValueError('Only a local single-frame JSON file may include pixels.')
+        if a.additional and not a.recovery_sample:
+            raise ValueError('Use --additional with --recovery-sample.')
+        if a.output and (a.output.suffix.lower() != '.json' or a.output.exists()):
+            raise ValueError('Choose a new local JSON path.')
+        if a.recovery_sample:
+            result = recovery_evaluation(a.recovery_sample, a.additional)
+        else:
+            if a.recovery_frame:
+                frame = cv2.imread(str(a.recovery_frame), cv2.IMREAD_COLOR)
+            else:
+                if not 0 <= a.recovery_index < 900:
+                    raise ValueError('Use a case number from 0 to 899.')
+                sample = PipeSample(dataset_path())
+                try:
+                    row = sample.index()[a.recovery_index]
+                    frame = sample.picture('test_set/'+row['file'])
+                finally:
+                    sample.close()
+            result = pipe_recovery(frame, a.include_pixels)
+        data = json.dumps(result, separators=(',', ':'), allow_nan=False)
+        if a.output:
+            with a.output.open('x', encoding='utf8', newline='\n') as stream:
+                stream.write(data+'\n')
+            print(json.dumps(result['prior_holds']) if a.recovery_sample else 'Saved local trace.')
+        else:
+            print(data)
+    except (ValueError, OSError, KeyError, BadZipFile, cv2.error) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == '__main__' and any(arg.split('=')[0] in
+                                  ('--recovery-sample', '--recovery-frame', '--recovery-index')
+                                  for arg in _academic_sys.argv[1:]):
+    recovery_command(_academic_sys.argv[1:])
+    raise SystemExit(0)
+
+
+# M2 | Is the average colour closer to one of the team's simulated references?
+# DIP Lec10 p.35. The full frame is our region. This experiment never changes M5.
+COLOUR_PIN = '57816ce07818536ce378fdbb5bc5f8a5f8538ec41f7eb705318c786026705a71'
+
+
+def water_colours():
+    import hashlib
+    data = (HERE/'water-colours.json').read_bytes()
+    if hashlib.sha256(data).hexdigest() != COLOUR_PIN:
+        raise ValueError('Unexpected training colour references.')
+    source = json.loads(data)
+    if source['n'] != 191*640*360 or len(source['conditions']) != 15:
+        raise ValueError('Incomplete training colour references.')
+    return [dict(water=r['water'], level=r['level'], rgb=[v/source['n'] for v in r['sums']])
+            for r in source['conditions']]
+
+
+def average_rgb(frame):
+    """OpenCV stores B, G, R. Reverse the means to match the lecture's RGB order."""
+    require_image(frame)
+    blue, green, red, _ = cv2.mean(frame)
+    return [red, green, blue]
+
+
+def compare_colours(rgb, references=None):
+    """Lec10 p.35. Return colour distances, with no motion or image correction."""
+    if len(rgb) != 3 or not all(math.isfinite(x) and 0 <= x <= 255 for x in rgb):
+        raise ValueError('Three finite means in the range 0 to 255 are required.')
+    rows = []
+    for item in water_colours() if references is None else references:
+        terms = [(x-y)**2 for x, y in zip(rgb, item['rgb'], strict=True)]
+        rows.append(dict(**item, squared=terms, distance=math.sqrt(sum(terms))))
+    rows.sort(key=lambda x: x['distance'])
+    tie = rows[0]['distance'] == rows[1]['distance']
+    return dict(rgb=list(rgb), comparisons=rows, closest=None if tie else rows[0]['water'],
+                reference_level=None if tie else rows[0]['level'], motor_output=False)
+
+
+def colour_evaluation(sample):
+    """Use only colour to compare. Reveal the condition label afterwards."""
+    from collections import Counter
+    reader = PipeSample(sample)
+    references = water_colours()
+    study = json.loads((HERE/'pipe-study.json').read_bytes())
+    cases = []
+    try:
+        for i, row in enumerate(reader.index()):
+            image = reader.picture('test_set/'+row['file'])
+            result = compare_colours(average_rgb(image), references)
+            if any(study['records'][i][k] != row[k] for k in ('water', 'level')):
+                raise ValueError('Inconsistent index.')
+            cases.append(dict(id=i, rgb=result['rgb'], closest=result['closest'],
+                              reference_level=result['reference_level'],
+                              match=row['water'] == result['closest']))
+    finally:
+        reader.close()
+    by_type = {kind: Counter(c['closest'] for c in cases if study['records'][c['id']]['water'] == kind)
+               for kind in ('blue', 'green', 'cloudy')}
+    return dict(edition='CP51', course='CSE281', program='M2 colour similarity',
+                references=COLOUR_PIN, parent=RECOVERY_PARENT, motor_output=False,
+                total=len(cases), matches=sum(r['match'] for r in cases),
+                by_type=by_type, records=cases)
+
+
+def colour_command(args):
+    from zipfile import BadZipFile
+    parser = argparse.ArgumentParser(description='Compare one mean colour with the training references.')
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument('--water-rgb', type=float, nargs=3, metavar=('R', 'G', 'B'))
+    choice.add_argument('--water-frame', type=Path)
+    choice.add_argument('--water-sample', type=Path)
+    a = parser.parse_args(args)
+    try:
+        if a.water_sample:
+            result = colour_evaluation(a.water_sample)
+        elif a.water_frame:
+            result = compare_colours(average_rgb(cv2.imread(str(a.water_frame))))
+        else:
+            result = compare_colours(a.water_rgb)
+        print(json.dumps(result, separators=(',', ':'), allow_nan=False))
+    except (ValueError, OSError, KeyError, BadZipFile, cv2.error) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == '__main__' and any(arg.split('=')[0] in
+                                  ('--water-rgb', '--water-frame', '--water-sample')
+                                  for arg in _academic_sys.argv[1:]):
+    colour_command(_academic_sys.argv[1:])
+    raise SystemExit(0)
+# CP51 RECOVERY END
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--evaluate', action='store_true')

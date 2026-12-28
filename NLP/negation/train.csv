@@ -1,0 +1,129 @@
+task,split,language,pair,form,text,expected
+mission,train,en,MT002,affirmative,Do follow this wall for me,navigate
+mission,train,en,MT002,negative,Do not follow this wall for me,reject
+mission,train,en,MT003,affirmative,Please do navigate now,navigate
+mission,train,en,MT003,negative,Please do not navigate now,reject
+mission,train,en,MT004,affirmative,Do suggest a direction for me,navigate
+mission,train,en,MT004,negative,Do not suggest a direction for me,reject
+mission,train,en,MT005,affirmative,Do recommend the movement,navigate
+mission,train,en,MT005,negative,Do not recommend the movement,reject
+mission,train,en,MT006,affirmative,Please suggest the direction now,navigate
+mission,train,en,MT006,negative,Please don't suggest the direction now,reject
+mission,train,en,MT007,affirmative,Recommend an action for me,navigate
+mission,train,en,MT007,negative,Never recommend an action for me,reject
+mission,train,en,MT008,affirmative,Give me a direction please,navigate
+mission,train,en,MT008,negative,Don't give me a direction please,reject
+mission,train,en,MT009,affirmative,Please follow this wall,navigate
+mission,train,en,MT009,negative,Please do not follow this wall,reject
+mission,train,en,MT010,affirmative,Do improve the camera image,enhance
+mission,train,en,MT010,negative,Do not improve the camera image,reject
+mission,train,en,MT011,affirmative,Do clarify this picture,enhance
+mission,train,en,MT011,negative,Do not clarify this picture,reject
+mission,train,en,MT012,affirmative,Please do restore this photo,enhance
+mission,train,en,MT012,negative,Please do not restore this photo,reject
+mission,train,en,MT013,affirmative,Do enhance the underwater image now,enhance
+mission,train,en,MT013,negative,Do not enhance the underwater image now,reject
+mission,train,en,MT014,affirmative,Please restore visibility for me,enhance
+mission,train,en,MT014,negative,Please don't restore visibility for me,reject
+mission,train,en,MT015,affirmative,Enhance this camera image,enhance
+mission,train,en,MT015,negative,Never enhance this camera image,reject
+mission,train,en,MT016,affirmative,Please clarify the picture now,enhance
+mission,train,en,MT016,negative,Please do not clarify the picture now,reject
+mission,train,en,MT017,affirmative,Improve the current image please,enhance
+mission,train,en,MT017,negative,Don't improve the current image please,reject
+mission,train,en,MT018,affirmative,Do show the NN results,nav_report
+mission,train,en,MT018,negative,Do not show the NN results,reject
+mission,train,en,MT019,affirmative,Please do retrieve the navigation report,nav_report
+mission,train,en,MT019,negative,Please do not retrieve the navigation report,reject
+mission,train,en,MT020,affirmative,Do display navigation evidence for me,nav_report
+mission,train,en,MT020,negative,Do not display navigation evidence for me,reject
+mission,train,en,MT021,affirmative,Do give me navigation accuracy,nav_report
+mission,train,en,MT021,negative,Do not give me navigation accuracy,reject
+mission,train,en,MT022,affirmative,Please show the network report,nav_report
+mission,train,en,MT022,negative,Please don't show the network report,reject
+mission,train,en,MT023,affirmative,Retrieve the navigation errors,nav_report
+mission,train,en,MT023,negative,Never retrieve the navigation errors,reject
+mission,train,en,MT024,affirmative,Please give me the NN evidence,nav_report
+mission,train,en,MT024,negative,Please do not give me the NN evidence,reject
+mission,train,en,MT025,affirmative,Display the NN accuracy now,nav_report
+mission,train,en,MT025,negative,Don't display the NN accuracy now,reject
+mission,train,en,MT026,affirmative,Do display the visibility report,vision_report
+mission,train,en,MT026,negative,Do not display the visibility report,reject
+mission,train,en,MT027,affirmative,Do give me the image enhancement results,vision_report
+mission,train,en,MT027,negative,Do not give me the image enhancement results,reject
+mission,train,en,MT028,affirmative,Please do show the DIP evidence,vision_report
+mission,train,en,MT028,negative,Please do not show the DIP evidence,reject
+mission,train,en,MT029,affirmative,Do retrieve the restoration report now,vision_report
+mission,train,en,MT029,negative,Do not retrieve the restoration report now,reject
+mission,train,en,MT030,affirmative,Show the PSNR results please,vision_report
+mission,train,en,MT030,negative,Don't show the PSNR results please,reject
+mission,train,en,MT031,affirmative,Please display restoration evidence,vision_report
+mission,train,en,MT031,negative,Please don't display restoration evidence,reject
+mission,train,en,MT032,affirmative,Please retrieve the DIP benchmark,vision_report
+mission,train,en,MT032,negative,Please do not retrieve the DIP benchmark,reject
+mission,train,en,MT033,affirmative,Give me the underwater SSIM,vision_report
+mission,train,en,MT033,negative,Never give me the underwater SSIM,reject
+steering,train,en,ST042,affirmative,Do turn left now,left
+steering,train,en,ST042,negative,Do not turn left now,reject
+steering,train,en,ST043,affirmative,Please do steer left,left
+steering,train,en,ST043,negative,Please do not steer left,reject
+steering,train,en,ST044,affirmative,Go directly left please,left
+steering,train,en,ST044,negative,Don't go directly left please,reject
+steering,train,en,ST045,affirmative,Take a left for me,left
+steering,train,en,ST045,negative,Never take a left for me,reject
+steering,train,en,ST046,affirmative,Do turn right now,right
+steering,train,en,ST046,negative,Do not turn right now,reject
+steering,train,en,ST047,affirmative,Please do steer right,right
+steering,train,en,ST047,negative,Please do not steer right,reject
+steering,train,en,ST048,affirmative,Go directly right please,right
+steering,train,en,ST048,negative,Don't go directly right please,reject
+steering,train,en,ST049,affirmative,Take a right for me,right
+steering,train,en,ST049,negative,Never take a right for me,reject
+steering,train,en,ST050,affirmative,Do go straight ahead,forward
+steering,train,en,ST050,negative,Do not go straight ahead,reject
+steering,train,en,ST051,affirmative,Please do move forward,forward
+steering,train,en,ST051,negative,Please do not move forward,reject
+steering,train,en,ST052,affirmative,Drive straight for me please,forward
+steering,train,en,ST052,negative,Don't drive straight for me please,reject
+steering,train,en,ST053,affirmative,Continue forward for me,forward
+steering,train,en,ST053,negative,Never continue forward for me,reject
+steering,train,en,ST054,affirmative,Do follow the sensor readings,follow
+steering,train,en,ST054,negative,Do not follow the sensor readings,reject
+steering,train,en,ST055,affirmative,Please do drive along the wall,follow
+steering,train,en,ST055,negative,Please do not drive along the wall,reject
+steering,train,en,ST056,affirmative,Track the wall for me please,follow
+steering,train,en,ST056,negative,Don't track the wall for me please,reject
+steering,train,en,ST057,affirmative,Use the measured distances now,follow
+steering,train,en,ST057,negative,Never use the measured distances now,reject
+steering,train,ar,ST058,affirmative,لو سمحت لف ناحية الشمال دلوقتي,left
+steering,train,ar,ST058,negative,لو سمحت ما تلفش ناحية الشمال دلوقتي,reject
+steering,train,ar,ST059,affirmative,اتجه شمال لو سمحت,left
+steering,train,ar,ST059,negative,بلاش تتجه شمال لو سمحت,reject
+steering,train,ar,ST060,affirmative,خد شمال دلوقتي لو سمحت,left
+steering,train,ar,ST060,negative,ممنوع تاخد شمال دلوقتي,reject
+steering,train,ar,ST061,affirmative,من فضلك لف للشمال,left
+steering,train,ar,ST061,negative,من فضلك متلفش للشمال,reject
+steering,train,ar,ST062,affirmative,لو سمحت لف ناحية اليمين دلوقتي,right
+steering,train,ar,ST062,negative,لو سمحت ما تلفش ناحية اليمين دلوقتي,reject
+steering,train,ar,ST063,affirmative,اتجه يمين لو سمحت,right
+steering,train,ar,ST063,negative,بلاش تتجه يمين لو سمحت,reject
+steering,train,ar,ST064,affirmative,خد يمين دلوقتي لو سمحت,right
+steering,train,ar,ST064,negative,ممنوع تاخد يمين دلوقتي,reject
+steering,train,ar,ST065,affirmative,من فضلك لف لليمين,right
+steering,train,ar,ST065,negative,من فضلك متلفش لليمين,reject
+steering,train,ar,ST066,affirmative,امشي قدام لو سمحت دلوقتي,forward
+steering,train,ar,ST066,negative,ما تمشيش قدام لو سمحت دلوقتي,reject
+steering,train,ar,ST067,affirmative,اتحرك على طول لو سمحت,forward
+steering,train,ar,ST067,negative,بلاش تتحرك على طول لو سمحت,reject
+steering,train,ar,ST068,affirmative,كمل للأمام لو سمحت,forward
+steering,train,ar,ST068,negative,ممنوع تكمل للأمام,reject
+steering,train,ar,ST069,affirmative,اتقدم دلوقتي لو سمحت,forward
+steering,train,ar,ST069,negative,متتقدمش دلوقتي لو سمحت,reject
+steering,train,ar,ST070,affirmative,لو سمحت امشي جنب الحائط دلوقتي,follow
+steering,train,ar,ST070,negative,لو سمحت ما تمشيش جنب الحائط دلوقتي,reject
+steering,train,ar,ST071,affirmative,خليك جنب الحيطة لو سمحت,follow
+steering,train,ar,ST071,negative,بلاش تمشي جنب الحيطة لو سمحت,reject
+steering,train,ar,ST072,affirmative,استخدم المسافات لو سمحت,follow
+steering,train,ar,ST072,negative,ممنوع تستخدم المسافات,reject
+steering,train,ar,ST073,affirmative,اتبع الحيطة دلوقتي لو سمحت,follow
+steering,train,ar,ST073,negative,متتبعش الحيطة دلوقتي لو سمحت,reject

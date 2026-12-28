@@ -1,137 +1,135 @@
 ﻿Section,Python file,Definition,Full start,Full end,Review from,Review through,Block
-DIP-01,DIP/main.py,module,1,1350,1,13,Image program and local paths
+DIP-01,DIP/main.py,module,1,1672,1,13,Image program and local paths
 DIP-02,DIP/main.py,dataset_path,14,24,14,24,Authorized archive location
-DIP-02,DIP/main.py,module,1,1350,25,26,Authorized archive location
-DIP-01,DIP/main.py,Dataset,27,53,27,28,"One index, 900 names"
-DIP-01,DIP/main.py,Dataset.__init__,29,33,29,33,"One index, 900 names"
-DIP-01,DIP/main.py,Dataset,27,53,34,34,"One index, 900 names"
-DIP-01,DIP/main.py,Dataset.__enter__,35,36,35,36,"One index, 900 names"
-DIP-01,DIP/main.py,Dataset,27,53,37,37,"One index, 900 names"
-DIP-01,DIP/main.py,Dataset.__exit__,38,39,38,39,"One index, 900 names"
-DIP-01,DIP/main.py,Dataset,27,53,40,40,"One index, 900 names"
-DIP-01,DIP/main.py,Dataset.image,41,46,41,46,One degraded image and its reference
-DIP-01,DIP/main.py,Dataset,27,53,47,47,One degraded image and its reference
-DIP-01,DIP/main.py,Dataset.pair,48,53,48,53,One degraded image and its reference
-DIP-01,DIP/main.py,module,1,1350,54,55,One degraded image and its reference
+DIP-02,DIP/main.py,module,1,1672,25,26,Authorized archive location
+DIP-01,DIP/main.py,Dataset,27,53,27,40,"One index, 900 names"
+DIP-01,DIP/main.py,Dataset,27,53,41,53,One degraded image and its reference
+DIP-01,DIP/main.py,module,1,1672,54,55,One degraded image and its reference
 DIP-01,DIP/main.py,require_image,56,59,56,59,Array contract
-DIP-01,DIP/main.py,module,1,1350,60,61,Array contract
-DIP-03,DIP/main.py,module,1,1350,62,62,Gain and offset
-DIP-03,DIP/main.py,adjust,63,73,63,66,Gain and offset
-DIP-03,DIP/main.py,adjust.channel_parameter,67,71,67,71,Gain and offset
-DIP-03,DIP/main.py,adjust,63,73,72,73,Gain and offset
-DIP-03,DIP/main.py,module,1,1350,74,75,Gain and offset
+DIP-01,DIP/main.py,module,1,1672,60,61,Array contract
+DIP-03,DIP/main.py,module,1,1672,62,62,Gain and offset
+DIP-03,DIP/main.py,adjust,63,73,63,73,Gain and offset
+DIP-03,DIP/main.py,module,1,1672,74,75,Gain and offset
 DIP-03,DIP/main.py,enhance,76,104,76,84,Original and neutral settings
 DIP-04,DIP/main.py,enhance,76,104,85,92,Spatial alternatives
 DIP-04,DIP/main.py,enhance,76,104,93,104,Allow only validated presets
-DIP-04,DIP/main.py,module,1,1350,105,110,Separate grayscale inspection
+DIP-04,DIP/main.py,module,1,1672,105,110,Separate grayscale inspection
 DIP-04,DIP/main.py,frequency,111,136,111,120,Separate grayscale inspection
 DIP-04,DIP/main.py,frequency,111,136,121,136,Apply the selected frequency mask
-DIP-04,DIP/main.py,module,1,1350,137,138,Apply the selected frequency mask
-DIP-03,DIP/main.py,diagnostics,139,205,139,142,Histogram and spectrum views
-DIP-03,DIP/main.py,diagnostics.bgr,143,144,143,144,Histogram and spectrum views
-DIP-03,DIP/main.py,diagnostics,139,205,145,159,Histogram and spectrum views
+DIP-04,DIP/main.py,module,1,1672,137,138,Apply the selected frequency mask
+DIP-03,DIP/main.py,diagnostics,139,205,139,159,Histogram and spectrum views
 DIP-04,DIP/main.py,diagnostics,139,205,160,172,Boundary displays
 DIP-02,DIP/main.py,diagnostics,139,205,173,197,Threshold and region diagnostics
 DIP-03,DIP/main.py,diagnostics,139,205,198,205,Bit and transform views
-DIP-03,DIP/main.py,module,1,1350,206,212,Bit and transform views
+DIP-03,DIP/main.py,module,1,1672,206,212,Bit and transform views
 DIP-05,DIP/main.py,compression,213,241,213,227,Run lengths
 DIP-05,DIP/main.py,compression,213,241,228,241,JPEG sizes and scores
-DIP-05,DIP/main.py,module,1,1350,242,243,JPEG sizes and scores
+DIP-05,DIP/main.py,module,1,1672,242,243,JPEG sizes and scores
 DIP-02,DIP/main.py,engineering_study,244,315,244,260,The development subset
 DIP-02,DIP/main.py,engineering_study,244,315,261,281,Thirty pairs and seven methods
 DIP-02,DIP/main.py,engineering_study,244,315,282,315,Independent displays and summaries
-DIP-02,DIP/main.py,module,1,1350,316,318,Independent displays and summaries
+DIP-02,DIP/main.py,module,1,1672,316,318,Independent displays and summaries
 DIP-05,DIP/main.py,quality,319,330,319,330,Matched geometry and paired quality
-DIP-05,DIP/main.py,module,1,1350,331,332,Matched geometry and paired quality
+DIP-05,DIP/main.py,module,1,1672,331,332,Matched geometry and paired quality
 DIP-07,DIP/main.py,new_run,333,338,333,338,Preserve existing results
-DIP-07,DIP/main.py,module,1,1350,339,340,Preserve existing results
+DIP-07,DIP/main.py,module,1,1672,339,340,Preserve existing results
 DIP-07,DIP/main.py,write_image,341,348,341,348,Preserve existing results
-DIP-07,DIP/main.py,module,1,1350,349,350,Preserve existing results
+DIP-07,DIP/main.py,module,1,1672,349,350,Preserve existing results
 DIP-07,DIP/main.py,save_result,351,355,351,355,Preserve existing results
-DIP-07,DIP/main.py,module,1,1350,356,358,Preserve existing results
+DIP-07,DIP/main.py,module,1,1672,356,358,Preserve existing results
 DIP-02,DIP/main.py,evaluate,359,429,359,366,Source-level split
 DIP-05,DIP/main.py,evaluate,359,429,367,381,Estimate point settings
 DIP-05,DIP/main.py,evaluate,359,429,382,393,Choose a filter after adjustment
 DIP-06,DIP/main.py,evaluate,359,429,394,413,Score the evaluation pairs
 DIP-06,DIP/main.py,evaluate,359,429,414,429,Persist the paired run
-DIP-06,DIP/main.py,module,1,1350,430,431,Persist the paired run
+DIP-06,DIP/main.py,module,1,1672,430,431,Persist the paired run
 DIP-04,DIP/main.py,scientific_trace,432,453,432,453,A different worked kernel
-DIP-04,DIP/main.py,module,1,1350,454,455,A different worked kernel
+DIP-04,DIP/main.py,module,1,1672,454,455,A different worked kernel
 DIP-01,DIP/main.py,png_uri,456,460,456,460,Browser image exchange
-DIP-01,DIP/main.py,module,1,1350,461,463,Browser image exchange
+DIP-01,DIP/main.py,module,1,1672,461,463,Browser image exchange
 DIP-01,DIP/main.py,read_upload,464,477,464,477,Browser image exchange
-DIP-01,DIP/main.py,module,1,1350,478,479,Browser image exchange
+DIP-01,DIP/main.py,module,1,1672,478,479,Browser image exchange
 DIP-03,DIP/main.py,pixel_trace,480,512,480,495,"One location, three steps"
 DIP-04,DIP/main.py,pixel_trace,480,512,496,512,Trace the actual neighbourhood
-DIP-04,DIP/main.py,module,1,1350,513,514,Trace the actual neighbourhood
+DIP-04,DIP/main.py,module,1,1672,513,514,Trace the actual neighbourhood
 DIP-03,DIP/main.py,stage_outputs,515,530,515,530,Separate point mapping from filtering
-DIP-03,DIP/main.py,module,1,1350,531,532,Separate point mapping from filtering
-DIP-07,DIP/main.py,locked_stages,533,597,533,537,Bind the stage experiment to its inputs
-DIP-07,DIP/main.py,locked_stages.sha,538,540,538,540,Bind the stage experiment to its inputs
-DIP-07,DIP/main.py,locked_stages,533,597,541,556,Bind the stage experiment to its inputs
+DIP-03,DIP/main.py,module,1,1672,531,532,Separate point mapping from filtering
+DIP-07,DIP/main.py,locked_stages,533,597,533,556,Bind the stage experiment to its inputs
 DIP-07,DIP/main.py,locked_stages,533,597,557,568,Validate the stage outputs
-DIP-06,DIP/main.py,locked_stages.group,569,584,569,584,Report means and losses separately
-DIP-06,DIP/main.py,locked_stages,533,597,585,589,Report means and losses separately
+DIP-06,DIP/main.py,locked_stages,533,597,569,589,Report means and losses separately
 DIP-07,DIP/main.py,locked_stages,533,597,590,597,Read the scope before the numbers
-DIP-07,DIP/main.py,module,1,1350,598,599,Read the scope before the numbers
+DIP-07,DIP/main.py,module,1,1672,598,599,Read the scope before the numbers
 DIP-01,DIP/main.py,inspect_image,600,689,600,620,A new unpaired input
 DIP-06,DIP/main.py,inspect_image,600,689,621,637,A named evaluation pair
 DIP-03,DIP/main.py,inspect_image,600,689,638,658,Operator choice
 DIP-06,DIP/main.py,inspect_image,600,689,659,689,Paired and unpaired return values
-DIP-06,DIP/main.py,module,1,1350,690,691,Paired and unpaired return values
+DIP-06,DIP/main.py,module,1,1672,690,691,Paired and unpaired return values
 DIP-07,DIP/main.py,read_request,692,701,692,701,Advisory interface
-DIP-07,DIP/main.py,module,1,1350,702,703,Advisory interface
+DIP-07,DIP/main.py,module,1,1672,702,703,Advisory interface
 DIP-01,DIP/main.py,demo,704,833,704,745,Desktop viewer
-DIP-06,DIP/main.py,demo.show,746,762,746,762,Display size versus scoring size
-DIP-06,DIP/main.py,demo,704,833,763,763,Display size versus scoring size
-DIP-01,DIP/main.py,demo.next_image,764,769,764,769,Source changes
-DIP-01,DIP/main.py,demo,704,833,770,770,Source changes
-DIP-01,DIP/main.py,demo.upload,771,776,771,776,Source changes
-DIP-01,DIP/main.py,demo,704,833,777,777,Source changes
-DIP-01,DIP/main.py,demo.camera,778,786,778,786,Source changes
-DIP-01,DIP/main.py,demo,704,833,787,787,Source changes
-DIP-07,DIP/main.py,demo.save,788,795,788,795,Viewer actions and recovery
-DIP-07,DIP/main.py,demo,704,833,796,810,Viewer actions and recovery
-DIP-07,DIP/main.py,demo.inspect,811,820,811,820,Viewer actions and recovery
-DIP-07,DIP/main.py,demo,704,833,821,821,Viewer actions and recovery
-DIP-07,DIP/main.py,demo.evidence,822,828,822,828,Viewer actions and recovery
-DIP-07,DIP/main.py,demo,704,833,829,833,Viewer actions and recovery
-DIP-07,DIP/main.py,module,1,1350,834,836,Viewer actions and recovery
+DIP-06,DIP/main.py,demo,704,833,746,763,Display size versus scoring size
+DIP-01,DIP/main.py,demo,704,833,764,787,Source changes
+DIP-07,DIP/main.py,demo,704,833,788,833,Viewer actions and recovery
+DIP-07,DIP/main.py,module,1,1672,834,836,Viewer actions and recovery
 DIP-02,DIP/main.py,academic_study,837,935,837,850,Separate development image
-DIP-02,DIP/main.py,academic_study.grow,851,863,851,863,Four-neighbour region growing
-DIP-02,DIP/main.py,academic_study,837,935,864,877,Four-neighbour region growing
-DIP-05,DIP/main.py,academic_study.huffman,878,918,878,892,Build the Huffman tree
-DIP-05,DIP/main.py,academic_study.huffman.visit,893,898,893,898,Build the Huffman tree
-DIP-05,DIP/main.py,academic_study.huffman,878,918,899,899,Build the Huffman tree
-DIP-05,DIP/main.py,academic_study.huffman,878,918,900,918,Check the coding round trip
-DIP-05,DIP/main.py,academic_study,837,935,919,920,Check the coding round trip
+DIP-02,DIP/main.py,academic_study,837,935,851,877,Four-neighbour region growing
+DIP-05,DIP/main.py,academic_study,837,935,878,899,Build the Huffman tree
+DIP-05,DIP/main.py,academic_study,837,935,900,920,Check the coding round trip
 DIP-02,DIP/main.py,academic_study,837,935,921,935,Keep diagnostic outputs separate
-DIP-02,DIP/main.py,module,1,1350,936,937,Keep diagnostic outputs separate
+DIP-02,DIP/main.py,module,1,1672,936,937,Keep diagnostic outputs separate
 DIP-06,DIP/main.py,academic_extra,938,978,938,957,Noise experiments
 DIP-06,DIP/main.py,academic_extra,938,978,958,978,Ninety measurements
-DIP-07,DIP/main.py,module,1,1350,979,998,Special program modes
-DIP-05,DIP/main.py,module,1,1350,999,1005,Five synthetic edge probes
+DIP-07,DIP/main.py,module,1,1672,979,998,Special program modes
+DIP-05,DIP/main.py,module,1,1672,999,1005,Five synthetic edge probes
 DIP-05,DIP/main.py,pipe_fixture,1006,1013,1006,1013,Five synthetic edge probes
-DIP-05,DIP/main.py,module,1,1350,1014,1015,Five synthetic edge probes
+DIP-05,DIP/main.py,module,1,1672,1014,1015,Five synthetic edge probes
 DIP-06,DIP/main.py,pipe_threshold,1016,1034,1016,1034,Threshold calculation
-DIP-06,DIP/main.py,module,1,1350,1035,1036,Threshold calculation
+DIP-06,DIP/main.py,module,1,1672,1035,1036,Threshold calculation
 DIP-05,DIP/main.py,pipe_runs,1037,1042,1037,1042,Region checks and measurement
-DIP-05,DIP/main.py,module,1,1350,1043,1044,Region checks and measurement
+DIP-05,DIP/main.py,module,1,1672,1043,1044,Region checks and measurement
 DIP-05,DIP/main.py,pipe_measure,1045,1081,1045,1081,Region checks and measurement
-DIP-05,DIP/main.py,module,1,1350,1082,1083,Region checks and measurement
+DIP-05,DIP/main.py,module,1,1672,1082,1083,Region checks and measurement
 DIP-05,DIP/main.py,pipe_stages,1084,1113,1084,1113,Edge view and signed detail
-DIP-05,DIP/main.py,module,1,1350,1114,1115,Edge view and signed detail
+DIP-05,DIP/main.py,module,1,1672,1114,1115,Edge view and signed detail
 DIP-04,DIP/main.py,pipe_prefilter,1116,1119,1116,1119,Median then sharpening
-DIP-04,DIP/main.py,module,1,1350,1120,1121,Median then sharpening
+DIP-04,DIP/main.py,module,1,1672,1120,1121,Median then sharpening
 DIP-06,DIP/main.py,pipe_score,1122,1129,1122,1129,Mask and bottom checks
-DIP-06,DIP/main.py,module,1,1350,1130,1131,Mask and bottom checks
+DIP-06,DIP/main.py,module,1,1672,1130,1131,Mask and bottom checks
 DIP-01,DIP/main.py,PipeSample,1132,1197,1132,1197,Read-only sample contract
-DIP-01,DIP/main.py,module,1,1350,1198,1199,Read-only sample contract
+DIP-01,DIP/main.py,module,1,1672,1198,1199,Read-only sample contract
 DIP-06,DIP/main.py,pipe_evaluation,1200,1237,1200,1237,Comparison on aligned inputs
-DIP-06,DIP/main.py,module,1,1350,1238,1239,Comparison on aligned inputs
+DIP-06,DIP/main.py,module,1,1672,1238,1239,Comparison on aligned inputs
 DIP-05,DIP/main.py,pipe_picture,1240,1249,1240,1249,Private frame inspection and CLI
-DIP-05,DIP/main.py,module,1,1350,1250,1251,Private frame inspection and CLI
+DIP-05,DIP/main.py,module,1,1672,1250,1251,Private frame inspection and CLI
 DIP-05,DIP/main.py,pipe_command,1252,1303,1252,1303,Private frame inspection and CLI
-DIP-05,DIP/main.py,module,1,1350,1304,1313,Private frame inspection and CLI
-DIP-01,DIP/main.py,module,1,1350,1314,1327,File and study arguments
-DIP-07,DIP/main.py,module,1,1350,1328,1350,Execute the chosen command
+DIP-05,DIP/main.py,module,1,1672,1304,1313,Private frame inspection and CLI
+DIP-06,DIP/main.py,module,1,1672,1314,1320,Iterative thresholds on the green channel
+DIP-06,DIP/main.py,darker_levels,1321,1340,1321,1340,Iterative thresholds on the green channel
+DIP-06,DIP/main.py,module,1,1672,1341,1342,Iterative thresholds on the green channel
+DIP-06,DIP/main.py,pipe_band,1343,1363,1343,1363,Repeat segmentation across the lower half
+DIP-06,DIP/main.py,module,1,1672,1364,1365,Repeat segmentation across the lower half
+DIP-05,DIP/main.py,recover_filtered,1366,1380,1366,1380,Retain or reject a measured crossing
+DIP-05,DIP/main.py,module,1,1672,1381,1382,Retain or reject a measured crossing
+DIP-05,DIP/main.py,pipe_recovery,1383,1402,1383,1402,Trace the two readings
+DIP-05,DIP/main.py,module,1,1672,1403,1404,Trace the two readings
+DIP-06,DIP/main.py,pipe_outcome,1405,1410,1405,1410,Two independent reference checks
+DIP-06,DIP/main.py,module,1,1672,1411,1412,Two independent reference checks
+DIP-06,DIP/main.py,recovery_totals,1413,1420,1413,1420,Two independent reference checks
+DIP-06,DIP/main.py,module,1,1672,1421,1422,Two independent reference checks
+DIP-01,DIP/main.py,recovery_evaluation,1423,1490,1423,1490,Align the study with prior inputs and score the outcomes
+DIP-01,DIP/main.py,module,1,1672,1491,1492,Align the study with prior inputs and score the outcomes
+DIP-05,DIP/main.py,recovery_command,1493,1534,1493,1534,Trace one frame or reproduce the study
+DIP-05,DIP/main.py,module,1,1672,1535,1543,Trace one frame or reproduce the study
+DIP-02,DIP/main.py,module,1,1672,1544,1548,Mean RGB and colour similarity
+DIP-02,DIP/main.py,water_colours,1549,1558,1549,1558,Mean RGB and colour similarity
+DIP-02,DIP/main.py,module,1,1672,1559,1560,Mean RGB and colour similarity
+DIP-02,DIP/main.py,average_rgb,1561,1565,1561,1565,Mean RGB and colour similarity
+DIP-02,DIP/main.py,module,1,1672,1566,1567,Mean RGB and colour similarity
+DIP-02,DIP/main.py,compare_colours,1568,1579,1568,1579,Mean RGB and colour similarity
+DIP-02,DIP/main.py,module,1,1672,1580,1581,Mean RGB and colour similarity
+DIP-02,DIP/main.py,colour_evaluation,1582,1605,1582,1605,Water comparisons and disclosure of the reference label
+DIP-02,DIP/main.py,module,1,1672,1606,1607,Water comparisons and disclosure of the reference label
+DIP-02,DIP/main.py,colour_command,1608,1625,1608,1625,Water comparisons and disclosure of the reference label
+DIP-02,DIP/main.py,module,1,1672,1626,1635,Water comparisons and disclosure of the reference label
+DIP-01,DIP/main.py,module,1,1672,1636,1649,File and study arguments
+DIP-07,DIP/main.py,module,1,1672,1650,1672,Execute the chosen command

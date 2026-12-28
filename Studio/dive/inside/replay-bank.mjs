@@ -70,8 +70,8 @@ async function index(signal){
 export async function request(action,q,signal){
  if(action!=='source'||q.course!=='NLP')throw Error('Choose NLP/main.py.');
  const data=await index(signal);
- // Frozen model traces retain their original revision. The live source adds the discussion lab.
- const revision='f484f407e9b27dd198b86599a1d372ee9d708d6e869b70f22daf9725c37c4eea';
+ // Frozen model traces retain their original revision. The live source includes the paired study.
+ const revision='d3d605d4a1203b4936c205df0a90abf3d72e619cba43caa554f7572ccacf52e9';
  if(!source)source=new TextDecoder().decode(await read('NLP/main.py',revision,signal));
  return {source,sha256:revision,symbols:data.code.symbols}
 }

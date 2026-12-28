@@ -1,0 +1,33 @@
+task,split,language,pair,form,text,expected
+mission,validation,en,MV034,affirmative,Please do recommend a direction,navigate
+mission,validation,en,MV034,negative,Please do not recommend a direction,reject
+mission,validation,en,MV035,affirmative,Suggest a movement now please,navigate
+mission,validation,en,MV035,negative,Don't suggest a movement now please,reject
+mission,validation,en,MV036,affirmative,Do improve visibility now,enhance
+mission,validation,en,MV036,negative,Do not improve visibility now,reject
+mission,validation,en,MV037,affirmative,Restore the current photo for me,enhance
+mission,validation,en,MV037,negative,Never restore the current photo for me,reject
+mission,validation,en,MV038,affirmative,Do display the NN report please,nav_report
+mission,validation,en,MV038,negative,Do not display the NN report please,reject
+mission,validation,en,MV039,affirmative,Show navigation accuracy for me,nav_report
+mission,validation,en,MV039,negative,Don't show navigation accuracy for me,reject
+mission,validation,en,MV040,affirmative,Please do show the visibility results,vision_report
+mission,validation,en,MV040,negative,Please do not show the visibility results,reject
+mission,validation,en,MV041,affirmative,Display the DIP results for me,vision_report
+mission,validation,en,MV041,negative,Never display the DIP results for me,reject
+steering,validation,en,SV074,affirmative,Please do go to the left now,left
+steering,validation,en,SV074,negative,Please do not go to the left now,reject
+steering,validation,en,SV075,affirmative,Please do go to the right now,right
+steering,validation,en,SV075,negative,Please do not go to the right now,reject
+steering,validation,en,SV076,affirmative,Do drive forward now,forward
+steering,validation,en,SV076,negative,Do not drive forward now,reject
+steering,validation,en,SV077,affirmative,Use the sensors now please,follow
+steering,validation,en,SV077,negative,Don't use the sensors now please,reject
+steering,validation,ar,SV078,affirmative,لف شمال دلوقتي لو سمحت,left
+steering,validation,ar,SV078,negative,بلاش تلف شمال دلوقتي لو سمحت,reject
+steering,validation,ar,SV079,affirmative,لف يمين دلوقتي لو سمحت,right
+steering,validation,ar,SV079,negative,بلاش تلف يمين دلوقتي لو سمحت,reject
+steering,validation,ar,SV080,affirmative,لو سمحت اتحرك قدام دلوقتي,forward
+steering,validation,ar,SV080,negative,لو سمحت ما تتحركش قدام دلوقتي,reject
+steering,validation,ar,SV081,affirmative,اتبع قراءة الحساسات دلوقتي,follow
+steering,validation,ar,SV081,negative,متتبعش قراءة الحساسات دلوقتي,reject

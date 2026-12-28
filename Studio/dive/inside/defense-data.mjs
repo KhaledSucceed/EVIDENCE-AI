@@ -672,7 +672,7 @@ export const defense={
    "experiment": "Inspection · training row 0 · “Follow the wall”",
    "observation": "IDs 34, 91, 99. First coordinate of “follow” gives 0.105848 + (−0.141824) = −0.035976. Each of the three words has 96 coordinates.",
    "limitation": "The learned position table, 16-token limit, zero unknown slot and dimensions are implementation choices. We trained from scratch.",
-   "locations": "transformer_rows L1078–1090 | fit_text_model L1129–1253 | _forward_text L1286–1326 | transformer_trace L1369–1375",
+   "locations": "transformer_rows L1078–1090 | fit_text_model L1129–1143 | _fit_batches L1146–1261 | _forward_text L1294–1334 | transformer_trace L1377–1383",
    "evidence": "NLP/steering/mission-encoder.json",
    "question": "What can change when the same word moves one position?",
    "mechanism": "Fetch one learned word vector at each position. Add the position vector coordinate by coordinate."
@@ -684,7 +684,7 @@ export const defense={
    "experiment": "Inspection · training row 0 · “Follow the wall” · first query, first head",
    "observation": "Scores −0.023984, −0.320924 and 0.139934 give weights 0.342324, 0.254377 and 0.403298. The first weighted output coordinate is 0.078674.",
    "limitation": "The worked calculation on pp. 148–152 is unscaled. Page 154 separately labels a scaled variant. A token weight is not a class probability.",
-   "locations": "fit_text_model L1129–1253 | _normalised_exp L1280–1283 | _forward_text L1286–1326",
+   "locations": "fit_text_model L1129–1143 | _fit_batches L1146–1261 | _normalised_exp L1288–1291 | _forward_text L1294–1334",
    "evidence": "NLP/steering/mission-encoder.json",
    "question": "Which value vector has weight 0.403298? Why are there three weights?",
    "mechanism": "Each query is compared with every key in that head. Multiply the corresponding values by these normalized weights and sum them."
@@ -696,7 +696,7 @@ export const defense={
    "experiment": "Inspection · training row 0 · “Follow the wall”",
    "observation": "Four heads, each 24 coordinates wide. Per head there are three queries by three keys. Concatenation restores 96 entries per word.",
    "limitation": "Width and head count are project choices. The separate turns model uses two heads. Inspect each matrix separately.",
-   "locations": "encoder_designs L1122–1126 | fit_text_model L1129–1253 | _forward_text L1286–1326",
+   "locations": "encoder_designs L1122–1126 | fit_text_model L1129–1143 | _fit_batches L1146–1261 | _forward_text L1294–1334",
    "evidence": "NLP/steering/mission-encoder.json",
    "question": "How many attention weights does the complete three-word example have across all four heads?",
    "mechanism": "Apply separate query, key and value projections to the input. Combine the head outputs in order."
@@ -708,7 +708,7 @@ export const defense={
    "experiment": "Inspection · training row 0 · “Follow the wall”",
    "observation": "96 → 128 → 96. The first intermediate coordinate −0.050662 becomes zero. The output of the second linear layer begins at 0.404448.",
    "limitation": "This is a compact one-block classifier. The first-word readout is a project choice. No text decoder or pretrained language model is used.",
-   "locations": "fit_text_model L1129–1253 | _forward_text L1286–1326",
+   "locations": "fit_text_model L1129–1143 | _fit_batches L1146–1261 | _forward_text L1294–1334",
    "evidence": "NLP/steering/mission-encoder.json",
    "question": "Why can a first-word representation include information from “wall”?",
    "mechanism": "Use the same transformations for each word. The contextual representation for the first word goes to the output layer."
@@ -720,7 +720,7 @@ export const defense={
    "experiment": "Inspection · training row 0 · “Follow the wall”",
    "observation": "The model proposes navigate with probability 0.983056. The independent complete request check agrees. The request names navigation as the target.",
    "limitation": "This is training row 0. A strong prediction does not authorize an action or establish test performance.",
-   "locations": "_forward_text L1286–1326 | selected_text_model L1329–1356 | transformer_trace L1369–1375",
+   "locations": "_forward_text L1294–1334 | selected_text_model L1337–1364 | transformer_trace L1377–1383",
    "evidence": "NLP/steering/mission-encoder.json",
    "question": "Which SoftMax is over labels, and which is over words?",
    "mechanism": "Map the first contextual word to five class scores and normalize over labels."
@@ -732,7 +732,7 @@ export const defense={
    "experiment": "Inspection · rate 0.1 · epoch 108 · out.weight[0,0]",
    "observation": "0.08368948 − 0.1 × (−0.00145159) ≈ 0.08383464. Train loss 0.124760, 74/75 correct. Validation loss 0.876688, 16/20 correct.",
    "limitation": "The loss and validation workflow are lecture concepts. The schedule, 73,861 parameter entries and checkpoint are experiment choices. Two runs each have 300 measured updates.",
-   "locations": "fit_text_model L1129–1253 | train_transformers L1256–1275",
+   "locations": "fit_text_model L1129–1143 | _fit_batches L1146–1261 | train_transformers L1264–1283",
    "evidence": "NLP/steering/mission-encoder.json",
    "question": "Why does the negative gradient increase this entry? Which rows are excluded from the gradient?",
    "mechanism": "Use gradients from the training loss only. Evaluate the updated parameters separately on the validation rows."
@@ -744,7 +744,7 @@ export const defense={
    "experiment": "Inspection · 34 previously examined held-out rows",
    "observation": "Transformer 25/34, macro F1 0.7336. BoW 28/34, TF-IDF 25/34, bigram TF-IDF 22/34, majority 6/34 and rules 34/34. The encoder recalled 3 of 10 rejects.",
    "limitation": "The simple fitted count baseline scored higher. Rules are a deterministic comparison on an authored set. No general superiority or unseen-speaker claim follows.",
-   "locations": "metrics L120–140 | compare_transformers L1433–1492",
+   "locations": "metrics L120–140 | compare_transformers L1441–1500",
    "evidence": "NLP/steering/evaluation.json",
    "question": "How can two approaches have 25 correct labels but different macro F1?",
    "mechanism": "Select using validation loss before scoring. Macro F1 here is the arithmetic mean of the five class F1 values."
@@ -756,7 +756,7 @@ export const defense={
    "experiment": "Test rows 119 and 120",
    "observation": "119 “Follow the wall and turn left” → navigate 45.25%, expected reject. No request issued. 120 “Do not restore the image” → Transformer reject 89.33%, BoW enhance. Both are labelled reject.",
    "limitation": "These examples show two different outcomes. The rule is a project safeguard. No single attention value proves the reason for a prediction.",
-   "locations": "strict_mission L441–513 | mission L570–636 | inspection_language L1498–1519",
+   "locations": "strict_mission L441–513 | mission L570–636 | inspection_language L1506–1527",
    "evidence": "NLP/steering/evaluation.json",
    "question": "Why would counting the rule decision as a model hit inflate performance?",
    "mechanism": "An action needs agreement and known words. An invalid compound request is withheld. A correctly withheld mistake stays a classification error."
@@ -768,7 +768,7 @@ export const defense={
    "experiment": "turns.csv · 280 authored examples · 168 / 56 / 56",
    "observation": "Two heads, width 64, hidden width 96. Validation 48/56 at epoch 170. Test 39/56, macro F1 0.7130. BoW 51/56. Majority 16/56.",
    "limitation": "The turns set is an additional software experiment. Its accuracy cannot be merged with the inspection benchmark. No acoustic or real driving evaluation.",
-   "locations": "turn_tokens L1051–1064 | text_units L1067–1075 | check_turn_splits L1093–1115 | encoder_designs L1122–1126 | fit_text_model L1129–1253 | ground_language L1426–1430",
+   "locations": "turn_tokens L1051–1064 | text_units L1067–1075 | check_turn_splits L1093–1115 | encoder_designs L1122–1126 | fit_text_model L1129–1143 | _fit_batches L1146–1261 | ground_language L1434–1438",
    "evidence": "NLP/steering/evaluation.json",
    "question": "Why is comparing 39/56 to 25/34 as if these were the same test misleading?",
    "mechanism": "Use separate tokenization, vocabulary, embeddings, fitted weights and test data for this typed steering experiment."
@@ -780,7 +780,7 @@ export const defense={
    "experiment": "T161 training and T275 test",
    "observation": "“لف يمين” → right 98.54%. “لف يمين ووقف” → right 89.02%, expected reject. The second was withheld. Language review admitted 24/32 movement requests and withheld all 24 stop/refusal examples.",
    "limitation": "Distance checks are separate engineering constraints. One false-positive prediction remains a model error. All motor outputs are false.",
-   "locations": "turn_guard L1406–1423 | ground_language L1426–1430",
+   "locations": "turn_guard L1414–1431 | ground_language L1434–1438",
    "evidence": "NLP/steering/evaluation.json",
    "question": "Can a high probability bypass the whole-request check?",
    "mechanism": "Check an explicit positive form independently. Stop, refusal, ambiguity, unknown words and conflicts withhold the suggestion. The simulation also checks distances and requires confirmation."
@@ -943,8 +943,8 @@ export const defense={
   }
  },
  "sources": {
-  "DIP": "a56b5052f9078ccf39b93f9f711ba8ac61743259feba915204555a1b1cc1e92c",
+  "DIP": "5118783708376a76bf90543b1576232a1ea271cd1f4dd9d7b31642b416faaa4d",
   "NN": "ab23821c12f0d09a16baab65d762311650ca8ddbd4630ddf1ea7065cdfe0696c",
-  "NLP": "f484f407e9b27dd198b86599a1d372ee9d708d6e869b70f22daf9725c37c4eea"
+  "NLP": "d3d605d4a1203b4936c205df0a90abf3d72e619cba43caa554f7572ccacf52e9"
  }
 };

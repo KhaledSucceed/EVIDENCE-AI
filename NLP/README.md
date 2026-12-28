@@ -1,5 +1,19 @@
 # Mission Intelligence
 
+## Can the model learn a prohibition?
+
+[Compare raw inspection predictions](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation#live-request) · [Compare ground directions](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation&view=steering#request) · [Training, failure cases and replay](Transformer.md#the-paired-experiment)
+
+CP51 adds supervised pairs to two separate tasks. On newly written challenges the original and paired encoders correctly reject 8 → 22 of 24 inspection prohibitions and 9 → 22 of 24 ground prohibitions. Requiring **both** sentences to be right lowers the paired counts to 14 and 12 of 24 pairs. The paired word-count models win on total correct. Read the [per-class results](negation/evaluation.json) and the [split definitions](DATA.md#paired-supervision).
+
+~~~sh
+python -X utf8 NLP/main.py --negation "Never restore this blurry frame" --detail
+~~~
+
+This is a failure. The raw paired encoder says **enhance**, then the separate review withholds the suggestion. Neither the review nor any later confirmation changes the model score. No vehicle moves.
+
+## Earlier studies and controls
+
 **[Type a new request](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language#refusal)** · **[Try an Egyptian Arabic turn](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&view=steering#request)** · [Practice pairs, held-out errors and course references](Transformer.md#what-happens-when-we-remove-not)
 
 The **Try text** lab runs both classifiers in your tab. Inspect the proposed label and the separate decision. **Transformer** opens the recorded training study. The report and notebook below cover the earlier word-model comparison. The lab, its rehearsal inputs and its decisions are a separate extension.

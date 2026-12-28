@@ -1139,6 +1139,14 @@ def fit_text_model(task, family, train, validation, configuration=0):
         raise ValueError('Only the exact training and validation rows are allowed.')
     if {r['id'] for r in train} & {r['id'] for r in validation}:
         raise ValueError('Row used by two splits.')
+    # CP51 SHARED BEGIN
+    return _fit_batches(task, family, train, validation, configuration, spec, design, control, variant)
+
+
+def _fit_batches(task, family, train, validation, configuration, spec, design, control, variant):
+    import torch
+    from torch import nn
+    # CP51 SHARED END
     vocab = sorted({w for r in train for w in r['words']})
     ids = {w: i + 1 for i, w in enumerate(vocab)}
     labels = spec['labels']
@@ -1772,6 +1780,261 @@ if __name__ == '__main__' and any(arg.split('=')[0] in ('--language', '--languag
     discussion_command(sys.argv[1:])
     raise SystemExit(0)
 # CP50 LANGUAGE END
+
+
+# CP51 NEGATION BEGIN
+# 19 | Supervised examples in pairs (discussion guide pp. 2–4). The labels
+# are in the CSV. No token, cue list or veto is consulted when scoring.
+PAIRS = HERE / 'negation'
+PAIR_LOCK = '4b4ae319d9025e40b69162157cf34a74829a3456aea249543423b1876c2fd241'
+
+
+def pair_plan():
+    path = PAIRS / 'protocol.json'
+    if digest(path) != PAIR_LOCK:
+        raise ValueError('The supervised comparison plan changed.')
+    return read(path)
+
+
+def pair_rows(task, split):
+    plan = pair_plan()
+    spec, _, _ = transformer_protocol(task)
+    filename = 'negation/' + split + '.csv'
+    if split not in plan['files'] or digest(HERE / filename) != plan['files'][split]:
+        raise ValueError('Expected the locked training or validation pairs.')
+    rows = []
+    for r in read_csv(filename):
+        if r['task'] != task:
+            continue
+        if r['split'] != split or r['expected'] not in spec['labels']:
+            raise ValueError('Unexpected split or class.')
+        rows.append(dict(r, id=r['pair'] + '-' + r['form'], words=text_units(task, r['text'])))
+    if len(rows) != {'train': 64, 'validation': 16}[split]:
+        raise ValueError('Incomplete paired set.')
+    return rows
+
+
+def paired_batches(task, experiment):
+    plan = pair_plan()
+    if experiment not in plan['experiments']:
+        raise ValueError('Unknown experiment.')
+    train = transformer_rows(task, 'train')
+    if experiment != 'original_training':
+        train += pair_rows(task, 'train')
+    val = transformer_rows(task, 'validation') + pair_rows(task, 'validation')
+    if {r['id'] for r in train} & {r['id'] for r in val}:
+        raise ValueError('Row used twice.')
+    if {tuple(r['words']) for r in train} & {tuple(r['words']) for r in val}:
+        raise ValueError('Training and validation text overlap.')
+    return train, val
+
+
+def fit_negation(out):
+    """Replay the locked comparison. This path never opens the new challenge."""
+    plan = pair_plan()
+    folder = Path(out)
+    folder.mkdir(parents=True, exist_ok=False)
+    records = {}
+    designs = encoder_designs()
+    for task, setting in plan['designs'].items():
+        spec, design, control = transformer_protocol(task)
+        i = next(j for j, v in enumerate(designs) if v['id'] == setting)
+        for experiment in plan['experiments']:
+            train, val = paired_batches(task, experiment)
+            family = 'counts' if experiment == 'paired_counts' else 'encoder'
+            model = _fit_batches(task, family, train, val, i, spec,
+                                 {**design, **designs[i]}, control, designs[i])
+            model.update(extension=PAIR_LOCK, experiment=experiment,
+                         extensions_used=['validation'] if experiment == 'original_training'
+                         else ['train', 'validation'])
+            name = task + '-' + experiment + '.json'
+            path = folder / name
+            with path.open('x', encoding='utf-8', newline='\n') as f:
+                json.dump(model, f, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+                f.write('\n')
+            records[name] = digest(path)
+            print(name, 'rate', model['rate'], 'epoch', model['epoch'],
+                  'validation loss', model['validation_loss'], flush=True)
+    save(folder / 'models.json', dict(lock=PAIR_LOCK, sha256=records))
+
+
+# 20 | Evaluate the raw top label. The optional review decision is a separate
+# operation and never changes a prediction or an experimental score.
+PAIR_MODELS = 'fe2d54ba915c5f78ad38fd76dcb52c2892ee65380da83303fad307fb0c186a47'
+PAIR_CHALLENGE = '580a00badaa97c9cd07fdb257ded12629dc37f73b600ef3f3e3e62a668afa6cf'
+
+
+def paired_model(task, experiment='paired_encoder', folder=None):
+    """Validate the development data and the selected run, including controls."""
+    plan = pair_plan()
+    train, val = paired_batches(task, experiment)
+    spec, design, cfg = transformer_protocol(task)
+    chosen = next(v for v in encoder_designs() if v['id'] == plan['designs'][task])
+    root = PAIRS if folder is None else Path(folder)
+    registry = root / 'models.json'
+    if folder is None and digest(registry) != PAIR_MODELS:
+        raise ValueError('Changed model registry.')
+    files = read(registry)
+    name = task + '-' + experiment + '.json'
+    if files['lock'] != PAIR_LOCK or files['sha256'].get(name) != digest(root / name):
+        raise ValueError('Changed model or experiment plan.')
+    model = read(root / name)
+    expected = dict(task=task, family='counts' if experiment == 'paired_counts' else 'encoder',
+                    protocol=EXPERIMENT_SHA, data=spec['sha256'], labels=spec['labels'],
+                    design={**design, **chosen}, test_rows_used_for_fitting_or_selection=0,
+                    experiment=experiment, extension=PAIR_LOCK,
+                    fitting=[r['id'] for r in train], selection=[r['id'] for r in val],
+                    vocabulary=sorted({w for r in train for w in r['words']}))
+    if any(model.get(k) != v for k, v in expected.items()):
+        raise ValueError('Unexpected checkpoint metadata, split or vocabulary.')
+    order = [(s['validation_loss'], s['epoch'], i) for i, run in enumerate(model['runs'])
+             for s in run['history']]
+    if ([r['rate'] for r in model['runs']] != cfg['rates'] or
+            any([s['epoch'] for s in run['history']] != list(range(1, cfg['epochs']+1))
+                for run in model['runs']) or
+            min(order) != (model['validation_loss'], model['epoch'], model['run']) or
+            cfg['rates'][model['run']] != model['rate']):
+        raise ValueError('Checkpoint does not match the minimum validation loss.')
+    return model
+
+
+def negation_models(task, folder=None):
+    return dict(archived=text_checkpoint(task),
+                **{arm: paired_model(task, arm, folder) for arm in pair_plan()['experiments']})
+
+
+def negation_trace(text, task='mission', models=None, detail=False):
+    words = text_units(task, text)
+    if task == 'mission' and token_input(text) != ' '.join(words):
+        raise ValueError('Enter a short English request with spaces between words.')
+    chosen = models if models is not None else negation_models(task)
+    raw = {arm: _forward_text(m, words, detail) for arm, m in chosen.items()}
+    return dict(text=text, task=task, words=words, raw=raw,
+                review=discussion_gate(raw['paired_encoder']),
+                human_confirmed=False, motor_output=False)
+
+
+def challenge_sets():
+    """Audit data separation *after* fitting. Similar phrases can share words."""
+    if digest(PAIRS/'challenge.csv') != PAIR_CHALLENGE:
+        raise ValueError('Unexpected challenge file.')
+    known = {tuple(r['words']) for task in ('mission', 'steering')
+             for split in ('train', 'validation', 'test')
+             for r in transformer_rows(task, split)}
+    for sentence, _ in PRACTICE_PAIRS:
+        for prefix in ('', 'Do not ', 'Do '):
+            known.add(tuple(text_units('mission', prefix + sentence.lower())))
+    if len(known) != 421:
+        raise ValueError('The reference set changed.')
+    sets = {'mission': [], 'steering': []}
+    for split in ('train', 'validation', 'challenge'):
+        for r in read_csv('negation/' + split + '.csv'):
+            task = r['task']
+            words = tuple(text_units(task, r['text']))
+            if words in known or split != r['split']:
+                raise ValueError('Repeated text or unexpected split.')
+            known.add(words)
+            if split == 'challenge':
+                sets[task].append(dict(r, id=r['pair']+'-'+r['form']))
+    for rows in sets.values():
+        if len(rows) != 48 or len({r['pair'] for r in rows}) != 24:
+            raise ValueError('Incomplete challenge.')
+        for a, b in zip(rows[::2], rows[1::2]):
+            if (a['pair'] != b['pair'] or (a['form'], b['form']) != ('affirmative', 'negative')
+                    or b['expected'] != 'reject' or a['expected'] in ('reject', 'hold')):
+                raise ValueError('Unmatched examples.')
+    return sets
+
+
+def negation_scores(rows, models, paired=False):
+    """Return labels, not gate decisions. A pair succeeds only with two correct answers."""
+    cases = []
+    task = models['paired_encoder']['task']
+    labels = models['paired_encoder']['labels']
+    for r in rows:
+        words = text_units(task, r['text'])
+        raw = {name: _forward_text(model, words)['label'] for name, model in models.items()}
+        cases.append(dict(id=r['id'], text=r['text'], expected=r['expected'], raw=raw,
+                          language=r.get('language', 'en'), pair=r.get('pair'), form=r.get('form')))
+    scores = {}
+    for arm in models:
+        score = metrics([r['expected'] for r in cases], [r['raw'][arm] for r in cases], labels)
+        if paired:
+            score['pairs'] = {}
+            for lang in ['all'] + sorted({r['language'] for r in cases}):
+                part = [r for r in cases if lang == 'all' or r['language'] == lang]
+                ok = [r['raw'][arm] == r['expected'] for r in part]
+                score['pairs'][lang] = dict(total=len(ok)//2, affirmative=sum(ok[::2]),
+                                             negative=sum(ok[1::2]),
+                                             both=sum(a and b for a, b in zip(ok[::2], ok[1::2])))
+        scores[arm] = score
+    return dict(scores=scores, cases=cases)
+
+
+def negation_evaluation(folder=None):
+    """All four arms see the same regression, development and new challenge rows."""
+    fresh = challenge_sets()
+    report = dict(edition='CP51', lock=PAIR_LOCK, challenge=PAIR_CHALLENGE,
+                  models=read((PAIRS if folder is None else Path(folder))/'models.json')['sha256'],
+                  archived=read(STEERING/'models.json')['files'], motor_output=False,
+                  scope='Authored pairs. No field or speech data. Raw classifier scores before rules.')
+    for task in ('mission', 'steering'):
+        models = negation_models(task, folder)
+        runs = {}
+        for key, obj in models.items():
+            runs[key] = dict(train=len(obj['fitting']), validation=len(obj['selection']),
+                             words=len(obj['vocabulary']), entries=obj['parameter_entries'],
+                             rate=obj['rate'], epoch=obj['epoch'], validation_loss=obj['validation_loss'])
+        report[task] = dict(runs=runs,
+                            validation=negation_scores(pair_rows(task, 'validation'), models, True),
+                            regression=negation_scores(transformer_rows(task, 'test'), models),
+                            challenge=negation_scores(fresh[task], models, True))
+        if task == 'mission':
+            practice = []
+            for i, (text, label) in enumerate(PRACTICE_PAIRS):
+                for form, prefix, target in [('affirmative', '', label), ('negative', 'Do not ', 'reject')]:
+                    practice.append(dict(pair=str(i), id=str(i)+'-'+form, form=form,
+                                         text=prefix+text.lower() if prefix else text, expected=target))
+            report[task]['practice'] = negation_scores(practice, models, True)
+    return report
+
+
+def negation_command(args):
+    parser = argparse.ArgumentParser(description='Supervised negation comparison. Text only.')
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--fit-negation', type=Path, metavar='NEW_DIRECTORY')
+    mode.add_argument('--evaluate-negation', action='store_true')
+    mode.add_argument('--negation', metavar='TEXT')
+    parser.add_argument('--task', choices=['mission', 'steering'], default='mission')
+    parser.add_argument('--detail', action='store_true')
+    parser.add_argument('--models', type=Path, help='Read a separate fitted directory')
+    parser.add_argument('--output', type=Path, help='New local JSON file')
+    a = parser.parse_args(args)
+    try:
+        if a.fit_negation:
+            if a.models or a.output:
+                raise ValueError('Use only --fit-negation with a new destination.')
+            fit_negation(a.fit_negation)
+            return
+        if a.evaluate_negation:
+            result = negation_evaluation(a.models)
+        else:
+            result = negation_trace(a.negation, a.task, negation_models(a.task, a.models), a.detail)
+        if a.output:
+            save(a.output, result)
+        else:
+            print(json.dumps(result, ensure_ascii=False, allow_nan=False))
+    except (ValueError, OSError, KeyError, ImportError) as error:
+        parser.error(str(error))
+
+
+if __name__ == '__main__' and any(arg.split('=')[0] in ('--fit-negation', '--evaluate-negation', '--negation')
+                                  for arg in sys.argv[1:]):
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    negation_command(sys.argv[1:])
+    raise SystemExit(0)
+# CP51 NEGATION END
 
 
 if __name__ == '__main__':

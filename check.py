@@ -12,14 +12,35 @@ def require(test,message):
 def csv_rows(name):
     with (ROOT/name).open(encoding='utf-8-sig',newline='')as f:return list(csv.DictReader(f))
 
-LIVE={'NLP':'f484f407e9b27dd198b86599a1d372ee9d708d6e869b70f22daf9725c37c4eea','DIP':'a56b5052f9078ccf39b93f9f711ba8ac61743259feba915204555a1b1cc1e92c'}
+LIVE={'NLP': 'd3d605d4a1203b4936c205df0a90abf3d72e619cba43caa554f7572ccacf52e9', 'DIP': '5118783708376a76bf90543b1576232a1ea271cd1f4dd9d7b31642b416faaa4d'}
+CP50={'NLP':'f484f407e9b27dd198b86599a1d372ee9d708d6e869b70f22daf9725c37c4eea','DIP':'a56b5052f9078ccf39b93f9f711ba8ac61743259feba915204555a1b1cc1e92c'}
 PREVIOUS={'NLP':'e6e3fd8e3ba3a0fbefef88be0555fae8bd21c6a289e5118c794b590f66a6fcfd','DIP':'038e27df7114d49c3fbbf92a881c73006cdfe95bc151c5a6703bd1e6b5659f0d'}
 
 
+def cp50_source(blob, course):
+    """Strip only the exact CP51 additions, preserving every pre-existing byte."""
+    marker = b'RECOVERY' if course == 'DIP' else b'NEGATION'
+    first, begin, body = blob.partition(b'# CP51 '+marker+b' BEGIN\n')
+    _, end, tail = body.partition(b'# CP51 '+marker+b' END\n\n\n')
+    if not begin or not end:
+        raise ValueError('Missing study boundary.')
+    previous = first + tail
+    if course == 'NLP':
+        first, begin, body = previous.partition(b'    # CP51 SHARED BEGIN\n')
+        _, end, tail = body.partition(b'    # CP51 SHARED END\n')
+        if not begin or not end:
+            raise ValueError('Missing fitting boundary.')
+        previous = first + tail
+    if hashlib.sha256(previous).hexdigest() != CP50[course]:
+        raise ValueError('Unexpected change to the historical source.')
+    return previous
+
+
 def check_insertion(course):
-    """Verify today's live source AND recover the historical source by excluding one addition."""
+    """Verify today's live source AND recover the historical source by excluding the recorded additions."""
     buf=(ROOT/course/'main.py').read_bytes()
     require(hashlib.sha256(buf).hexdigest()==LIVE[course],course+' live source')
+    buf=cp50_source(buf,course)
     marker={'NLP':b'LANGUAGE','DIP':b'PIPEFOLLOW'}[course]
     start,begin,insert=buf.partition(b'# CP50 '+marker+b' BEGIN\n')
     _,end,tail=insert.partition(b'# CP50 '+marker+b' END\n\n\n')
@@ -32,7 +53,7 @@ def field_records():
         check_insertion(course)
     pipe=json.loads((ROOT/'DIP/pipe-study.json').read_bytes())
     lang=json.loads((ROOT/'NLP/language-study.json').read_bytes())
-    require(pipe['source']==LIVE['DIP'] and lang['implementation']==LIVE['NLP'],'Study sources')
+    require(pipe['source']==CP50['DIP'] and lang['implementation']==CP50['NLP'],'Study sources')
     require(pipe['motor_output'] is lang['motor_output'] is False,'No output')
     require(len(pipe['records'])==900 and pipe['sources']==60 and
             {row['id'] for row in pipe['records']}==set(range(900)),'DIP variants')
@@ -91,6 +112,8 @@ def replay_field():
     for key,row in stored.pop('examples').items():
         require(any(r['id']==key and r['text']==row['text'] and r['expected']==row['expected']
                     for r in n.transformer_rows(row['task'],row['split'])),'Example source')
+    require(current.pop('implementation')==LIVE['NLP'] and stored.pop('implementation')==CP50['NLP'],
+            'Active and previous field sources')
     require(agree(current,stored),'Replayed language study')
     for text,task,reason in [('Improve the picture','mission','agreement'),
         ('Do not suggest a navigation action now','mission','negation'),
@@ -101,6 +124,7 @@ def replay_field():
         require(result['decision']['reason']==reason and not result['motor_output'],'Language example '+text)
     print('AIE241   Reproduced all 90 held-out decisions plus the unscored comparisons.')
     d=load('DIP')
+    replay_cp51(n,d)
     stored=json.loads((ROOT/'DIP/pipe-study.json').read_bytes())
     for key,fixture in stored['fixtures'].items():
         result,stages=d.pipe_stages(d.pipe_fixture(key),'bright')
@@ -191,6 +215,120 @@ def replay():
                       {k:v for k,v in fresh.items() if k!='implementation'}),'Recomputed validation and test results')
         print('AIE241   Saved evaluation reproduced (floating-point tolerance 1e-10).')
 
+def cp51_records():
+    """Check each pair, each image outcome and every selected epoch from public data."""
+    def data(p):
+        return json.loads((ROOT/p).read_bytes())
+    def sha(p):
+        return hashlib.sha256((ROOT/p).read_bytes()).hexdigest()
+    report=data('NLP/negation/evaluation.json')
+    require(report['challenge']==sha('NLP/negation/challenge.csv') and
+            report['lock']==sha('NLP/negation/protocol.json'),'Negation data pins')
+    plan=data('NLP/negation/protocol.json')
+    require(all(sha('NLP/negation/'+k+'.csv')==v for k,v in plan['files'].items()),'Development data')
+    require(report['models']==data('NLP/negation/models.json')['sha256'] and
+            len(report['models'])==6 and not report['motor_output'],'Experiment registry')
+    for name,h in report['models'].items():
+        require(h==sha('NLP/negation/'+name),name)
+        m=data('NLP/negation/'+name)
+        ranked=[(r['validation_loss'],r['epoch'],i)
+                for i,run in enumerate(m['runs']) for r in run['history']]
+        require(min(ranked)==(m['validation_loss'],m['epoch'],m['run']) and
+                len(ranked)==600 and m['test_rows_used_for_fitting_or_selection']==0 and
+                not set(m['fitting']).intersection(m['selection']),name+' selection')
+        require(not any('-' in k and k[:2] in ('MC','SC') for k in m['fitting']+m['selection']),
+                name+' challenge isolation')
+    for task,expected in [('mission',(8,22,14,26)),('steering',(9,22,12,42))]:
+        study=report[task]
+        seen=study['challenge']['cases']
+        require(len(seen)==48 and len({r['pair'] for r in seen})==24,'Challenge size')
+        for arm,score in study['challenge']['scores'].items():
+            hits=[r['raw'][arm]==r['expected'] for r in seen]
+            counts=score['pairs']['all']
+            require((counts['affirmative'],counts['negative'],counts['both'])==
+                    (sum(hits[::2]),sum(hits[1::2]),sum(l and r for l,r in zip(hits[::2],hits[1::2]))),
+                    task+' '+arm+' counts')
+        challenge=study['challenge']['scores']
+        require((challenge['archived']['pairs']['all']['negative'],
+                 challenge['paired_encoder']['pairs']['all']['negative'],
+                 challenge['paired_encoder']['pairs']['all']['both'],
+                 study['regression']['scores']['paired_encoder']['correct'])==expected,task+' raw labels')
+    study=data('DIP/pipe-recovery.json')
+    base=data('DIP/pipe-study.json')['records']
+    require(sha('DIP/pipe-study.json')==study['parent'] and not study['motor_output'],'Image study source')
+    require(Counter(r['group'] for r in study['records'])=={g:15 for g in range(1,61)},'60 groups')
+    hold_counts=Counter()
+    def check_measurement(r):
+        return ('held' if r['x'] is None else 'both' if r['middle'] and r['bottom'] else
+                'middle_only' if r['middle'] else 'bottom_only' if r['bottom'] else 'neither')
+    for i,(old,r) in enumerate(zip(base,study['records'],strict=True)):
+        before=old['filtered']
+        require(r['id']==i==old['id'] and r['prior']==before['reason'],'Row alignment')
+        require((r['x'] is None)==(r['mid'] is None)==(r['source']=='held') and
+                (r['x'] is not None or not (r['bottom'] or r['middle'])),'No invented position')
+        if before['x'] is not None:
+            require(r['source']=='original' and not r['attempts'] and
+                    all(r[k]==before[k] for k in ('x','mid','reason','middle','bottom')),'Original reading')
+            continue
+        hold_counts[check_measurement(r)]+=1
+        require(1<=len(r['attempts'])<=2 and r['attempts'][-1]['reason']==r['reason'],'Pass provenance')
+        for step,a in enumerate(r['attempts']):
+            for levels in a['rows']:
+                require(len(levels)<=study['steps'][step][-1],'Level count')
+                for start,iterations,t,n1,n2,u1,u2,next_t in levels:
+                    require(1<=iterations<=256 and n1>0 and n2>0 and n1+n2<=640 and
+                            abs((u1+u2)/2-next_t)<0.000012 and abs(t-next_t)<0.01002,'Threshold update')
+        if r['x'] is not None:
+            bounds=r['attempts'][-1]['bounds']
+            require(r['source']=='pass'+str(len(r['attempts'])) and
+                    all(0<lo<=hi<639 for lo,hi in bounds) and
+                    [sum(a)/2 for a in bounds]==[r['mid'],r['x']],'Unclipped crossing')
+    require(hold_counts==dict(both=285,middle_only=111,bottom_only=15,neither=47,held=65),'523 outcomes')
+    for key,rows in [('before',[v['filtered'] for v in base]),('after',study['records']),
+                     ('prior_holds',[v for v in study['records'] if v['source']!='original'])]:
+        totals=Counter(check_measurement(r) for r in rows)
+        totals.update(total=len(rows),readings=len(rows)-totals['held'],
+                      middle=sum(r['middle'] for r in rows),bottom=sum(r['bottom'] for r in rows))
+        require(totals==study[key],key+' counts')
+    colours=data('DIP/water-study.json')
+    require(colours['parent']==study['parent'] and colours['references']==sha('DIP/water-colours.json') and
+            len(colours['records'])==900 and not colours['motor_output'],'Colour reference data')
+    require(all(r['id']==i and r['match']==(r['closest']==base[i]['water'])
+                for i,r in enumerate(colours['records'])) and
+            sum(r['match'] for r in colours['records'])==colours['matches']==678,'Water comparisons')
+    print('CP51     96 challenge texts, six fitted models, 377 unchanged readings and 523 reviewed holds.')
+
+
+def replay_cp51(n,d):
+    require(n.negation_evaluation()==json.loads((ROOT/'NLP/negation/evaluation.json').read_bytes()),
+            'Recompute all raw comparisons, confusion matrices and unseen pairs')
+    for task in ('mission','steering'):
+        examples=n.challenge_sets()[task]
+        models=n.negation_models(task)
+        for row in examples:
+            r=n.negation_trace(row['text'],task,models)
+            require(not r['motor_output'] and not r['human_confirmed'] and
+                    (row['form']!='negative' or not r['review']['advisory']),'Simulation safety')
+    r=n.negation_trace('Do not suggest a navigation action now')
+    require(r['raw']['archived']['label']=='navigate' and r['raw']['paired_encoder']['label']=='reject',
+            'Known negation probe before policy')
+    for centers,reason in [((), 'held'),((0,), 'held'),((639,), 'held'),
+                           ((190,450),'held'),((320,),'original')]:
+        im=d.np.full((360,640,3),175,d.np.uint8)
+        for c in centers:im[:,max(0,c-25):min(640,c+26)]=6
+        r=d.pipe_recovery(im)
+        require(r['recovery']['source']==reason and not r['motor_output'],'Synthetic dark strips')
+    require(d.darker_levels(d.np.ones(640),3)[0] is None,'Flat row')
+    study=json.loads((ROOT/'DIP/water-study.json').read_bytes())
+    refs=d.water_colours()
+    for record in study['records']:
+        answer=d.compare_colours(record['rgb'],refs)
+        require(all(record[k]==answer[k] for k in ['closest','reference_level']),'RGB comparison')
+    require(d.average_rgb(d.np.array([[[1,2,3]]],dtype=d.np.uint8))==[3,2,1],'BGR to RGB order')
+    print('CSE281   900 colour comparisons reproduced from anonymous mean RGB values.')
+    print('CP51     Raw scores reproduced, veto isolated, synthetic holds and centre tested.')
+
+
 def verify():
     count=0
     for line in (ROOT/'SHA256SUMS').read_text('utf8').splitlines():
@@ -223,6 +361,7 @@ def verify():
 
     encoders()
     field_records()
+    cp51_records()
 
 def run(course,*args):
     p=subprocess.run([sys.executable,'-I','-B','-X','utf8',ROOT/course/'main.py',*args],cwd=ROOT,

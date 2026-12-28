@@ -237,3 +237,135 @@
 
 #fieldLab[data-fallback=yes] :is(#fCamera,#fMotion){display:none}
 #fieldLab[data-fallback=yes] #fGlass{cursor:auto;touch-action:auto}
+
+/* CP51 · two new experiments use the same camera, dialogue and keyboard. */
+#fieldLab #fModes,#fieldLab .cpModel,#fieldLab .cpTrainBar,#fieldLab .cpChartKey,#fieldLab .cpJumps{
+ display:flex;gap:.55em;align-items:center;justify-content:center;min-width:0
+}
+#fieldLab #fTrial{border-color:#85e5cb99;color:var(--teal);white-space:nowrap}
+#fieldLab #fTrial[aria-pressed=true],#fieldLab .cpJumps button[aria-pressed=true]{color:var(--ink);background:var(--teal)}
+#fieldLab[data-trial="negation"] #fBench{padding-bottom:.68em}
+#fieldLab[data-trial="negation"] #fBelow{gap:.65em}
+#fieldLab .cpModel{gap:1em}
+#fieldLab .cpModel button,#fieldLab .cpJumps button{font-size:.91em;min-height:35px}
+#fieldLab .cpJumps{justify-content:flex-start;gap:.52em;flex-wrap:wrap}
+#fieldLab #fSide .cpTrain{justify-self:start;background:none;border-color:#bae7d465;color:var(--teal)}
+#fieldLab #fLegend span{overflow-wrap:anywhere}
+#fieldLab[data-trial="negation"] #fLegend{text-transform:none;letter-spacing:.035em;font-size:.95em}
+#fieldLab[data-trial="negation"] #fDecision,#fieldLab[data-trial="recovery"] #fDecision{gap:.88em;min-width:0}
+#fieldLab[data-trial="recovery"] #fMetric{flex:1}
+#fieldLab[data-trial="recovery"] #fRecord{flex:1;max-width:80%}
+#fieldLab[data-trial="recovery"] #fSide .fSmall,#fieldLab[data-trial="negation"] #fSide .fSmall{line-height:1.48}
+#fieldLab .cpScores{grid-template-columns:1fr 1.48fr auto;align-items:center}
+#fieldLab .cpScores b:nth-child(5),#fieldLab .cpScores strong:nth-child(6){color:var(--teal)}
+#fieldLab .cpScores strong:last-child{color:var(--mist)}
+#fieldLab .cpShift{display:grid;grid-template-columns:auto 1fr;gap:4px;color:var(--mist);font-size:.96em}
+#fieldLab .cpShift b{text-align:right;color:var(--ice);font-weight:550}
+#fieldLab .cpShift>i{display:block;height:5px;background:#c6ffef1a;grid-column:1/-1;border-radius:5px;overflow:hidden}
+#fieldLab .cpShift>i i{background:var(--gold);display:block;height:100%;border-radius:5px}
+#fieldLab .cpShift>i:last-child i{background:var(--teal)}
+#fieldLab .cpRow{display:grid;gap:.68em;grid-template-columns:4.1em 1fr 5em 3em;align-items:center;font-size:.94em}
+#fieldLab .cpRow+.cpRow{margin-top:.56em}
+#fieldLab .cpRow>i{height:3px;position:relative;background:#4a6566}
+#fieldLab .cpRow>i i{display:block;position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--ice);width:9px;height:9px;box-shadow:0 0 10px #c0eeba85;border-radius:50%}
+#fieldLab .cpRow b,#fieldLab .cpRow strong{text-align:right;font-weight:560}
+#fieldLab .cpRow strong{color:var(--gold)}
+#fieldLab .cpRow strong.yes{color:var(--teal)}
+#fieldLab .cpTrainBar{justify-content:flex-start;flex-wrap:wrap}
+#fieldLab .cpTrainBar label{font-size:.92em}
+#fieldLab .cpTrainBar select,#fieldLab .cpTrainBar button{min-height:39px;min-width:40px}
+#fieldLab .cpChart{width:100%;display:block;max-height:255px}
+#fieldLab .cpChartKey{justify-content:flex-start;font-size:.94em;gap:1em}
+#fieldLab .cpChartKey b{margin-left:auto}
+#fieldLab .cpChartKey span:first-child{color:var(--teal)}
+#fieldLab .cpChartKey span:nth-child(2){color:var(--gold)}
+#fieldLab #fEpoch{width:100%;background:none;border:none;padding:0;accent-color:var(--teal);cursor:ew-resize}
+#fieldLab .fSwitch button:focus-visible,#fieldLab #fEpoch:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+@media(max-height:680px) and (min-width:761px){
+ #fieldLab[data-trial="negation"] .fFootnote{display:none}
+ #fieldLab[data-trial="negation"] h2,#fieldLab[data-trial="recovery"] h2{font-size:39px}
+ #fieldLab[data-trial="negation"] #fBelow{gap:7px}
+ #fieldLab[data-trial="negation"] #fDecision,#fieldLab[data-trial="recovery"] #fDecision{gap:.68em}
+ #fieldLab[data-trial="negation"] #fSide,#fieldLab[data-trial="recovery"] #fSide{padding:14px 6px 18px 0}
+}
+@media(max-width:760px){
+ #fieldLab[data-trial="negation"] .fFootnote{display:none}
+ #fieldLab[data-trial="negation"] #fLegend{font-size:11px}
+ #fieldLab[data-trial="negation"] #fBelow{gap:5px}
+ #fieldLab .cpModel{gap:7px}
+ #fieldLab .cpModel button,#fieldLab #fTrial{font-size:12px;padding:6px 9px;min-height:35px}
+ #fieldLab .cpModel .fSwitch button{font-size:12px;padding:7px 10px}
+ #fieldLab .cpTrainBar{gap:5px}
+ #fieldLab .cpTrainBar button,#fieldLab .cpTrainBar select{padding:5px 8px;font-size:13px;min-width:33px}
+ #fieldLab .cpChartKey{font-size:12px}
+ #fieldLab .cpScores{font-size:.93em;column-gap:.38em}
+ #fieldLab .fCaseLine{font-size:.95em}
+}
+@media(max-width:520px){
+ #fieldLab .fTop .fIdentity:has(#fSpeaker[hidden]){position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ #fieldLab .fTop,#fieldLab #fModes{gap:7px}
+ #fieldLab .fTop .fSwitch button{font-size:13px;padding:7px 10px}
+ #fieldLab #fExit{min-width:35px;padding:0 7px}
+}
+@media(max-width:365px){
+ #fieldLab .fTop .fSwitch button,#fieldLab #fTrial,#fieldLab .cpModel .fSwitch button,#fieldLab .cpModel button{font-size:11px;padding:6px 7px}
+ #fieldLab .cpModel{gap:3px}
+}
+
+
+
+#fieldLab .cpRank select{max-width:19em;flex:1;font-variant-numeric:tabular-nums}
+#fieldLab .cpRank button{min-width:42px}
+#fieldLab #fColour[aria-pressed=true]{color:var(--ink);background:var(--teal)}
+#fieldLab .fIdentity #fSpeaker{color:var(--gold);font-size:.91em;text-overflow:ellipsis;max-width:24vw;overflow:hidden;white-space:nowrap}
+#fieldLab #fColourForm,#fieldLab #fPickForm{margin:.58em 0;gap:.44em;align-items:end;flex-wrap:wrap}
+#fieldLab #fColourForm .fRow{gap:.55em;margin:.45em 0}
+#fieldLab #fColourForm label,#fieldLab #fPickForm label{display:grid;flex:1;min-width:68px;color:var(--mist);font-size:.91em;gap:.23em}
+#fieldLab #fColourForm input,#fieldLab #fPickForm input{min-width:0;width:100%;padding:.52em .45em;font-size:1.02em;font-variant-numeric:tabular-nums}
+#fieldLab #fColourForm input::-webkit-inner-spin-button,#fieldLab #fPickForm input::-webkit-inner-spin-button{appearance:none}
+#fieldLab #fColourForm button,#fieldLab #fPickForm button{font-size:.93em;padding-inline:.67em}
+#fieldLab .cpColour{margin:.55em 0 .22em}
+#fieldLab .cpColourLine{display:flex;gap:.65em;align-items:center;font-variant-numeric:tabular-nums;min-height:2.3em;color:var(--mist)}
+#fieldLab .cpColourLine b{margin-inline-start:auto;color:#effffa;font-weight:520}
+#fieldLab .cpColourLine i{height:1.55em;width:3em;border-radius:.36em;border:1px solid #bdffff50}
+#fieldLab[data-trial=colour] #fLegend i{box-shadow:0 0 0 1.5px #daf7ec}
+#fieldLab[data-trial=colour] #fMarks button{max-width:33%;padding:3px 8px;white-space:nowrap}
+#fieldLab .cpDistance{font-variant-numeric:tabular-nums;color:#ffda9d}
+#fieldLab[data-trial=colour] .cpJumps{margin-top:.6em}
+#fieldLab #fModes{min-width:0}
+@media(max-width:940px){
+ #fieldLab .fTop .fIdentity:has(#fSpeaker:not([hidden])) #fCode{display:none}
+ #fieldLab .fTop .fIdentity #fSpeaker:not([hidden]){display:block;padding:0;border:none;text-overflow:ellipsis;max-width:19vw}
+}
+@media(max-width:670px){
+ #fieldLab[data-kind=pipe] #fModes{gap:4px}
+ #fieldLab[data-kind=pipe] #fModes button{padding:6px 6px;font-size:12px;min-height:35px}
+ #fieldLab[data-kind=pipe] #fModes .fSwitch{gap:1px}
+ #fieldLab .fTop:has(#fSpeaker:not([hidden])){flex-wrap:wrap;gap:4px}
+ #fieldLab .fTop .fIdentity:has(#fSpeaker:not([hidden])){flex-basis:100%;justify-content:center}
+ #fieldLab .fTop .fIdentity #fSpeaker:not([hidden]){max-width:98%}
+ #fieldLab #fPickForm button{font-size:13px}
+ #fieldLab .cpColourLine{font-size:13.5px}
+}
+@media(max-width:445px){
+ #fieldLab[data-kind=pipe] .fTop .fIdentity:not(:has(#fSpeaker:not([hidden]))){display:none}
+ #fieldLab[data-kind=pipe] .fTop #fModes{flex:1;justify-content:start}
+}
+@media(max-width:369px){
+ #fieldLab[data-kind=pipe] #fModes button{padding-inline:4px;font-size:11px}
+}
+
+#fieldLab .cpGaugeControls,#fieldLab .cpFormula,#fieldLab .cpToRows{display:flex;align-items:center;justify-content:center;gap:.75em;flex-wrap:wrap;min-width:0}
+#fieldLab .cpFormula,#fieldLab .cpToRows{font-size:.96em;color:var(--mist);font-variant-numeric:tabular-nums}
+#fieldLab .cpFormula b{color:var(--teal);font-weight:550}
+#fieldLab .cpToRows button{color:var(--gold);font-size:1em;min-height:32px;padding:5px 13px}
+#fieldLab #fMarks button[data-act=scan]{font-variant-numeric:tabular-nums;white-space:nowrap;padding:4px 7px}
+@media(max-width:760px){
+ #fieldLab .cpGaugeControls,#fieldLab .cpFormula,#fieldLab .cpToRows{font-size:12px;gap:5px}
+ #fieldLab .cpGaugeControls button,#fieldLab .cpGaugeControls .fSwitch button{padding:5px 11px;min-height:34px;font-size:13px}
+ #fieldLab .cpFormula{font-size:13px;gap:.7em}
+}
+@media(max-width:374px){
+ #fieldLab .cpGaugeControls button,#fieldLab .cpGaugeControls .fSwitch button{padding:5px 7px;font-size:12px}
+ #fieldLab .cpToRows{font-size:11px}
+}

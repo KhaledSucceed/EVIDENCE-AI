@@ -2,6 +2,77 @@
 
 [Inspect the two-strip failure](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe#exceptions) · [Explore 900 variants](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&view=study#exceptions) · [Numerical record](pipe-study.json) · [Code](main.py#L999-L1313)
 
+## The 523 holds
+
+[Measure both rows in case 3](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=3&focus=rows#relief) · [Inspect every measurement](pipe-recovery.json) · [Development and confirmation](recovery-development.json) · [Calculation](main.py#L1321-L1402)
+
+Choose **Middle** or **Bottom** to see the measured endpoints and the midpoint. **All levels** compares the five simulation levels. **Measure rows** returns to the selected case.
+
+Which is worse, a blank position or a confident mark on the background? The previous **filtered** study reported 377 positions and withheld 523. Keep every one of the 377. For each of the other frames the program tries to find a single, connected region across the lower half. No reference mask or true position is available to that calculation.
+
+| Same 900 variants | Reading | Middle passes | Bottom passes | Both pass | No reading |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Filtered baseline | 377 | 361 | 230 | 222 | 523 |
+| After recovery | 835 | 757 | 530 | 507 | 65 |
+| Only the 523 old holds | 458 | 396 | 300 | 285 | 65 |
+
+There are **458 new readings**. Of these, 285 pass both checks, 111 pass the middle alone, 15 pass the bottom alone and 47 miss both. The remaining 65 include 43 disconnected regions, 20 split regions and 2 clipped regions. A hold counts as a miss. The 900 variants share 60 source photographs. The earlier comparison had already exposed failures on this sample, so this is a paired regression result.
+
+### Follow one decision
+
+1. Use the same [median then sharpening](main.py#L1116-L1119). Keep the existing [baseline](main.py#L1084-L1113). The Canny map is diagnostic. Its pixels do not set the reported centre.
+2. Only on a hold, smooth the green channel with a 251 × 157 box average and replicated borders. Inspect rows 180 through 359. On a row split at T into values above T and values at or below T. The next threshold is half the sum of the group means. Stop at a change below 0.01. Repeat inside the darker group for three levels, including the first. If no crossing is accepted, retry the filtered image at 171 × 91 and four levels. The [code](main.py#L1016-L1081) also handles empty groups and guards against ambiguous geometry.
+3. Require one region crossing both rows through four-neighbour connections. A split span, two crossing regions or a clipped crossing cannot supply a centre. A hold is still possible. In case 3, the middle span is [114, 246] and its centre is 180. The bottom span is [60, 192] and its centre is 126.
+4. [Score only afterwards](main.py#L1122-L1129). The rounded middle column must lie on the reference mask. The bottom distance from the reference must be **strictly below 25 pixels**. [Case 75](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=75&focus=rows#relief) passes the middle only. [Case 334](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=334&focus=rows#relief) passes the bottom only. [Case 225](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=225&focus=rows#relief) reports a position but misses both. [Case 44](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=44&focus=region#relief) still has a split.
+
+We compared settings on 164 training originals and one simulated version of each. On the simulated frames, the filtered baseline passed both checks on 8, the first pass alone on 43, the second alone on 40 and the sequence on 57. On the originals the second alone scored 29 and the sequence 27. We chose the sequence for simulated water. On the other 27 training sources, the number passing both checks rose from 13 to 111 out of 405 simulated variants. A separate check on the other 27 valid **test originals** outside the 900-variant index showed an increase from 7 to 13 passing both checks. Neither set of 27 is part of the main denominator.
+
+### Water colour is a different question
+
+[Compare 15 references](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=colour&pick=3#exposure) · [Training sums](water-colours.json) · [All 900 means](water-study.json) · [Code](main.py#L1549-L1605)
+
+The team [extracts channel averages](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m2_water_type.py#L15-L20) on a resized image among other features. Our course comparison takes the whole frame, reverses OpenCV’s BGR means to RGB, and uses **DIP Lec10.pdf p. 35** to compare mean colours by Euclidean distance. Each reference averages 191 training images at one fixed condition. The input never supplies the true water label. The smallest distance wins. A tie yields no choice. Level identifies the reference, and only the water type is scored.
+
+| Simulated type ↓ / closest → | Blue | Green | Cloudy |
+| --- | ---: | ---: | ---: |
+| Blue | 129 | 171 | 0 |
+| Green | 5 | 295 | 0 |
+| Cloudy | 0 | 46 | 254 |
+
+The type agrees in **678 of 900** cases. Case 3 is blue 0.8, nearest to blue 1.0 at distance 7.519. [Case 5](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=colour&pick=5#exposure) is green 0.2 but nearer to blue 0.2. A mean cannot retain where each colour occurs. We do not infer real water composition, measure the full team estimator or feed a true type into the pipe study.
+
+### Reproduce CP51
+
+Use Python 3.11 and [the pinned packages](requirements.txt). From the repository root the first two commands use only public numerical data. The remaining commands require a local frame or authorised archive. All output paths must be new.
+
+~~~sh
+python DIP/main.py --water-rgb 25.093368 109.668060 153.924431
+python check.py --run
+python DIP/main.py --water-frame frame.jpg
+python DIP/main.py --water-sample /path/to/sample
+python DIP/main.py --recovery-frame frame.jpg --include-pixels --output trace.json
+python DIP/main.py --recovery-sample /path/to/sample --output recovery.json
+python DIP/main.py --recovery-sample /path/to/sample --additional --output other-originals.json
+~~~
+
+Use a 640 × 360 BGR-readable image for recovery. In a private setup with the full archive configured, substitute `--recovery-index 3` for `--recovery-frame frame.jpg`. Keep traces containing pixels local. The website replays the published measurements and can display a local trace. No public image download is provided.
+
+To regenerate the colour references from authorised data, use [the team fixture generator](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m1_simulator.py#L19-L35) at revision 14ec2a3. Iterate the 191 valid training originals in `PipeSample.index(True)`. For each of blue, green and cloudy and levels 0.2, 0.4, 0.6, 0.8 and 1.0, use `zlib.crc32(f'{stem}{water}{level}'.encode())`. Encode each generated frame as JPEG at quality 95 and decode it in colour. Sum each channel as an integer in RGB order. Divide by 191 × 640 × 360 per reference. The published sums let others check all distances without access to images.
+
+### Where the course applies
+
+| Part | Course material | Boundary |
+| --- | --- | --- |
+| M1 | DIP_Lec5.pdf pp. 7, 10 | Gaussian noise. The team supplies water variants as experimental inputs. |
+| M2 | DIP FULL Lec..pdf p. 372 and DIP Lec10.pdf p. 35 | RGB and distance between mean colours. The reference groups are project choices. |
+| M3 | DIP Lec8.pdf pp. 18–21 | Unsharp masking. |
+| M4 | DIP_Lec5.pdf pp. 36–38 | The median option only. No separate dehazing score. |
+| M5 | DIP Lec7.pdf pp. 12, 15–19, 33–36 and Lab 7 slide 16 | Edge responses are separate from the two image coordinates. No claim about the full line-fitting routine. |
+| M6 | DIP Lec10.pdf pp. 7–9, 15–17, 28–29 and DIP FULL Lec..pdf pp. 419–431 | Thresholding, connected regions and smoothing. The channel, windows, row limits and reporting rules are implementation choices. |
+| M7 | DIP Lec9 (1).pdf pp. 60–62 and DIP Lec11.pdf pp. 21–24 | The team’s [spectrum](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m7_freq_compress.py#L20-L23) and [8 × 8 DCT and quantization](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m7_freq_compress.py#L38-L52) are separate. A coefficient storage ratio is not a JPEG file-size measurement. |
+
+The M1–M7 sequence is for the discussion. M4 median precedes M3 sharpening in the evaluated branch. The M2 comparison and M7 exercise are independent. The camera, rover and steering are outside this image evaluation. AI assistance was used for code, case studies, tests, interfaces and notes. No vote, student name or ownership is encoded here.
+
 ## Can we report a position?
 
 Imagine a frame with two bright strips, centred at x = 180 and 460. The earlier M5 path returned **319.5**. It gave the same answer on a single centred strip. In the two-strip frame the answer lands in empty space.

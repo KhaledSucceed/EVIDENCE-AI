@@ -50,37 +50,37 @@ const sections={
  "CSE281": [
   [
    "DIP-01",
-   "The inspection question",
+   "M1 · Simulation & noise / The inspection question",
    "1–2"
   ],
   [
    "DIP-02",
-   "Source identity and split",
+   "M2 · Colour & water type / Source identity and split",
    "3"
   ],
   [
    "DIP-03",
-   "One pixel in three channels",
+   "M3 · Contrast & sharpening / One pixel in three channels",
    "4"
   ],
   [
    "DIP-04",
-   "The nine-pixel calculation",
+   "M4 · Denoising & dehazing / The nine-pixel calculation",
    "5"
   ],
   [
    "DIP-05",
-   "Preset choice and reference scores",
+   "M5 · Edges & line finding / Preset choice and reference scores",
    "6–7"
   ],
   [
    "DIP-06",
-   "Failures behind the average",
+   "M6 · Segmentation / Failures behind the average",
    "8–9"
   ],
   [
    "DIP-07",
-   "Stage comparison and operator review",
+   "M7 · Frequency & compression / Stage comparison and operator review",
    "10–12"
   ]
  ],
@@ -176,8 +176,8 @@ sections[five]=[
 // never student labels or a second cue order.
 const topics={
   Prologue:'Opening lens',Review:'Operator review',
-  'DIP-01':'The question','DIP-02':'Dataset split','DIP-03':'One pixel',
-  'DIP-04':'Nine pixels','DIP-05':'Preset & scores','DIP-06':'Failure cases','DIP-07':'Compare stages',
+  'DIP-01':'M1 · Simulation','DIP-02':'M2 · Water colour','DIP-03':'M3 · Sharpening',
+  'DIP-04':'M4 · Denoising','DIP-05':'M5 · Edges & lines','DIP-06':'M6 · Segmentation','DIP-07':'M7 · Compression',
   'NN-01':'Data & split','NN-02':'Normalisation','NN-03':'Forward pass',
   'NN-04':'Backpropagation','NN-05':'Model selection','NN-06':'The wrong turn',
   'NLP-01':'The request','NLP-02':'Word features','NLP-03':'Weights & intent',
@@ -450,7 +450,7 @@ function fromPaste(text,code){
    const item=readingFor(q,layout===five);
    return {...q,slot:byline(item.slot)+' · Cue '+item.cue+' · L'+item.line}
  }
- return {prepare,sync,hand,hold,set,editor,annotate,note,button:btn,swap,reset(){held=null;manual=''},get shared(){return !!seats[current]?.[1]},get reading(){return byline(selected)},get slot(){return selected},get alternate(){return layout===five}}
+ return {lookup,prepare,sync,hand,hold,set,editor,annotate,note,button:btn,swap,reset(){held=null;manual=''},get shared(){return !!seats[current]?.[1]},get reading(){return byline(selected)},get slot(){return selected},get alternate(){return layout===five}}
 }
 
 const ease=x=>x*x*(3-2*x);
@@ -501,8 +501,8 @@ export async function start(){
     entering=true;playback(false);fieldButton.setAttribute('aria-busy','true');
     try{
       if(!field){
-        const {fieldLab}=await import('./field.mjs?v=50');
-        field=fieldLab({settings,get motion(){return motion},get cinema(){return cinema},get reading(){return dead||!cinema}},()=>{
+        const {fieldLab}=await import('./field.mjs?v=51');
+        field=fieldLab({settings,speakers:stage,alignPart:stage.set,get motion(){return motion},get cinema(){return cinema},get reading(){return dead||!cinema}},()=>{
           previous=performance.now();frame=null;dirty=true;
           (fieldButton.hidden?$('proof'):fieldButton).focus({preventScroll:true})
         })
@@ -897,7 +897,7 @@ export async function start(){
  });
  // Read-only inspection for the presenter and acceptance tests.
  Object.defineProperty(window,'reviewState',{get:()=>({
-   edition:'CP50',baseEdition:'CP47',field:field?.inspect()??null,compare:o.recheck?studies[o.review]:null,lens:o.recheck?cinema?.view.returnLens??null:null,
+   edition:'CP51',baseEdition:'CP47',field:field?.inspect()??null,compare:o.recheck?studies[o.review]:null,lens:o.recheck?cinema?.view.returnLens??null:null,
    review:ground?.inspect()??null,
    id:shots[i].id,i,p,course,first,last,playing,motion,markerCount:[...$('markers').children].filter(x=>!x.hidden).length,
    graphics:cinema?{at:cinema.view.at,camera:cinema.view.camera?.slice(),calls:cinema.view.calls,triangles:cinema.view.triangles,renderer:cinema.view.renderer,
@@ -905,6 +905,7 @@ export async function start(){
    input:o.index,case:bank.frame.id,request:o.mKey,epoch:o.epoch,settings:{...settings},motor_output:false
  })});
  addressBar();layout();move(performance.now());requestAnimationFrame(animate);
+ if(params.get('lab')==='pipe'&&params.get('trial')==='colour')stage.set('DIP-02');
  const labKind=params.get('lab');
  if(['language','pipe'].includes(labKind))openField(labKind,params.get('view'));
  else if(enabled&&params.get('ground')==='1')openReview();
