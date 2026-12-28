@@ -146,16 +146,16 @@ export function choices(s){
   }
   return `<div class="fLayers">${switcher('layer','Processing stage',layers.map((text,i)=>[i,(i+1)+' '+text]),s.layer)}
     <button type="button" data-act="spread" aria-pressed="${Boolean(s.unfold)}">${s.unfold?'Focus':'Separate'}</button></div>
-    <div class="fFootnote">${s.paired?'Local case '+s.record+' · '+s.compare+' · ground truth used for scoring only':s.pictures?'User-loaded image · No reference scores':s.layer===1?'Synthetic · Edges show changes in intensity.':s.layer===2?'Synthetic · Dashed rows mark the two checks.':s.fixture?.original_x!=null?'Synthetic · Amber marks the earlier reading.':'Synthetic · No earlier reading.'}</div>`;
+    <div class="fFootnote">${s.unfold&&!s.truth?'Canny and the mask both start from the input.':s.paired?'Local case '+s.record+' · '+s.compare+' · ground truth used for scoring only':s.pictures?'User-loaded image · No reference scores':s.layer===1?'Synthetic · Edges show changes in intensity.':s.layer===2?'Synthetic · Dashed rows mark the two checks.':s.fixture?.original_x!=null?'Synthetic · Amber marks the earlier reading.':'Synthetic · No earlier reading.'}</div>`;
 }
 export function legend(s){
   if(s.kind==='pipe'){
     if(s.mode==='study')return `<span><i class="fGold"></i> Raw &nbsp; <i></i> Filtered</span><span>${s.metric==='middle'?'Middle row':'Bottom row'} · ${s.water} water</span>`;
-    return `<span>${s.pictures?'Local trace':'Synthetic probe'} · ${s.reading.size.join(' × ')}</span><span>${s.truth?'Reference':layers[s.layer]} · drag to orbit</span>`;
+    return `<span>${s.pictures?'Local trace':'Synthetic probe'} · ${s.reading.size.join(' × ')}</span><span>${s.truth?'Reference':layers[s.layer]} · ${s.flat?'Reading view':'Drag to orbit'}</span>`;
   }
   const row=s.study.examples[s.choice];
   const source=row?row.split+' '+s.choice+' · expected '+label(row.expected):s.choice==='custom'?'Live input · unscored':'Practice · unscored';
-  return `<span>${source}</span><span>${s.aim?'Attention':'Inspection rover'} · drag to orbit</span>`;
+  return `<span>${source}</span><span>${s.flat?'Attention weights':(s.aim?'Attention':'Inspection rover')+' · drag to orbit'}</span>`;
 }
 export function decision(s){
   if(s.kind==='pipe')return s.mode==='study'?measuredNotes(s):fieldNotes(s);
@@ -179,7 +179,7 @@ function languagePaper(s){
   const scores=s.study[s.mode].scores,review=s.study[s.mode].review;
   const top=a.labels.indexOf(b.label);
   return `<h3>What reached the classifier?</h3><p dir="auto">${clean(s.trace.text)}</p>
-    <p>${a.words.map((w,n)=>`<code dir="auto">${clean(w)} · ${a.indices[n]}</code>`).join(' ')}<br>0 is an unknown word. The order of the other words is preserved. No autocorrection is applied.</p>
+    <p>${a.words.map((w,n)=>`<code dir="auto">${clean(w)} · ${a.indices[n]}</code>`).join(' ')}<br>The encoder keeps word order. A token outside its vocabulary gets index 0. No spelling correction is applied.</p>
     ${table(['Label','Counts','Transformer','Logit'],a.labels.map((t,k)=>[t,pct(b.probabilities[k]),pct(a.probabilities[k]),fix(a.logits[k])]))}
     <h3>What did the counts contribute?</h3>
     <p>For <b>${b.label}</b>, the bias is ${fix(b.bias[top])}. Repeated words contribute their learned weight once per occurrence. Word counts lose order.</p>
@@ -213,7 +213,13 @@ function pipePaper(s){
     <h3>Load your own example</h3>
     <p>On your computer run <code>python DIP/main.py --pipe-image frame.jpg --include-pixels --output my-frame.json</code>. Use <b>Open trace</b> with that JSON file. Keep it private. Raw camera pixels are never sent to this site.</p>`:
     `<h3>Test variant ${row.id} · ${row.water} ${row.level}</h3>
-    ${table(['Setting','T','Edges','Mask pixels','Middle x','Bottom x'],['raw','filtered'].map(m=>[m,fix(row[m].threshold),row[m].canny,num(row[m].foreground),fix(row[m].mid),fix(row[m].x)]))}
+    ${table(['Measurement','Raw','Filtered'],[
+       ['Threshold T',fix(row.raw.threshold),fix(row.filtered.threshold)],
+       ['Canny pixels',num(row.raw.canny),num(row.filtered.canny)],
+       ['Mask pixels',num(row.raw.foreground),num(row.filtered.foreground)],
+       ['Middle x',fix(row.raw.mid),fix(row.filtered.mid)],
+       ['Bottom x',fix(row.raw.x),fix(row.filtered.x)]
+     ])}
     <p>The supplied masks and bottom coordinates are read after the measurement for scoring only. The middle test rounds the row-180 centre and checks the mask at that column. The bottom test uses the absolute error at row 359, strictly below 25 pixels.</p>
     ${table(['Level','Raw passes','Filtered passes','Filtered holds'],s.points.map(p=>[p.level,p.raw,p.filtered,p.held]))}`;
   const src='https://github.com/smsosa1000/Underwater-pipe-tracking/blob/'+b.revision+'/';

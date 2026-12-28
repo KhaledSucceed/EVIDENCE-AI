@@ -152,6 +152,12 @@ export function pipeOptics(environment){
   const motes=new T.Points(field,new T.PointsMaterial({color:0x96f7e5,size:.025,transparent:true,opacity:.47}));space.add(motes);
   const bench=group(space),plates=[0,1,2].map(n=>plate(bench,n)),chart=plot(space);
   const beam=box(bench,solid(0xd8fffa,{transparent:true,opacity:.37}),0,0,.06,6.36,.015,.01);
+  const fork=group(bench),guide=solid(0x70bab0);
+  // One input feeds both views. A scoring reference is never wired into either one.
+  box(fork,guide,0,0,-.21,7.24,.046,.046);
+  box(fork,guide,0,.4,-.21,.046,.8,.046);
+  for(const side of [-1,1])box(fork,guide,side*3.62,-.43,-.21,.046,.86,.046);
+  const layout=[[0,2.39,-.46],[-3.62,-2.32,-.14],[3.62,-2.32,-.14]];
   let revision=-1,latest=null;
   function project(obj,rect,w,h){
     const p=obj.getWorldPosition(v()).project(eye);
@@ -167,24 +173,31 @@ export function pipeOptics(environment){
     if(study)latest=chart.show(s.points,s.level);
     plates.forEach(({mount},i)=>{
       const q=i-f,a=Math.min(1,Math.abs(q));
-      mount.position.set(q*(5.24-2.7*spread),q*(.12+.53*spread),-a*1.84-Math.abs(q)*.58);
-      mount.rotation.set(-.047-.12*a,-.46*q*(.86-.4*spread),-.016*q);
+      const [x,y,z]=layout[i],k=1-spread;
+      mount.position.set(k*q*5.24+spread*x,k*q*.12+spread*y,
+        k*(-a*1.84-Math.abs(q)*.58)+spread*(z-.25*a));
+      mount.rotation.set((-.047-.12*a)*k-spread*.03*y,-.396*q*k-.036*x*spread,-.016*q*k);
+      plates[i].caption.visible=spread<.76&&(i!==2||!s.truth);
     });
-    plates[2].caption.visible=!s.truth;
-    beam.visible=s.motion&&!study&&Math.abs(f-Math.round(f))<.12;
+    fork.visible=spread>.93&&!s.truth;
+    beam.visible=s.motion&&!study&&spread<.04&&Math.abs(f-Math.round(f))<.12;
     beam.position.y=1.34-((s.time*.87)%3.08);
-    const span=study?8.9:7.97+spread*3.2;
+    const span=study?8.9:7.97+spread*7.43;
     const d=11.6;
-    const az=(study?-.2:-.115)+s.angle+(s.motion?.017*Math.cos(s.time*.32):0);
-    const pitch=(study?.19:.068)+s.pitch;
+    const az=(study?-.2:-.115+.085*spread)+s.angle+(s.motion?.017*Math.cos(s.time*.32):0);
+    const pitch=(study?.19:.068-.065*spread)+s.pitch;
     const origin=v(0,study?.05:0,0);
     eye.position.set(Math.sin(az)*Math.cos(pitch),Math.sin(pitch),Math.cos(az)*Math.cos(pitch));
     eye.position.multiplyScalar(d).add(origin);eye.lookAt(origin);
-    const scale=Math.max(span/rect.width,(study?5.4:4.94)/rect.height)/s.zoom;
+    const scale=Math.max(span/rect.width,(study?5.4:4.94+4.56*spread)/rect.height)/s.zoom;
     eye.fov=2*Math.atan(scale*h/(2*d))*180/Math.PI;
     eye.setViewOffset(w,h,w*.5-rect.left-rect.width*.5,h*.5-rect.top-rect.height*.5,w,h);
     eye.updateProjectionMatrix();eye.updateMatrixWorld();
     const keys=study?latest.map(row=>row.map(x=>project(x.mark,rect,w,h))):plates.map(x=>project(x.screen,rect,w,h));
-    return {space,eye,pose:{keys,stage:f,angle:az,mode:study?'study':'image',camera:eye.position.toArray()}};
+    const titles=!study&&spread>.82?plates.map(({mount})=>{
+      const top=mount.localToWorld(v(0,1.74,.03)).project(eye);
+      return [(1+top.x)*.5*w-rect.left,(1-top.y)*.5*h-rect.top];
+    }):null;
+    return {space,eye,pose:{keys,titles,stage:f,angle:az,mode:study?'study':'image',camera:eye.position.toArray()}};
   }};
 }

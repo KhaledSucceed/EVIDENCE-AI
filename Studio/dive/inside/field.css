@@ -220,3 +220,20 @@
 
 #fieldLab[data-mode=study] #fMarks button{padding-inline:2px;min-width:0;font-variant-numeric:tabular-nums}
 #fieldLab #fMarks button{box-sizing:border-box;min-height:24px;min-width:0}
+
+/* One value per line on small screens, including the decimal digits and sign. */
+#fieldLab #fPaper table{overflow-wrap:normal;font-variant-numeric:tabular-nums}
+#fieldLab #fPaper td:not(:first-child){white-space:nowrap}
+#fieldLab #fPaper td:first-child{overflow-wrap:break-word}
+#fieldLab #fPaper tr:has(td:nth-child(2):last-child) td:last-child{white-space:normal;overflow-wrap:anywhere}
+#fieldLab[data-mode=bench] #fMarks button{padding:4px 8px;font-size:12px;color:#eafff9;background:#052027f5;box-shadow:0 2px 9px #0003}
+#fieldLab[data-mode=bench] #fMarks button.on{color:#ffc277}
+@media (max-width:520px){
+ #fieldLab #fPaper{padding-inline:5%}
+ #fieldLab #fPaper :is(td,th){padding:7px 4px}
+ #fieldLab #fPaper th{line-height:1.25;vertical-align:bottom}
+ #fieldLab #fPaper .fTable:has(th:nth-child(6)) :is(td,th){padding-inline:3px;font-size:12px}
+}
+
+#fieldLab[data-fallback=yes] :is(#fCamera,#fMotion){display:none}
+#fieldLab[data-fallback=yes] #fGlass{cursor:auto;touch-action:auto}
