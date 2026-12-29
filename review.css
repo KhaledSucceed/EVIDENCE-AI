@@ -116,6 +116,23 @@ dialog{padding:0 6vw 62px}#paper{font-size:15px}#paper .routegrid{grid-template-
 #speaker span{white-space:nowrap;line-height:1.2;color:var(--aqua);font-size:10px;font-weight:600;letter-spacing:.085em;text-transform:uppercase}
 #speaker bdi{display:block;font-weight:550;font-size:15px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #speaker[data-assigned=no] bdi{color:#d9e4e4;font-weight:450}
+/* The person stays in the masthead, outside the moving specimen and subtitles. */
+#scene .links #speaker[data-assigned=yes]{border-left:2px solid var(--gold);padding-inline-start:11px;min-height:44px}
+#scene .links #speaker[data-assigned=yes] span{font-size:10px;line-height:1.4;letter-spacing:.075em;color:#c2f4e7}
+#scene .links #speaker[data-assigned=yes] bdi{font-size:clamp(19px,1.6vw,26px);color:var(--gold);font-weight:680;line-height:1.18;letter-spacing:.005em}
+#teamLink{width:100%;padding:12px;color:var(--paper);background:#041115;border:1px solid var(--aqua)}
+#scene .links #speaker[data-assigned=yes]:is(:hover,:focus-visible){border-left-color:var(--aqua)}
+@media(max-width:850px){
+ #scene .links #speaker[data-assigned=yes] span{font-size:9px;letter-spacing:.02em}
+ #scene .links #speaker[data-assigned=yes] bdi{font-size:18px}
+ #scene .links #speaker[data-assigned=yes]{padding-inline-start:7px}
+}
+@media(max-width:480px){
+ #scene header:has(#speaker[data-assigned=yes]) .brand{font-size:0}
+ #scene header:has(#speaker[data-assigned=yes]) .brand img{margin:0;width:31px;height:31px}
+ #scene .links #speaker[data-assigned=yes] span{font-size:9px;white-space:nowrap;letter-spacing:0}
+ #scene header:has(#speaker[data-assigned=yes]) .links #speaker{max-width:42vw}
+}
 #handoff{min-width:40px;padding:3px;font-size:20px;color:var(--aqua)}
 #paper .routegrid small{display:block;font-size:12px;line-height:1.52;margin-top:3px;color:#a6c7ca}
 #paper .role{display:grid;grid-template-columns:1.12fr 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}
@@ -171,6 +188,9 @@ dialog{padding:0 6vw 62px}#paper{font-size:15px}#paper .routegrid{grid-template-
 #interaction .lensWork input{min-width:0;width:0;flex:1;touch-action:pan-y;min-height:38px;margin:0}
 #interaction .lensWork output{white-space:nowrap;font-variant-numeric:tabular-nums}
 #scene .lensMode [aria-pressed=true],#practice [aria-pressed=true]{background:var(--aqua);color:var(--sea)}
+#interaction [data-do^=talk][aria-pressed=true]{background:var(--aqua);border-color:var(--aqua);color:var(--sea)}
+#interaction [data-do^=talk]{padding:8px 12px}
+#paper .tools a{overflow-wrap:anywhere}
 #practice{margin:18px 0 24px;border-bottom:1px solid var(--line)}
 #practice>summary{font-size:clamp(18px,2vw,23px);color:var(--aqua);line-height:1.45}
 #practice>summary span{display:inline-block;font-size:13px;color:var(--gold);padding-left:10px}

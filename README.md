@@ -150,7 +150,13 @@ Each directory has one primary course program, `main.py`. This repository is for
 
 See the [data and source register](DATA.md) for origins, split definitions and the limits of these results. OpenAI Codex assisted with implementation, testing, analysis, review materials and documentation. Team members must independently verify every claim and accurately identify their own work.
 
-The public view uses section numbers. Load a single course list with **P** in the public player or **M** in the private studio. **H** switches speakers at shared stops. Keep any presenter file off GitHub. Exports contain the experiment and any text entered in this tab, so check them before sharing.
+### Present the project
+
+Open [PipeFollow · seven parts](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&talk=1) or [Mission Intelligence · fifteen stops](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&talk=1). Both use the existing camera and evidence. Arrow keys and the on-screen arrows include the two extra handoffs in the image discussion. **H** switches speakers at a shared stop. **B** opens the experiment. **T** opens a question and **E** opens sources and code.
+
+The public routes start with section numbers. Open the presenter name or press **P** to enter a single course list. Choose **Apply** to keep it in this tab. **Copy team link** deliberately includes the names from the displayed form. Anyone with the link can read them. This link is encoded, not encrypted. Keep it inside the team. The browser reads the fragment locally and clears it from the displayed address. Copy the normal address after loading to share a scene without names. With no team link, a fresh tab has no public roster. Keep any presenter file off GitHub. Scientific exports exclude the speaker list but may contain experiment inputs.
+
+The M3 and M4 example uses a synthetic 9 × 9 image. Its first four columns are 96 and the rest are 160, with the centre replaced by 0 or 255. The evaluated branch applies M4 before M3. The M7 constant blocks use the first divisor 16 at quality 50. Both demonstrations are outside the 900 variants. Run `python -B check.py --run` to verify these alongside the model and image checks. The original [visibility study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) keeps its own results.
 
 ## Work together on GitHub
 

@@ -201,7 +201,7 @@ export function read(state,i){
      value='BoW '+intent(q.predicted)+'  /  rule '+intent(q.decision.rule_label);
      controls=pick('mRule','Boundary case',['Spelling','Ambiguous','Missing target','Unsupported motor','Negation'],o.mRule)+detail()
    }else if(i===31){
-     copy='Compare two saved requests, then predict which reaches review. New text needs the local Python program. No text is sent from this page.';
+     copy='Compare two saved requests, then predict which reaches review. Open Try text to run new requests in this tab. No text is sent from this page.';
      value='“'+q.input+'”  /  '+(q.proposal?'Review':q.passages.length?'Read only':'Refused');
      controls=pick('mSlot','Recorded example',['Example A','Example B'],o.mSlot)+btn('pair','Other pair')
    }else{

@@ -158,7 +158,7 @@ function ribbon(parent){
    const join=ease(29.59,30,p)*(1-ease(32.04,32.42,p));
    const current=Math.round(p);
    const q=book&&current>=18&&current<=32&&fg+join>.02?chosen(o,book,current):null;
-   const terms=q?.tokens;
+   const terms=ctx.instrument?ctx.instrument.data.words:q?.tokens;
    root.visible=!!terms?.length;
    if(!root.visible)return;
    const key=terms.join(' ');
@@ -193,7 +193,7 @@ export function stages(parent){
  return (ctx,center,d,depth,angles)=>{
    const {camera,width,height,frustum,settings:s,p,compact,t,px}=ctx;
    const q=s.fittings??1;
-   reel?.(ctx,center,d,depth,angles);
+   reel?.(ctx,center,d,ctx.instrument?0:depth,angles);
    root.visible=depth>.001&&q>0;
    if(!root.visible)return null;
    const u=ease(7.17,7.86,p),l=ease(17.19,17.88,p),weights=[1-u,u-l,l],ratio=width/height;

@@ -241,9 +241,12 @@ export function makeCinema(canvas,onProblem){
  const insideSpace=group(scene);
  const mobileBench=bench(insideSpace,body);
  const boundary=!course?checkpoints(insideSpace):null;
- const scans=(!course||course==='CSE281')?picture(insideSpace):null;
+ const photoSpace=group(insideSpace),wordSpace=group(insideSpace);
+ const scans=(!course||course==='CSE281')?picture(photoSpace):null;
+ const instrumentSpace=group(insideSpace);
+ let showInstrument;
  const network=(!course||course==='AIE231')?signals(insideSpace):null;
- const words=(!course||course==='AIE241')?language(insideSpace):null,review=craft&&operator(craft);
+ const words=(!course||course==='AIE241')?language(wordSpace):null,review=craft&&operator(craft);
  const lamps=scene.children.filter(a=>a.isLight).map(o=>[o,o.intensity]);
  let width=0,height=0,lastScale=0,ratio=1,compact=false,px=1,frustum=1,stats={};
  // Resize only on a viewport, pixel ratio or director change. Reading
@@ -436,7 +439,15 @@ export function makeCinema(canvas,onProblem){
    snow(t,s.particles*inside,px,tint);
    const data={...ctx,mark,pick,projectedPick,edge,compact,camera,width,height,px,frustum,focus,project};
    data.seam=boundary?.(data)??0;
-   scans?.draw(data);network?.(data);words?.(data);
+   const instrument=ctx.instrument;
+   instrumentSpace.visible=!!instrument;
+   photoSpace.visible=wordSpace.visible=!instrument;
+   if(instrument){
+     showInstrument??=instrument.build(instrumentSpace);
+     showInstrument(data,instrument.data)
+   }else{
+     scans?.draw(data);network?.(data);words?.(data)
+   }
    data.bench=mobileBench(data,[cx,cy],d,inside,[az,el,roll]);
    const outer=p<18?data:{...data,p:p>32?p-10:18};
    review?.draw(outer);

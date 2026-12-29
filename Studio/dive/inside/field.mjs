@@ -153,7 +153,6 @@ export function fieldLab(owner,leave){
     const visible=!!host&&!host.hidden&&!host.preview;
     const fallback=s.kind==='pipe'?(s.mode==='bench'?'DIP-05':'DIP-06'):(host?.alternate?'MI-E':'NLP-06');
     const seat=s.trial==='colour'?'DIP-02':s.trial==='recovery'?(s.region?'DIP-06':'DIP-05'):
-      s.trial==='negation'?(host?.alternate?'MI-E':'NLP-06'):
       (active?.startsWith(s.kind==='pipe'?'DIP-':host?.alternate?'MI-':'NLP-')?active:fallback);
     const name=visible?host.lookup(seat):'';
     const tag=$('Speaker'),text=name?seat+' · '+name:'';
@@ -202,7 +201,7 @@ export function fieldLab(owner,leave){
     $('Loading').textContent=busy?'Verifying the study…':'';
     $('Proof').disabled=$('Export').disabled=busy;
   }
-  function open(kind,view){
+  function open(kind,view,part='',selected=null){
     live=true;clock=0;prior=0;document.documentElement.dataset.ground='on';document.body.dataset.ground='on';
     panel.dataset.kind=kind;
     $('Code').textContent=kind==='pipe'?'CSE281':'AIE241';
@@ -210,6 +209,18 @@ export function fieldLab(owner,leave){
     panel.showModal();
     $('Exit').focus({preventScroll:true});
     const q=new URL(location.href).searchParams;
+    // These are entry points into the existing experiments. Explicit lab
+    // links and manual changes in the lab always retain their own selections.
+    if(!q.has('lab')&&part){
+      if(kind==='pipe'){
+        if(part==='DIP-02')return load(kind,'study','colour',String(selected??3));
+        if(part==='DIP-05')return load(kind,'study','recovery','3','rows');
+        if(part==='DIP-06')return load(kind,'study','recovery',String(selected??44),'region');
+        if(['DIP-01','DIP-03','DIP-04','DIP-07'].includes(part))return load(kind,'study');
+      }
+      if(kind==='language'&&['NLP-03','NLP-04','NLP-06','MI-C','MI-E'].includes(part))
+        return load(kind,'mission','negation',selected);
+    }
     const trial=kind==='pipe'&&q.get('trial')==='colour'?'colour':q.get('trial')===trialFor(kind)?trialFor(kind):'';
     load(kind,view,trial,q.get('pick'),q.get('focus'));
   }

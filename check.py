@@ -125,6 +125,25 @@ def replay_field():
     print('AIE241   Reproduced all 90 held-out decisions plus the unscored comparisons.')
     d=load('DIP')
     replay_cp51(n,d)
+    # Small worked examples on the presentation route, outside the 900 cases.
+    for noise in (0,255):
+        image=d.np.full((9,9,3),96,dtype=d.np.uint8)
+        image[:,4:]=160
+        image[4,4]=noise
+        clean=d.enhance(image,'Median')
+        blur=d.cv2.GaussianBlur(clean,(5,5),0)
+        require(clean[4,:,0].tolist()==[96]*4+[160]*5 and
+                blur[4,:,0].tolist()==[96,96,100,116,140,156,160,160,160] and
+                d.pipe_prefilter(image)[4,:,0].tolist()==[96,96,94,86,170,162,160,160,160],
+                'Presentation median and unsharp masking')
+    # Only the first coefficient of a constant block can be nonzero.
+    for gray,dc,stored,restored in [(128,0,0,128),(132,32,2,132),(133,40,2,132)]:
+        coeff=d.cv2.dct(d.np.full((8,8),gray-128,dtype=d.np.float32))
+        quant=d.np.round(coeff/16)
+        require(coeff[0,0]==dc and d.np.count_nonzero(coeff)==int(dc!=0) and
+                quant[0,0]==stored and d.np.all(d.cv2.idct(quant*16)+128==restored),
+                'Constant 8 x 8 block at quality 50')
+    print('Presentation   Two median inputs and three constant blocks reproduced.')
     stored=json.loads((ROOT/'DIP/pipe-study.json').read_bytes())
     for key,fixture in stored['fixtures'].items():
         result,stages=d.pipe_stages(d.pipe_fixture(key),'bright')
