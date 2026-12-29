@@ -2037,11 +2037,740 @@ if __name__ == '__main__' and any(arg.split('=')[0] in ('--fit-negation', '--eva
 # CP51 NEGATION END
 
 
+# CP57 · An instruction can contain more than one request.
+# The historical classifiers above remain untouched. All new role labels are
+# project annotations, not POS labels or professor-provided command rules.
+RB = HERE/'readback'
+READBACK_VERSION = 1
+ROLE_MODELS = ['word','context','attention']
+POLAR = {'want','avoid'}
+ACTIONS_EG = {'تفحص','تراجع','تشوف','تحسن','توضح','تظبط','تعدل','تتبع','تتابع','تمشي'}
+AR_POS = {'افحص','راجع','شوف','حسن','وضح','ظبط','عدل','اتبع','تابع','امشي'}
+READBACK_FORMS = r"[a-z]+(?:'[a-z]+)?|[ء-غف-ي]+|[0-9]+(?:[.][0-9]+)?"
+def readback_words(text):
+    """pp. 48–49, 62, 68, 290–291. Keep function words. Never eat two clauses."""
+    if not isinstance(text,str) or not text.strip() or len(text)>300:
+        raise ValueError('Enter one short, typed request (up to 300 characters).')
+    norm=re.sub(r'[\u064b-\u0652\u0640]','',text.lower().replace('’',"'"))
+    norm=norm.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789'))
+    if re.search(r"[^a-zء-غف-ي0-9 '!?.،,؟:;-]",norm):
+        raise ValueError('Use English or Arabic words, digits and ordinary punctuation.')
+    words=re.findall(READBACK_FORMS,norm)
+    if not 1<=len(words)<=48:
+        raise ValueError('Use 1 to 48 words.')
+    return words
+
+
+def pieces(word,split=True):
+    """p. 34 and pp. 48–49. Bounded author-defined morphology for this typed task.
+    The same transformation applies before fitting and live prediction. It returns
+    units only. It cannot assign a polarity or a target.
+    """
+    if split:
+        bare=word[1:] if word.startswith('و') else word
+        lead=['و'] if bare!=word else []
+        if lead and bare in AR_POS:return lead+[bare]
+        if bare.endswith('ش'):
+            for prefix in ('ما','م',''):
+                stem=bare[len(prefix):-1]
+                if bare.startswith(prefix) and stem in ACTIONS_EG:
+                    return lead+(['ما'] if prefix else [])+[stem,'ش']
+    return [word]
+
+
+def surface_units(text,split=True):
+    words=readback_words(text)
+    parts=[pieces(w,split) for w in words]
+    return words,[u for row in parts for u in row],parts
+
+
+def scope_rows(split,morph=True):
+    """Expand only supplied author labels to the units in this representation."""
+    rows=[]
+    for r in read(RB/(split+'.json')):
+        raw,words,parts=surface_units(r['text'],morph)
+        if len(raw)!=len(r['roles']) or r['split']!=split:raise ValueError('Broken scope annotations')
+        tags=[]
+        for units,t in zip(parts,r['roles']):
+            if len(units)>1:
+                if t not in POLAR:raise ValueError('Check the affix annotation')
+                tags.extend(['negator' if u=='ما' else 'other' if u in ['و','ش']else t for u in units])
+            else:tags.append(t)
+        rows.append(dict(id=r['id'],words=words,tags=tags,raw=raw,parts=parts,gold=r['roles'],text=r['text'],
+                         split=split,lang=r['language'],pair=r['pair'],form=r['form']))
+    return rows
+
+
+@lru_cache(maxsize=1)
+def huric_roles():
+    """English HuRIC 2.1. Use the archive's own token boundaries, no POS/frame input.
+    Flatten lexical units and frame-element spans. A lexical unit wins overlap.
+    This is a project projection of published annotations, not full frame parsing.
+    """
+    rows=[]
+    with zipfile.ZipFile(HERE/'HuRIC_full.zip')as z:
+        for r in huric_rows():
+            if r['parts']!=1:raise ValueError('Unexpected number of commands')
+            cmd=ET.fromstring(z.read(r['path'])).find('commands/command')
+            lu={q.get('id')for q in cmd.findall('./semantics/frames/frame/lexicalUnit/token')}
+            fe={q.get('id')for q in cmd.findall('./semantics/frames/frame/frameElements/frameElement/token')}
+            tokens=cmd.findall('tokens/token')
+            idx=[t.get('id')for t in tokens]
+            if not (lu|fe)<=set(idx):raise ValueError('Broken token alignment')
+            tags=['action' if i in lu else 'argument' if i in fe else 'other' for i in idx]
+            cut={'Rockin2':'test','S4R':'validation'}.get(r['release'],'train')
+            words=list(r['key'])
+            rows.append(dict(id=r['path'].split('/en/')[-1],text=r['sentence'],words=words,tags=tags,
+                             raw=words,parts=[[u]for u in words],gold=tags,split=cut,form=r['release'],lang='en',
+                             pair='',overlap=len(lu&fe)))
+    return rows
+
+
+def rb_rows(task,split):
+    if task=='huric':return [r for r in huric_roles()if r['split']==split]
+    if task not in ('plain','split'):raise ValueError('Unknown role study')
+    return scope_rows(split,task=='split')
+
+
+def word_roles(tags,parts):
+    """Return one prediction per original word, so both ablations have the same unit."""
+    out=[]
+    for words in parts:
+        local,tags=tags[:len(words)],tags[len(words):]
+        if len(local)!=len(words):raise ValueError('Unaligned predictions')
+        if len(local)==1:out.append(local[0])
+        else:
+            # Rejoin the stem to its observed position. No reference label enters this path.
+            out.append(local[-2] if words[-1]=='ش' else local[-1])
+    if tags:raise ValueError('Extra predictions')
+    return out
+
+
+def role_spans(words,tags):
+    """A span is one maximal run of equal role, indexed by [begin, end)."""
+    spans=[]
+    for i,(w,t)in enumerate(zip(words,tags,strict=True)):
+        if t=='other':continue
+        if spans and spans[-1][0]==t and spans[-1][2]==i and t not in POLAR|{'action'}:
+            spans[-1][2]=i+1
+        else:spans.append([t,i,i+1])
+    return spans
+
+
+def role_keys(words,tags):
+    return [(k,a,b) for k,a,b in role_spans(words,tags) if k!='negator']
+
+
+def ordered_actions(words,tags):
+    """Output schema. Associate following predicted arguments with the nearest
+    preceding predicted action. This formatting rule never adds or flips a tag.
+    Non-contiguous/conflicting objects stay visible and require clarification.
+    """
+    items=[];errors=[]
+    for label,a,b in role_keys(words,tags):
+        text=' '.join(words[a:b])
+        if label in POLAR:
+            items.append(dict(polarity=label,action=text,target='',condition='',at=a))
+        elif label in ('target','condition'):
+            if not items:errors.append('unattached '+label)
+            elif items[-1][label]:errors.append('multiple '+label+' spans under one action')
+            else:items[-1][label]=text
+    if not items:errors.append('no requested action')
+    for a in items:
+        if not a['target']:errors.append('missing target')
+    return items,errors
+
+
+def role_holdout():
+    """Check surfaces, units, template identifiers and paired families before fitting.
+    A release split of real sentences and a controlled construction split are distinct.
+    """
+    audit={}
+    for task in ['huric','plain','split']:
+        rows={s:rb_rows(task,s)for s in ['train','validation','test']}
+        seen=set();forms=set();pairs=set();totals={}
+        fit={w for r in rows['train']for w in r['words']}
+        for part,rs in rows.items():
+            texts={tuple(r['words'])for r in rs}
+            patterns={r['form']for r in rs}
+            keys={r['pair']for r in rs if r['pair']}
+            if seen&texts or forms&patterns or pairs&keys:
+                raise ValueError('Split overlap '+task+' '+part+' '+str(list(seen&texts)[:2]))
+            if len(texts)!=len(rs):raise ValueError('Repeated sequence within '+task+' '+part)
+            for p in keys:
+                a,b=[q['words']for q in rs if q['pair']==p]
+                if Counter(a)!=Counter(b):raise ValueError('Unmatched bag '+p)
+            for r in rs:
+                if word_roles(r['tags'],r['parts'])!=r['gold']:raise ValueError('Bad alignment')
+                if task!='huric' and ordered_actions(r['raw'],r['gold'])[1]:raise ValueError('Incomplete gold record')
+            seen|=texts;forms|=patterns;pairs|=keys
+            totals[part]=dict(rows=len(rs),tokens=sum(len(x['words'])for x in rs),
+                              language=dict(Counter(r['lang'] for r in rs)),labels=dict(Counter(w for r in rs for w in r['tags'])),
+                              unknown=sum(w not in fit for r in rs for w in r['words']),pairs=len(keys))
+        audit[task]=totals
+    def norm(t):
+        try:return tuple(surface_units(t)[1])
+        except ValueError:return ()
+    legacy={norm(r['text'])for p in [HERE/'commands.csv',HERE/'steering/turns.csv',HERE/'negation/train.csv',HERE/'negation/validation.csv',HERE/'negation/challenge.csv']for r in read_csv(p)}
+    matches=[r['id']for s in ['train','validation','test']for r in rb_rows('split',s)if tuple(r['words']) in legacy]
+    if matches:raise ValueError('Prior study text overlap '+str(matches))
+    audit['older_command_overlaps']=0
+    audit['huric_LU_FE_overlap']=sum(r['overlap']for r in huric_roles())
+    return audit
+
+
+def rb_tag_baselines(train,dev):
+    # Reuse the existing course taggers. Save only their learned tables for replay.
+    fitted=taggers([list(zip(r['words'],r['tags']))for r in train])
+    initial=fitted['Default'].tag([''])[0][1]
+    words=fitted['Unigram']._context_to_tag.copy()
+    ctx={}
+    for (past,token),label in fitted['Bigram + backoff']._context_to_tag.items():
+        ctx.setdefault(past[0] if past else '',{})[token]=label
+    # NLTK dictionaries can arrive in a different order in a new process.
+    # Stable serialization for future fits without changing any lookup.
+    spec=dict(default=initial,lexicon=dict(sorted(words.items())),
+              context={p:dict(sorted(row.items())) for p,row in sorted(ctx.items())})
+    for row in train+dev:
+        for name,method in [('Unigram','word'),('Bigram + backoff','context')]:
+            gold=[v for w,v in fitted[name].tag(row['words'])]
+            if rb_tag(spec,row['words'],method)['tags']!=gold:
+                raise ValueError('N-gram replay disagrees with the fitted library tagger')
+    return spec
+
+
+def rb_tag(spec,words,method):
+    if method=='attention':return rb_encoder(spec['encoder'],words)
+    if method not in ('word','context'):raise ValueError('Unknown method')
+    result=[];trace=[]
+    for w in words:
+        prev=result[-1]if result else ''
+        row=spec['context'].get(prev,{})if method=='context'else {}
+        source='bigram' if w in row else 'unigram' if w in spec['lexicon']else 'default'
+        tag=row.get(w,spec['lexicon'].get(w,spec['default']))
+        trace.append(dict(token=w,previous=prev,via=source,label=tag))
+        result.append(tag)
+    return dict(tags=result,steps=trace)
+
+
+def rb_fit_encoder(train,validation,settings):
+    """Same encoder operations as the sentence study, one output per position.
+    A new small student experiment. No word lookup, reference tag or rule at test time.
+    """
+    import torch
+    from torch import nn
+    if any(r['split']!='train' for r in train) or any(r['split']!='validation' for r in validation):
+        raise ValueError('Only the designated training and validation examples are allowed')
+    torch.set_num_threads(1)
+    torch.use_deterministic_algorithms(True)
+    torch.manual_seed(settings['seed'])
+    vocab=sorted({w for r in train for w in r['words']})
+    labels=sorted({w for r in train for w in r['tags']})
+    ids={w:i+1 for i,w in enumerate(vocab)}
+    heads,d,h=settings['heads'],settings['width'],settings['hidden']
+    cap=max(len(r['words'])for r in train)
+    def batch(rows):
+        shape=(len(rows),max(len(r['words'])for r in rows))
+        x=torch.zeros(shape,dtype=torch.long)
+        y=torch.full(shape,-100,dtype=torch.long)
+        mask=torch.zeros(shape,dtype=torch.bool)
+        for i,r in enumerate(rows):
+            length=len(r['words'])
+            x[i,:length]=torch.tensor([ids.get(w,0)for w in r['words']])
+            y[i,:length]=torch.tensor([labels.index(t)for t in r['tags']])
+            mask[i,:length]=True
+        return x,y,mask
+    class RoleEncoder(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.word=nn.Embedding(len(vocab)+1,d,padding_idx=0)
+            self.position=nn.Embedding(cap+1,d,padding_idx=cap)
+            self.query=nn.Linear(d,d,bias=False)
+            self.key=nn.Linear(d,d,bias=False)
+            self.value=nn.Linear(d,d,bias=False)
+            self.project=nn.Linear(d,d,bias=False)
+            self.first=nn.Linear(d,h)
+            self.last=nn.Linear(h,len(labels))
+            with torch.no_grad():
+                self.position.weight.mul_(.20)
+                self.query.weight.mul_(.68)
+                self.key.weight.copy_(self.query.weight)
+        def forward(self,words,mask):
+            count,width=words.shape
+            x=self.word(words)+self.position(torch.arange(width).clamp(max=cap))
+            def split(layer):
+                return layer(x).reshape(count,width,heads,d//heads).transpose(1,2)
+            q,k,v=split(self.query),split(self.key),split(self.value)
+            scores=(q@k.transpose(-1,-2)).masked_fill(~mask[:,None,None,:],-torch.inf)
+            joined=(torch.softmax(scores,-1)@v).transpose(1,2).reshape(count,width,d)
+            return self.last(torch.relu(self.first(self.project(joined))))
+    model=RoleEncoder()
+    step=torch.optim.SGD(model.parameters(),lr=settings['rate'])
+    criterion=nn.CrossEntropyLoss(ignore_index=-100)
+    x,y,valid=batch(train)
+    u,ref,present=batch(validation)
+    best=float('inf');history=[]
+    for epoch in range(1,settings['epochs']+1):
+        model.train()
+        for r in torch.randperm(len(train)).split(settings['batch']):
+            step.zero_grad()
+            logits=model(x[r],valid[r])
+            err=criterion(logits.transpose(1,2),y[r])
+            err.backward()
+            step.step()
+        model.eval()
+        with torch.no_grad():
+            train_loss=criterion(model(x,valid).transpose(1,2),y).item()
+            check=model(u,present)
+            val_loss=criterion(check.transpose(1,2),ref).item()
+            right=int(((check.argmax(-1)==ref)&present).sum())
+            history.append([epoch,train_loss,val_loss,right,int(present.sum())])
+            if val_loss<best:
+                best=val_loss
+                checkpoint=dict(ids=ids,labels=labels,heads=heads,cap=cap,selected_epoch=epoch,
+                                weights={k:t.tolist()for k,t in model.state_dict().items()})
+                valid_tags=check.argmax(-1).tolist()
+    checkpoint['history']=history
+    for row,pred in zip(validation,valid_tags):
+        replica=rb_encoder(checkpoint,row['words'])
+        if [labels[i]for i in pred[:len(row['words'])]]!=replica['tags']:
+            raise ValueError('Export failed independent tag replay')
+    return checkpoint
+
+
+def rb_encoder(m,words):
+    """Independent float64 replay. Return the actual per-token attentions and labels."""
+    import numpy as np
+    weights=m['weights']
+    ids=[m['ids'].get(w,0)for w in words]
+    def w(k):return np.asarray(weights[k],dtype=np.float64)
+    n=len(ids);heads=m['heads']
+    x=w('word.weight')[ids]+w('position.weight')[np.minimum(np.arange(n),m['cap'])]
+    def head(layer):
+        return (x@w(layer+'.weight').T).reshape(n,heads,-1).transpose(1,0,2)
+    def soft(a):
+        b=np.exp(a-a.max(axis=-1,keepdims=True))
+        return b/b.sum(axis=-1,keepdims=True)
+    q,k,v=[head(key)for key in ('query','key','value')]
+    matrix=soft(q@k.transpose(0,2,1))
+    joined=(matrix@v).transpose(1,0,2).reshape(n,-1)
+    z=joined@w('project.weight').T
+    h=np.maximum(0,z@w('first.weight').T+w('first.bias'))
+    prob=soft(h@w('last.weight').T+w('last.bias'))
+    return dict(tags=[m['labels'][i]for i in prob.argmax(1)],token_ids=ids,labels=m['labels'],
+                probabilities=prob.tolist(),attention=matrix.tolist())
+
+
+def rb_record(bundle,row,method):
+    pred=rb_tag(bundle,row['words'],method)['tags']
+    tags=word_roles(pred,row['parts'])
+    want=role_keys(row['raw'],row['gold'])
+    got=role_keys(row['raw'],tags)
+    return {k:row[k]for k in ('id','lang','form','pair','text','raw','gold')}|dict(predicted=tags,
+            hits=len(set(want)&set(got)),predicted_spans=len(got),gold_spans=len(want),exact=got==want,
+            wrong_polarity=sum((('avoid' if t=='want' else 'want'),a,b)in got for t,a,b in want if t in POLAR))
+
+
+def rb_score(records):
+    tp=sum(r['hits']for r in records)
+    pred=sum(r['predicted_spans']for r in records)
+    true=sum(r['gold_spans']for r in records)
+    pairs={r['pair']for r in records if r['pair']}
+    right=sum(all(r['exact']for r in records if r['pair']==p)for p in pairs)
+    return dict(exact=sum(r['exact']for r in records),n=len(records),tp=tp,predicted=pred,gold=true,
+                precision=tp/pred if pred else 0,recall=tp/true if true else 0,
+                f1=2*tp/(pred+true) if pred+true else 0,
+                polarity_swaps=sum(r['wrong_polarity']for r in records),both=right,pairs=len(pairs))
+
+
+def rb_split_hashes(stage):
+    files=['protocol.json','train.json','validation.json']
+    if stage=='evaluation':files+=['test.json']
+    return {k:digest(RB/k) for k in files}|{'HuRIC_full.zip':digest(HERE/'HuRIC_full.zip')}
+
+
+def rb_train(folder):
+    folder=Path(folder)
+    if folder.exists():raise ValueError('Use a fresh run directory')
+    meta=read(RB/'protocol.json')
+    lock={'inputs':rb_split_hashes('fit'),'studies':{}}
+    for task in ['huric','plain','split']:
+        train,dev=[rb_rows(task,s)for s in ('train','validation')]
+        model=rb_tag_baselines(train,dev)
+        model['encoder']=rb_fit_encoder(train,dev,meta['attention'])
+        scores={m:rb_score([rb_record(model,r,m)for r in dev])for m in ROLE_MODELS}
+        chosen=max(ROLE_MODELS,key=lambda m:(scores[m]['exact'],scores[m]['f1']))
+        model['selected']=chosen
+        model['vocab']=sorted({w for r in train for w in r['words']})
+        out=folder/(task+'.json')
+        save(out,model)
+        lock['studies'][task]=dict(sha256=digest(out),selected=chosen,validation=scores,
+                                  epoch=model['encoder']['selected_epoch'],vocab=len(model['vocab']))
+        print(task,chosen,{m:(s['exact'],round(s['f1'],4))for m,s in scores.items()},flush=True)
+    save(folder/'freeze.json',lock)
+
+
+@lru_cache(maxsize=9)
+def rb_bundle(folder,task):
+    folder=Path(folder)
+    lock=read(folder/'freeze.json')
+    if task not in ('huric','split','plain')or rb_split_hashes('fit')!=lock['inputs']:
+        raise ValueError('The input data differ from the locked study')
+    model=folder/(task+'.json')
+    if digest(model)!=lock['studies'][task]['sha256']:raise ValueError('Changed tagger')
+    return read(model)
+
+
+def rb_evaluate(folder,output):
+    """No updates or selection. Resolve the fixed checkpoint before reading test rows."""
+    frozen={k:rb_bundle(folder,k)for k in ('huric','plain','split')}
+    result=dict(lock=digest(Path(folder)/'freeze.json'),partition=role_holdout(),
+                eval_sources=rb_split_hashes('evaluation'),runs={},motor_output=False)
+    for task,model in frozen.items():
+        scored={}
+        test=rb_rows(task,'test')
+        for method in ROLE_MODELS:
+            rows=[rb_record(model,r,method)for r in test]
+            subsets=sorted({r['lang']for r in rows}|{r['form']for r in rows})
+            by={s:rb_score([r for r in rows if s in (r['lang'],r['form'])])for s in subsets}
+            scored[method]=dict(overall=rb_score(rows),slices=by,records=rows)
+        result['runs'][task]=dict(selected=model['selected'],methods=scored)
+    save(output,result)
+    return result
+
+
+# Read-back is a proposal for a human, never an authorization or a hardware path.
+def rb_command(text,method=None,morph=True,folder=RB/'frozen'):
+    raw,words,parts=surface_units(text,morph)
+    model=rb_bundle(folder,'split' if morph else 'plain')
+    selected=method or model['selected']
+    passes={}
+    for family in ROLE_MODELS:
+        got=rb_tag(model,words,family)
+        at_words=word_roles(got['tags'],parts)
+        actions,gaps=ordered_actions(raw,at_words)
+        for a in actions:
+            u=parts[a['at']]
+            a['surface']=a['action']
+            a['action']=u[-2] if len(u)>1 and u[-1]=='ش' else u[-1]
+        passes[family]=dict(got,at_words=at_words,actions=actions,gaps=gaps)
+    if selected not in passes:raise ValueError('Choose one of the recorded taggers')
+    reading=passes[selected]
+    unknown=sorted(set(words)-set(model['vocab']))
+    questions=[]
+    # Display constraints. Do not replace, insert or change any predicted tag.
+    if set(words)&{'it','that','this','one','either','or','them','there','ده','دي','ولا','او','أو','التاني','الاتنين'}:
+        questions.append('Name each target explicitly and choose one instruction per clause.')
+    if unknown:
+        questions.append('Unseen words need confirmation: '+', '.join(unknown)+'.')
+    if any(w in words for w in ('if','unless','without','instead','except','only','excepting','لو','إلا','غير','بدون')):
+        questions.append('This reading does not resolve exceptions or conditional instructions.')
+    if '?' in text or '؟' in text or words[0] in ('how','what','were','was','where','which','كام','فين','هل'):
+        questions.append('If this is a question, switch to evidence and ask about one record.')
+    if reading['gaps']:questions.append('Check the missing or unattached part of the request.')
+    if reading['tags'].count('negator')!=sum(a['polarity']=='avoid' for a in reading['actions']):
+        questions.append('The negative cues and predicted prohibitions do not agree.')
+    for a in reading['actions']:
+        if any(a['at']!=b['at'] and a['target']==b['target'] and a['polarity']!=b['polarity']
+               for b in reading['actions']):
+            questions.append('Opposite instructions mention the same target. Please clarify.')
+            break
+    if set(words)&{'then','وبعدين','بعدها','بعد','before','after','ثم','وبعدها'}:
+        questions.append('Check the order with the operator. Text order alone is not a schedule.')
+    requested_issues=[a['condition']for a in reading['actions'] if a['condition']]
+    try:
+        prior=negation_trace(text)
+        old=dict(raw=prior['raw']['paired_encoder']['label'],review=prior['review']['reason'])
+    except ValueError:old=dict(raw=None,review='outside previous English input format')
+    return dict(kind='command',text=text,surface=raw,units=words,parts=parts,method=selected,selected=model['selected'],
+                morphology=morph,unknown=unknown,actions=reading['actions'],passes=passes,
+                questions=questions,legacy=old,requested_conditions=requested_issues,
+                status='clarify' if questions else 'readback',
+                limit='A requested condition is not a finding. This system has no defect labels.' if requested_issues else
+                'Please check the proposed reading. No action is sent to the rover.',
+                human_confirmed=False,motor_output=False)
+
+
+def rb_example(index,folder=RB/'frozen'):
+    rows=rb_rows('huric','test')
+    if type(index)is not int or not 0<=index<len(rows):raise ValueError('Select a held-out HuRIC example.')
+    r=rows[index]
+    model=rb_bundle(folder,'huric')
+    return dict(kind='corpus',text=r['text'],path=r['id'],index=index,words=r['raw'],gold=r['gold'],
+                selected=model['selected'],passes={method:rb_record(model,r,method)for method in ROLE_MODELS},
+                size=len(rows),motor_output=False)
+
+
+# QA (pp. 96–99 and 252–255). Titles are bilingual project metadata. Each
+# retrieved record is resolved from the files below, never from the question.
+@lru_cache(maxsize=1)
+def rb_sources():
+    sources={}
+    for path,h in read(RB/'evidence-lock.json').items():
+        file=HERE.parent/path
+        if digest(file)!=h:raise ValueError('Evidence mismatch. Stop and check the recorded file.')
+        sources[path]=read(file)
+    return sources
+
+
+def rb_retrieve(text,method):
+    """Lab 3, cells 2 and 25. Use the two vectorizers on exactly the same titles."""
+    from sklearn.metrics.pairwise import cosine_similarity
+    docs,vector,matrix=rb_index(method)
+    query=vector.transform([' '.join(readback_words(text))])
+    scores=cosine_similarity(query,matrix)[0]
+    ranking=sorted(zip(docs,scores),key=lambda p:(-p[1],p[0]))
+    return [dict(field=k,score=float(score),words=sorted(set(readback_words(text)) & set(docs[k].lower().split())))
+            for k,score in ranking]
+
+
+@lru_cache(maxsize=2)
+def rb_index(method):
+    from sklearn.feature_extraction.text import CountVectorizer,TfidfVectorizer
+    docs=read(RB/'passages.json')
+    if method not in ('counts','tfidf'):raise ValueError('Select counts or tfidf')
+    fit=(CountVectorizer if method=='counts' else TfidfVectorizer)(token_pattern=r'(?u)\b\w+\b')
+    matrix=fit.fit_transform(docs.values())
+    return docs,fit,matrix
+
+
+def rb_answer(field,index,receipt):
+    data=rb_sources()
+    p='DIP/results.json'; d=data[p]
+    if field.startswith('case.'):
+        entry=d['rows'][index]
+        source=p+' · rows['+str(index)+']'
+        if field=='case.filter':
+            how=d['presets'][entry['water']]['filter']
+            return f"Case {index} used {how} smoothing after channel adjustment.",source+' · presets.'+entry['water']
+        i=1 if field=='case.psnr' else 2
+        left,right=entry['before'][i],entry['after'][i]
+        value=f"PSNR {left:.2f} → {right:.2f} dB" if i==1 else f"SSIM {left:.4f} → {right:.4f}"
+        return f"Case {index} · {value}. Input and enhanced image against the same underwater reference.",source+f' · before[{i}], after[{i}]'
+    if field=='study.size':
+        n=len(d['rows']);m=len({v['file'].rsplit('_',2)[0]for v in d['rows']})
+        return f"{m} distinct test originals, {n} pairs with simulated water conditions.",p+' · rows[].file'
+    if field in ('study.both','study.loss'):
+        sign=1 if field=='study.both' else -1
+        n=sum(all(sign*(x['after'][a]-x['before'][a])>0 for a in (1,2))for x in d['rows'])
+        verb='rose'if sign==1 else 'fell'
+        return f"PSNR and SSIM both {verb} on {n} of {len(d['rows'])} test pairs.",p+' · rows[] · before/after'
+    if field=='nav.performance':
+        path='NN/results.json'
+        s=data[path]['selected'];cm=s['confusion']
+        return ('The four-sensor candidate classified %s of %s recorded test rows correctly (%.2f%%).'%(
+            sum(row[i]for i,row in enumerate(cm)),sum(map(sum,cm)),100*s['test_accuracy'])),path+' · selected.confusion'
+    if field=='nav.record':
+        path='NN/record-5064.json'
+        r=data[path]
+        return f"UCI record 5064 · predicted {r['predicted']}, recorded {r['actual']}.",path+' · predicted / actual'
+    if field=='pi.time':
+        path='Bridge/benchmark.json'
+        stats=data[path]
+        return ('Pi 4 · four CPU threads. '+', '.join(f"{k} {v:.2f} ms" for k,v in stats['four'].items())+
+                f" mean inference over {stats['samples']} repetitions per model on one still."),path+' · four'
+    # receipt is set by the host from a verified inference, never passed through from user text.
+    if field.startswith('frame.') and receipt:
+        source=receipt['source']+' · '+receipt['digest'][:12]
+        if field=='frame.filter':
+            return f"The operator chose {receipt['water']}. The image filter was {receipt['filter']}.",source+' · DIP preset'
+        tiles=receipt['scores']
+        ranked=[(tiles[r][c],r+1,c+1)for r in range(8)for c in range(8)]
+        score,r,c=max(ranked,key=lambda a:a[0])
+        count=sum(v>=receipt['threshold']for v,_,_ in ranked)
+        note='Tile flags are for review only.'
+        if field=='frame.count':
+            return f"{count} of 64 tiles met the {receipt['threshold']:.2f} threshold. {note}",source+' · '+receipt['model']+' · scores'
+        if field=='frame.peak':
+            return f"Highest score at row {r}, column {c} from the top left (1-based), {score:.4f}. {note}",source+' · '+receipt['model']+' · scores'
+    raise ValueError('No verified evidence for the chosen field.')
+
+
+def rb_validate(words,field,receipt):
+    """Project limits applied after retrieval. Never replace a wrong ranking with a preferred answer."""
+    keys=set(words)
+    digits=[int(w)for w in words if w.isdigit()]
+    metric=keys&{'psnr','ssim','decibels','ديسيبل','التشابه'}
+    index=digits[0]if len(digits)==1 else None
+    unsupported={'crack','cracks','cracked','damage','damaged','defect','defects','broken','broke','injury',
+                 'leak','leaks','corrosion','rust','safe','risk','dangerous','mask','segmentation','bounding',
+                 'شروخ','كسر','مكسورة','شرخ','عيوب','عيب','تسريب','خطر','صدأ','سليمة'}
+    if keys&unsupported:
+        return 'no_record','There is no defect, safety or segmentation record. A tile score cannot answer this.',None
+    if keys&{'last','yesterday','previous','earlier','prior','قبلها','السابقة','امبارح','الليفاتت'}:
+        return 'no_record','No previous field inspection is stored in this session.',None
+    if set(words)&{'weather','email','emails','motor','motors','battery','turns','pii','health','wifi','person','name','fingerprint','حرارة','الشحن'}:
+        return 'no_record','There is no matching inspection measurement.',None
+    if len(digits)>1 or any('.'in w for w in words):
+        return 'clarify','Use a single integer record identifier per question.',None
+    if any(w in keys for w in ('or','either','ولا','أو','او')):
+        return 'clarify','Ask for one piece of evidence at a time.',None
+    if keys&{'better','worse','improved','increased','fell','rose','lower','dropped','gains','losses'} and keys&{'both','together'} and not field.startswith('study.'):
+        return 'clarify','The closest passage does not give a combined result for this study.',None
+    if 'ssim'in keys and 'psnr'in keys and not keys&{'both','together','الاتنين','معا'}:
+        return 'clarify','Choose one measure for a case or ask about both measures across the study.',None
+    if field.startswith('case.'):
+        if index is None:
+            if metric and (receipt or keys&{'this','live','current','upload','uploaded','دي','الحالية'}):
+                return 'no_record','An uploaded frame has no paired reference. Only recorded test pairs have these scores.',None
+            return 'clarify','Which recorded case? Use an index from 0 to 599.',None
+        if not 0<=index<600:return 'no_record','Case outside the 0–599 test register.',None
+    elif field=='nav.record':
+        if index!=5064:return 'clarify','The linked sensor example is record 5064. Name it to inspect that row.',None
+    elif digits and not(field=='pi.time'and digits==[4]):
+        return 'no_record','The retrieved field cannot support that record number.',None
+    if field.startswith('frame.')and not receipt:
+        return 'no_record','No active image record. Run one photograph first.',None
+    if field.startswith('frame.')and metric:
+        return 'no_record','A photo without a paired reference has no PSNR or SSIM.',None
+    focus={
+        'case.psnr':{'psnr','decibels','ديسيبل'},'case.ssim':{'ssim','التشابه'},
+        'case.filter':{'filter','smoothing','فلتر','مرشح','التنعيم','preset'},
+        'study.size':{'original','originals','sources','distinct','اصلية','مصادر','مختلفة'},
+        'study.both':{'improved','increased','rose','gains','اتحسن','زاد'},
+        'study.loss':{'dropped','fell','lower','worse','losses','قل','ساء'},
+        'frame.count':{'flagged','flags','marked','tiles','خانة','المربعات','الخانات'},
+        'frame.peak':{'highest','strongest','maximum','peak','أقوى','اعلى','أعلى'},
+        'frame.filter':{'filter','smoothing','preset','فلتر','مرشح','التنعيم'},
+        'nav.record':{'5064'},'nav.performance':{'accuracy','correct','دقة'},
+        'pi.time':{'latency','time','speed','runtime','milliseconds','inference','زمن','وقت'}}
+    if field.startswith('study.') and field!='study.size'and not keys&{'both','together','الاتنين','المقياسين'}:
+        return 'clarify','Specify both measures for the study, or one measure and a case number.',None
+    if field=='pi.time'and not keys&{'pi','raspberry','atto','الراسبيري'}:
+        return 'clarify','Which benchmark do you mean?',None
+    if field=='nav.performance'and not keys&{'nn','navigation','network','wall','الشبكة','الملاحة'}:
+        return 'clarify','Which classifier do you mean?',None
+    if field=='frame.count'and keys&focus['frame.peak']:
+        return 'clarify','Ask for a single value, a count or the maximum score.',None
+    if field=='frame.filter'and not keys&{'this','frame','photo','photograph','uploaded','current','latest','active','دي','الحالية'}:
+        return 'clarify','Specify the active photo or an indexed case.',None
+    if field=='nav.record'and keys&{'filter','psnr','ssim','tiles','pi'}:
+        return 'no_record','The navigation example only records a direction.',None
+    if not keys&focus[field]:return 'clarify','The strongest passage does not establish the requested field.',None
+    return 'answered','Verified field and record scope.',index
+
+
+def rb_question(text,receipt=None,method=None):
+    words=readback_words(text)
+    if re.search(r'[-−]\s*[0-9٠-٩]',text):
+        raise ValueError('A case identifier must be a nonnegative integer.')
+    if method is None:method=read(RB/'qa-freeze.json')['chosen']
+    ranking=rb_retrieve(text,method)
+    winner=ranking[0]
+    code,reason,index=rb_validate(words,winner['field'],receipt)
+    if code=='answered'and (winner['score']<=0 or abs(winner['score']-ranking[1]['score'])<1e-12):
+        code,reason='clarify','There is no unique matching passage.'
+    if code=='answered':
+        answer,source=rb_answer(winner['field'],index,receipt)
+        key=winner['field']+(':'+str(index) if winner['field'].startswith('case.')else'')
+    else:answer=source=key=None
+    return dict(kind='question',text=text,words=words,method=method,ranking=ranking[:3],status=code,
+                reason=reason,answer=answer,source=source,key=key,motor_output=False,human_confirmed=False)
+
+
+def rb_qa_hashes():
+    return {p:digest(RB/p) for p in read(RB/'qa-protocol.json')['bindings']}
+
+
+def rb_qa_score(rows,method):
+    fixture=read(RB/'fixture.json')
+    output=[]
+    for row in rows:
+        out=rb_question(row['text'],fixture if row['frame'] else None,method)
+        top=out['ranking'][0]
+        hit=None if row['key'] is None else (top['score']>0 and top['field']==row['key'].split(':')[0])
+        output.append(dict(row,top=top['field'],score=top['score'],ranking=out['ranking'],
+                           relevant_at_one=hit,correct=row['key']==out['key'],returned=out['key'],
+                           status=out['status'],answer=out['answer'],source=out['source'],reason=out['reason']))
+    positives=[r for r in output if r['key']]
+    negatives=[r for r in output if not r['key']]
+    relevant=sum(r['relevant_at_one']for r in positives)
+    return dict(total=len(rows),correct=sum(r['correct']for r in output),answerable=len(positives),
+                relevant_at_one=relevant,recall_at_one=relevant/len(positives),
+                right_key=sum(r['correct']for r in positives),unanswerable=len(negatives),
+                withheld=sum(r['correct']for r in negatives),
+                wrong_answer=sum(bool(r['returned'])and not r['correct']for r in output),
+                by_language={language:[sum(r['correct']for r in output if r['lang']==language),
+                                       sum(1 for r in output if r['lang']==language)] for language in ('en','ar')},
+                records=output)
+
+
+def rb_qa_fit(path):
+    """Only the titles are vectorised. Only validation answers choose the system."""
+    protocol=read(RB/'qa-protocol.json')
+    inputs=rb_qa_hashes()
+    rows=read(RB/'questions-validation.json')
+    scores={m:rb_qa_score(rows,m)for m in protocol['systems']}
+    chosen=max(scores,key=lambda m:(scores[m]['correct'],scores[m]['relevant_at_one']))
+    save(path,dict(inputs=inputs,validation=scores,chosen=chosen))
+    return chosen
+
+
+def rb_qa_evaluate(path,output):
+    lock=read(path)
+    if rb_qa_hashes()!=lock['inputs']:raise ValueError('The QA configuration has changed.')
+    seen=set()
+    for part in ('validation','test'):
+        rows=read(RB/('questions-'+part+'.json'))
+        for r in rows:
+            words=tuple(readback_words(r['text']))
+            if words in seen:raise ValueError('Repeated question')
+            seen.add(words)
+    scores={m:rb_qa_score(rows,m) for m in lock['validation']}
+    result=dict(choice=lock['chosen'],lock=digest(path),test=digest(RB/'questions-test.json'),scores=scores)
+    save(output,result)
+    return result
+
+
+def readback_cli(args):
+    parser=argparse.ArgumentParser(allow_abbrev=False,description='AIE241 · inspection read-back. Every run is advisory.')
+    actions=parser.add_mutually_exclusive_group()
+    actions.add_argument('--readback',metavar='TEXT')
+    actions.add_argument('--qa',metavar='QUESTION')
+    actions.add_argument('--example',type=int,metavar='HURIC_INDEX')
+    actions.add_argument('--role-audit',action='store_true')
+    actions.add_argument('--fit-roles',type=Path,metavar='NEW_DIRECTORY')
+    actions.add_argument('--evaluate-roles',type=Path,metavar='FROZEN_DIRECTORY')
+    actions.add_argument('--fit-qa',type=Path,metavar='NEW_LOCK')
+    actions.add_argument('--evaluate-qa',type=Path,metavar='LOCK')
+    parser.add_argument('--output',type=Path,help='Fresh JSON path for an evaluation')
+    parser.add_argument('--whole-words',action='store_true',help='Replay the whole-word study')
+    parser.add_argument('--tagger',choices=ROLE_MODELS)
+    parser.add_argument('--retriever',choices=['counts','tfidf'])
+    parser.add_argument('--fixture',action='store_true',help='Attach the stored timing photograph record')
+    parser.add_argument('--full',action='store_true',help='Include traces in the JSON response')
+    ns=parser.parse_args(args)
+    if ns.readback is not None:
+        out=rb_command(ns.readback,ns.tagger,not ns.whole_words)
+        if not ns.full:out.pop('passes')
+    elif ns.qa is not None:
+        out=rb_question(ns.qa,read(RB/'fixture.json') if ns.fixture else None,ns.retriever)
+        if not ns.full:out.pop('ranking')
+    elif ns.example is not None:out=rb_example(ns.example)
+    elif ns.role_audit:out=role_holdout()
+    elif ns.fit_roles:
+        rb_train(ns.fit_roles)
+        return
+    elif ns.fit_qa:out=dict(chosen=rb_qa_fit(ns.fit_qa))
+    elif ns.evaluate_roles or ns.evaluate_qa:
+        if not ns.output:parser.error('Use --output with a new path for evaluation.')
+        if ns.evaluate_qa:rb_qa_evaluate(ns.evaluate_qa,ns.output)
+        else:rb_evaluate(ns.evaluate_roles,ns.output)
+        out=dict(output=str(ns.output),sha256=digest(ns.output))
+    else:
+        parser.print_help()
+        return
+    print(json.dumps(out,ensure_ascii=False,indent=2,allow_nan=False))
+
+
 if __name__ == '__main__':
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
     try:
-        main_with_transformer()
+        if sys.argv[1:2]==['readback'] or len(sys.argv)>1 and sys.argv[1].split('=')[0] in (
+                '--readback','--qa','--example','--role-audit','--fit-roles','--evaluate-roles','--fit-qa','--evaluate-qa'):
+            readback_cli(sys.argv[2:] if sys.argv[1]=='readback' else sys.argv[1:])
+        else:main_with_transformer()
     except (ValueError, FileNotFoundError, FileExistsError, ImportError) as error:
         print(str(error), file=sys.stderr)
         raise SystemExit(2)

@@ -1,0 +1,184 @@
+[
+  {
+    "id": "V01",
+    "frame": false,
+    "lang": "en",
+    "text": "What was the PSNR of sample 7?",
+    "key": "case.psnr:7"
+  },
+  {
+    "id": "V02",
+    "frame": false,
+    "lang": "en",
+    "text": "Show SSIM before and after for case 11.",
+    "key": "case.ssim:11"
+  },
+  {
+    "id": "V03",
+    "frame": false,
+    "lang": "en",
+    "text": "Which filter was used in case 34?",
+    "key": "case.filter:34"
+  },
+  {
+    "id": "V04",
+    "frame": false,
+    "lang": "en",
+    "text": "How many distinct originals were in the test set?",
+    "key": "study.size"
+  },
+  {
+    "id": "V05",
+    "frame": false,
+    "lang": "en",
+    "text": "How many test pairs improved on both metrics?",
+    "key": "study.both"
+  },
+  {
+    "id": "V06",
+    "frame": false,
+    "lang": "en",
+    "text": "How many had both scores lower?",
+    "key": "study.loss"
+  },
+  {
+    "id": "V07",
+    "frame": false,
+    "lang": "en",
+    "text": "What is navigation accuracy?",
+    "key": "nav.performance"
+  },
+  {
+    "id": "V08",
+    "frame": false,
+    "lang": "en",
+    "text": "What direction did the network choose for record 5064?",
+    "key": "nav.record"
+  },
+  {
+    "id": "V09",
+    "frame": false,
+    "lang": "en",
+    "text": "What was the mean Pi inference time?",
+    "key": "pi.time"
+  },
+  {
+    "id": "V10",
+    "frame": true,
+    "lang": "en",
+    "text": "How many pipe tiles are flagged in this photo?",
+    "key": "frame.count"
+  },
+  {
+    "id": "V11",
+    "frame": true,
+    "lang": "en",
+    "text": "Which tile has the highest score?",
+    "key": "frame.peak"
+  },
+  {
+    "id": "V12",
+    "frame": true,
+    "lang": "en",
+    "text": "What filter was applied to this photograph?",
+    "key": "frame.filter"
+  },
+  {
+    "id": "V13",
+    "frame": false,
+    "lang": "ar",
+    "text": "فرق ديسيبل حالة ٢٣ كام؟",
+    "key": "case.psnr:23"
+  },
+  {
+    "id": "V14",
+    "frame": false,
+    "lang": "ar",
+    "text": "التشابه قبل وبعد حالة ٢٤",
+    "key": "case.ssim:24"
+  },
+  {
+    "id": "V15",
+    "frame": true,
+    "lang": "ar",
+    "text": "اتعلمت كام خانة في الصورة دي؟",
+    "key": "frame.count"
+  },
+  {
+    "id": "V16",
+    "frame": true,
+    "lang": "ar",
+    "text": "فين أعلى درجة في الصورة؟",
+    "key": "frame.peak"
+  },
+  {
+    "id": "V17",
+    "frame": false,
+    "lang": "ar",
+    "text": "وقت الراسبيري كام؟",
+    "key": "pi.time"
+  },
+  {
+    "id": "V18",
+    "frame": false,
+    "lang": "ar",
+    "text": "ايه دقة شبكة الملاحة؟",
+    "key": "nav.performance"
+  },
+  {
+    "id": "V19",
+    "frame": true,
+    "lang": "en",
+    "text": "Did the pipe have a crack?",
+    "key": null
+  },
+  {
+    "id": "V20",
+    "frame": false,
+    "lang": "en",
+    "text": "Which tile is strongest?",
+    "key": null
+  },
+  {
+    "id": "V21",
+    "frame": false,
+    "lang": "en",
+    "text": "Was the previous photograph damaged?",
+    "key": null
+  },
+  {
+    "id": "V22",
+    "frame": false,
+    "lang": "en",
+    "text": "What is the PSNR of case 780?",
+    "key": null
+  },
+  {
+    "id": "V23",
+    "frame": false,
+    "lang": "en",
+    "text": "Which is better?",
+    "key": null
+  },
+  {
+    "id": "V24",
+    "frame": true,
+    "lang": "ar",
+    "text": "ايه حالة البطارية؟",
+    "key": null
+  },
+  {
+    "id": "V25",
+    "frame": true,
+    "lang": "en",
+    "text": "How about the weather?",
+    "key": null
+  },
+  {
+    "id": "V26",
+    "frame": false,
+    "lang": "en",
+    "text": "How many turns did the robot make?",
+    "key": null
+  }
+]

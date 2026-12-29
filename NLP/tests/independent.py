@@ -38,6 +38,17 @@ def verify_extension(root,original):
     # Remove only the appended section and restore the preceding CLI dispatch
     # in memory. Each original byte, the extended version and its model set are pinned.
     program=(root/'main.py').read_bytes()
+    if hashlib.sha256(program).hexdigest()!='753150b8a67048204d6183511b6e2301169acef02694f0d98444957740b2fa8a':
+        return False
+    # Verify that the original 2,039 lines and previous dispatch survive the
+    # role-study extension. The earlier hashes and all checks below still apply.
+    head, marker, rest=program.partition(b'# CP57 ')
+    _, cli, rest=rest.partition(b"if __name__ == '__main__':\n")
+    entry, start, rest=rest.partition(b"        if sys.argv[1:2]==['readback']")
+    _, end, tail=rest.partition(b"        else:main_with_transformer()\n")
+    if not all((marker, cli, start, end)):
+        return False
+    program=head+cli+entry+b'        main_with_transformer()\n'+tail
     if hashlib.sha256(program).hexdigest()!='d3d605d4a1203b4936c205df0a90abf3d72e619cba43caa554f7572ccacf52e9':
         return False
     program=cp50_source(program,'NLP')

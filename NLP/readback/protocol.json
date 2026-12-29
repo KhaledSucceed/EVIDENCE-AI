@@ -1,0 +1,26 @@
+{
+  "edition": 57,
+  "origin": "English HuRIC 2.1 and a separate team-authored controlled mission study. Examples and code developed with OpenAI Codex assistance.",
+  "positive_statement": "Read back every action with its own polarity, object and explicitly requested condition, then distinguish a question about evidence. No control signals.",
+  "order": [
+    "word",
+    "context",
+    "attention"
+  ],
+  "selection": "For each study select the most exact validation records, then exact role span F1. Ties go to the earlier method. Use split units in the live study and compare plain with the same method. Test reporting begins only after freezing the models.",
+  "span": "A maximal contiguous role run counts only when start, end and role all match. Actions are single-word spans. Ignore filler and explicit cue spans. Corpus-wide counts precede F1. A record is correct if all role spans match, in order. Two correct records are required for a matched pair.",
+  "huric": "Archive token boundaries. Rockin2 test, S4R validation, other releases train. One lexicalUnit token is an action. Contiguous frameElement tokens are arguments. Lexical units take priority. Count overlapping positions. Exclude POS, semantic heads, frame names, IDs and release names from features. Retrospective study on published data previously used for POS. No claim of an independent field deployment.",
+  "mission": "Fixed forms, EN and authored Egyptian. Same split and word-level scoring for both unit choices. Multiword targets include an identifier if present. Arabic attached articles stay. Split only the finite listed verb spellings for the morphology run. Gold labels stored separately from model features. No external Arabic corpus or general multilingual claim.",
+  "limits": "English test forms share words and some clause fragments with training. Test records use reserved combinations and utterance frames. Pairs are correlated. Report separately from question and refusal probes. Do not pool HuRIC and project accuracy.",
+  "attention": {
+    "seed": 241,
+    "heads": 2,
+    "width": 32,
+    "hidden": 48,
+    "epochs": 55,
+    "batch": 32,
+    "rate": 0.14,
+    "selection": "Smallest validation cross entropy. Deterministic CPU. No pretrained weights. Dot products follow lecture pp.148–152. Start with matching Q and K, then learn each independently."
+  },
+  "references": "NLP Full Lec..pdf pp. 34, 48–49, 62, 68, 96–99, 101–104, 126–131, 148–158, 210–213, 252–255, 290, 305, 307–311. Guide pp. 2–5. Semantic tags are project targets, not supplied POS tags."
+}

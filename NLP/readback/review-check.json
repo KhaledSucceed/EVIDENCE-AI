@@ -1,0 +1,797 @@
+{
+  "source": "3ba449482426a7f374a4224b75e9d1aeefb1eb4e07877433f121cafcfc723606",
+  "method": "split/context",
+  "scope": "Post-test audit of requests for clarification. No reference decision labels.",
+  "matched": {
+    "n": 78,
+    "clarify": 21,
+    "unknown": 12
+  },
+  "missed": {
+    "n": 6,
+    "clarify": 6,
+    "unknown": 6
+  },
+  "records": [
+    {
+      "id": "I0793",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0794",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0795",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0796",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0797",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0798",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0799",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0800",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0801",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0802",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0803",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0804",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0805",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0806",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0807",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0808",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0809",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": true,
+      "reasons": [
+        "Opposite instructions mention the same target. Please clarify."
+      ]
+    },
+    {
+      "id": "I0810",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": true,
+      "reasons": [
+        "Opposite instructions mention the same target. Please clarify."
+      ]
+    },
+    {
+      "id": "I0811",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0812",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0813",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0814",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0815",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0816",
+      "exact": true,
+      "form": "en-contrast",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0817",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0818",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0819",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0820",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0821",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0822",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0823",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0824",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0825",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0826",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0827",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0828",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0829",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0830",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0831",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0832",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0833",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0834",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0835",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0836",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0837",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0838",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0839",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0840",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0841",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0842",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0843",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0844",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0845",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": true,
+      "reasons": [
+        "Opposite instructions mention the same target. Please clarify."
+      ]
+    },
+    {
+      "id": "I0846",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": true,
+      "reasons": [
+        "Opposite instructions mention the same target. Please clarify."
+      ]
+    },
+    {
+      "id": "I0847",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": true,
+      "reasons": [
+        "Opposite instructions mention the same target. Please clarify."
+      ]
+    },
+    {
+      "id": "I0848",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": true,
+      "reasons": [
+        "Opposite instructions mention the same target. Please clarify."
+      ]
+    },
+    {
+      "id": "I0849",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0850",
+      "exact": true,
+      "form": "arz-cue-position",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0851",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0852",
+      "exact": true,
+      "form": "arz-joined-negative",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0853",
+      "exact": true,
+      "form": "en-held-phrasing",
+      "unknown": [
+        "kindly"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: kindly."
+      ]
+    },
+    {
+      "id": "I0854",
+      "exact": true,
+      "form": "en-held-phrasing",
+      "unknown": [
+        "away",
+        "right"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: away, right."
+      ]
+    },
+    {
+      "id": "I0855",
+      "exact": true,
+      "form": "en-held-phrasing",
+      "unknown": [
+        "this",
+        "time"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Name each target explicitly and choose one instruction per clause.",
+        "Unseen words need confirmation: this, time."
+      ]
+    },
+    {
+      "id": "I0856",
+      "exact": true,
+      "form": "en-held-phrasing",
+      "unknown": [
+        "today"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: today."
+      ]
+    },
+    {
+      "id": "I0857",
+      "exact": true,
+      "form": "en-held-phrasing",
+      "unknown": [
+        "only"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: only.",
+        "This reading does not resolve exceptions or conditional instructions.",
+        "Check the order with the operator. Text order alone is not a schedule."
+      ]
+    },
+    {
+      "id": "I0858",
+      "exact": true,
+      "form": "en-held-phrasing",
+      "unknown": [
+        "this",
+        "time"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Name each target explicitly and choose one instruction per clause.",
+        "Unseen words need confirmation: this, time."
+      ]
+    },
+    {
+      "id": "I0859",
+      "exact": true,
+      "form": "en-held-phrasing",
+      "unknown": [],
+      "clarify": true,
+      "reasons": [
+        "Check the order with the operator. Text order alone is not a schedule."
+      ]
+    },
+    {
+      "id": "I0860",
+      "exact": true,
+      "form": "en-held-phrasing",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0861",
+      "exact": true,
+      "form": "en-held-phrasing",
+      "unknown": [],
+      "clarify": true,
+      "reasons": [
+        "Check the order with the operator. Text order alone is not a schedule."
+      ]
+    },
+    {
+      "id": "I0862",
+      "exact": false,
+      "form": "en-held-phrasing",
+      "unknown": [
+        "corrosion",
+        "immediately"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: corrosion, immediately."
+      ]
+    },
+    {
+      "id": "I0863",
+      "exact": false,
+      "form": "en-held-phrasing",
+      "unknown": [
+        "survey"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: survey.",
+        "Check the missing or unattached part of the request."
+      ]
+    },
+    {
+      "id": "I0864",
+      "exact": false,
+      "form": "en-held-phrasing",
+      "unknown": [
+        "polish"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: polish.",
+        "Check the missing or unattached part of the request.",
+        "The negative cues and predicted prohibitions do not agree."
+      ]
+    },
+    {
+      "id": "I0865",
+      "exact": true,
+      "form": "arz-held-phrasing",
+      "unknown": [
+        "ينفع"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: ينفع.",
+        "This reading does not resolve exceptions or conditional instructions."
+      ]
+    },
+    {
+      "id": "I0866",
+      "exact": true,
+      "form": "arz-held-phrasing",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0867",
+      "exact": true,
+      "form": "arz-held-phrasing",
+      "unknown": [
+        "يلا"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: يلا."
+      ]
+    },
+    {
+      "id": "I0868",
+      "exact": true,
+      "form": "arz-held-phrasing",
+      "unknown": [
+        "خالص"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: خالص.",
+        "Check the order with the operator. Text order alone is not a schedule."
+      ]
+    },
+    {
+      "id": "I0869",
+      "exact": true,
+      "form": "arz-held-phrasing",
+      "unknown": [
+        "تكرمت"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: تكرمت.",
+        "This reading does not resolve exceptions or conditional instructions."
+      ]
+    },
+    {
+      "id": "I0870",
+      "exact": true,
+      "form": "arz-held-phrasing",
+      "unknown": [
+        "حالا"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: حالا."
+      ]
+    },
+    {
+      "id": "I0871",
+      "exact": true,
+      "form": "arz-held-phrasing",
+      "unknown": [],
+      "clarify": false,
+      "reasons": []
+    },
+    {
+      "id": "I0872",
+      "exact": true,
+      "form": "arz-held-phrasing",
+      "unknown": [],
+      "clarify": true,
+      "reasons": [
+        "Check the order with the operator. Text order alone is not a schedule."
+      ]
+    },
+    {
+      "id": "I0873",
+      "exact": false,
+      "form": "arz-held-phrasing",
+      "unknown": [
+        "بلاش"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: بلاش."
+      ]
+    },
+    {
+      "id": "I0874",
+      "exact": false,
+      "form": "arz-held-phrasing",
+      "unknown": [
+        "عاين"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: عاين.",
+        "This reading does not resolve exceptions or conditional instructions.",
+        "Check the missing or unattached part of the request."
+      ]
+    },
+    {
+      "id": "I0875",
+      "exact": false,
+      "form": "arz-held-phrasing",
+      "unknown": [
+        "الصدأ",
+        "بسرعة"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: الصدأ, بسرعة."
+      ]
+    },
+    {
+      "id": "I0876",
+      "exact": true,
+      "form": "arz-held-phrasing",
+      "unknown": [
+        "خليك"
+      ],
+      "clarify": true,
+      "reasons": [
+        "Unseen words need confirmation: خليك.",
+        "Check the order with the operator. Text order alone is not a schedule."
+      ]
+    }
+  ]
+}

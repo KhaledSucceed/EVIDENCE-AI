@@ -1,0 +1,14 @@
+{
+  "case.psnr": "PSNR peak signal noise ratio decibels db input output before after improvement change image enhancement case sample حالة عينة قبل بعد فرق ديسيبل التشويش",
+  "case.ssim": "SSIM structural similarity score input output before after change enhancement image case sample التشابه البنيوي للصورة حالة قبل بعد",
+  "case.filter": "filter smoothing operation preset mean gaussian spatial water applied used image case sample فلتر مرشح التنعيم نوع الميه المستخدم حالة",
+  "study.both": "how many both scores improved together metrics increased PSNR SSIM rose gains overall total test pairs study كام حالة اتحسن فيها المقياسين مع بعض زاد الاتنين",
+  "study.loss": "how many both scores dropped fell lower both metrics worse losses study test pairs كام حالة قل فيها المقياسين مع بعض ساء الاتنين",
+  "study.size": "how many original photographs test images distinct reference sources pairs variations sample size test set عدد صور اصلية مختلفة كام صورة مصادر الاختبار",
+  "nav.performance": "accuracy navigation NN network performance wall following prediction test correct navigation classifier observed readings دقة الشبكة الملاحة النتايج",
+  "nav.record": "navigation turn predicted label actual direction observed classification example sensor reading record row 5064 اتجاه مثال قراءات توقع التصنيف قرار",
+  "pi.time": "raspberry pi 4 inference speed time runtime atto models latency milliseconds average on four threads زمن متوسط وقت الراسبيري الموديل",
+  "frame.count": "how many pipe tiles flagged in this image marks for review count highlighted regions current photo frame how much number كام خانة اتعلمت في الصورة عدد المربعات الخانات الماسورة",
+  "frame.peak": "which tile highest strongest maximum peak score location coordinate row column pipe review current photo frame أقوى اعلى أعلى درجة فين مكان الخانة",
+  "frame.filter": "what smoothing filter was applied to this image latest active photograph preset used processing فلتر نوع مرشح التنعيم اتطبق على الصورة دي"
+}

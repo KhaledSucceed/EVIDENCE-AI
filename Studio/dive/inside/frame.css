@@ -1,0 +1,18 @@
+/* Public evidence view. The grid encodes the 64 recorded scores directly. */
+.map59{display:grid;grid-template-columns:minmax(275px,.88fr) minmax(340px,1fr);gap:clamp(24px,6vw,88px);align-items:center;margin:auto;max-width:1210px;width:100%;color:#daedea}
+.map59>section:first-child{width:min(100%,56vh);margin:auto}
+.map59-head,.map59-stat{display:flex;justify-content:space-between;gap:7px;font-size:clamp(11px,.9vw,14px);line-height:1.5;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:#aed7ce}
+.map59 .map59-head{text-transform:uppercase}
+.map59-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;aspect-ratio:1;margin:12px 0 10px}
+.map59 .map59-grid button{display:flex;align-items:center;justify-content:center;position:relative;font-size:12px;min-height:0;min-width:0;line-height:1;padding:0;background:rgb(97 211 183 / calc(.08 + var(--score)*.65));color:#acd2cb;cursor:pointer;border-radius:12%;border:1px solid #a9e4da2b;touch-action:manipulation}
+.map59 .map59-grid .yes{color:#082a2a;background:rgb(135 250 209 / calc(.25 + var(--score)*.72))}
+.map59 .map59-grid button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #ffcb88}
+.map59-grid button:focus-visible{outline:2px solid white;outline-offset:1px}
+.map59 .fr-words h2{font:400 clamp(36px,min(5vw,6.9vh),82px)/1.02 Instrument,Georgia,serif;margin:.18em 0;color:#f0f6ed}
+.map59 .fr-words em{color:#aaf5db}
+.map59 .fr-words p{line-height:1.48;margin:.85em 0;font-size:clamp(14px,1.05vw,18px);max-width:54ch}
+.map59 .fr-words .map59-credit,.map59 .fr-words .map59-head{font-size:clamp(11px,.85vw,14px);color:#a5c4bf}
+.map59 .tools{display:flex;flex-wrap:wrap;gap:7px}
+.map59 .tools button{background:none;min-height:39px;border-radius:32px;padding:7px 14px;border:1px solid #b4e2d965;font-size:13px;color:inherit}
+.map59 .tools button:first-child{background:#a6f6d9;color:#032322}
+@media(max-width:800px){.map59{display:flex;flex-direction:column;gap:10px;align-items:stretch}.map59>section:first-child{width:min(100%,37svh)}.map59-head,.map59-stat{font-size:11px}.map59 .fr-words p{font-size:14px;line-height:1.38;margin:.55em 0}.map59 .fr-words h2{font-size:clamp(32px,8vw,46px)}.map59 .fr-words h2 br{display:none}.map59 .fr-words h2 em::before{content:' '}.map59-grid{margin:6px 0}.map59 .tools button{font-size:12px;padding:6px 10px}}

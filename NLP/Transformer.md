@@ -1,3 +1,9 @@
+# CP59 · Which model is being discussed?
+
+[Move “not”](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&check=pairs) to examine the [frozen contrast study](contrast/README.md). For word roles, open [the separate encoder comparison](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241#context). For questions see [the passage index](readback/passages.json). The command classifier, role tagger and question retrieval system have different targets.
+
+## Earlier controls
+
 # AIE241 · Robot language understanding
 
 ## The paired experiment

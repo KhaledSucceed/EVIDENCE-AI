@@ -1,3 +1,11 @@
+# Current role and evidence study
+
+For the current discussion use [the data register](../DATA.md), [role protocol](readback/protocol.json) and [question protocol](readback/qa-protocol.json). The 129 requests described below belong to the earlier sentence classifier only.
+
+## Historical controls
+
+---
+
 # Data access and provenance
 
 ## Authored mission requests
@@ -35,3 +43,5 @@ The experiment holds out each complete English source release. It counts 656 sen
 ## File integrity and access
 
 The implementation and input hashes are stored in [results.json](results.json). The CLI rejects inconsistent measurements. The [independent checks](tests/independent.py) examine frozen predictions and reconstruct the original tag comparisons. Keep the private team version separate from any future public submission. Before wider distribution, confirm redistribution rights for retained project data and parameters. No instructor pages, local paths, hardware identifiers or credentials are needed.
+
+The public QA protocol omits the local filename of the visual example. The freeze and evaluation files reflect that metadata change. All predictions and scores are unchanged. See the [scored comparison set](contrast/README.md) for its publication details.

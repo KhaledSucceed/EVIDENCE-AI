@@ -1,0 +1,1601 @@
+[
+  {
+    "id": "I0705",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you inspect the pipe please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0706",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not inspect the pipe then check the pipes for leaks",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0707",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you inspect pipe a please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0708",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not inspect pipe a then check pipe b for cracks",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "want",
+      "target",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0709",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you inspect pipe b please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0710",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not inspect pipe b then examine the pipe for damage",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0711",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you inspect the pipes for cracks please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other"
+    ]
+  },
+  {
+    "id": "I0712",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not inspect the pipes for cracks then examine the valves for leaks",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0713",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you inspect the valves please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0714",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not inspect the valves then scan the valve",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0715",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you check the valve for damage please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other"
+    ]
+  },
+  {
+    "id": "I0716",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not check the valve for damage then scan pipe a for damage",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "target",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0717",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you check the pipes for leaks please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other"
+    ]
+  },
+  {
+    "id": "I0718",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not check the pipes for leaks then review the frame",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0719",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you check pipe b for cracks please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "target",
+      "other",
+      "condition",
+      "other"
+    ]
+  },
+  {
+    "id": "I0720",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not check pipe b for cracks then enhance the image",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0721",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you examine the pipe for damage please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other"
+    ]
+  },
+  {
+    "id": "I0722",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not examine the pipe for damage then enhance the photo",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0723",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you examine the valves for leaks please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other"
+    ]
+  },
+  {
+    "id": "I0724",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not examine the valves for leaks then enhance the frame",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0725",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you scan the valve please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0726",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not scan the valve then enhance image",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0727",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you scan pipe a for damage please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "target",
+      "other",
+      "condition",
+      "other"
+    ]
+  },
+  {
+    "id": "I0728",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not scan pipe a for damage then restore the picture",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0729",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you review the frame please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0730",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not review the frame then restore the image",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0731",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you enhance the image please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0732",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not enhance the image then improve the photo",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0733",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you enhance the photo please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0734",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not enhance the photo then follow the wall",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0735",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you enhance the frame please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0736",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not enhance the frame then follow the pipe",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0737",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you enhance image please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0738",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not enhance image then follow the line",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0739",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you restore the picture please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0740",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not restore the picture then track the pipe",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0741",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you restore the image please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0742",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not restore the image then track the wall",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0743",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you improve the photo please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0744",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not improve the photo then inspect the pipe",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0745",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you follow the wall please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0746",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not follow the wall then inspect pipe a",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "target",
+      "target"
+    ]
+  },
+  {
+    "id": "I0747",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you follow the pipe please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0748",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not follow the pipe then inspect pipe b",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "target",
+      "target"
+    ]
+  },
+  {
+    "id": "I0749",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you follow the line please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0750",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not follow the line then inspect the pipes for cracks",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0751",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you track the pipe please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0752",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not track the pipe then inspect the valves",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0753",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-politeness",
+    "pair": "",
+    "text": "would you track the wall please",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0754",
+    "split": "validation",
+    "language": "en",
+    "form": "en-dev-order",
+    "pair": "",
+    "text": "right now do not track the wall then check the valve for damage",
+    "roles": [
+      "other",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0755",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر افحص الماسورة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0756",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تفحصش الماسورة وبعدين شوف المحابس",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0757",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر افحص المواسير عشان الشروخ دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition",
+      "other"
+    ]
+  },
+  {
+    "id": "I0758",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تفحصش المواسير عشان الشروخ وبعدين حسن الصورة",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0759",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر افحص ماسورة أ دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0760",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تفحصش ماسورة أ وبعدين حسن اللقطة",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0761",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر افحص ماسورة ب دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0762",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تفحصش ماسورة ب وبعدين وضح الصورة",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0763",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر راجع المحبس دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0764",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تراجعش المحبس وبعدين ظبط الصورة",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0765",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر راجع المواسير عشان التسريب دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition",
+      "other"
+    ]
+  },
+  {
+    "id": "I0766",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تراجعش المواسير عشان التسريب وبعدين عدل اللقطة",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0767",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر راجع الصورة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0768",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تراجعش الصورة وبعدين اتبع الحيطة",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0769",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر شوف الماسورة عشان الشرخ دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition",
+      "other"
+    ]
+  },
+  {
+    "id": "I0770",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تشوفش الماسورة عشان الشرخ وبعدين اتبع الخط",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0771",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر شوف المحابس دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0772",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تشوفش المحابس وبعدين تابع الماسورة",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0773",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر حسن الصورة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0774",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تحسنش الصورة وبعدين امشي جنب الحيطة",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0775",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر حسن اللقطة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0776",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تحسنش اللقطة وبعدين تابع الحيطة",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0777",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر وضح الصورة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0778",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما توضحش الصورة وبعدين افحص الماسورة",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0779",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر ظبط الصورة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0780",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تظبطش الصورة وبعدين افحص المواسير عشان الشروخ",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0781",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر عدل اللقطة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0782",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تعدلش اللقطة وبعدين افحص ماسورة أ",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target",
+      "target"
+    ]
+  },
+  {
+    "id": "I0783",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر اتبع الحيطة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0784",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تتبعش الحيطة وبعدين افحص ماسورة ب",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target",
+      "target"
+    ]
+  },
+  {
+    "id": "I0785",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر اتبع الخط دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0786",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تتبعش الخط وبعدين راجع المحبس",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0787",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر تابع الماسورة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0788",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تتابعش الماسورة وبعدين راجع المواسير عشان التسريب",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0789",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر امشي جنب الحيطة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0790",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تمشيش جنب الحيطة وبعدين راجع الصورة",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0791",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-polite",
+    "pair": "",
+    "text": "لو تقدر تابع الحيطة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0792",
+    "split": "validation",
+    "language": "arz",
+    "form": "arz-dev-order",
+    "pair": "",
+    "text": "دلوقتي ما تتابعش الحيطة وبعدين شوف الماسورة عشان الشرخ",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition"
+    ]
+  }
+]

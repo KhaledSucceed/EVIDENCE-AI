@@ -1,22 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061115"><meta name="referrer" content="no-referrer">
 <meta name="description" content="Follow an inspection robot through a photograph, a wrong turn and an instruction that changes with two words. Explore measured evidence for three independent course projects.">
-<meta name="evidence-edition" content="CP51">
-<meta name="presentation-edition" content="CP53">
+<meta name="evidence-edition" content="CP59">
+<meta name="presentation-edition" content="CP59">
 <title>Evidence AI · The blind turn</title>
 <link rel="icon" href="./seal.svg" type="image/svg+xml">
 <link rel="preload" href="./Studio/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link href="./review.css?v=53" rel="stylesheet">
+<link href="./review.css?v=59" rel="stylesheet">
 <link href="./Studio/dive/inside/ground.css" rel="stylesheet">
 <link href="./Studio/dive/inside/field.css?v=51" rel="stylesheet">
 <script type="importmap">
 {"imports":{
   "./Studio/dive/inside/workrooms.mjs":"./Studio/dive/inside/workrooms.mjs?v=52",
-  "./Studio/dive/inside/reading-room.mjs?v=47":"./Studio/dive/inside/reading-room.mjs?v=53",
+  "./Studio/dive/inside/reading-room.mjs?v=47":"./Studio/dive/inside/reading-room.mjs?v=59",
   "./Studio/dive/inside/field.mjs?v=50":"./Studio/dive/inside/field.mjs?v=51",
   "./Studio/dive/inside/field-view.mjs?v=50":"./Studio/dive/inside/field-view.mjs?v=51",
   "./Studio/dive/inside/field-optics.mjs?v=50":"./Studio/dive/inside/field-optics.mjs?v=51",
@@ -31,9 +32,33 @@
   "./Studio/dive/inside/defend.mjs":"./Studio/dive/inside/defend.mjs?v=47.1"
 }}
 </script>
-<link rel="modulepreload" href="./Studio/dive/inside/review.mjs?v=55">
-<link rel="modulepreload" href="./Studio/dive/inside/cinema.mjs?v=52">
-<link rel="modulepreload" href="./Studio/vendor/three/build/three.module.js">
+<script>
+// The dedicated Image discussion uses the recorded visibility experiment.
+// The shared camera, the previous presentation and the PipeFollow lab stay available.
+const routeParams=new URLSearchParams(location.search);
+if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
+   !routeParams.has('practice')&&!routeParams.has('cue')&&!routeParams.has('stop')&&routeParams.get('lab')!=='pipe'&&routeParams.get('talk')!=='0'){
+  document.documentElement.classList.add('visibility');
+  for(const key of ['visibility','pipe-cases']){
+    const style=document.createElement('link');style.rel='stylesheet';
+    style.href='./Studio/dive/inside/'+key+'.css?v=59';document.head.append(style)
+  }
+}else if(['AIE241','AIE231'].includes(routeParams.get('present'))&&
+         !routeParams.has('lab')&&!routeParams.has('viewStudy')&&routeParams.get('talk')!=='0'&&
+         routeParams.get('edition')!=='study'&&!routeParams.has('practice')&&!routeParams.has('cue')&&!routeParams.has('stop')&&
+         !routeParams.has('ground')&&!routeParams.has('five')){
+  document.documentElement.classList.add('seminar');
+  for(const key of ['frame','seminar','comparison']){
+   const style=document.createElement('link');style.rel='stylesheet';
+   style.href='./Studio/dive/inside/'+key+'.css?v=59';document.head.append(style)
+  }
+}else{
+  for(const file of ['dive/inside/review.mjs?v=59','dive/inside/cinema.mjs?v=52','vendor/three/build/three.module.js']){
+    const item=document.createElement('link');
+    item.rel='modulepreload';item.href='./Studio/'+file;document.head.append(item)
+  }
+}
+</script>
 </head>
 <body>
 <div id="track"></div>
@@ -73,7 +98,18 @@
 <noscript>Enable JavaScript for the journey or <a href="https://github.com/KhaledSucceed/EVIDENCE-AI">read the review on GitHub</a>.</noscript>
 </aside>
 <script type="module">
-import('./Studio/dive/inside/review.mjs?v=55').then(m=>m.start()).catch(e=>{
+const dip=document.documentElement.classList.contains('visibility');
+if(dip){
+ document.title='Underwater visibility · Evidence AI';
+ document.querySelector('#loading h2').textContent='Underwater visibility';
+ document.querySelector('#notice').textContent='Verifying the synthetic target and recorded scores…';
+}
+const compact=document.documentElement.classList.contains('seminar');
+if(compact){
+ document.querySelector('#loading h2').textContent=routeParams.get('present')==='AIE241'?'Read it back.':'A one-centimetre turn.';
+ document.querySelector('#notice').textContent='Opening the recorded experiments…';
+}
+(dip?import('./Studio/dive/inside/visibility.mjs?v=59'):compact?import('./Studio/dive/inside/seminar.mjs?v=59'):import('./Studio/dive/inside/review.mjs?v=59')).then(m=>m.start()).catch(e=>{
  console.error(e);
  document.querySelector('#notice').textContent='Unable to open this edition. '+e.message;
  document.querySelector('#loading').hidden=false;

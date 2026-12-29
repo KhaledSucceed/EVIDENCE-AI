@@ -1,0 +1,29 @@
+{
+  "hashes": {
+    "contrast/protocol.json": "e855d171df6f935c374299be3fdacf563740789537e1f40cd41c2b4c449f4bdf",
+    "contrast/pairs.csv": "08e4b5ede984ae9541fcd0ac65cb0fdb4070129d0750a9d5077baeb21189af97",
+    "main.py": "753150b8a67048204d6183511b6e2301169acef02694f0d98444957740b2fa8a",
+    "model.json": "ae041e0257b4dd0343d7f72bb03e353f37f7aed03320f1340aa1da7c1599c4f5",
+    "steering/mission-encoder.json": "008ff0ba69411a76a8ac181cda25da43995a1cf1c274a799f51b73616944f641",
+    "negation/mission-paired_counts.json": "353c97739f096bd37ca058595d8f6cf0613c794ccc3e5c0d4a6543f19dbe1f0d",
+    "negation/mission-paired_encoder.json": "1687b882b0d0e275bdc7af0771413a22c6e17489a6090d99ef6d1942d42f0b4a",
+    "commands.csv": "ac6ce0227d7ca790f491388999534cf86305b5c6898de6d42bbdaaf363a5aa2d",
+    "steering/turns.csv": "e39edc8cbf918d5213f717c4691175a944ae3ad5ca8e5cac8d003dc8a3c38e83",
+    "robot_corpus.csv": "a6d6690ded31f07f6a1fb59161cedc3ab52bb439e28510fa40458858b3dffd02",
+    "negation/train.csv": "1341e943f53f2322700625bd106b0da78bc2540fda68b6494530ecb59065dc6f",
+    "negation/validation.csv": "9aa3d308371528f8ff30d1b77c839d623695326868e851d1de8aa4e73accd502",
+    "negation/challenge.csv": "580a00badaa97c9cd07fdb257ded12629dc37f73b600ef3f3e3e62a668afa6cf",
+    "readback/train.json": "25e0ed78ccaac3ccb2f3787696297a633cd4a87ea29809d990983cebeff085bc",
+    "readback/validation.json": "14396712aa2e0c3bc7b14d5313083bcbff2a3300ef5ecc619bcf8f7605f4fdab",
+    "readback/test.json": "ae925c2ae421c8ceb337e0af5e4f10aa3c7ce399dc9c80203d293e9a08328447",
+    "readback/questions-validation.json": "e0e8b4df1b04bc4972b2f7e2a4209cc8774c1c42a22157b00b5b37eb00e1bbee",
+    "readback/questions-test.json": "b71036530936dccfce7489235925ce618be7b4454426d6cbc670ff8a01b77e0c"
+  },
+  "previous_strings": 1024,
+  "pairs": 36,
+  "sentences": 72,
+  "shared_vocabulary": 105,
+  "scope_fact_first": 6,
+  "normalized_overlap": 0,
+  "out_of_vocabulary": 0
+}

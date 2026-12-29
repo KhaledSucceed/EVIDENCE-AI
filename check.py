@@ -12,7 +12,8 @@ def require(test,message):
 def csv_rows(name):
     with (ROOT/name).open(encoding='utf-8-sig',newline='')as f:return list(csv.DictReader(f))
 
-LIVE={'NLP': 'd3d605d4a1203b4936c205df0a90abf3d72e619cba43caa554f7572ccacf52e9', 'DIP': '5118783708376a76bf90543b1576232a1ea271cd1f4dd9d7b31642b416faaa4d'}
+CP55_NLP='d3d605d4a1203b4936c205df0a90abf3d72e619cba43caa554f7572ccacf52e9'
+LIVE={'NLP':'753150b8a67048204d6183511b6e2301169acef02694f0d98444957740b2fa8a','DIP':'5118783708376a76bf90543b1576232a1ea271cd1f4dd9d7b31642b416faaa4d'}
 CP50={'NLP':'f484f407e9b27dd198b86599a1d372ee9d708d6e869b70f22daf9725c37c4eea','DIP':'a56b5052f9078ccf39b93f9f711ba8ac61743259feba915204555a1b1cc1e92c'}
 PREVIOUS={'NLP':'e6e3fd8e3ba3a0fbefef88be0555fae8bd21c6a289e5118c794b590f66a6fcfd','DIP':'038e27df7114d49c3fbbf92a881c73006cdfe95bc151c5a6703bd1e6b5659f0d'}
 
@@ -40,6 +41,15 @@ def check_insertion(course):
     """Verify today's live source AND recover the historical source by excluding the recorded additions."""
     buf=(ROOT/course/'main.py').read_bytes()
     require(hashlib.sha256(buf).hexdigest()==LIVE[course],course+' live source')
+    if course=='NLP':
+        # Verify both the full read-back source above and the archived pre-extension path.
+        prefix,added,extra=buf.partition(b'# CP57 ')
+        main_block,entry,rest=extra.partition(b"if __name__ == '__main__':\n")
+        head,context,dispatch=rest.partition(b"        if sys.argv[1:2]==['readback']")
+        _,switch,tail=dispatch.partition(b"        else:main_with_transformer()\n")
+        require(added and entry and context and switch and main_block,'Read-back source boundary')
+        buf=prefix+entry+head+b'        main_with_transformer()\n'+tail
+        require(hashlib.sha256(buf).hexdigest()==CP55_NLP,'Pre-extension program changed')
     buf=cp50_source(buf,course)
     marker={'NLP':b'LANGUAGE','DIP':b'PIPEFOLLOW'}[course]
     start,begin,insert=buf.partition(b'# CP50 '+marker+b' BEGIN\n')
@@ -357,7 +367,7 @@ def verify():
         with path.open('rb')as f:require(hashlib.file_digest(f,'sha256').hexdigest()==expected,name+' is missing or changed')
         count+=1
     require(count>=30,'Incomplete list')
-    print(count,'published files match SHA256SUMS.')
+    print(count,'local review files match SHA256SUMS.')
     with (ROOT/'NN/sensor_readings_4.csv').open(encoding='ascii',newline='')as f:obs=list(csv.reader(f))
     require(len(obs)==5456 and obs[5064]==['0.900','0.692','1.573','1.375','Sharp-Right-Turn'],'Sensor example')
     result=json.loads((ROOT/'NN/results.json').read_bytes())['selected']

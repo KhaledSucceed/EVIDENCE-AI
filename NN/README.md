@@ -1,3 +1,11 @@
+# CP59 · One centimetre
+
+[Present the candidate](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231) · [Six chapters](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html#AIE231) · [Inspect a held-out record or edit the distances](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#turn)
+
+`python -B verify57.py --only nn --replay` checks all 1,092 held-out readings and 380 recorded epochs. Only the original inputs have recorded labels. The physical tile model belongs to the engineering demonstration. It is independent of the four-input course network. The fifth speaking name remains pending. This is a candidate with no approval claimed.
+
+---
+
 # The Blind Turn · AIE231
 
 [All courses](../README.md) · [Data](../DATA.md) · [Source](main.py)

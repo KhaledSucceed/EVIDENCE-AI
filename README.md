@@ -1,14 +1,48 @@
 # EVIDENCE AI · Before it moves
 
-**[Open the live presentation](https://khaledsucceed.github.io/EVIDENCE-AI/)** &nbsp; · &nbsp; [Find the datasets](DATA.md) &nbsp; · &nbsp; [Edit on GitHub](https://github.dev/KhaledSucceed/EVIDENCE-AI)
+**[Find your part →](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html)** · [35-stop journey](https://khaledsucceed.github.io/EVIDENCE-AI/) · [Data register](DATA.md) · [Raspberry Pi timings](Bridge/README.md) · [Edit on GitHub](https://github.dev/KhaledSucceed/EVIDENCE-AI)
 
-A robot approaches a turn. Its log says **sharp right**. The network says **forward**. Which evidence would make you stop?
+## CP59 · Three questions before the robot moves
 
-The image, the four distance readings and the request come from independent sources. The operator reviews a simulated response. No motors or cameras are connected to this website.
+| Five-minute presentation | Change one thing | Inspect the evidence |
+| --- | --- | --- |
+| [NLP · AIE241](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) | [Move “not”](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&check=pairs). Which action is forbidden? | [Report](https://khaledsucceed.github.io/EVIDENCE-AI/REPORT.html) · [Executed notebook](NLP/Readback.ipynb) · [Code](NLP/main.py) |
+| [Image · CSE281](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) | [Change one strip to two](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#relief). Where does the line land? | [900 measurements](DIP/paired/README.md) · [Code](DIP/main.py) |
+| [Neural Networks · AIE231](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231) | [Change 90 cm to 89 cm](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#turn). Which prediction changes? | [Sensor records](NN/README.md) · [Code](NN/main.py) |
 
-## Start at your name
+[Choose your first name](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html) to see your sections, times, examiner questions, sources and exact code ranges. The header follows the current speaker. Use the arrows, scroll or swipe to advance. **Space** plays or pauses. **M** opens chapters, **T** shows chapter evidence, **E** opens the scientific detail and **P** opens presenter settings. Changes there stay in the tab unless you deliberately share a link. The last two image slots are provisional and one NN name is pending.
 
-Open [Image](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281), [NLP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) or [NN](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231), then select the menu at the top right. Choose your name to start. In Image, **Code** opens the matching [team module](DIP/README.md#team-source-and-the-course-demonstration). Use the arrows to pass the floor even when two people share a camera view.
+### Ask for an inspection, then check the result
+
+1. In the [request lab](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241#evidence), enter “حسن الصورة بس متتبعش الحيطة”. Choose **Read** and **Inspect every word**. The bigram tagger with backoff marks the requested and forbidden actions separately. Try it again with split forms turned off. The attention encoder is a separate comparison.
+2. Select [the 64 recorded scores](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&view=frame#evidence). Ask how many tiles met the threshold, then ask about cracks. Ten of 64 met 0.68. There are no defect labels. The original frame belongs to a visual training collection. It is excluded from the public site.
+3. In [location case 410](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#exceptions), both image scores rise but bottom error grows from 21.8 to 31.8 pixels. Select 353, then **Compare cases → Team pipeline**. The team's two fitted models and the fixed course locator answer different questions.
+4. The [NN edit](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#turn) changes the front distance. Only the original has a recorded class. No physical action is available.
+
+The three course experiments use independent data. The navigation topic remains a candidate. Speaking cues do not document individual contributions or professor approval. This site performs the new input calculations in the browser. It cannot capture a camera frame, send instructions or operate motors. No personal photographs, original underwater frames, course PDFs or rehearsal scripts are included.
+
+## Reproduce CP59
+
+Use Python 3.11 in a fresh environment, from the repository root. Only the browser parity check needs Node.js. Run the server from a clean copy with no personal files.
+
+```sh
+python -m pip install -r requirements.txt
+python -B check.py --run
+python -B -m unittest -v test_feedback
+python -B verify57.py --replay
+python -B NLP/tests/contrast.py
+python -B NLP/tests/positions.py
+python -B tools/verify_browser.py
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local directory](http://127.0.0.1:8000/DEFENSE.html). The checks verify the stored checkpoints, all 36 scored sentence pairs, 48 traces for the position comparison and 380 saved training epochs. The browser comparison checks 1,095 sensor responses, 368 command readings and 188 question readings against Python. These are verification calls, not sample sizes. To repeat the image studies with authorized data, use [the separate instructions](DIP/paired/README.md#reproduce). No fitting uses held-out cases.
+
+The publishing source is **main**. Keep proposals on branches and review them before merging. A saved local edit or an open pull request does not change the live website. The links above stay the same on future deployments.
+
+## Earlier presentations and experiments
+
+The longer [NLP study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&edition=study), [NN study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231&edition=study) and [PipeFollow](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&edition=pipe) routes share the original journey. These earlier studies have different protocols. Their totals are reported separately.
 
 ## CP51 · When should the robot stop?
 
@@ -44,7 +78,7 @@ At any of the 31 course stops, choose **Test me** or press **T**. Attempt the qu
 
 ## Explore the Transformer
 
-**[Open the interactive study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&ground=1)** or press **G** in the full or NLP presentation. The same player can replay both trained encoders. For a new sentence, choose **Try text** in the NLP chapter or use [Python and the stored weights](NLP/Transformer.md#run-it). No account or hardware is needed for the browser study.
+**[Open the interactive study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&ground=1)** or press **G** in the full journey or earlier NLP study. The same player can replay both trained encoders. For a new sentence, choose **Try text** in the NLP chapter or use [Python and the stored weights](NLP/Transformer.md#run-it). No account or hardware is needed for the browser study.
 
 1. Start with **Follow the wall**. In Attention choose **wall**. Head 1 assigns it 40.33% of this row.
 2. Try **Compound**. In Errors inspect test 119. The classifier favors navigation, the request is withheld.
@@ -52,117 +86,9 @@ At any of the 31 course stops, choose **Test me** or press **T**. Attempt the qu
 
 [Training and use](NLP/Transformer.md) · [All 280 ground examples](NLP/steering/turns.csv) · [Results and failures](NLP/steering/evaluation.json) · [Windows memory](NLP/Memory.json) · [Code and lecture map](NLP/Academic-ledger.csv)
 
-## Choose a route
+## Disclosure
 
-| Presentation | Show the audience | Open the evidence |
-| --- | --- | --- |
-| [All 35 stops](https://khaledsucceed.github.io/EVIDENCE-AI/) | Follow one inspection from the lens to human review. | [Sources, splits and limits](DATA.md) |
-| [CSE281 · DIP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) | [Rebuild a pixel](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#kernel). Compare a success and a regression. | [600 pairs](DIP/stages.csv) · [Case 12](DIP/cases/case-12.json) · [Case 0](DIP/cases/case-0.json) · [Code](DIP/main.py#L76) |
-| [AIE231 · NN](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231) | [Move the front reading by one centimetre](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#turn). Only 90 cm has a recorded label. | [5,456 rows](NN/sensor_readings_4.csv#L5065) · [Error 5064](NN/record-5064.json) · [Results](NN/results.json) · [Code](NN/main.py#L34) |
-| [AIE241 · NLP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) | [Investigate a missed refusal](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241#refusal). Compare the classifier with the rule. | [129 requests](NLP/commands.csv) · [Six misses](NLP/errors.csv) · [HuRIC](NLP/DATA.md) · [Code](NLP/main.py#L570) |
-
-Scroll or use the arrows. **M** opens the menu, **E** opens the calculation, lecture pages and source lines. **Space** pauses or resumes the guide. Use the controls on screen to try a change, reset it or export the selected record.
-
-The site combines saved evidence with new text inference in the browser. The [image program](DIP/), [navigation experiment](NN/) and [language interface](NLP/) also accept new inputs in Python. The [NLP report](NLP/Mission-Intelligence.pdf) and [executed notebook](NLP/Mission-Intelligence.ipynb) cover the word models and the paired Transformer. Pages 10–12 explain the training split, the 48-request comparison and an attention row. The [evidence guide](NLP/Transformer.md) also covers the separate ground simulation.
-
-## Find your part
-
-Expand your course. Check the current speaking order privately. A section describes what to present, not who wrote the code. Open a topic to rehearse its first scene. Use the line links to show the code, then explain one input, one result and one limitation. A cue is a speaking point. Several cues may share a scene. Each route has a 12-minute rehearsal budget.
-
-<details>
-<summary><strong>CSE281 · DIP</strong> · 7 sections · 12 cues · 6 stops</summary>
-
-These seven PipeFollow tasks use the original cue numbers as handoff points. The original visibility lecture remains a separate experiment. A team-file link identifies the implementation. Only the techniques mapped to lecture pages in the [image guide](DIP/README.md) are used in this course comparison.
-
-| Part | PipeFollow speaking task | Cues | Time | Show the evidence |
-| --- | --- | --- | --- | --- |
-| DIP-01 | M1 · Water simulation and noise | 1–2 | 1:35 | [Conditions](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m1_simulator.py#L19-L35) · [900 variants](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&view=study#exposure) |
-| DIP-02 | [M2 · Colour and water type](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=colour&pick=3#exposure) | 3 | 1:35 | [Colour comparison](DIP/main.py#L1549-L1605) |
-| DIP-03 | M3 · Contrast and sharpening | 4 | 1:45 | [Unsharp mask](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m3_contrast.py#L23-L25) · [Measured branch](DIP/main.py#L1116-L1119) |
-| DIP-04 | M4 · Denoising and dehazing | 5 | 1:45 | [Median only](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m4_denoise_dehaze.py#L6-L8) · [Joint comparison](DIP/pipe-study.json) |
-| DIP-05 | [M5 · Edges and line finding](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=3&focus=rows#relief) | 6–7 | 1:50 | [Edge map](DIP/main.py#L1084-L1113) · [Read two rows](DIP/main.py#L1045-L1081) |
-| DIP-06 | [M6 · Segmentation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=44&focus=region#relief) | 8–9 | 1:45 | [Split and check](DIP/main.py#L1321-L1402) · [Score](DIP/main.py#L1122-L1129) |
-| DIP-07 | M7 · Frequency and compression | 10–12 | 1:45 | [Spectrum](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m7_freq_compress.py#L20-L23) · [DCT and quantization](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m7_freq_compress.py#L38-L52) |
-
-[Earlier visibility cues](DIP/cues.csv) · [Function index](DIP/functions.csv) · [Run this course](DIP/)
-
-</details>
-
-<details>
-<summary><strong>AIE231 · NN</strong> · 6 sections · 13 cues · 10 stops</summary>
-
-| Part | Open your first scene | Cues | Time | Start in main.py |
-| --- | --- | --- | --- | --- |
-| NN-01 | [Problem, dataset and split](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#range) | 1–3 | 1:55 | [20](NN/main.py#L20) · [315](NN/main.py#L315) · [74](NN/main.py#L74) |
-| NN-02 | [Input checks and normalisation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#network) | 4 | 1:50 | [41](NN/main.py#L41) |
-| NN-03 | [Architecture and forward propagation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#sum) | 5 | 2:00 | [34](NN/main.py#L34) |
-| NN-04 | [Loss, backpropagation and updates](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#loss) | 6–7 | 2:10 | [290](NN/main.py#L290) · [101](NN/main.py#L101) |
-| NN-05 | [Training, selection and evaluation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#epochs) | 8–10 | 2:05 | [126](NN/main.py#L126) · [175](NN/main.py#L175) · [61](NN/main.py#L61) |
-| NN-06 | [Failure analysis and operator review](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#turn) | 11–13 | 2:00 | [366](NN/main.py#L366) · [323](NN/main.py#L323) · [286](NN/main.py#L286) |
-
-[All cue actions, course references and handoffs](NN/cues.csv) · [Function index](NN/functions.csv) · [Run this course](NN/)
-
-</details>
-
-<details>
-<summary><strong>AIE241 · NLP</strong> · 6 sections · 15 cues · 15 stops</summary>
-
-| Part | Open your first scene | Cues | Time | Start in main.py |
-| --- | --- | --- | --- | --- |
-| NLP-01 | [The request, the words and the split](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241#request) | 1–3 | 1:55 | [909](NLP/main.py#L909) · [73](NLP/main.py#L73) · [817](NLP/main.py#L817) |
-| NLP-02 | [From words to feature values](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241#counts) | 4–5 | 1:55 | [88](NLP/main.py#L88) · [104](NLP/main.py#L104) |
-| NLP-03 | [Learned weights and the suggested intent](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241#product) | 6–7 | 2:00 | [219](NLP/main.py#L219) · [222](NLP/main.py#L222) |
-| NLP-04 | [Training, validation and the six errors](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241#validation) | 8–10 | 2:10 | [185](NLP/main.py#L185) · [871](NLP/main.py#L871) · [895](NLP/main.py#L895) |
-| NLP-05 | [HuRIC tagging and evidence questions](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241#tags) | 11–12 | 2:00 | [725](NLP/main.py#L725) · [335](NLP/main.py#L335) |
-| NLP-06 | [Live requests, refusals and confirmation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241#boundary) | 13–15 | 2:00 | [790](NLP/main.py#L790) · [918](NLP/main.py#L918) · [639](NLP/main.py#L639) |
-
-[All cue actions, course references and handoffs](NLP/cues.csv) · [Function index](NLP/functions.csv) · [Run this course](NLP/)
-
-</details>
-
-The sections are rehearsal options. Confirm the roster and speaking order with the team. Keep personal details and votes private. Each person should be able to locate the input, explain an error and demonstrate the whole course.
-
-## Review in five minutes
-
-Install Python 3.11. Download the [current source ZIP](https://github.com/KhaledSucceed/EVIDENCE-AI/archive/refs/heads/main.zip) and extract it, or clone the repository. Open a terminal at the folder containing `NN`, `NLP` and `DIP`.
-
-```sh
-python -B check.py
-python -m venv .venv
-```
-
-Activate the environment with `.venv\Scripts\activate.bat` in Windows Command Prompt or `. .venv/bin/activate` on macOS or Linux. Then run the demo checks.
-
-```sh
-python -m pip install -r requirements.txt
-python -B check.py --run
-```
-
-The first check needs only the standard library. The second invokes all three programs. It creates a temporary test image for the DIP file path, compares two NN predictions and checks that a negated request cannot create a proposal. Neither check trains on evaluation data. The optional training and notebook packages have separate instructions.
-
-## Questions we would like reviewers to challenge
-
-1. In [DIP](DIP/), does performance on simulated degradations justify claims about a new photograph? Which pairs get worse?
-2. In [NN](NN/), how much evidence about a different environment can a chronological split of one run provide?
-3. In [NLP](NLP/), why can a classifier prefer enhancement while a rule refuses the same sentence?
-
-For reproducible feedback, record the [commit](https://github.com/KhaledSucceed/EVIDENCE-AI/commits/main/), course, case number, observed output and the question. Keep personal details and images out of public issues.
-
-## Scope and disclosure
-
-Each directory has one primary course program, `main.py`. This repository is for review. It does not assert acceptance of an academic topic, a grade, individual contribution or a hardware demonstration. Wall following is a candidate. Mission Intelligence compares word features and Transformer predictions before a separate rule check. Both topics still need academic confirmation. The image study uses a restricted archive. Numerical results and instructions for an authorised rerun are included. No course PDF or private image is redistributed.
-
-See the [data and source register](DATA.md) for origins, split definitions and the limits of these results. OpenAI Codex assisted with implementation, testing, analysis, review materials and documentation. Team members must independently verify every claim and accurately identify their own work.
-
-### Present the project
-
-Open [PipeFollow · seven parts](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&talk=1) or [Mission Intelligence · fifteen stops](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&talk=1). Both use the existing camera and evidence. Arrow keys and the on-screen arrows include the two extra handoffs in the image discussion. **H** switches speakers at a shared stop. **B** opens the experiment. **T** opens a question and **E** opens sources and code.
-
-The [image presentation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) and the [language presentation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) open with first names. The same speakers appear in the full journey. The [navigation candidate](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231) uses the saved rehearsal order and shows a topic where the name is unknown. Use the menu to start at a person’s section. The image menu links directly to the original files. M6 and M7 are practice turns pending a choice. The language route uses a rehearsal order. Display names indicate who speaks, without establishing authorship or official enrolment.
-
-Use **P** to edit, hide or restore the names. **Apply** updates this tab. **Copy team link** shares that edited list with anyone who has the link. Keep custom lists and input files private. The normal address uses the first names in the release. Use **H** to hand over at a shared stop, or use the arrow keys. The [earlier visibility study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&talk=0) remains available.
-
-The M3 and M4 example uses a synthetic 9 × 9 image. Its first four columns are 96 and the rest are 160, with the centre replaced by 0 or 255. The evaluated branch applies M4 before M3. The M7 constant blocks use the first divisor 16 at quality 50. Both demonstrations are outside the 900 variants. Run `python -B check.py --run` to verify these alongside the model and image checks. The original [visibility study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) keeps its own results.
+OpenAI Codex assisted with design, authored examples, implementation, evaluation, documentation and visual presentation. The [current report](https://khaledsucceed.github.io/EVIDENCE-AI/REPORT.html#part-12) describes the assistance. Each presenter must check the evidence and accurately identify their own work. No grade, academic acceptance, enrolment or physical autonomy is claimed.
 
 ## Work together on GitHub
 

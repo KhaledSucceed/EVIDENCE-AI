@@ -1,3 +1,11 @@
+# CP59 · Underwater visibility and localisation
+
+[Seven presenters](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) · [Slide times and code](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html#CSE281) · [M5 gap](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#relief) · [M6 measured cases](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#exceptions) · [M7 compression](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#return) · [Full comparison](paired/README.md)
+
+The current talk connects M1–M7 to five synthetic examples and measured results. M6 and M7 are provisional speaker cues. The real archive stays with its custodians. The different resolution, sample sizes and two fitted team paths are documented in [the methods note](paired/README.md).
+
+---
+
 # PipeFollow and underwater visibility · CSE281
 
 [Inspect the two-strip failure](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe#exceptions) · [Explore 900 variants](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&view=study#exceptions) · [Numerical record](pipe-study.json) · [Code](main.py#L999-L1313)

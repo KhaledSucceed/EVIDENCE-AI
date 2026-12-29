@@ -1,3 +1,17 @@
+# CP59 evidence map
+
+| Source | What belongs in the denominator | Records |
+| --- | --- | --- |
+| AIE241 controlled word roles | 681 training, 88 validation, 84 held-out authored English and Egyptian Arabic requests. | [Protocol](NLP/readback/protocol.json) · [Per-item results](NLP/readback/evaluation.json) |
+| AIE241 HuRIC | Separate published English study. The 120 test items have their own roles. | [Access](NLP/DATA.md) · [Public browser replay](review/corpus59.json) |
+| Word order | 36 authored pairs, 72 class decisions. No unscored example contributes to the study. | [Protocol and per-model outcomes](NLP/contrast/README.md) |
+| Answering | 26 validation and 48 test questions over 12 fields. A withheld answer can be correct. | [Protocol](NLP/readback/qa-protocol.json) · [Evidence hashes](NLP/readback/evidence-lock.json) |
+| CSE281 | 60 distinct sources × 15 simulations. Only 40 sources are held out for the visibility experiment. Numerical results only. | [Course and team analyses](DIP/paired/README.md) |
+| AIE231 | Published UCI four-distance data, 5,456 records. The hypothetical 89 cm edit has no label. | [Method](NN/README.md) · [History](review/history.json) |
+| Engineering | One recorded visual training example, 64 tile scores. Timings are repeated inferences. | [Stored numeric fixture](NLP/readback/fixture.json) · [Timings](Bridge/README.md) |
+
+The [synthetic target](tools/public_target.py) and synthetic strips illustrate operations and are excluded from measured scene counts. The laboratory runs on fixed software examples with no motor output. The older studies below retain their original scoring units.
+
 # Data and source register
 
 [Review index](README.md)

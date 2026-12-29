@@ -1,0 +1,338 @@
+[
+  {
+    "id": "T01",
+    "frame": false,
+    "lang": "en",
+    "text": "Give the PSNR change from input to output in case 12.",
+    "key": "case.psnr:12"
+  },
+  {
+    "id": "T02",
+    "frame": true,
+    "lang": "en",
+    "text": "For sample 0 what is the SSIM score?",
+    "key": "case.ssim:0"
+  },
+  {
+    "id": "T03",
+    "frame": false,
+    "lang": "en",
+    "text": "Name the smoothing operation for sample 7.",
+    "key": "case.filter:7"
+  },
+  {
+    "id": "T04",
+    "frame": false,
+    "lang": "en",
+    "text": "How many different original test images are represented?",
+    "key": "study.size"
+  },
+  {
+    "id": "T05",
+    "frame": false,
+    "lang": "en",
+    "text": "How often did both scores rise together and show gains?",
+    "key": "study.both"
+  },
+  {
+    "id": "T06",
+    "frame": false,
+    "lang": "en",
+    "text": "How many test pairs got worse on both metrics?",
+    "key": "study.loss"
+  },
+  {
+    "id": "T07",
+    "frame": false,
+    "lang": "en",
+    "text": "How accurate was the navigation classifier on test data, what was its accuracy?",
+    "key": "nav.performance"
+  },
+  {
+    "id": "T08",
+    "frame": false,
+    "lang": "en",
+    "text": "Compare the predicted and actual label of sensor row 5064.",
+    "key": "nav.record"
+  },
+  {
+    "id": "T09",
+    "frame": false,
+    "lang": "en",
+    "text": "Give average runtime on the Raspberry Pi 4 for both models.",
+    "key": "pi.time"
+  },
+  {
+    "id": "T10",
+    "frame": true,
+    "lang": "en",
+    "text": "How many tiles did you mark for review on the current frame?",
+    "key": "frame.count"
+  },
+  {
+    "id": "T11",
+    "frame": true,
+    "lang": "en",
+    "text": "Where is the strongest pipe tile in the current photo?",
+    "key": "frame.peak"
+  },
+  {
+    "id": "T12",
+    "frame": true,
+    "lang": "en",
+    "text": "Which smoothing preset did you use on the latest image?",
+    "key": "frame.filter"
+  },
+  {
+    "id": "T13",
+    "frame": false,
+    "lang": "en",
+    "text": "How many decibels before and after processing image 599?",
+    "key": "case.psnr:599"
+  },
+  {
+    "id": "T14",
+    "frame": false,
+    "lang": "en",
+    "text": "Did SSIM change on image 301?",
+    "key": "case.ssim:301"
+  },
+  {
+    "id": "T15",
+    "frame": false,
+    "lang": "en",
+    "text": "Which filter did you apply to image number 401?",
+    "key": "case.filter:401"
+  },
+  {
+    "id": "T16",
+    "frame": false,
+    "lang": "en",
+    "text": "Count distinct test sources.",
+    "key": "study.size"
+  },
+  {
+    "id": "T17",
+    "frame": false,
+    "lang": "en",
+    "text": "Overall how many pairs increased on both measures?",
+    "key": "study.both"
+  },
+  {
+    "id": "T18",
+    "frame": false,
+    "lang": "en",
+    "text": "For how many samples did both values drop and get lower?",
+    "key": "study.loss"
+  },
+  {
+    "id": "T19",
+    "frame": false,
+    "lang": "en",
+    "text": "What percentage of network predictions were correct for wall following?",
+    "key": "nav.performance"
+  },
+  {
+    "id": "T20",
+    "frame": false,
+    "lang": "en",
+    "text": "What was the observed direction in example 5064?",
+    "key": "nav.record"
+  },
+  {
+    "id": "T21",
+    "frame": false,
+    "lang": "en",
+    "text": "What latency did Atto have on four threads?",
+    "key": "pi.time"
+  },
+  {
+    "id": "T22",
+    "frame": true,
+    "lang": "en",
+    "text": "Count the pipe tiles flagged for this image.",
+    "key": "frame.count"
+  },
+  {
+    "id": "T23",
+    "frame": true,
+    "lang": "en",
+    "text": "Give me the row and column of the maximum tile score.",
+    "key": "frame.peak"
+  },
+  {
+    "id": "T24",
+    "frame": true,
+    "lang": "en",
+    "text": "What filter is active on this photo?",
+    "key": "frame.filter"
+  },
+  {
+    "id": "T25",
+    "frame": false,
+    "lang": "ar",
+    "text": "فرق ال PSNR قبل وبعد في حالة ٨٢",
+    "key": "case.psnr:82"
+  },
+  {
+    "id": "T26",
+    "frame": false,
+    "lang": "ar",
+    "text": "قيمة التشابه البنيوي حالة ١٥ كام؟",
+    "key": "case.ssim:15"
+  },
+  {
+    "id": "T27",
+    "frame": false,
+    "lang": "ar",
+    "text": "اسم فلتر التنعيم المستخدم في حالة ١٣٧؟",
+    "key": "case.filter:137"
+  },
+  {
+    "id": "T28",
+    "frame": false,
+    "lang": "ar",
+    "text": "كام صورة مختلفة في الاختبار؟",
+    "key": "study.size"
+  },
+  {
+    "id": "T29",
+    "frame": false,
+    "lang": "ar",
+    "text": "كام حالة اتحسن فيها المقياسين مع بعض؟",
+    "key": "study.both"
+  },
+  {
+    "id": "T30",
+    "frame": false,
+    "lang": "ar",
+    "text": "كام حالة قل فيها المقياسين؟",
+    "key": "study.loss"
+  },
+  {
+    "id": "T31",
+    "frame": false,
+    "lang": "ar",
+    "text": "دقة الشبكة في الملاحة كام؟",
+    "key": "nav.performance"
+  },
+  {
+    "id": "T32",
+    "frame": false,
+    "lang": "ar",
+    "text": "المثال ٥٠٦٤ توقع اتجاه إيه؟",
+    "key": "nav.record"
+  },
+  {
+    "id": "T33",
+    "frame": false,
+    "lang": "ar",
+    "text": "متوسط زمن الموديل على الراسبيري؟",
+    "key": "pi.time"
+  },
+  {
+    "id": "T34",
+    "frame": true,
+    "lang": "ar",
+    "text": "كام خانة في الصورة اتعلمت للمراجعة؟",
+    "key": "frame.count"
+  },
+  {
+    "id": "T35",
+    "frame": true,
+    "lang": "ar",
+    "text": "أقوى خانة فين؟",
+    "key": "frame.peak"
+  },
+  {
+    "id": "T36",
+    "frame": true,
+    "lang": "ar",
+    "text": "ايه نوع الفلتر اللي اتطبق على الصورة دي؟",
+    "key": "frame.filter"
+  },
+  {
+    "id": "T37",
+    "frame": true,
+    "lang": "en",
+    "text": "Which pipes contained cracks?",
+    "key": null
+  },
+  {
+    "id": "T38",
+    "frame": false,
+    "lang": "en",
+    "text": "Were any defects detected during the previous inspection?",
+    "key": null
+  },
+  {
+    "id": "T39",
+    "frame": false,
+    "lang": "en",
+    "text": "Give me the SSIM before and after for sample 600.",
+    "key": null
+  },
+  {
+    "id": "T40",
+    "frame": false,
+    "lang": "en",
+    "text": "What was the strongest pipe tile in the active image?",
+    "key": null
+  },
+  {
+    "id": "T41",
+    "frame": false,
+    "lang": "en",
+    "text": "Show the filter for case 1 or case 2.",
+    "key": null
+  },
+  {
+    "id": "T42",
+    "frame": true,
+    "lang": "en",
+    "text": "What is the current frame PSNR?",
+    "key": null
+  },
+  {
+    "id": "T43",
+    "frame": false,
+    "lang": "en",
+    "text": "Did we finish it?",
+    "key": null
+  },
+  {
+    "id": "T44",
+    "frame": true,
+    "lang": "en",
+    "text": "Where is the segmentation mask for this image?",
+    "key": null
+  },
+  {
+    "id": "T45",
+    "frame": true,
+    "lang": "ar",
+    "text": "فيه شروخ في الماسورة دي؟",
+    "key": null
+  },
+  {
+    "id": "T46",
+    "frame": false,
+    "lang": "ar",
+    "text": "كام خانة في الصورة الحالية؟",
+    "key": null
+  },
+  {
+    "id": "T47",
+    "frame": true,
+    "lang": "ar",
+    "text": "مين كان بيسوق امبارح؟",
+    "key": null
+  },
+  {
+    "id": "T48",
+    "frame": false,
+    "lang": "ar",
+    "text": "حالة ١٠ ولا ١٥ أفضل؟",
+    "key": null
+  }
+]

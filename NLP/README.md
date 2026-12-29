@@ -1,6 +1,45 @@
+# AIE241 · Read it back
+
+[Present](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) · [Find your section](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html#AIE241) · [Current technical report](https://khaledsucceed.github.io/EVIDENCE-AI/REPORT.html) · [Executed notebook](Readback.ipynb) · [Test a question](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&view=frame#evidence)
+
+## Replaying the study
+
+Begin by [moving one “not”](contrast/README.md). Compare both models before applying the review rule. Then switch from a single label to the token roles in “Inspect pipe A but do not inspect pipe B”. The intake mode is explicit. The program predicts word roles and groups them using a written rule. Questions use a separate retrieval and validation procedure. There are no defect labels. All scientific logic is in `main.py`. The app does not interpret a request as a finding or a command to move.
+
+From the repository root, use Python 3.11 and a fresh environment. For this course alone, install `python -m pip install -r NLP/requirements.txt`. For the interactive notebook install `python -m pip install -r NLP/requirements-notebook.txt` in your selected kernel. The [root instructions](../README.md) cover the two command modes. Run the following in UTF-8.
+
+```text
+python NLP/main.py --readback "Inspect pipe A but do not inspect pipe B" --full
+python NLP/main.py --readback "حسّن الصورة ومتتبعش الحيطة" --whole-words
+python NLP/main.py --readback "حسّن الصورة ومتتبعش الحيطة" --full
+python NLP/main.py --qa "How many tiles are flagged in this photo?" --fixture --full
+python NLP/main.py --qa "Which pipes contained cracks?" --fixture --full
+python NLP/main.py --role-audit
+python NLP/main.py --evaluate-roles NLP/readback/frozen --output ../replayed-roles.json
+python NLP/main.py --evaluate-qa NLP/readback/qa-freeze.json --output ../replayed-qa.json
+```
+
+The first request returns `want` for A and `avoid` for B. The joined negative is unknown in the whole-word comparison. The split reading shows the excluded action. The stored fixture gives 10 flagged tiles. A crack question is withheld. The 84-request exact counts were 29 unigram, 78 bigram with backoff and 9 attention on split forms. The 120-item published English task uses a different target definition. Never pool its numbers with the authored task.
+
+The notebook executes the frozen comparisons. Its environment needs the live dependencies plus a Jupyter kernel. The optional `requirements-notebook.txt` records tools for notebooks, and `readback/requirements-fit.txt` describes the separate CPU training environment. Preserve the fixed split and model choice. Optional fitting is available through `python NLP/main.py readback --help`. Use fresh output paths, select on validation only and never report a new exploratory response as a held-out score.
+
+
+
+## What changed in CP59?
+
+The 36 contrast pairs compare two training sets using frozen classifiers before applying the review policy. On the paired fit, both classifiers get 8/8 explicit negative pairs fully correct but 0/12 complete scope pairs. The paired Transformer changes its probabilities on all 12 scope pairs without changing its top class. The [position control](contrast/positions.json) repeats those inputs with the learned positions removed, without training or replacing the checkpoint.
+
+The word-role study is separate. On split forms, the selected bigram model with backoff matched every requested role on 78 of 84 instructions. The attention model got 9 of 84. For [questions](readback/qa-evaluation.json), count retrieval and TF-IDF tied on validation. Counts came first in the locked order. It returned 45 correct decisions in 48 test questions, including 12 correct refusals. None of those facts demonstrates general-purpose language understanding or crack detection.
+
+The accompanying browser implementation is [browser-inference.mjs](../Studio/dive/inside/browser-inference.mjs). [Export the retrieval assets](../tools/export_browser.py) and [verify Python parity](../tools/verify_browser.py) after approved changes. The original study and the comparison use different inputs and scoring rules. Do not merge their results.
+
+OpenAI Codex assisted with writing controlled samples, implementation, testing and analysis. See [the disclosure](https://khaledsucceed.github.io/EVIDENCE-AI/REPORT.html#part-12).
+
+---
+
 # Mission Intelligence
 
-[Open the 15 scenes](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) · [Technical report](Mission-Intelligence.pdf) · [Executed notebook](Mission-Intelligence.ipynb) · [Source](main.py) · [Data](DATA.md)
+[Open the 15 scenes](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&edition=study) · [Earlier technical report](Mission-Intelligence.pdf) · [Executed notebook](Mission-Intelligence.ipynb) · [Source](main.py) · [Data](DATA.md)
 
 ## Can the model learn a prohibition?
 
@@ -47,7 +86,7 @@ Use **NLP** as the project root for the commands and notebook below. From a clon
 **AIE241 · Natural Language Processing**  
 Can an inspection robot distinguish “Restore the image” from “Do not restore the image”? The selected classifier favors enhancement in both cases. The grammar refuses the negation. The operator can see both decisions.
 
-[Technical report](Mission-Intelligence.pdf) · [Executed notebook](Mission-Intelligence.ipynb) · [Code](main.py) · [Protocol](protocol.json) · [Data](DATA.md) · [Checks](tests/independent.py)
+[Earlier technical report](Mission-Intelligence.pdf) · [Executed notebook](Mission-Intelligence.ipynb) · [Code](main.py) · [Protocol](protocol.json) · [Data](DATA.md) · [Checks](tests/independent.py)
 
 ## Run the live discussion
 

@@ -217,7 +217,7 @@ export function read(state,i){
    provenance='Engineering review · separate saved inputs';
    copy=i===33?'The image, distances and words came from different records. A language rule may offer a proposal. The measurements cannot give it permission.':'The robot stays still. Inspect the three records again. What would you want to know before trusting its next turn?';
    value=i===33?'No device connected  /  motor_output = false':review[o.review].join('  /  ');
-   controls=i===33?btn('gate','Review the rule')+btn('next','Return to the robot →'):pick('review','Review record',['DIP','NN','NLP'],o.review)+btn('compare','Compare','primary')+btn('restart','Start again ↺');
+   controls=i===33?btn('gate','Review the rule')+btn('next','Return to the robot →'):pick('review','Review record',['DIP','NN','NLP'],o.review)+btn('compare','Compare','primary')+btn('restart','Restart');
    review.forEach(([name,v])=>e(name,v));e('Execution','None · motor_output = false');
    data={case:f.id,input:point.raw,request:q.input,suggestion:q.predicted,rule:q.decision.rule_label,human_confirmed:false,motor_output:false}
  }
@@ -226,7 +226,7 @@ export function read(state,i){
  const base={i,title,copy,value,controls,caption,rows,data,evidence,provenance,topic:src,notes:b.lessons[t.id]??[],number,chapter:reference?courses.code+'   /   '+(i===31?'Saved requests':t.name):i===0?'The inspection robot':courses.alias+'  /  '+t.name};
  return i===34&&o.recheck?compare(state,base):base
 }
-const menuLinks='<div class="tools"><a href="./">Full journey</a><a href="?present=CSE281">DIP</a><a href="?present=AIE231">NN</a><a href="?present=AIE241">NLP</a></div>';
+const menuLinks='<div class="tools"><a href="./">Full journey</a><a href="?present=CSE281">DIP</a><a href="?present=AIE231">NN</a><a href="?present=AIE241">NLP</a><a href="?present=AIE241#evidence">Live lab</a></div>';
 export function evidencePage(f){
  const t=f.topic,source=t?.course+'/main.py',shot=shots[f.i];
  let h='<h2 id="sheetTitle">'+esc(f.i===31?'Two saved requests':t?.title||'The inspection record')+'</h2><div class="eyebrow">'+esc(f.provenance)+'</div>';
@@ -252,6 +252,7 @@ export function evidencePage(f){
 }
 export function directory(i,s,motion){
  let h='<h2 id="sheetTitle">Choose a <em>stop.</em></h2>'+menuLinks+
+   '<p class="meta">The 35-stop study keeps the PipeFollow work and the earlier sentence classifier. The course links open the current five-minute talks. In the live lab you can read two clauses and ask about one photograph.</p>'+
    '<p class="meta">Scroll or use the arrows. Space plays the journey. E opens Evidence. Press T at a course stop to rehearse or G to explore the Transformer in the NLP or full route. Esc returns to the scene.</p>'+
    (!course?'<div class="tools">'+btn('compare','Compare at the turn')+'</div>':'')+'<div class="routegrid">';
  for(const t of shots.slice(firstView,finalView+1))h+='<button data-jump="'+t.i+'" '+(i===t.i?'aria-current="step"':'')+'><b>'+num(t.i-firstView+1)+'</b> '+esc(t.i===31?'Saved requests':t.name)+'</button>';

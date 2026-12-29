@@ -1,7 +1,3 @@
-# Course demo environment tested on CPython 3.11.9. Training is separate.
-numpy==2.4.6
-opencv-python==5.1.0.95
-scipy==1.17.1
-scikit-image==0.26.0
-nltk==3.10.4
-pillow==13.0.0
+# CP59 public checks. Historical environments are documented per study.
+-r requirements-live.txt
+-r NLP/requirements.txt
