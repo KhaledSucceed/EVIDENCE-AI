@@ -16,6 +16,7 @@
 <link href="./Studio/dive/inside/field.css?v=51" rel="stylesheet">
 <script type="importmap">
 {"imports":{
+  "./Studio/dive/inside/readback.mjs":"./Studio/dive/inside/readback.mjs?v=59.2",
   "./Studio/dive/inside/workrooms.mjs":"./Studio/dive/inside/workrooms.mjs?v=52",
   "./Studio/dive/inside/reading-room.mjs?v=47":"./Studio/dive/inside/reading-room.mjs?v=59",
   "./Studio/dive/inside/field.mjs?v=50":"./Studio/dive/inside/field.mjs?v=51",
@@ -50,7 +51,7 @@ if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
   document.documentElement.classList.add('seminar');
   for(const key of ['frame','seminar','comparison']){
    const style=document.createElement('link');style.rel='stylesheet';
-   const version=key==='seminar'?'59.1':'59';
+   const version=key==='seminar'?'59.2':'59';
    style.href='./Studio/dive/inside/'+key+'.css?v='+version;document.head.append(style)
   }
 }else{

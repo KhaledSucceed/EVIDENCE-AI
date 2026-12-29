@@ -176,7 +176,7 @@ export function languageSheet(k,d,s){
    const m=c.method;
    return `<h2 id="sheetTitle">Read the <em>actual tags.</em></h2><p>${fname[m]} · ${c.morphology?'Split forms':'Whole words'} · press any token</p>
    <p dir="auto">${safe(c.text)}</p>${trace57(c,m,s.liveunit,s.livehead,true)}
-   <p class="meta">${c.parts.map((a,i)=>a.length>1?safe(c.surface[i])+' → '+safe(a.join(' + ')):'').filter(Boolean).join(' · ')}</p>
+   ${c.parts.map((a,i)=>a.length>1?`<p class="ss-parts" dir="ltr"><bdi dir="auto">${safe(c.surface[i])}</bdi> → <bdi dir="auto">${safe(a.join(' + '))}</bdi></p>`:'').join('')}
    <p>${safe(c.questions.join(' ')||c.limit)}</p>
    <p class="meta">The role predictions come first. Grouping attaches following predicted arguments to the latest action. Contradiction, unfamiliar words and missing information can request clarification. Nothing is executed.</p>${press('save','Export JSON trace')}`
  }

@@ -60,6 +60,22 @@ html.seminar{scroll-snap-type:y mandatory;--rim:clamp(34px,5vw,105px);--bottom:c
 .ss-tokens{margin:.85em 0;display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
 .ss-tokens[dir=rtl] bdi{font-family:Tahoma,Arial,sans-serif}
 .ss-tokens[dir=rtl] small{direction:ltr}
+/* Keep the word and its role readable together, including inside the live drawer. */
+.seminar :is(#paper,.ss-work) .ss-tokens button[data-do]{
+ --selection:var(--aqua);touch-action:manipulation;
+}
+.seminar :is(#paper,.ss-work) .ss-tokens button:is(.ss-avoid,.ss-negator){--selection:var(--gold)}
+.seminar :is(#paper,.ss-work) .ss-tokens button[data-do]:hover:not([aria-pressed=true]){
+ background:#18383b;border-color:var(--selection);color:var(--paper)
+}
+.seminar :is(#paper,.ss-work) .ss-tokens button[data-do][aria-pressed=true]{
+ color:#062320!important;background:var(--selection);border-color:var(--selection);box-shadow:none
+}
+.seminar :is(#paper,.ss-work) .ss-tokens button[data-do][aria-pressed=true] small{color:inherit;font-weight:650}
+.seminar :is(#paper,.ss-work) .ss-tokens button[data-do]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.seminar #paper .ss-parts{display:flex;gap:.45em;flex-wrap:wrap;align-items:baseline;line-height:1.6;margin:.7em 0;font-size:17px;color:var(--paper)}
+.seminar #paper .ss-parts bdi{font-family:Tahoma,Arial,sans-serif;letter-spacing:0}
+.seminar #paper .ss-parts bdi:last-child{color:var(--aqua)}
 .ss-tokens:has(>span:nth-child(9)),.ss-tokens:has(>button:nth-child(9)):has(.ss-negator:nth-child(4)){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .ss-tokens:has(>span:nth-child(9))>span{min-width:0}
 .seminar .ss-tokens>span,.seminar .ss-tokens button[data-do]{padding:.55em .45em;flex:auto;text-align:center;min-width:36px;max-width:100%;display:flex;flex-direction:column;gap:3px;border:0;border-radius:4px;background:#c3f8f10a;border-bottom:2px solid #b4e6df55;align-items:center;justify-content:center;overflow-wrap:anywhere}
