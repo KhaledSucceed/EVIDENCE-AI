@@ -1,5 +1,7 @@
 # Mission Intelligence
 
+[Open the 15 scenes](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) · [Technical report](Mission-Intelligence.pdf) · [Executed notebook](Mission-Intelligence.ipynb) · [Source](main.py) · [Data](DATA.md)
+
 ## Can the model learn a prohibition?
 
 [Compare raw inspection predictions](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation#live-request) · [Compare ground directions](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation&view=steering#request) · [Training, failure cases and replay](Transformer.md#the-paired-experiment)
@@ -16,17 +18,29 @@ This is a failure. The raw paired encoder says **enhance**, then the separate re
 
 **[Type a new request](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language#refusal)** · **[Try an Egyptian Arabic turn](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&view=steering#request)** · [Practice pairs, held-out errors and course references](Transformer.md#what-happens-when-we-remove-not)
 
-The **Try text** lab runs both classifiers in your tab. Inspect the proposed label and the separate decision. **Transformer** opens the recorded training study. The report and notebook below cover the earlier word-model comparison. The lab, its rehearsal inputs and its decisions are a separate extension.
+The **Try text** lab runs the saved classifiers in your tab. Compare the top label before review with the final decision. **Transformer** opens the recorded training study.
+
+The report covers the word models and HuRIC on pp. 1–9. Pages 10–12 explain the paired inspection experiment. The notebook replays both studies using the same course program. Each paired model caught 22 of the 24 prohibitions. The word-count model got 21 affirmative requests right and the Transformer got 15. This accounts for the six additional correct predictions on the 48-request challenge.
+
+Try the same words with each saved model from the NLP folder. The third command writes a new file. Choose a fresh output path on subsequent runs.
+
+```sh
+python -B main.py --negation "Do not suggest a navigation action now"
+python -B main.py --negation "Never restore this blurry frame"
+python -B main.py --evaluate-negation --output paired.json
+```
+
+For the first request the original Transformer favors navigation at 57.79%. The paired Transformer chooses rejection at 99.83%. In the second, the paired Transformer wrongly favors enhancement at 61.13%. The independent review withholds the request. Neither case moves the robot.
 
 [All courses](../README.md) / [Source register](../DATA.md)
 
 **[Open the Transformer](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&ground=1) · [Run a new request](Transformer.md#run-it) · [See the exact source](main.py#L1030-L1585)**
 
-Two compact encoders were trained from scratch. They address [inspection requests](commands.csv) and [ground directions](steering/turns.csv) separately. The word-count baselines won both small tests. [Compare results and failures](steering/evaluation.json), [inspect the trained files](steering/models.json) or [check lecture pages](Academic-ledger.csv). The website offers recorded examples. New sentences run locally with Python.
+Two compact encoders were trained from scratch. They address [inspection requests](commands.csv) and [ground directions](steering/turns.csv) separately. The word-count baselines won both small tests. [Compare results and failures](steering/evaluation.json), [inspect the trained files](steering/models.json) or [check lecture pages](Academic-ledger.csv). You can try new sentences in the browser or in Python. The website and report keep the separate ground experiment outside the inspection scores.
 
 ## Earlier word-model experiment
 
-The following report, completed notebook and CLI describe the preserved comparison before the encoder extension. The new CLI above uses the same Python file. Old results keep the original implementation hash.
+The original word experiment retains its source hash. The notebook uses the existing independent checker to verify that earlier source and the current extended file. The source hashes differ because the Transformer and paired experiments were added later.
 
 Use **NLP** as the project root for the commands and notebook below. From a clone of the combined review, first run `cd NLP`.
 
@@ -97,7 +111,7 @@ The independent verifier uses only the standard library. It reconstructs the sto
 
 To refit all three alternatives in a separate CPU environment, install `requirements-training.txt`, then run `python -B main.py --train fitted.json`. The recorded environment uses PyTorch 2.16.0+cpu. If this build is unavailable, the frozen demonstration and tests remain usable. Compare `fitted.json` with `model.json` before drawing conclusions. Do not choose a new configuration from the test errors.
 
-For the companion, install `requirements-notebook.txt` into a Jupyter-compatible kernel. Open the notebook at the repository root. Run all cells in order. Change `request` only for the unscored section. The notebook calls the same course implementation.
+For the companion, run `python -m pip install -r requirements-notebook.txt` in the environment selected by your Jupyter editor. Open `NLP/Mission-Intelligence.ipynb` with the **NLP folder** as the working directory. Run all 13 code cells in order. The last four reproduce the frozen evaluations, count both halves of the pairs, inspect one attention row and replay the failure. Change `live_request` for a new, unscored input. The notebook calls the same course implementation.
 
 ## References and disclosure
 

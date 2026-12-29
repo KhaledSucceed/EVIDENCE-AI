@@ -63,7 +63,7 @@ At any of the 31 course stops, choose **Test me** or press **T**. Attempt the qu
 
 Scroll or use the arrows. **M** opens the menu, **E** opens the calculation, lecture pages and source lines. **Space** pauses or resumes the guide. Use the controls on screen to try a change, reset it or export the selected record.
 
-The site combines saved evidence with new text inference in the browser. The [image program](DIP/), [navigation experiment](NN/) and [language interface](NLP/) also accept new inputs in Python. The earlier word-model study, [NLP report](NLP/Mission-Intelligence.pdf) and [executed notebook](NLP/Mission-Intelligence.ipynb) are in the NLP folder. The Transformer experiments have their own [evidence guide](NLP/Transformer.md).
+The site combines saved evidence with new text inference in the browser. The [image program](DIP/), [navigation experiment](NN/) and [language interface](NLP/) also accept new inputs in Python. The [NLP report](NLP/Mission-Intelligence.pdf) and [executed notebook](NLP/Mission-Intelligence.ipynb) cover the word models and the paired Transformer. Pages 10–12 explain the training split, the 48-request comparison and an attention row. The [evidence guide](NLP/Transformer.md) also covers the separate ground simulation.
 
 ## Find your part
 
@@ -150,7 +150,7 @@ For reproducible feedback, record the [commit](https://github.com/KhaledSucceed/
 
 ## Scope and disclosure
 
-Each directory has one primary course program, `main.py`. This repository is for review. It does not assert acceptance of an academic topic, a grade, individual contribution or a hardware demonstration. Wall following is a candidate. Mission Intelligence uses word features and a separate rule check. Both topics still need academic confirmation. The image study uses a restricted archive. Numerical results and instructions for an authorised rerun are included. No course PDF or private image is redistributed.
+Each directory has one primary course program, `main.py`. This repository is for review. It does not assert acceptance of an academic topic, a grade, individual contribution or a hardware demonstration. Wall following is a candidate. Mission Intelligence compares word features and Transformer predictions before a separate rule check. Both topics still need academic confirmation. The image study uses a restricted archive. Numerical results and instructions for an authorised rerun are included. No course PDF or private image is redistributed.
 
 See the [data and source register](DATA.md) for origins, split definitions and the limits of these results. OpenAI Codex assisted with implementation, testing, analysis, review materials and documentation. Team members must independently verify every claim and accurately identify their own work.
 
