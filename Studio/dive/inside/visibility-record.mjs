@@ -128,7 +128,8 @@ function scoring(d,r){
 export function rehearsal(scene,desk,scenes){
  const next=scenes[scene.i+1],name=s=>esc(desk.lookup(s.slot)||s.short);
  return `<h2 id="sheetTitle">${name(scene)} <em>· ${esc(scene.short)}</em></h2>
-   <p>${esc(scene.question)}</p><p>${esc(scene.answer)}</p>
+   ${scene.i>=5?'<p class="meta">Provisional speaking cue · no vote recorded</p>':''}
+   <details><summary>${esc(scene.question)}</summary><p>${esc(scene.answer)}</p></details>
    <p>${scene.i<4?'Illustration only. The five calibration views are separate from the recorded experiment.':
    scene.i===4?'Synthetic probes and the original M5 fit. No motor output.':
    scene.i===5?'Use the two x coordinates and the recorded pass flags to explain the outcome.':

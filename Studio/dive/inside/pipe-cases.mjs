@@ -25,8 +25,10 @@ const btn=(key,x,on=null,attrs='')=>`<button type="button" data-v="pr:${key}" ${
 const opts=(list,cur,prefix)=>list.map(([k,txt])=>btn(prefix+':'+k,txt,cur===k)).join('');
 const desc=k=>({raw:'Input',point:'Point only',spatial:'Smooth only',corrected:'Point + smooth',
    unsharp:'Unsharp only',median:'Median only',filtered:'Median + unsharp',retry:'Retry on holds'})[k];
-const cases={410:'Better image, worse position',353:'New hit',398:'New hold',345:'Pass twice',
- 300:'Miss twice',95:'Filter gain',3:'Filter loss',0:'Filter pass twice',1:'Filter miss twice',
+// Case labels describe the default pair only. A different selected stage
+// can reverse the result, so the active option follows the actual comparison.
+const cases={410:'Point + smooth · lost hit',353:'Point + smooth · new hit',398:'Point + smooth · new hold',345:'Point + smooth · pass twice',
+ 300:'Point + smooth · miss twice',95:'Filter gain',3:'Filter loss',0:'Filter pass twice',1:'Filter miss twice',
  75:'Wrong retry',44:'Still held'};
 const reason=k=>({one_region:'One crossing',split_region:'Split region',clipped_region:'Clipped region',
  missing_region:'Missing region',multiple_regions:'Multiple crossings',disconnected:'Disconnected regions'})[k]||'No crossing';
@@ -35,8 +37,8 @@ const pairid=(x,y)=>x.both?(y.both?'Pass twice':'Lost hit'):(y.both?'New hit':'M
 const svg=(markup,desc)=>`<svg class="p59-vectors" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${desc}">${markup}</svg>`;
 const image=(k,alt)=>`<img data-src-key="${k}" draggable="false" alt="${alt}">`;
 const topLine=(a,b)=>`<div class="p59-label"><span>${a}</span><span>${b}</span></div>`;
-const selectCase=(m,s)=>`<select aria-label="Recorded image case" data-exhibit="case">${Object.keys(m.gallery.photos).sort((a,b)=>[410,353,398,345,300,95,3,0,1,75,44].indexOf(+a)-[410,353,398,345,300,95,3,0,1,75,44].indexOf(+b))
-  .map(k=>`<option value="${k}" ${+k===s.case?'selected':''}>${k} · ${cases[k]}</option>`).join('')}</select>`;
+const selectCase=(m,s,label)=>`<select aria-label="Recorded image case" data-exhibit="case">${Object.keys(m.gallery.photos).sort((a,b)=>[410,353,398,345,300,95,3,0,1,75,44].indexOf(+a)-[410,353,398,345,300,95,3,0,1,75,44].indexOf(+b))
+  .map(k=>`<option value="${k}" ${+k===s.case?'selected':''}>${k} · ${+k===s.case?label:cases[k]}</option>`).join('')}</select>`;
 const aside=(start,h,body,content)=>`<div class="p59-left"><p class="p59-chapter">${start}</p><h1 id="p59-title" aria-live="polite">${h.replace('<br>',' <br>')}</h1><p class="p59-question">${body}</p>${content}</div>`;
 const tabs=(text,buttons)=>`<div role="group" class="p59-tabs" aria-label="${text}">${buttons}</div>`;
 function region(s,m){
@@ -60,14 +62,14 @@ function region(s,m){
       topLine('Synthetic · 640 × 360',grid?'Course mask':s.layer==='edges'?'Canny edges':'Input')}</div>
       <p class="p59-legend" role="status">${grid?'Mask':'Strip'} spans · ${coords.length?coords.map(a=>a.join('–')).join(' and ')+' px':'none'} <span>${x==null?'No fit':'M5 fit · '+fmt(x)}</span></p>
       ${tabs('Compare image layers',opts([['image','Input'],['edges','Edges'],['mask','Mask']],s.layer,'layer'))}`,
-   footer:'The team’s offline system uses segmentation. Its rover code uses edges. This controlled example has no motor output.'
+   footer:'Synthetic probe only. The team’s default M5 found no line on the 900 recorded inputs. Offline segmentation is separate.'
  }
 }
 // Real horizontal positions on rows 180 and 359. The axis is schematic.
 // No mask interpolation, projected contours or simulated predictions.
 const describe=(x,k)=>x[k]==null?'Held':fmt(x[k])+' px';
 const outcome=x=>x.x==null?'Held':x.both?'Pass':'Miss';
-function ruler(r,a,b,after='After',key='bottom',full=false){
+function ruler(r,a,b,after='After',key='bottom',full=false,first='Input'){
  const bottom=key==='bottom',p=bottom?'x':'mid';
  const bands=bottom?[[r.truth-25,r.truth+25]]:r.middle_runs;
  const points=[...bands.flat(),a[p],b[p]].filter(q=>q!=null);
@@ -91,10 +93,10 @@ function ruler(r,a,b,after='After',key='bottom',full=false){
     ${value==null?'':`<circle cx="${pos(value)}" r="18" fill="${c}" fill-opacity=".16"/>
        <circle cx="${pos(value)}" r="9" fill="${c}" stroke="#07191a" stroke-width="3"/>`}</g>`
  };
- return `<svg viewBox="0 0 640 360" class="axis59" role="img" aria-label="${bottom?'Bottom':'Middle'} row. Input ${describe(a,p)}, ${after} ${describe(b,p)}">
+ return `<svg viewBox="0 0 640 360" class="axis59" role="img" aria-label="${bottom?'Bottom':'Middle'} row. ${first} ${describe(a,p)}, ${after} ${describe(b,p)}">
   <rect width="640" height="360" fill="#0a2226" rx="12"/>
   <text x="39" y="43" fill="#83e5ce">${bottom?'Bottom row · 359':'Middle row · 180'}</text><text x="600" y="43" text-anchor="end" fill="#bdd2c8">Case ${r.id}</text>
-  ${scale}${track(a,144,'Input')}${track(b,262,after)}
+  ${scale}${track(a,144,first)}${track(b,262,after)}
  </svg>`
 }
 function delta(r,a,b){
@@ -105,16 +107,26 @@ function delta(r,a,b){
    ${b.quality&&a.quality?`<div>PSNR, dB <strong>${change(a.quality[1],b.quality[1],2)}</strong></div><div>SSIM <strong>${change(a.quality[2],b.quality[2],3)}</strong></div>`:''}
  </div>`
 }
+function stagePair(s,m){
+ const r=m.data.records[s.case],k=s.method,retry=k==='retry';
+ const a=retry?r.filtered:r.raw,b=r[k],first=retry?desc('filtered'):'Input';
+ const retained=retry&&a.x!=null;
+ const label=retained?'Earlier reading kept':b.x==null?(a.x==null?'Still held':'New hold'):
+    a.x==null?(b.both?'New hit':'Returned miss'):pairid(a,b);
+ return {r,k,a,b,first,label,retained}
+}
 function comparison(s,m){
- const r=m.data.records[s.case],k=s.method,b=r[k],a=r.raw,mid=s.row==='middle';
+ const {r,k,a,b,first,label,retained}=stagePair(s,m),mid=s.row==='middle';
  const title=pairid(a,b)==='Lost hit'?'A hit<br><em>slips away.</em>':b.x==null?'Why<br><em>withhold?</em>':!a.both&&b.both?'A new<br><em>hit.</em>':'Check<br><em>both rows.</em>';
  const scope=mid?(r.middle_runs.length?'Labelled spans · '+r.middle_runs.map(q=>q.join('–')).join(', '):'No labelled span on this row'):'Target '+fmt(r.truth)+' px · error < 25 px';
  const before=a.quality&&b.quality&&r.quality_change==='higher'?'Both image scores rise. ':'';
- const intro=b.x==null?reason(b.reason)+'. No position was issued. A hold fails both checks.':before+'Compare the same locator on the input and the selected processing step.';
+ const intro=retained?'The first pass already returned a position. The retry keeps it unchanged, even if it missed.':
+   k==='retry'?'Median + unsharp withheld this position. Of 523 holds, 285 became hits, 173 became misses and 65 stayed held.':
+   b.x==null?reason(b.reason)+'. No position was issued. A hold fails both checks.':before+'Compare the same locator on the input and the selected processing step.';
  return {
-  side:aside('M6  /  Localisation',title,intro,selectCase(m,s)+delta(r,a,b)),
+  side:aside('M6  /  Localisation',title,intro,selectCase(m,s,label)+delta(r,a,b)),
   images:{},
-  visual:`<div class="p59-mat">${ruler(r,a,b,desc(k),s.row,s.scale==='full')}</div>
+  visual:`<div class="p59-mat">${ruler(r,a,b,desc(k),s.row,s.scale==='full',first)}</div>
    <p class="p59-legend">${scope}<span>${r.water} · ${r.level}</span></p>
    <label class="p59-method"><select data-exhibit="method" aria-label="Processing stage">${['corrected','point','spatial','median','unsharp','filtered','retry'].filter(x=>r[x]).map(v=>`<option value="${v}" ${k===v?'selected':''}>${desc(v)}</option>`).join('')}</select>${opts([['bottom','Bottom'],['middle','Middle']],s.row,'row')}${btn('scale',s.scale==='full'?'Detail':'Full axis')}</label>`,
   footer:'Recorded positions · 640 × 360. The green span is the reference. A dot is a returned measurement.'}
@@ -158,9 +170,9 @@ export function exhibition(){
 }
 // CP59 drawer. All 900 numeric records are independent of the illustrative gallery.
 function aligned(s,m){
- const r=m.data.records[s.case],b=r[s.method];
- return `<h3>Case ${r.id} · ${desc(s.method)}</h3>${delta(r,r.raw,b)}
-  ${ruler(r,r.raw,b,desc(s.method),s.row,s.scale==='full')}
+ const {r,a,b,first}=stagePair(s,m);
+ return `<h3>Case ${r.id} · ${desc(s.method)}</h3>${delta(r,a,b)}
+  ${ruler(r,a,b,desc(s.method),s.row,s.scale==='full',first)}
   <p>Locations are stored values from the 640 × 360 experiment. The reference is used only for scoring.</p>`
 }
 function spectra(s,m){
@@ -196,7 +208,7 @@ function branches(ctx){
  const course=id===410?'The fixed course locator lost its hit. Both offline models pass.':'The fixed course locator gained a hit. Both offline models miss.';
  return `<div class="p59-sheet"><h2 id="sheetTitle">One frame.<br><em>Two paths.</em></h2>
   ${tabs('Offline pipeline',btn('teamcase:410','410',id===410)+btn('teamcase:353','353',id===353)+btn('lab','Course locator'))}
-  <h3>Team segmentation · ${id} · ${row.water} ${row.level}</h3>
+  <h3>Sama’s team · segmentation · ${id} · ${row.water} ${row.level}</h3>
   ${ruler(row,rec.raw,rec.restored,'Restored model','bottom')}
   ${delta(row,rec.raw,rec.restored)}
   <p>Middle · ${describe(rec.raw,'mid')} → ${describe(rec.restored,'mid')}. The models were fitted separately.</p>
@@ -221,7 +233,7 @@ export function pairedSheet(ctx){
  const description=s.view==='visibility'?'Point mapping and smoothing':'Median and unsharp masking';
  const inArchive=gallery.photos[s.numeric];
  const selectable=btn('pick:410','Worse position')+btn('pick:353','New hit')+btn('pick:398','New hold')+
-      btn('pick:95','Median + sharpen')+btn('pick:75','Incorrect retry')+btn('pick:44','Still held');
+      btn('pick:95','Median + sharpen')+btn('pick:3','Case 3 · filter loss')+btn('pick:75','Incorrect retry')+btn('pick:44','Still held');
  const summary=`<h3>Could a better match lead us astray?</h3>
     <p>At native size, PSNR and SSIM both rose on ${m.quality.higher.n}/600 frames. Of these, ${m.quality.higher.gain} gained a correct location, ${m.quality.higher.loss} lost one, ${m.quality.higher.pass_twice} passed twice and ${m.quality.higher.fail_twice} failed twice. Of the 14 losses, 9 positions were withheld and 5 were returned but failed a check.</p>
     <p>At 320 × 180 the earlier visibility study recorded 472 double improvements, 45 double declines and 83 mixed results. Keep these resized scores separate. Neither study measured what a human observer could recognise.</p>`;

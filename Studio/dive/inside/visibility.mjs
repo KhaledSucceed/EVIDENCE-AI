@@ -2,9 +2,9 @@
    across all seven cues. We move the camera or wipe between archived pixels.
    We never synthesise a transition frame as an experimental output. */
 import {speakerDesk} from './presenter-desk.mjs?v=59';
-import {$,esc,fmt,num,label,stages,channels,readIndex,gallery,traceAt,evidence,pointText,measured,watchMatrix,rehearsal} from './visibility-record.mjs?v=59';
+import {$,esc,fmt,num,label,stages,channels,readIndex,gallery,traceAt,evidence,pointText,measured,watchMatrix,rehearsal} from './visibility-record.mjs?v=59.3';
 
-import {readPaired,mountEvidence,exhibition,pairedSheet} from './pipe-cases.mjs?v=59';
+import {readPaired,mountEvidence,exhibition,pairedSheet} from './pipe-cases.mjs?v=59.3';
 
 const scenes=[
  {id:'exposure',name:'Simulation and noise',short:'Simulation',act:'The problem',
@@ -63,6 +63,7 @@ function changeAddress(i){
  try{history.replaceState(null,'',url.href)}catch{/* Some local file viewers do not allow address edits. */}
 }
 export async function start(){
+ const solo=new URLSearchParams(location.search).get('solo')==='1';
  const d=await readIndex(),cards=await gallery(d);
  const desk=speakerDesk({shots:scenes,course:'CSE281',first:0,last,speakingRoute:true,esc,outline:scenes,portable});
  desk.prepare(Object.fromEntries(scenes.map(t=>[t.id,[{slot:t.slot}]])),false);
@@ -492,12 +493,13 @@ export async function start(){
      if(ctx.measured?.gallery.photos[v.case]?.archive)v.archiveId=v.case;
      v.cut=50
    }
-   ctx.index=i;ctx.mode=fallback[i];ctx.pointing=false;ctx.wide=false;
+   ctx.index=i;finished=false;ctx.mode=fallback[i];ctx.pointing=false;ctx.wide=false;
    if(i===2&&old!==3){ctx.x=160;ctx.y=90}
    ctx.zoom=1;ctx.focus=[.79,.46];
    ctx.cut=i===6?42:i===3?65:i===2?35:48;ctx.weights=false;drag=null;
    ctx.channel=old===2&&i===3||old===3&&i===2?ctx.channel:1;
    settle();render(animate&&old>=0);changeAddress(i);
+   if(!ctx.playing)playStatus(false);
    if(!ctx.reduced&&animate&&old>=0){
      const dir=old<i?1:-1;
      copy.getAnimations().forEach(a=>a.cancel());
@@ -564,7 +566,7 @@ export async function start(){
    const panel=`<h2 id="sheetTitle">One frame. <em>Seven voices.</em></h2>
      <div class="v-menu">${scenes.map(s=>button('jump-'+s.i,
        '<span>'+num(s.i+1)+'</span><strong>'+esc(desk.lookup(s.slot)||s.short)+'</strong><small>'+s.name+' · '+s.seconds+'s</small>',ctx.index===s.i?'aria-current="step"':'')).join('')}</div>
-     <p class="meta">Play allows five minutes for the seven speakers. Space pauses or resumes the current chapter.</p>
+     <p class="meta">${solo?'Play times this chapter only.':'Play allows five minutes for the seven speakers.'} Space pauses or resumes the current chapter.</p>
      <div class="tools">${button('rehearse-'+ctx.index,'Chapter evidence')+button('edit','Edit presenters')+button('motion',ctx.reduced?'Use full motion':'Reduce motion')+button('restart','Start over')}</div>
      <p class="meta">Scroll or swipe vertically to progress. Use ← and → for chapters, Space to play, E for evidence, M for this menu, P for presenters and T for chapter evidence. Use Z to zoom and F for a larger view. Escape returns to the story.</p>
      <p class="meta">Drag the split or focus it and use the arrow keys. Zoom centres on the markings or your chosen pixel. Drag a zoomed single image to pan. The images stay aligned.</p>
@@ -620,9 +622,14 @@ export async function start(){
 
  function playStatus(value){
    ctx.playing=value;
-   $('play').textContent=value?'Ⅱ':'▶';
+   $('play').textContent=value?'Ⅱ':finished?'↻':'▶︎';
    $('play').title=value?'Pause (Space)':'Play guided comparison (Space)';
-   $('play').setAttribute('aria-label',value?'Pause guided journey':'Play guided journey')
+   if(solo){
+     const action=value?'Pause':timeLeft?'Resume':finished?'Repeat':'Time';
+     $('play').title=action+' this chapter · '+scenes[ctx.index].seconds+'s (Space)';
+     if(!value)$('readout').textContent=finished?'Time up · repeat or advance':'Solo · '+Math.ceil(timeLeft/1000||scenes[ctx.index].seconds)+'s'
+   }
+   $('play').setAttribute('aria-label',$('play').title)
  }
  // A short demonstration, separate from automatic chapter advance. This
  // reveals three saved arrays. The timings are for reading, never inference.
@@ -668,19 +675,22 @@ export async function start(){
    }
    anim.timer=setTimeout(()=>{if(reel===anim&&!anim.waiting)previewStep()},3800)
  }
- let deadline=0,timeLeft=0,clock=0;
+ let deadline=0,timeLeft=0,clock=0,finished=false;
  function pause(complete=false){
    clearTimeout(timer);clearInterval(clock);cancelAnimationFrame(request);revision++;endStages();
    if(ctx.playing){
       timeLeft=complete?0:Math.max(1,deadline-performance.now());
-      playStatus(false);$('readout').textContent=scenes[ctx.index].act
+      $('readout').textContent=scenes[ctx.index].act;playStatus(false)
    }
  }
  function animatePlay(){
    const mark=++revision,i=ctx.index,ms=timeLeft||scenes[i].seconds*1000;
    const start=performance.now();
    deadline=start+ms;timeLeft=0;
-   const tick=()=>{$('readout').textContent=Math.max(0,Math.ceil((deadline-performance.now())/1000))+'s · '+scenes[i].act};
+   const tick=()=>{
+     const label=Math.max(0,Math.ceil((deadline-performance.now())/1000))+'s';
+     $('play').textContent=label;$('readout').textContent=label+' · '+scenes[i].act
+   };
    clearInterval(clock);tick();clock=setInterval(tick,400);
    if(!ctx.reduced&&split()){
      const glide=time=>{
@@ -693,14 +703,15 @@ export async function start(){
    }
    timer=setTimeout(()=>{
      if(mark!==revision)return;
-     if(i===last){pause(true);return}
+     if(solo||i===last){finished=true;pause(true);say('Time up. Repeat or advance when ready.');return}
      go(i+1);animatePlay()
    },ms)
  }
  function togglePlay(){
    endStages();
    if(ctx.playing){pause();return}
-   if(ctx.index===last&&!timeLeft)again();
+   if(!solo&&finished)again();
+   finished=false;
    if(ctx.wide)enlarge();
    if(ctx.pointing)showMode(ctx.mode,false);
    playStatus(true);animatePlay()

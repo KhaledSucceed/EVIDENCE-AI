@@ -24,6 +24,7 @@ const verdict=(expect,have)=>have===expect?'<b class="ok59">Match</b>':'<b class
 const titleFor=k=>({original_counts:'Original counts',original_encoder:'Original Transformer',paired_counts:'Paired counts',paired_encoder:'Paired Transformer'})[k];
 
 export function contrastOpening(d,s){
+  const {groups}=d.contrast,scope=groups.scope.models.paired_encoder;
   const c=d.contrast.pairs[0],r=c.sides[s.pairSide],other=c.sides[1-s.pairSide];
   const chart=(m,caption)=>{
     const x=r.raw[m],z=other.raw[m],p=x.p[4];
@@ -40,7 +41,8 @@ export function contrastOpening(d,s){
       <div class="c59-intent">Intended reading <b>${label(r.expected)}</b><span>${s.pairSide?'The command is prohibited.':'The description is negative.'}</span></div>
       <div class="c59-labels"><span>Models trained with pairs</span><span>P(reject)</span></div>
       ${chart('paired_counts','Word counts')}${chart('paired_encoder','Transformer')}
-      ${foot('The thin tick marks the other sentence. Both predictions come before the review rule. It withholds both requests.')}
+      <p class="scope-result">Paired Transformer · <strong>${scope.pairs}/${groups.scope.n_pairs} complete scope pairs</strong> · ${scope.correct}/${groups.scope.n} sentences before review</p>
+      ${foot('The tick marks the other sentence. Review withholds both.')}
     </div>`}
 }
 

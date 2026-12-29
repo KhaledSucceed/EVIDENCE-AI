@@ -12,6 +12,10 @@
 
 [Choose your first name](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html) to see your sections, times, examiner questions, sources and exact code ranges. The header follows the current speaker. Use the arrows, scroll or swipe to advance. **Space** plays or pauses. **M** opens chapters, **T** shows chapter evidence, **E** opens the scientific detail and **P** opens presenter settings. Changes there stay in the tab unless you deliberately share a link. The last two image slots are provisional and one NN name is pending.
 
+**Time one section.** In the presenter guide choose **Rehearse** beside any chapter, then press Play or Space. The countdown stops on that chapter. Open **T** for the question before revealing its answer. Use **Open chapter** to continue through the remaining speakers. [Khaled](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html?speaker=Khaled) · [Kevin](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html?speaker=Kevin) · [Measurements without WebGL](https://khaledsucceed.github.io/EVIDENCE-AI/?graphics=read)
+
+**Keep the indices separate.** The request lab answers PSNR and SSIM questions from the earlier 320 × 180 study (0–599). The localisation panel uses a 640 × 360 index (0–899). For case 3 in that panel, compare Median + unsharp with Retry on holds. The first pass withheld, the retry passed. Across the 523 holds only 285 retries passed both checks.
+
 ### Ask for an inspection, then check the result
 
 1. In the [request lab](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241#evidence), enter “حسن الصورة بس متتبعش الحيطة”. Choose **Read** and **Inspect every word**. The bigram tagger with backoff marks the requested and forbidden actions separately. Try it again with split forms turned off. The attention encoder is a separate comparison.
@@ -23,7 +27,7 @@ The three course experiments use independent data. The navigation topic remains 
 
 ## Reproduce CP59
 
-Use Python 3.11 in a fresh environment, from the repository root. Only the browser parity check needs Node.js. Run the server from a clean copy with no personal files.
+Use Python 3.11 in a fresh environment, from the repository root. Only the browser parity check needs Node.js. On Linux hosts where OpenCV returns 31.999998 for the constant-block DCT, use `export OPENCV_IPP=avx2` before the checks on an AVX2-capable CPU. Run the server from a clean copy with no personal files.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -33,6 +37,7 @@ python -B verify57.py --replay
 python -B NLP/tests/contrast.py
 python -B NLP/tests/positions.py
 python -B tools/verify_browser.py
+python -B Bridge/verify.py
 python -m http.server 8000 --bind 127.0.0.1
 ```
 

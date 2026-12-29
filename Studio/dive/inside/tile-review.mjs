@@ -15,7 +15,7 @@ export function framePanel(root,{replay,onChange,ask,back}){
  <p>Each square is a score on the original RGB input. A diamond marks a value at or above ${t.threshold}. Select any square to check it.</p>
  <p>This training-source still has no crack labels. Scores can flag a region for review. They cannot establish that it contains a defect.</p>
  <div class="tools"><button type="button" data-action="ask">Ask about this record →</button><button type="button" data-action="peak">Strongest tile</button><button type="button" data-action="return">Back to request</button></div>
- <p class="map59-credit">${safe(record.water)} preset · ${safe(record.filter)} smoothing is a separate image path. The private photograph is excluded. No camera access or motor output.</p>
+ <p class="map59-credit">${safe(record.water)} preset · ${safe(record.filter)} smoothing is a separate image path. <a href="./Bridge/README.md">Pi 4 timing</a> · Atto, 4 CPU threads, 118.10 ms mean inference over 300 calls on one still. No camera or motor output.</p>
  </section></div>`;
  const buttons=Array.from(root.querySelectorAll('[data-tile]')),info=root.querySelector('.map59-stat');
  function select(i,move){

@@ -2,12 +2,12 @@
    Only supplied experiments, results and live local calculations enter the stage. */
 import {speakerDesk} from './presenter-desk.mjs?v=59';
 import {browserRun,downloadTrace} from './browser-inference.mjs';
-import {framePanel} from './tile-review.mjs';
+import {framePanel} from './tile-review.mjs?v=59.3';
 import {by,safe,fmt,press,two} from './seminar-tools.mjs';
 import {buildLanguage,languageSheet,sourceLabel57,caseFile57} from './readback.mjs';
-import {buildNetwork,networkSheet} from './turning.mjs';
+import {buildNetwork,networkSheet} from './turning.mjs?v=59.3';
 
-import {loadContrast,contrastOpening,contrastSheet} from './contrast.mjs?v=59';
+import {loadContrast,contrastOpening,contrastSheet} from './contrast.mjs?v=59.3';
 
 async function readSession(){
  const embed=by('ss-record');
@@ -21,6 +21,7 @@ export async function start(){
  const d=await readSession();
  const post=(kind,input)=>browserRun(kind,input,d);
  const query=new URLSearchParams(location.search),offline=!!by('ss-record'),course=by('ss-record')?.dataset.course||query.get('present');
+ const solo=query.get('solo')==='1';
  const valid=course==='AIE241'?d.studies?.split.context.overall.n===84&&d.review?.motor_output===false:d.nn?.selected.epoch===98;
  if(d.version!==57||d.sheets?.[course]?.length!==6||!valid)throw Error('Check this edition’s data.');
  const language=course==='AIE241',lessons=d.sheets[course],last=lessons.length-1,program=d.code[course];
@@ -34,7 +35,7 @@ export async function start(){
    provenance:'Authored example',morph:true,tagger:'context',retrieval:d.qa?.choice,busy:false,
    guess:-1,axis:0,hid:6,out:0,param:0,iter:language?0:d.nn.selected.epoch-1,sensor:d.nn?.readings[0],sample:0,
    frame:null,photo:false,liveunit:0,livehead:0,confirmed:false,brief:null,answers:[],offline,reduced:media.matches};
- let panel=null,timer=0,running=false,request=0,sheetKey='',ticks=0,remaining=0,deadline=0,progressTimer=0;
+ let panel=null,timer=0,running=false,request=0,sheetKey='',finished=false,remaining=0,deadline=0,progressTimer=0;
  const scene=by('scene'),drawer=by('drawer'),paper=by('paper'),track=by('track');
  document.title=language?'Read it back · AIE241':'The wrong turn · AIE231';
  document.documentElement.classList.toggle('ss-quiet',s.reduced);
@@ -68,25 +69,34 @@ export async function start(){
    by('readout').textContent=(running?left+'s · ':'')+(s.photo?'Recorded evidence':lessons[s.index].stage);
    by('play').setAttribute('aria-label',running?'Pause timed talk':'Play timed talk');
    by('play').title=running?'Pause (Space)':'Play the five-minute talk (Space)';
-   by('play').textContent=running?'Ⅱ':'▶'
+   const control=by('play');
+   control.textContent=running?left+'s':finished?'↻':'▶︎';
+   if(solo&&!s.photo){
+     const action=running?'Pause':remaining?'Resume':finished?'Repeat':'Time';
+     control.title=action+' this chapter · '+lessons[s.index].seconds+'s (Space)';
+     control.setAttribute('aria-label',control.title);
+     if(!running)by('readout').textContent=finished?'Time up · repeat or advance':'Solo · '+Math.ceil(remaining/1000||lessons[s.index].seconds)+'s'
+   }
  }
  function stop(resume=true){
    if(running)remaining=resume?Math.max(1,deadline-performance.now()):0;
-   if(!resume)remaining=0;
+   if(!resume){remaining=0;finished=false}
    running=false;clearTimeout(timer);clearInterval(progressTimer);
    if(s.index>=0)updateClock()
  }
  function play(advance=false){
    if(s.photo)return;
    if(running){stop();return}
-   if(!advance&&s.index===last&&!remaining)go(0);
+   if(!solo&&!advance&&finished)go(0);
+   finished=false;
    running=true;
    const time=remaining||lessons[s.index].seconds*1000;
    deadline=performance.now()+time;remaining=0;updateClock();
    progressTimer=setInterval(updateClock,400);
    timer=setTimeout(()=>{
      stop(false);
-     if(s.index<last){go(s.index+1);play(true)}
+     if(!solo&&s.index<last){go(s.index+1);play(true)}
+     else{finished=true;updateClock();announce('Time up. Repeat or advance when ready.')}
    },time)
  }
  function paint(changed=false){
@@ -160,12 +170,13 @@ export async function start(){
      const ok=z.confusion.reduce((a,line,i)=>a+line[i],0);
      sheet('AIE231  /  Proposed study',`<h2 id="sheetTitle">Can four distances<br><em>predict a turn?</em></h2>
       <p>Imagine a robot driving beside a wall. Every record gives its front, left, right and rear distances in metres, plus its recorded direction. The task is to predict the recorded behaviour from those four values.</p>
-      <p><b>Scope under review.</b> This experiment uses logged data. There is no camera input, water test, motor command or claim that the recorded move was safe.</p>
+      <p><b>Navigation candidate.</b> Forest Cover is a separate assignment. This experiment uses logged data. There is no camera input, water test, motor command or claim that the recorded move was safe.</p>
       <h3>What the students can demonstrate</h3>
       <p>We keep the order of 5,456 UCI records. The first 3,273 supply both training and normalization. We select from four configurations using 1,091 validation examples. The last ${n.toLocaleString('en-US')} are reserved for testing.</p>
       <p>The network maps four inputs through ${z.hidden} ReLU units to four Softmax outputs. Its 96 weights and 16 biases are learned by backpropagation with momentum. The lowest validation loss selected epoch ${z.epoch}.</p>
       <h3>${ok.toLocaleString('en-US')} correct · ${n-ok} errors</h3>
       <p>The file has no header. On line 5,065, the model prefers forward at 72.78%. The log says sharp right. Holding the other three values fixed and changing 0.900 to 0.890 m flips the prediction. The edited input has no recorded label. The parameters stay fixed.</p>
+      <p>The historical script hash differs from today’s NN/main.py. The replay checks weights and validation results for all 380 saved epochs.</p>
       <div class="tools">${press('go-2','Trace one prediction')}${press('go-3','Show a training update')}${press('go-5','Inspect the error')}</div>
       <p class="meta">Freire, Veloso &amp; Barreto (2009), UCI Wall-Following Robot Navigation Data. AIE231 pp. 989–990, 1095–1099, 1159–1162, 1334–1482, 1506–1507, 1574–1576 and 1605–1606. NN/main.py · load, forward, train, metrics and heldout_trace.</p>`,k);return
    }
@@ -178,7 +189,7 @@ export async function start(){
        ${language?press('contrast','Compare 36 pairs'):press('briefing','Project brief')}${press('notes','Notes · T')}${press('speaker','Presenters · P')}${press('proof','Code · E')}${press('quiet',s.reduced?'Enable motion':'Reduce motion')}${press('reset','Reset this chapter')}</div>
       ${language?'<div class="tools">'+press('lab','Request lab')+press('frame','Inspect tile scores')+'</div>':''}
       ${offline?'<p>Offline replay. New inputs require studio.py.</p>':`<p><a href="${study}">Earlier ${language?15:10}-stop study ↗</a> · <a href="./">35-stop journey ↗</a> · <a href="./DEFENSE.html">All presenters ↗</a>${language?' · <a href="./REPORT.html">Technical report ↗</a>':''}</p>`}
-      <p class="meta">Use arrow keys, scroll or swipe. Space starts the timed run. Esc returns to the scene. The five-minute duration is a rehearsal target.</p>`,k);
+      <p class="meta">Use arrow keys, scroll or swipe. ${solo?'Space times only this chapter.':'Space starts the timed run.'} Esc returns to the scene. The five-minute duration is a rehearsal target.</p>`,k);
      return
    }
    if(k==='speaker'){sheet('Presenters  /  '+course,host=>desk.editor(host,i=>{close();go(i)}),k);return}
@@ -192,10 +203,11 @@ export async function start(){
        ${press('proof','Find it in the code')} · <a href="./DEFENSE.html">All presenters ↗</a>`,k);
      return
    }
-   if(k==='proof'&&language&&s.index===0&&s.firstPair){show('contrast');return}
+
    if(k==='proof'){
      const example=s.photo?'<p>Engineering bridge · NLP/readback/fixture.json · recorded scores from the original RGB input. DIP describes the frame separately. The four-sensor course candidate is independent. There is no hardware control.</p>':'';
      sheet('Evidence  /  '+course,`<h2 id="sheetTitle">${safe(q.name)}</h2>${example}
+       ${language&&s.index===0?press('contrast','See the 36-pair results'):''}
        <p>${safe(q.data)}</p><p class="meta">${safe(d.citations[course])} · pp. ${safe(q.pages)}</p>
        <h3>${safe(q.ask)}</h3><p>${safe(q.answer)}</p>
        <h3>${program.path}</h3>
@@ -399,10 +411,12 @@ export async function start(){
      return
    }
    if(el.closest('#ss-input')&&el.tagName==='TEXTAREA'){
-     announce('');
+     stop();announce('');
      ++request;s.current=null;s.busy=false;s.error='';s.typed=el.value;s.confirmed=false;s.provenance='Typed input';
       if(s.mode==='command'){s.brief=null;s.answers=[]}
-     by('ss-input').querySelector('button').disabled=false;
+     const submit=by('ss-input').querySelector('button');
+     submit.disabled=false;submit.textContent=s.mode==='question'?'Ask':'Read';
+     slide.querySelector('[data-do="record"]')?.toggleAttribute('hidden',!s.brief&&!s.frame);
      slide.querySelector('.ss-result').textContent='Submit to calculate this input.';
      slide.querySelector('.ss-footstatus span').textContent='Typed input'+(s.frame?' · Image '+s.frame.digest.slice(0,8):'');
    }

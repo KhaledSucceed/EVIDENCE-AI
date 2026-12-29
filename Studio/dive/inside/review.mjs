@@ -25,10 +25,10 @@ function lettering(){
      if(!d){
        d=document.createElement('div');d.append(document.createElement('span'),document.createElement('strong'));host.append(d);cache.push(d)
      }
-     d.hidden=false;
+     if(d.hidden)d.hidden=false;
      if(d.firstChild.textContent!==caption)d.firstChild.textContent=caption;
      if(d.lastChild.textContent!==reading)d.lastChild.textContent=reading;
-     d.className=v.active?'hot':'';
+     d.classList.toggle('hot',!!v.active);
      const width=d.offsetWidth,height=d.offsetHeight;
      let x=clamp(v.x+(v.dx||0)-width*.5,10,w-width-10),y=v.y+(v.dy??-23)-height*.5;
      const collision=y=>y<top||y+height>bottom||x<x1+8&&x+width>x0-8&&y<b+9&&y+height>a-9||
@@ -40,7 +40,7 @@ function lettering(){
      rects.push([x,y,x+width,y+height]);n++;
      d.style.transform='translate3d('+Math.round(x)+'px,'+Math.round(y)+'px,0)'
    }
-   for(;n<cache.length;n++)cache[n].hidden=true
+   for(;n<cache.length;n++)if(!cache[n].hidden)cache[n].hidden=true
  }
 }
 
@@ -55,7 +55,7 @@ export async function start(){
  let previous=performance.now(),committed=0,elapsed=0,cinema=null,dead=false,pending=0;
  let currentHash=location.hash,landing=null,addressed=null;
  const readingOnly=new URLSearchParams(location.search).get('graphics')==='read';
- const cinemaImport=readingOnly?Promise.resolve(null):import('./cinema.mjs?v=52').then(lib=>({lib}),error=>({error}));
+ const cinemaImport=readingOnly?Promise.resolve(null):import('./cinema.mjs?v=59.3').then(lib=>({lib}),error=>({error}));
  const talkImport=speakingRoute?import('./talk.mjs?v=55').then(async lib=>({...await lib.loadTalk(course),paper:lib.talkPaper})).catch(()=>null):null;
  const ctx=await loadBank(status),{o,api,bank}=ctx;
  const talk=await talkImport;
@@ -426,7 +426,9 @@ export async function start(){
          }
       }
     }
-    if(dirty||(!sheet.open&&motion&&cinema)){
+    // Keep the UI and native scroll responsive even without hardware WebGL.
+    // Avoid queuing decorative frames behind navigation and evidence changes.
+    if(dirty||(!sheet.open&&motion&&cinema&&!cinema.software)){
       const stop=clamp(Math.round(p),first,last);
       if(i!==stop)switchStop(stop);
       stage.sync(i,p,playing?{index:playAt,ratio:elapsed/shots[playAt].seconds}:null);
@@ -458,6 +460,7 @@ export async function start(){
         if(motion&&!sheet.open)clock+=dt;
         try{
            const tags=cinema.render({...drawCtx,p:eyeAt,t:clock,dt:motion?dt:0,motion:motion&&!sheet.open,layer:null});
+           if(tags===null){dirty=true;return}
            markers(tags,alpha,frame)
         }catch(err){console.error(err);fallback(err)}
       }

@@ -112,7 +112,7 @@ export function networkSheet(k,d,s){
     ${table(['Direction','Logit','Softmax'],t.classes.map((name,i)=>[shortLabel(name),fmt(t.logits[i],5),fmtP(t.probabilities[i])]))}
     <p>Hidden activations · ${t.activations.map(v=>fmt(v,4)).join(' / ')}</p>
     ${t.actual?'<p>Cross-entropy for the observed class · '+fmt(t.cross_entropy,6)+'. A test explanation only, with no update.</p>':''}
-    <p class="meta">Project candidate. No physical action. NN/main.py · trace_for and predict.</p>${press('savenn','Export trace')}`
+    <p class="meta">Navigation candidate · Forest Cover is a separate assignment. No physical action. NN/main.py · trace_for and predict.</p>${press('savenn','Export trace')}`
  }
  if(k==='grad'){
    const u=n.update,p=s.param,vel=n.momentum*u.previous_velocity[p]+u.gradient[p];
@@ -128,7 +128,7 @@ export function networkSheet(k,d,s){
  if(k==='fits')return `<h2 id="sheetTitle">Four <em>validation</em> runs.</h2>
    ${table(['Hidden','Rate','L2','Epoch','Val. CE'],n.choices.map(a=>[a.hidden,a.lr,a.l2,a.epoch,fmt(a.val_loss,6)]))}
    <p>Lowest validation cross-entropy selects the 12-unit ReLU model, learning rate 0.02, L2 zero, epoch 98. The linear model is the comparison. Test records do not choose among them.</p>
-   <p class="meta">NN/results.json configurations. All four fits are historical. Their test partition has already been examined in earlier work.</p>`;
+   <p class="meta">NN/results.json configurations. The history records NN/main.py from 4165b9e. Its hash differs from the current script. The replay checks the weights and validation results across all 380 epochs. Their test partition has already been examined in earlier work.</p>`;
  if(k==='matrix')return `<h2 id="sheetTitle">Twenty-one <em>misses.</em></h2>
    <p>Rows give the recorded class. Columns give the predicted class, in the same order.</p>
    ${table(['Actual','Fwd','SR','HR','SL'],n.selected.confusion.map((row,i)=>[shortLabel(n.classes[i]),...row]))}

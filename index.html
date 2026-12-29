@@ -16,7 +16,7 @@
 <link href="./Studio/dive/inside/field.css?v=51" rel="stylesheet">
 <script type="importmap">
 {"imports":{
-  "./Studio/dive/inside/readback.mjs":"./Studio/dive/inside/readback.mjs?v=59.2",
+  "./Studio/dive/inside/readback.mjs":"./Studio/dive/inside/readback.mjs?v=59.3",
   "./Studio/dive/inside/workrooms.mjs":"./Studio/dive/inside/workrooms.mjs?v=52",
   "./Studio/dive/inside/reading-room.mjs?v=47":"./Studio/dive/inside/reading-room.mjs?v=59",
   "./Studio/dive/inside/field.mjs?v=50":"./Studio/dive/inside/field.mjs?v=51",
@@ -51,11 +51,11 @@ if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
   document.documentElement.classList.add('seminar');
   for(const key of ['frame','seminar','comparison']){
    const style=document.createElement('link');style.rel='stylesheet';
-   const version=key==='seminar'?'59.2':'59';
+   const version=key==='seminar'?'59.3':'59';
    style.href='./Studio/dive/inside/'+key+'.css?v='+version;document.head.append(style)
   }
 }else{
-  for(const file of ['dive/inside/review.mjs?v=59','dive/inside/cinema.mjs?v=52','vendor/three/build/three.module.js']){
+  for(const file of ['dive/inside/review.mjs?v=59.3','dive/inside/cinema.mjs?v=59.3','vendor/three/build/three.module.js']){
     const item=document.createElement('link');
     item.rel='modulepreload';item.href='./Studio/'+file;document.head.append(item)
   }
@@ -96,6 +96,7 @@ if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
 <h2>Before it <em>moves.</em></h2>
 <progress id="meter" value="0" max="1"></progress>
 <p role="status" id="notice">Opening the inspection bench…</p>
+<a hidden id="read-instead" style="color:#a7f0dd" href="?graphics=read">Continue with measurements only →</a>
 <div id="rescue" hidden><a href="">Reload</a> <a href="https://github.com/KhaledSucceed/EVIDENCE-AI">Open the data and source ↗</a></div>
 <noscript>Enable JavaScript for the journey or <a href="https://github.com/KhaledSucceed/EVIDENCE-AI">read the review on GitHub</a>.</noscript>
 </aside>
@@ -107,11 +108,16 @@ if(dip){
  document.querySelector('#notice').textContent='Verifying the synthetic target and recorded scores…';
 }
 const compact=document.documentElement.classList.contains('seminar');
+if(!compact&&!dip&&routeParams.get('graphics')!=='read'){
+ const link=document.querySelector('#read-instead'),url=new URL(location.href);
+ url.searchParams.set('graphics','read');link.href=url.href;
+ setTimeout(()=>{link.hidden=false},4000)
+}
 if(compact){
  document.querySelector('#loading h2').textContent=routeParams.get('present')==='AIE241'?'Read it back.':'A one-centimetre turn.';
  document.querySelector('#notice').textContent='Opening the recorded experiments…';
 }
-(dip?import('./Studio/dive/inside/visibility.mjs?v=59'):compact?import('./Studio/dive/inside/seminar.mjs?v=59'):import('./Studio/dive/inside/review.mjs?v=59')).then(m=>m.start()).catch(e=>{
+(dip?import('./Studio/dive/inside/visibility.mjs?v=59.3'):compact?import('./Studio/dive/inside/seminar.mjs?v=59.3'):import('./Studio/dive/inside/review.mjs?v=59.3')).then(m=>m.start()).catch(e=>{
  console.error(e);
  document.querySelector('#notice').textContent='Unable to open this edition. '+e.message;
  document.querySelector('#loading').hidden=false;

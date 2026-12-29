@@ -281,3 +281,7 @@ html.seminar{scroll-snap-type:y mandatory;--rim:clamp(34px,5vw,105px);--bottom:c
 
 .ss-clarify{color:#ffda9d;font-size:clamp(14px,1.12vw,19px);line-height:1.32;margin:.35rem 0;padding-left:.7em;border-left:2px solid currentColor}
 .ss-reading{font-size:clamp(12px,1vw,16px);color:#bfddd7;margin:0 0 .35em;line-height:1.35}
+
+.scope-result{color:var(--muted);font-size:var(--fg);line-height:1.45;margin:.65em 0 0}
+.scope-result strong{color:var(--gold);font-weight:600}
+.ss-result,.ss-footstatus,.seminar #paper .ss-actions{overflow-wrap:anywhere}

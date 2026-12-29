@@ -56,7 +56,7 @@ export function buildLanguage(d,s,i){
     title:'Same words.<br><em>Which order?</em>',
     controls:press('reverse','Move “do not” ⇄',null,'class="ss-main"')+press('pair','See word counts'),
     content:lead('Authored request · '+(s.rev?'B':'A'))+`<div class="ss-utterance" aria-live="polite">${one}.</div>`+
-      actions57(cmd.actions)+foot(`Original paired encoder → <b>${safe(cmd.legacy.raw)}</b>. Its separate review stops the request at negation. The new tagger reads both clauses.`)
+      actions57(cmd.actions)+foot(`Paired sentence classifier → <b>${safe(cmd.legacy.raw)}</b>. Its separate review stops the request at negation. The bigram tagger labels words. A separate rule groups them into actions.`)
    }
  }
  if(i===1){
@@ -98,6 +98,13 @@ export function buildLanguage(d,s,i){
  }
  return {title:'A request. <br><em>A finding?</em>',controls:press('frame','Inspect tile scores →',null,'class="ss-main"')+(s.brief||s.frame?press('record','Review log'):'')+press('qastudy','QA study'),content:lab57(d,s)}
 }
+// The frozen QA records refer to a host that could accept a photograph.
+// The public lab can only attach the recorded grid. Keep the raw trace intact.
+function publicReason(c){
+ if(c.reason==='No active image record. Run one photograph first.')return 'No active image record. Choose “Inspect tile scores” to attach the stored grid.';
+ if(c.reason.startsWith('An uploaded frame'))return 'The recorded grid has no paired reference. Only recorded test pairs have these scores.';
+ return c.reason
+}
 export function lab57(d,s){
  const ask=s.mode==='question',c=s.current,frame=s.frame;
  const list=ask?d.questions.empty.counts:d.commands;
@@ -114,13 +121,15 @@ export function lab57(d,s){
  else if(s.busy)out=foot('Checking the active input…');
  else if(c&&ask){
    out=lead(c.status==='answered'?'Recorded answer':c.status==='clarify'?'Clarification needed':'No matching record')+
-    `<div class="ss-answer" role="status">${safe(c.answer||c.reason)}</div>`+
-    foot(c.source?safe(c.source):'No supported answer in the record.')+
+    `<div class="ss-answer" role="status">${safe(c.answer||publicReason(c))}</div>`+
+    foot(c.key?.startsWith('case.')?'Earlier 320 × 180 study · IDs 0–599 · '+safe(c.source):c.source?safe(c.source):'No supported answer in the record.')+
     `<div class="ss-inline">${press('inspectqa','Why this answer?')}${press('askcase','PSNR · 12')}${press('askcrack','Ask about cracks')}${press('save','Trace')}</div>`;
  }else if(c){
+   const unknown=c.unknown?.length&&c.questions.length>1&&!c.questions[0].includes(c.unknown.join(', '))?
+    '<p class="ss-note">Unseen words · '+c.unknown.map(w=>'<bdi>'+safe(w)+'</bdi>').join(' · ')+'</p>':'';
    out=(c.questions.length?'<p class="ss-clarify" role="status"><strong>Clarify before review</strong> · '+safe(c.questions[0])+'</p>':'')+
-     '<div class="ss-reading">'+(c.questions.length?'Provisional model reading · unconfirmed':'Model reading · review before accepting')+'</div>'+
-     actions57(c.actions)+(c.questions.length?'':foot(safe(c.limit)))+
+     '<div class="ss-reading">'+(c.questions.length?'Provisional model reading · unconfirmed':'Grouped predictions · check each action')+'</div>'+
+     unknown+actions57(c.actions)+(c.questions.length?'':foot(safe(c.limit)))+
      `<div class="ss-inline">${press('readtrace','Inspect every word')}${press('save','Trace')}${press('confirm',s.confirmed?'Reviewed ✓':'Mark reviewed',null,c.questions.length||s.confirmed?'disabled':'')}</div>`;
  }else out=foot(ask?'Choose an example, or ask about a single record.':'Submit this text to read back its actions.');
  return form+`<div class="ss-result">${out}</div><div class="ss-footstatus"><span>${safe(sourceLabel57(d,s))}${frame?' · Image '+frame.digest.slice(0,8):' · No record selected'}</span><b>Motors off</b></div>`
@@ -131,7 +140,7 @@ export function qaDetails(d,c){
   <p dir="auto">${safe(c.text)}</p><p>Question analysis → passage retrieval → answer extraction and validation.</p>
   <p>${c.method==='counts'?'Counts':'TF-IDF'} · Cosine similarity to 12 indexed field descriptions. Scores describe text overlap. They are not probabilities.</p>
   <table><thead><tr><th>Candidate field</th><th>Cosine</th><th>Shared words</th></tr></thead><tbody>${fields}</tbody></table>
-  <p>${safe(c.reason)}</p><p>${safe(c.answer||'No answer returned.')}</p><p class="meta">${safe(c.source||'No matching record.')} · NLP Full Lec..pdf pp. 96–99, 252–255 · Lab 3 cells 2, 25</p>
+  <p>${safe(publicReason(c))}</p><p>${safe(c.answer||'No answer returned.')}</p><p class="meta">${safe(c.source||'No matching record.')} · NLP Full Lec..pdf pp. 96–99, 252–255 · Lab 3 cells 2, 25</p>
   ${press('qastudy','Show the held-out study')}`
 }
 export function caseFile57(s){
@@ -153,7 +162,7 @@ function reviewLog(s){
     <p>${safe(f.water)} · ${safe(f.filter)} · ${safe(f.model)} on original RGB<br><strong>${f.tile.flagged}/64</strong> at ${f.tile.threshold} · Peak at row ${f.tile.peak[0]}, column ${f.tile.peak[1]}.</p>
     <p class="meta">${safe(f.source)} · ${safe(f.digest.slice(0,12))} · Unpaired image</p>`:
     '<p>Choose the recorded 8 × 8 score grid to attach numeric evidence.</p>';
- const answers=q.questions_in_context.map(({question:r,origin})=>`<div class="ss-logitem"><p dir="auto">${safe(r.text)}</p><b>${safe(r.answer||r.reason)}</b><p class="meta">${safe(origin)} · ${safe(r.method)} · ${safe(r.source||r.status)}</p></div>`).join('');
+ const answers=q.questions_in_context.map(({question:r,origin})=>`<div class="ss-logitem"><p dir="auto">${safe(r.text)}</p><b>${safe(r.answer||publicReason(r))}</b><p class="meta">${safe(origin)} · ${safe(r.method)} · ${safe(r.source||r.status)}</p></div>`).join('');
  return `<h2 id="sheetTitle">What can we <em>verify?</em></h2>
    <p class="meta">1 / Operator reading</p>
    ${b?`<p dir="auto">${safe(b.text)}</p>${actions57(b.actions)}
@@ -177,7 +186,10 @@ export function languageSheet(k,d,s){
    return `<h2 id="sheetTitle">Read the <em>actual tags.</em></h2><p>${fname[m]} · ${c.morphology?'Split forms':'Whole words'} · press any token</p>
    <p dir="auto">${safe(c.text)}</p>${trace57(c,m,s.liveunit,s.livehead,true)}
    ${c.parts.map((a,i)=>a.length>1?`<p class="ss-parts" dir="ltr"><bdi dir="auto">${safe(c.surface[i])}</bdi> → <bdi dir="auto">${safe(a.join(' + '))}</bdi></p>`:'').join('')}
-   <p>${safe(c.questions.join(' ')||c.limit)}</p>
+   <h3>From tags to actions</h3>
+   ${actions57(c.actions)}
+   ${c.questions.length?'<ul>'+c.questions.map(q=>'<li>'+safe(q)+'</li>').join('')+'</ul>':''}
+   <p>${safe(c.limit)}</p>
    <p class="meta">The role predictions come first. Grouping attaches following predicted arguments to the latest action. Contradiction, unfamiliar words and missing information can request clarification. Nothing is executed.</p>${press('save','Export JSON trace')}`
  }
  if(k==='pair'){

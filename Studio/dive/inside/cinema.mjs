@@ -226,6 +226,10 @@ export function makeCinema(canvas,onProblem){
  if(!canvas.getContext('webgl2',attributes)&&!canvas.getContext('webgl',attributes))
    throw Error('This browser does not offer WebGL.');
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false});
+ // Software WebGL can spend tens of seconds drawing invisible warm-up
+ // frames. Keep the same scene and camera, but render only requested views.
+ const context=renderer.getContext(),info=context.getExtension('WEBGL_debug_renderer_info');
+ const software=!!info&&/swiftshader|llvmpipe|software rasterizer/i.test(context.getParameter(info.UNMASKED_RENDERER_WEBGL));
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.07;
  renderer.debug.onShaderError=(gl,prg,vs,fs)=>{
    const info=[gl.getProgramInfoLog(prg),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs)].join(' ');
@@ -273,6 +277,7 @@ export function makeCinema(canvas,onProblem){
    device=dpr;
    width=w;height=h;ratio=w/h;compact=ratio<=1.08||w<500||w<670&&h>500;lastScale=s.res;
    px=Math.min(Math.sqrt((compact?1200000:2150000)/(w*h)),(devicePixelRatio||1)*s.res,compact?2:1.65);
+   if(software)px=Math.min(px,Math.sqrt(230400/(w*h)));
    renderer.setPixelRatio(px);renderer.setSize(w,h,false);renderer.getDrawingBufferSize(drawing);
  }
  function project(group,point){
@@ -458,7 +463,7 @@ export function makeCinema(canvas,onProblem){
    if(!hiddenScene)updateVisible();
    if(hiddenScene){
       stats={calls:0,triangles:0}
-   }else if(lens&&craft.visible&&s.res>.67){
+   }else if(lens&&!software&&craft.visible&&s.res>.67){
       const [calls,triangles]=lens(scene,Math.max(.04,d-mix(.025,1.16,ease(3.3,7.8,d))-.214*openLens),ease(4.8,2,d)*(.95-openLens*.48),cx,cy,inside*.97);
       stats={calls,triangles}
    }else{
@@ -480,6 +485,11 @@ export function makeCinema(canvas,onProblem){
  const breathe=()=>globalThis.scheduler?.yield?.()??new Promise(resolve=>setTimeout(resolve,0));
  async function prepare(ctx,progress){
    const {api}=ctx;
+   if(software){
+     progress('Opening the selected 3D view…',.95);
+     await breathe();
+     return
+   }
    const jobs=[];
    const compile=root=>{
      if(renderer.compileAsync){
@@ -576,7 +586,21 @@ export function makeCinema(canvas,onProblem){
    }
    previousView=null
  }
- const render=drawFrame;
+ // On a software driver allow at most one in-flight camera draw. The
+ // next render takes the latest scroll position, even after a direction change.
+ let pendingFrame=null;
+ function render(ctx){
+   if(!software||!context.fenceSync)return drawFrame(ctx);
+   if(pendingFrame){
+     const state=context.clientWaitSync(pendingFrame,0,0);
+     if(state===context.TIMEOUT_EXPIRED)return null;
+     context.deleteSync(pendingFrame);pendingFrame=null
+   }
+   const tags=drawFrame(ctx);
+   pendingFrame=context.fenceSync(context.SYNC_GPU_COMMANDS_COMPLETE,0);
+   context.flush();
+   return tags
+ }
  function displayStation(ctl,s,dt,t){
    resize(s);
    if(!ctl.box||!width||!height)return false;
@@ -680,5 +704,5 @@ export function makeCinema(canvas,onProblem){
    renderer.render(space,eye);
    return {...pose,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}
  }
- return {drawReview,render,displayStation,endStation,prepare,pickAt,view,hover,picks,edgeTracks,drawStudy,studyPick,endStudy,ready:ocean.ready}
+ return {software,drawReview,render,displayStation,endStation,prepare,pickAt,view,hover,picks,edgeTracks,drawStudy,studyPick,endStudy,ready:ocean.ready}
 }
