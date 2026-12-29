@@ -6,6 +6,10 @@ A robot approaches a turn. Its log says **sharp right**. The network says **forw
 
 The image, the four distance readings and the request come from independent sources. The operator reviews a simulated response. No motors or cameras are connected to this website.
 
+## Start at your name
+
+Open [Image](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281), [NLP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) or [NN](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231), then select the menu at the top right. Choose your name to start. In Image, **Code** opens the matching [team module](DIP/README.md#team-source-and-the-course-demonstration). Use the arrows to pass the floor even when two people share a camera view.
+
 ## CP51 · When should the robot stop?
 
 1. [Compare a photograph’s mean colour with 15 references](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=colour&pick=3#exposure). Predict the water type, then reveal the simulation. [Case 5](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=colour&pick=5#exposure) looks closer to the wrong type. Try changing one channel. Edited means never enter the scores.
@@ -36,7 +40,7 @@ The model and the manual review rules have separate outputs. A hold has a cost. 
 
 **[Practice DIP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&practice=1#exposure)** · **[Practice NN](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231&practice=1#turn)** · **[Practice NLP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&practice=1#refusal)**
 
-At any of the 31 course stops, choose **Test me** or press **T**. Attempt the question, reveal the calculation, then open **Inspect the evidence → Show the code**. The player checks the exact course program against its SHA-256 before showing the numbered excerpt. The 19 sections are rehearsal choices. No names or assignments are bundled.
+At any of the 31 course stops, choose **Test me** or press **T**. Attempt the question, reveal the calculation, then open **Inspect the evidence → Show the code**. The player checks the exact course program against its SHA-256 before showing the numbered excerpt. The 19 sections are rehearsal choices. Displayed first names are speaking cues.
 
 ## Explore the Transformer
 
@@ -154,7 +158,9 @@ See the [data and source register](DATA.md) for origins, split definitions and t
 
 Open [PipeFollow · seven parts](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&talk=1) or [Mission Intelligence · fifteen stops](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&talk=1). Both use the existing camera and evidence. Arrow keys and the on-screen arrows include the two extra handoffs in the image discussion. **H** switches speakers at a shared stop. **B** opens the experiment. **T** opens a question and **E** opens sources and code.
 
-The public routes start with section numbers. Open the presenter name or press **P** to enter a single course list. Choose **Apply** to keep it in this tab. **Copy team link** deliberately includes the names from the displayed form. Anyone with the link can read them. This link is encoded, not encrypted. Keep it inside the team. The browser reads the fragment locally and clears it from the displayed address. Copy the normal address after loading to share a scene without names. With no team link, a fresh tab has no public roster. Keep any presenter file off GitHub. Scientific exports exclude the speaker list but may contain experiment inputs.
+The [image presentation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) and the [language presentation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) open with first names. The same speakers appear in the full journey. The [navigation candidate](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231) uses the saved rehearsal order and shows a topic where the name is unknown. Use the menu to start at a person’s section. The image menu links directly to the original files. M6 and M7 are practice turns pending a choice. The language route uses a rehearsal order. Display names indicate who speaks, without establishing authorship or official enrolment.
+
+Use **P** to edit, hide or restore the names. **Apply** updates this tab. **Copy team link** shares that edited list with anyone who has the link. Keep custom lists and input files private. The normal address uses the first names in the release. Use **H** to hand over at a shared stop, or use the arrow keys. The [earlier visibility study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&talk=0) remains available.
 
 The M3 and M4 example uses a synthetic 9 × 9 image. Its first four columns are 96 and the rest are 160, with the centre replaced by 0 or 255. The evaluated branch applies M4 before M3. The M7 constant blocks use the first divisor 16 at quality 50. Both demonstrations are outside the 900 variants. Run `python -B check.py --run` to verify these alongside the model and image checks. The original [visibility study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) keeps its own results.
 

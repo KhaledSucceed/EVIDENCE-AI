@@ -252,7 +252,7 @@ export function evidencePage(f){
 }
 export function directory(i,s,motion){
  let h='<h2 id="sheetTitle">Choose a <em>stop.</em></h2>'+menuLinks+
-   '<p class="meta">CP47 · Scroll or use the arrows. Space plays the journey. E opens Evidence. Press T at a course stop to rehearse or G to explore the Transformer in the NLP or full route. Esc returns to the scene.</p>'+
+   '<p class="meta">Scroll or use the arrows. Space plays the journey. E opens Evidence. Press T at a course stop to rehearse or G to explore the Transformer in the NLP or full route. Esc returns to the scene.</p>'+
    (!course?'<div class="tools">'+btn('compare','Compare at the turn')+'</div>':'')+'<div class="routegrid">';
  for(const t of shots.slice(firstView,finalView+1))h+='<button data-jump="'+t.i+'" '+(i===t.i?'aria-current="step"':'')+'><b>'+num(t.i-firstView+1)+'</b> '+esc(t.i===31?'Saved requests':t.name)+'</button>';
  h+='</div><h3>Presentation controls</h3><div class="tools">'+btn('motion',motion?'Reduce motion':'Allow motion')+btn('reset','Restore baseline')+'</div>';

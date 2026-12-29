@@ -155,7 +155,7 @@ export function fieldLab(owner,leave){
     const seat=s.trial==='colour'?'DIP-02':s.trial==='recovery'?(s.region?'DIP-06':'DIP-05'):
       (active?.startsWith(s.kind==='pipe'?'DIP-':host?.alternate?'MI-':'NLP-')?active:fallback);
     const name=visible?host.lookup(seat):'';
-    const tag=$('Speaker'),text=name?seat+' · '+name:'';
+    const tag=$('Speaker'),text=name||'';
     if(tag.textContent!==text){tag.textContent=text;tag.hidden=!name;$('Name').hidden=!!name;tag.title=text}
   }
   function showOutcome(code){

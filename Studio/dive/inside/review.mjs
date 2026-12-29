@@ -8,7 +8,8 @@ import {address} from './topology.mjs';
 import {chosen} from './request.mjs';
 import {readTeamLink,makeTeamLink} from './team-link.mjs';
 const $=id=>document.getElementById(id);
-const speakingRoute=['CSE281','AIE241'].includes(course)&&new URLSearchParams(location.search).get('talk')==='1';
+const speakingRoute=(!course||course==='CSE281'||course==='AIE241')&&new URLSearchParams(location.search).get('talk')!=='0';
+const upstream='https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/';
 function lettering(){
  const host=$('markers'),cache=[];
  return (items,opacity,frame)=>{
@@ -47,65 +48,92 @@ function lettering(){
 // Use the same cue sheet and single-course file format as the desktop studio.
 // The active list stays in this tab. Sharing it is a separate, explicit action.
 function speakerDesk(){
- // Label copy from Teams/<course>/Allocation.csv. Checked against live cue membership.
+ // A first name is a speaking cue, never an authorship or enrolment record.
+ // The seven image modules share six camera stops. Two positions have a handoff.
+ // Keep the actual upstream filenames here so menu and source can be checked together.
 const sections={
  "CSE281": [
   [
    "DIP-01",
-   "M1 · Simulation & noise / The inspection question",
-   "1–2"
+   "Water simulation and noise",
+   "M1",
+   "Sama",
+   2,
+   "m1_simulator.py#L19-L59"
   ],
   [
    "DIP-02",
-   "M2 · Colour & water type / Source identity and split",
-   "3"
+   "Colour and water type estimation",
+   "M2",
+   "Abdullah",
+   2,
+   "m2_water_type.py#L15-L21"
   ],
   [
    "DIP-03",
-   "M3 · Contrast & sharpening / One pixel in three channels",
-   "4"
+   "Contrast and sharpening",
+   "M3",
+   "Manar",
+   3,
+   "m3_contrast.py#L9-L26"
   ],
   [
    "DIP-04",
-   "M4 · Denoising & dehazing / The nine-pixel calculation",
-   "5"
+   "Denoising and dehazing",
+   "M4",
+   "Kevin",
+   5,
+   "m4_denoise_dehaze.py#L6-L22"
   ],
   [
    "DIP-05",
-   "M5 · Edges & line finding / Preset choice and reference scores",
-   "6–7"
+   "Edges and line finding for the rover",
+   "M5",
+   "Khaled",
+   6,
+   "m5_edges_lines.py#L8-L48"
   ],
   [
    "DIP-06",
-   "M6 · Segmentation / Failures behind the average",
-   "8–9"
+   "Segmentation for the rover",
+   "M6",
+   "Fatma",
+   6,
+   "m6_segmentation.py#L15-L76"
   ],
   [
    "DIP-07",
-   "M7 · Frequency & compression / Stage comparison and operator review",
-   "10–12"
+   "Frequency and compression",
+   "M7",
+   "Omar",
+   7,
+   "m7_freq_compress.py#L20-L53"
   ]
  ],
  "AIE231": [
   [
    "NN-01",
    "Problem, dataset and split",
-   "1–3"
+   "1–3",
+   "Omar"
   ],
   [
    "NN-02",
    "Input checks and normalisation",
-   "4"
+   "4",
+   "Mahmoud"
   ],
   [
    "NN-03",
    "Architecture and forward propagation",
-   "5"
+   "5",
+   "Fatma"
   ],
   [
    "NN-04",
    "Loss, backpropagation and updates",
-   "6–7"
+   "6–7",
+   "Noor"
   ],
   [
    "NN-05",
@@ -115,51 +143,60 @@ const sections={
   [
    "NN-06",
    "Failure analysis and operator review",
-   "11–13"
+   "11–13",
+   "Khaled"
   ]
  ],
  "AIE241": [
   [
    "NLP-01",
    "The request, the words and the split",
-   "1–3"
+   "1–3",
+   "Fatma"
   ],
   [
    "NLP-02",
    "From words to feature values",
-   "4–5"
+   "4–5",
+   "Abdullah"
   ],
   [
    "NLP-03",
-   "Learned weights and the suggested intent",
-   "6–7"
+   "Learned weights and Transformer attention",
+   "6–7",
+   "Kevin"
   ],
   [
    "NLP-04",
    "Training, validation and the six errors",
-   "8–10"
+   "8–10",
+   "Nader"
   ],
   [
    "NLP-05",
    "HuRIC tagging and evidence questions",
-   "11–12"
+   "11–12",
+   "Islam"
   ],
   [
    "NLP-06",
-   "Live requests, refusals and confirmation",
-   "13–15"
+   "Negation, live requests and human review",
+   "13–15",
+   "Khaled"
   ]
  ],
  "Host": [
   [
    "Prologue",
    "Opening and lens",
-   ""
+   "",
+   "Khaled"
   ],
   [
    "Review",
    "Operator and conclusion",
-   ""
+   "",
+   "Khaled"
   ]
  ]
 };
@@ -276,10 +313,12 @@ function fromPaste(text,code){
  if(list.length!==sections[code].length)throw Error('Paste '+sections[code].length+' lines in section order. Use a dash for an open part.');
  return validate(code,Object.fromEntries(sections[code].map(([k],i)=>[k,list[i].trim()==='-'?'':list[i]])))
 }
- const space='evidence.stage.v1.'+location.pathname,packet='evidence-ai/stage/1';
+ const space='evidence.stage.v2.'+location.pathname,packet='evidence-ai/stage/1';
  const roster={},codes=Object.keys(sections);
  const placeholders=c=>Object.fromEntries(sections[c].map(([s])=>[s,'']));
  const empty=()=>Object.fromEntries(codes.map(c=>[c,placeholders(c)]));
+ const defaultsFor=c=>Object.fromEntries(sections[c].map(([s,,,name])=>[s,name||'']));
+ const baseCast=()=>Object.fromEntries(codes.map(c=>[c,defaultsFor(c)]));
  const roleFor=slot=>codes.find(c=>Object.hasOwn(roster[c],slot));
  let layout='AIE241',concealed=false,volatile=false;
  function load(o){
@@ -292,7 +331,7 @@ function fromPaste(text,code){
    try{sessionStorage.setItem(space,JSON.stringify({format:packet,profiles:roster,layout,hidden:concealed}))}
    catch{volatile=true}
  }
- Object.assign(roster,empty());
+ Object.assign(roster,baseCast());
  try{const s=sessionStorage.getItem(space);if(s)load(JSON.parse(s))}catch{volatile=true}
  let tracks,selected='',current=-1,manual='',held=null,lastPrint='';
  let badLink=false;
@@ -343,11 +382,14 @@ function fromPaste(text,code){
  const side=$('list').parentElement;
  side.insertBefore(btn,$('list'));side.insertBefore(swap,$('list'));
  let seats={},lessons={};
- function prepare(source){
+ function prepare(source,currentEdition=discussion){
+   discussion=currentEdition;
    tracks=source;seats={};lessons={};
    for(const t of shots){
      const items=(source[t.id]||[{slot:t.i<2?'Prologue':'Review'}]).map(q=>readingFor(q,layout===five));
      seats[t.i]=[...new Set(items.map(q=>q.slot))];
+     // Segmentation finishes at relief. The last chapter belongs only to compression.
+     if(discussion&&t.i===7)seats[t.i]=['DIP-07'];
      lessons[t.i]=items
    }
    if(current>=0&&!seats[current].includes(selected)){
@@ -355,7 +397,9 @@ function fromPaste(text,code){
    }
  }
  const lookup=s=>concealed?'':roster[roleFor(s)]?.[s]||'';
- const byline=s=>s+(lookup(s)?' · '+lookup(s):'');
+ const byline=s=>lookup(s)||topics[s]||'Section';
+ const roleTitle=s=>sections[roleFor(s)]?.find(v=>v[0]===s)?.[1]||topics[s];
+ let discussion=false,manualAt=0,lastPosition=0;
  function paint(){
    if(!selected)return;
    const other=seats[current].find(s=>s!==selected);
@@ -364,9 +408,9 @@ function fromPaste(text,code){
    if(lastPrint===key)return;
    lastPrint=key;
    btn.dataset.slot=selected;btn.dataset.assigned=name?'yes':'no';
-   btn.firstChild.textContent=name?'Presenting · '+(selected.startsWith('DIP-')?'M'+Number(selected.slice(-2)):selected):'Presenter · '+selected;
+   btn.firstChild.textContent=name?'Presenting':badLink?'Rehearsal':'Chapter';
    btn.lastChild.textContent=hint;
-   btn.title=hint+' · '+(topics[selected]||selected)+' · Edit presenters (P)';
+   btn.title=hint+' · '+(roleTitle(selected)||'')+' · Edit presenters (P)';
    btn.setAttribute('aria-label',btn.title);
    if(name&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
      btn.lastChild.animate?.([{opacity:.62,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:250});
@@ -378,11 +422,19 @@ function fromPaste(text,code){
    }
  }
  function sync(i,p,play){
+   lastPosition=p;
    if(!tracks)return;
    if(current!==i){manual='';held=null;current=i}
    const slots=seats[i],notes=lessons[i];
    if(held&&(play||Math.abs(held.p-p)>.002))held=null;
    let next=slots[0];
+   if(manual&&discussion&&slots.length===2){
+     // Passing the floor holds while the presenter speaks. A subsequent scroll
+     // through the handoff must still reach the adjacent speaker.
+     const nextHalf=p-i>=.18;
+     if(manual===slots[0]&&nextHalf&&p-manualAt>.035||
+        manual===slots[1]&&!nextHalf&&manualAt-p>.035)manual=''
+   }
    if(manual)next=manual;
    else if(held)next=held.slot;
    else if(slots.length===2){
@@ -391,12 +443,13 @@ function fromPaste(text,code){
    }
    if(selected!==next){selected=next;paint()}
  }
- function set(s){if(seats[current]?.includes(s)){selected=manual=s;held=null;paint()}}
+ function set(s){if(seats[current]?.includes(s)){selected=manual=s;manualAt=lastPosition;held=null;paint()}}
  function hand(){const alt=seats[current]?.find(s=>s!==selected);if(alt)set(alt)}
  // Seven speaking parts use six image scenes. A discrete step at a shared
  // scene must reach the second person before the camera leaves the scene.
  function within(direction){
-   if(course!=='CSE281'||!speakingRoute&&(concealed||!Object.values(roster[course]).some(Boolean)))return '';
+   if(!course&&(current<2||current>7))return '';
+   if(!(course==='CSE281'||!course&&discussion)||!speakingRoute&&(concealed||!Object.values(roster.CSE281).some(Boolean)))return '';
    const here=seats[current]||[],other=here[here.indexOf(selected)+direction];
    if(!other)return '';
    // The segmentation speaker already has a stop at the end of Relief.
@@ -404,15 +457,82 @@ function fromPaste(text,code){
    return other;
  }
  function arrival(j,direction){
-   if(course!=='CSE281'||!speakingRoute&&(concealed||!Object.values(roster[course]).some(Boolean)))return '';
+   if(!course&&(j<2||j>7))return '';
+   if(!(course==='CSE281'||!course&&discussion)||!speakingRoute&&(concealed||!Object.values(roster.CSE281).some(Boolean)))return '';
    return direction<0&&seats[j]?.length>1?seats[j].at(-1):'';
  }
  function hold(p){if(seats[current]?.length===2)held={p,slot:selected}}
  function annotate(node){
-   for(const row of node.querySelectorAll('[data-jump]')){
-     const note=document.createElement('small');
-     note.dir='auto';note.textContent=seats[row.dataset.jump].map(byline).join('   →   ');
-     row.append(note)
+   const grid=node.querySelector('.routegrid');
+   if(!grid)return;
+   // Build addresses from the actual slot, not the camera index alone.
+   function cell(index,slot,title,code){
+     const b=document.createElement('button'),name=lookup(slot);
+     b.type='button';b.dataset.jump=index;b.dataset.role=slot;
+     if(selected===slot&&(course==='CSE281'||Number(index)===current))b.setAttribute('aria-current','step');
+     const heading=document.createElement('bdi');heading.dir='auto';
+     heading.textContent=name||title;
+     b.append(heading);
+     if(name||code){
+       const detail=document.createElement('small');
+       detail.textContent=name?[code,title].filter(Boolean).join('  ·  '):code;
+       b.append(detail)
+     }
+     return b
+   }
+   // Names and topics come before navigation settings on a short projector screen.
+   const namedRoute=discussion&&(course==='CSE281'||course==='AIE241')||course==='AIE231';
+   if(namedRoute){
+      node.querySelector('#sheetTitle').innerHTML='Speaking <em>order.</em>';
+      grid.after(node.querySelector('.tools'),node.querySelector('.meta'))
+   }
+   if(discussion&&course==='CSE281'){
+     grid.classList.add('module-list');
+     grid.replaceChildren();
+     for(const [slot,title,code,,index,path]of sections.CSE281){
+       const row=document.createElement('div');
+       row.append(cell(index,slot,title,code));
+       const file=document.createElement('a');
+       file.textContent='Code ↗';file.href=upstream+path;
+       file.title=path.split('#')[0];file.setAttribute('aria-label',code+' source · '+file.title);
+       file.target='_blank';file.rel='noopener noreferrer';row.append(file);grid.append(row)
+     }
+     const info=document.createElement('p');info.className='meta module-note';
+     info.innerHTML='M6 and M7 are proposed for rehearsal. '+
+       '<a href="'+upstream+'main.py#L20-L58" target="_blank" rel="noopener noreferrer">Team pipeline ↗</a> '+
+       'M5 displays the edges. M6 supplies the position. <a href="'+upstream+'m8_steering.py#L10-L23" target="_blank" rel="noopener noreferrer">M8 steering ↗</a> is separate. No motor commands.';
+     grid.after(info);
+     return
+   }
+   const titles={2:'Water simulation and colour',3:'Contrast at an edge',4:'Sharpening',5:'Median filtering',6:'Edges and segmentation',7:'Frequency and compression',
+     18:'The inspection request',19:'Tokenization',20:'The request dataset',21:'Word counts',22:'TF-IDF',23:'Learned weights',24:'Transformer attention',25:'Model selection',26:'Six missed refusals',27:'A false suggestion',28:'Part-of-speech tags',29:'Report questions',30:'The review step',31:'Negation and new examples',32:'Human confirmation'};
+   if(namedRoute){
+      const turns=grid.cloneNode(false),more=document.createElement('details'),toggle=document.createElement('summary');
+      turns.id='spokenTurns';more.id='allStops';
+      for(const [slot,title,cues]of sections[course==='AIE241'?layout:course]){
+        const start=shots.find(t=>seats[t.i]?.includes(slot));
+        if(!start)continue;
+        const b=cell(start.i,slot,title,course==='AIE241'?cues:'');
+        if(selected===slot)b.setAttribute('aria-current','step');
+        turns.append(b)
+      }
+      toggle.textContent='All '+(last-first+1)+' scenes';
+      grid.before(turns,more);more.append(toggle,grid);
+   }
+   for(const row of grid.querySelectorAll('[data-jump]')){
+     const index=Number(row.dataset.jump),slots=seats[index],title=discussion?titles[index]:null;
+     if(course==='AIE241'&&discussion){
+       const b=cell(index,slots[0],title||shots[index].name,String(index-first+1).padStart(2,'0'));
+       row.replaceWith(b);continue
+     }
+     if(title){
+        const number=row.querySelector('b');
+        row.replaceChildren(number,document.createTextNode(' '+title))
+     }
+     const names=slots.map(lookup).filter(Boolean);
+     if(names.length){
+        const note=document.createElement('small');note.dir='auto';note.textContent=names.join('  →  ');row.append(note)
+     }
    }
  }
  function editor(host,jump,courseCode=roleFor(selected)){
@@ -422,12 +542,12 @@ function fromPaste(text,code){
      '<p class="meta">Rehearsal order only. Leave open parts blank. Press H at a shared stop to pass the floor.</p>'+
      '<div class="tools" id="casts">'+all.map(c=>'<button data-team="'+c+'" '+(c===chosen?'aria-current="true"':'')+'>'+label(c)+'</button>').join('')+'</div>'+
      '<p class="meta" id="castStatus" role="status"></p>'+
-     '<form id="castForm" autocomplete="off">'+roles.map(([s,title,cues])=>'<label class="role"><span><strong>'+s+(cues?' &nbsp; / &nbsp; '+cues:'')+'</strong>'+esc(title)+'</span><input dir="auto" aria-label="'+s+'" data-part="'+s+'" autocomplete="off" spellcheck="false" placeholder="Open" maxlength="100"></label>').join('')+
-     '<div class="tools"><button id="useCast" type="submit">Apply '+label(chosen)+'</button><button id="hideCast" type="button">'+(concealed?'Show names':'Hide names')+'</button><button id="clearCast" type="button">Clear fields</button></div></form>'+
+     '<form id="castForm" autocomplete="off">'+roles.map(([s,title,cues])=>'<label class="role"><span><strong>'+esc(lookup(s)||'Name')+(cues?' &nbsp; / &nbsp; '+cues:'')+'</strong>'+esc(title)+'</span><input dir="auto" aria-label="'+s+'" data-part="'+s+'" autocomplete="off" spellcheck="false" placeholder="Open" maxlength="100"></label>').join('')+
+     '<div class="tools"><button id="useCast" type="submit">Apply '+label(chosen)+'</button><button id="hideCast" type="button">'+(concealed?'Show names':'Hide names')+'</button><button id="restoreCast" type="button">Restore defaults</button><button id="clearCast" type="button">Clear fields</button></div></form>'+
      '<div class="tools"><button id="importCast">Import a list</button><input hidden id="fileCast" type="file" accept=".json,.csv"><button id="exportCast">Save list</button></div>'+
      '<p class="meta">Use a single course’s Presenters JSON or completed Allocation.csv. Keep downloaded lists with the team.</p>'+
      (chosen==='Host'?'':'<div class="tools"><button type="button" id="copyTeam">Copy team link</button></div>'+
-     '<p class="meta">Anyone with this link can read the display names in these fields. Share only with your team. To share without names, copy the normal address bar after loading.</p>'+
+     '<p class="meta">Anyone with this link can read the display names in these fields. Share only with your team. The normal address uses the default speakers. Edits stay in this tab unless you copy a team link.</p>'+
      '<input type="text" hidden readonly id="teamLink" aria-label="Team link to copy">')+
      '<h3>Start a part</h3><div class="routegrid" id="jumpCast"></div>';
    const feedback=s=>{$('castStatus').textContent=s};
@@ -459,6 +579,7 @@ function fromPaste(text,code){
       if(edited){warn(Error('Apply the edited list first, or close and reopen to discard it.'));return}
       editor(host,jump,b.dataset.team);$('drawer').scrollTop=0
    };
+   $('restoreCast').onclick=()=>{fill(defaultsFor(chosen));edited=true;feedback('Apply to restore the original list in this tab.')};
    $('clearCast').onclick=()=>{fill({});edited=true;feedback('Apply to remove names for '+label(chosen)+'.')};
    $('hideCast').onclick=()=>{concealed=!concealed;remember();paint();$('hideCast').textContent=concealed?'Show names':'Hide names';feedback(concealed?'Names hidden in the story.':'Names visible in the story.');links()};
    $('castForm').onsubmit=e=>{
@@ -519,9 +640,9 @@ export async function start(){
  const prefs=matchMedia('(prefers-reduced-motion:reduce)');
  let motion=!prefs.matches,settings=defaults(),courseTrack=itinerary(settings),i=fromAddress(),p=i,playing=false,fly=null,clock=0,frame=null,proof,mode='',tip='',dirty=true;
  let previous=performance.now(),committed=0,elapsed=0,cinema=null,dead=false,pending=0;
- let currentHash=location.hash,landing=null;
+ let currentHash=location.hash,landing=null,addressed=null;
  const cinemaImport=import('./cinema.mjs?v=52').then(lib=>({lib}),error=>({error}));
- const talkImport=speakingRoute?import('./talk.mjs').then(async lib=>({...await lib.loadTalk(course),paper:lib.talkPaper})).catch(()=>null):null;
+ const talkImport=speakingRoute?import('./talk.mjs?v=53').then(async lib=>({...await lib.loadTalk(course),paper:lib.talkPaper})).catch(()=>null):null;
  const ctx=await loadBank(status),{o,api,bank}=ctx;
  const talk=await talkImport;
  if(speakingRoute&&!talk)tip='Discussion data unavailable · showing the earlier study. Reload to retry.';
@@ -539,7 +660,7 @@ export async function start(){
    else url.searchParams.delete('compare');
    history.replaceState(null,'',url.pathname+url.search+url.hash)
  }
- stage.prepare(bank.lessons);
+ stage.prepare(bank.lessons,!!talk);
  const drawCtx={o,api,settings,edits:{}};
  // Attach the existing CP44 Studio to this public route. Keep one renderer
  // and one animation clock. Only the selected text crosses the view boundary.
@@ -562,7 +683,7 @@ export async function start(){
     entering=true;playback(false);fieldButton.setAttribute('aria-busy','true');
     try{
       if(!field){
-        const {fieldLab}=await import('./field.mjs?v=52');
+        const {fieldLab}=await import('./field.mjs?v=53');
         field=fieldLab({settings,speakers:stage,alignPart:stage.set,get motion(){return motion},get cinema(){return cinema},get reading(){return dead||!cinema}},()=>{
           previous=performance.now();frame=null;dirty=true;
           (fieldButton.hidden?$('proof'):fieldButton).focus({preventScroll:true})
@@ -617,7 +738,7 @@ export async function start(){
  nav[['', 'CSE281','AIE231','AIE241'].indexOf(course||'')].setAttribute('aria-current','page');
  if('scrollRestoration'in history)history.scrollRestoration='manual';
  function layout(){
-   courseTrack=itinerary(settings,talk&&course==='CSE281'?{exposure:{span:2.2},relief:{span:2.2}}:{});
+   courseTrack=itinerary(settings,talk&&(!course||course==='CSE281')?{exposure:{span:2.2},relief:{span:2.2}}:{});
    $('track').style.height=Math.ceil(courseTrack.end+innerHeight)+'px';
    window.scrollTo(0,courseTrack.offset(p));
    dirty=true;frame=null
@@ -750,15 +871,8 @@ export async function start(){
        directory(i,settings,motion);
      if(next==='menu'){
        stage.annotate(paper);
-       const b=document.createElement('button');b.id='castMenu';b.textContent='Presenters · P';b.onclick=()=>paperView('cast');
+       const b=document.createElement('button');b.id='castMenu';b.textContent='Edit names · P';b.onclick=()=>paperView('cast');
        paper.querySelector('h2').after(b)
-     }
-   }
-   if(next==='menu'&&talk){
-     const names={2:'Water and colour',3:'The blurred row',4:'Sharpening',5:'Median filter',6:'Edges and segmentation',7:'Compression',24:'Attention',31:'Before review'};
-     for(const b of paper.querySelectorAll('[data-jump]')){
-       const text=names[b.dataset.jump];
-       if(text&&b.childNodes[1]?.nodeType===3)b.childNodes[1].nodeValue=' '+text
      }
    }
    if(next==='evidence'&&proof.topic&&!proof.talk){
@@ -882,6 +996,15 @@ export async function start(){
       if(i!==stop)switchStop(stop);
       stage.sync(i,p,playing?{index:playAt,ratio:elapsed/shots[playAt].seconds}:null);
       if(talk&&credited!==stage.slot)refresh();
+      // Two speakers can share a camera. Copying or refreshing their address
+      // keeps the same part without putting any name in the URL.
+      if(talk&&addressed!==stage.slot&&location.hash===currentHash){
+        const u=new URL(location.href);
+        if(stage.slot==='DIP-02'||stage.slot==='DIP-06')u.searchParams.set('part',stage.slot);
+        else u.searchParams.delete('part');
+        if(u.search!==location.search)history.replaceState(null,'',u.pathname+u.search+u.hash);
+        addressed=stage.slot
+      }
       // The second speaker at each shared stop gets time at the settled lens.
       // Progress remains continuous and reversible at the camera cut.
       const local=p-i;
@@ -933,7 +1056,7 @@ export async function start(){
  sheet.addEventListener('click',e=>{if(e.target===sheet&&e.clientX<sheet.getBoundingClientRect().left)sheet.close()});
  document.addEventListener('click',e=>{
    const el=e.target.closest('[data-do],[data-jump]');if(!el)return;
-   if(el.hasAttribute('data-jump')){sheet.close();seek(Number(el.dataset.jump),true)}
+   if(el.hasAttribute('data-jump')){sheet.close();seek(Number(el.dataset.jump),true,el.dataset.role||'')}
    else run(el.dataset.do)
  });
  document.addEventListener('input',e=>{
@@ -989,7 +1112,7 @@ export async function start(){
  });
  // Read-only inspection for the presenter and acceptance tests.
  Object.defineProperty(window,'reviewState',{get:()=>({
-   edition:'CP51',baseEdition:'CP47',field:field?.inspect()??null,compare:o.recheck?studies[o.review]:null,lens:o.recheck?cinema?.view.returnLens??null:null,
+   edition:'CP51',presentationEdition:'CP53',baseEdition:'CP47',field:field?.inspect()??null,compare:o.recheck?studies[o.review]:null,lens:o.recheck?cinema?.view.returnLens??null:null,
    review:ground?.inspect()??null,
    id:shots[i].id,i,p,course,first,last,playing,motion,markerCount:[...$('markers').children].filter(x=>!x.hidden).length,
    graphics:cinema?{at:cinema.view.at,camera:cinema.view.camera?.slice(),calls:cinema.view.calls,triangles:cinema.view.triangles,renderer:cinema.view.renderer,

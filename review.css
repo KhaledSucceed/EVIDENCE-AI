@@ -233,3 +233,23 @@ dialog{padding:0 6vw 62px}#paper{font-size:15px}#paper .routegrid{grid-template-
  .comparing #interaction,.comparing #outcome{margin-top:4px}
  .comparing #interaction .lensMode button,.comparing #interaction .lensWork :is(button,select){min-height:32px}
 }
+
+/* A menu row is a speaking turn. A code link opens the corresponding original file. */
+#paper:has(#castMenu){position:relative}
+#paper:has(#castMenu) #sheetTitle{font-size:clamp(30px,4vw,43px);line-height:1.14;margin:5px 115px 14px 0}
+#paper #castMenu{position:absolute;top:0;right:0;font-size:13px;padding:7px 12px;min-height:40px}
+#paper #allStops{margin:13px 0 16px}
+#paper #allStops summary{font-size:15px;color:var(--aqua);padding:10px 0;cursor:pointer}
+#paper #spokenTurns button{min-height:78px}
+#paper #spokenTurns small{font-size:13px;line-height:1.4;color:#d7e7e9}
+@media(max-width:420px){#paper:has(#castMenu) #sheetTitle{font-size:28px;padding-top:5px}#paper #castMenu{font-size:12px;padding:6px 10px}#paper #spokenTurns button{min-height:66px}}
+#paper .routegrid bdi{display:block;font-size:19px;font-weight:650;line-height:1.25;color:var(--gold);overflow-wrap:anywhere}
+#paper .routegrid [aria-current=step] bdi{color:var(--aqua)}
+#paper .routegrid button:focus-visible,#paper .module-list a:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+#paper .module-list>div{display:flex;align-items:stretch;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);min-width:0}
+#paper .module-list button{flex:1;min-width:0;border:0;padding-block:12px}
+#paper .module-list a{align-self:center;white-space:nowrap;font-size:13px;line-height:44px;text-decoration:underline;text-underline-offset:4px}
+#paper .module-list small{font-size:13px;line-height:1.38;color:#d7e7e9}
+#paper .module-note{line-height:1.6;margin-block:14px 0}
+#paper .module-note a{color:var(--aqua);text-decoration:underline}
+@media(max-width:720px){#paper .module-list{grid-template-columns:1fr}#paper .module-list button{padding-block:10px}}

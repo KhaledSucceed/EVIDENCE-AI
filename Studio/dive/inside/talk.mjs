@@ -11,7 +11,7 @@ const score=q=>q.label+' '+(Math.max(...q.probabilities)*100).toFixed(2)+'%';
 const cue=(chapter,title,copy,value,choices,data,refs,links,rows,qa)=>({chapter,title,copy,value,choices,data,refs,links,rows,qa});
 const talkTitles=['Water & noise','Water colour','Sharpening','Denoising','Edges & lines','Segmentation','Compression'];
 const exam=[
- ['Why only 60 sources?','Fifteen versions share each photograph. A new water setting does not create an independent scene. The simulator makes test inputs. There is no DIP model training step.'],
+ ['Why only 60 sources?','Fifteen versions share each photograph. A new water setting does not create an independent scene. The simulator makes test inputs. This course demonstration uses measured image operations. The separate team implementation also includes trained components.'],
  ['Why can the type be wrong?','An RGB mean loses spatial layout. It includes background as well as pipe. Of 300 blue variants, 171 were closer to a green reference. This comparison scores only the water type.'],
  ['Why is the blur subtracted?','Subtracting a blurred copy leaves the local difference. Adding half that difference changes the two sides of the edge in opposite directions. The measured branch applies the median first.'],
  ['Does filtering always help?','Case 3 passes both checks before filtering. The combined median and sharpening branch splits that region. That comparison cannot isolate a dehazing effect.'],
@@ -70,10 +70,10 @@ function imageStep(s,n,j,i){
  if(n===5&&j<2){
     const f=study.fixtures[j?'center':'two'],d=f.reading;
     return make(j?'One visible*band.':'A line in*empty water.',
-      j?'A synthetic strip crosses both rows once. Its centre is reported at the same column on both rows. Compare the two-strip case.':'Two synthetic strips produced a single line in the gap. The edge map shows contrast. A separate region check withholds a position when two strips cross.',
+      j?'A synthetic strip crosses both rows once. Its centre is reported at the same column on both rows. Compare the two-strip case.':'Two synthetic strips produced a single line in the gap. The edge map shows contrast. A separate region check withholds a position when a row crosses both strips.',
       'Original fit '+f.original_x+'   /   Region check '+(d.x??'hold'),['Two strips','One strip','Case 3'],
-      {kind:'strips',spans:d.rows[0].spans,fit:f.original_x,x:d.x},[original('m5_edges_lines.py','8-L20'),original('m5_edges_lines.py','37-L48'),py('DIP/main.py','1045-L1113')],
-      [['Input','Synthetic fixture, outside the 900 variants'],['Canny pixels',d.canny_pixels],['Intervals',d.rows[0].spans.map(x=>x.join('–')).join(' and ')],['Centre from mask',d.x??'Withheld'],['Boundary','The team image pipeline uses segmentation. This probe tests the separate edge-based fit.']])
+      {kind:'strips',spans:d.rows[0].spans,fit:f.original_x,x:d.x},[original('m5_edges_lines.py','8-L20'),original('m5_edges_lines.py','23-L48'),original('main.py','41-L50'),py('DIP/main.py','1045-L1113')],
+      [['Input','Synthetic fixture, outside the 900 variants'],['Canny pixels',d.canny_pixels],['Intervals',d.rows[0].spans.map(x=>x.join('–')).join(' and ')],['Centre from mask',d.x??'Withheld'],['Boundary','In the team pipeline, M5 displays the edges. M6 finds the position. This separate M5 example tests the line fit.']])
  }
  if(n===5||n===6){
     const id=n===5?3:[44,225,3][j],z=r.records[id],bounds=z.attempts.at(-1).bounds;
@@ -118,6 +118,15 @@ function languageStep(source,j,i){
     ['Why is this more than a refusal rule?','The two raw predictions are computed before discussion_gate. Both the training examples and the training vocabulary change. The counts baseline wins overall on this challenge.'])
 }
 export async function loadTalk(course){
+ // The full camera uses the same inputs, instrument builders and case selection as each course.
+ if(!course){
+   const [image,language]=await Promise.all(['CSE281','AIE241'].map(loadTalk));
+   return {adapt(base,slot){
+       if(base.i>=2&&base.i<=7)return {...image.adapt(base,slot),number:base.number};
+       if(base.i>=18&&base.i<=32)return language.adapt(base,slot);
+       return base
+   },reset(){image.reset();language.reset()}}
+ }
  const dip=course==='CSE281';
  let inputs;
  if(dip){
@@ -132,6 +141,11 @@ export async function loadTalk(course){
    const j=options.get(key)??0;
    const item=dip?imageStep(inputs,part,j,base.i):languageStep(inputs,j,base.i);
    const controls=item.choices.map((x,k)=>'<button data-do="talk'+k+'" aria-pressed="'+(k===j)+'">'+esc(x)+'</button>').join('');
+   if(dip){
+     if([5,6].includes(part))item.rows.push(['Team pipeline','In process_image, M5 displays the edge map while M6 returns the position. The two-row course comparison uses its own measurements.']);
+     if(!item.links.some(([,url])=>url.includes('/main.py#L41-L50')))item.links.push(original('main.py','20-L58'));
+     if(part===7)item.links.push(original('m8_steering.py','10-L23'))
+   }
    const {kind}=item.data;
    const synthetic=['edge','patch','strips','block'].includes(kind);
    const evidence=dip?(synthetic?'DIP/README.md':(part<=2?'DIP/water-study.json':'DIP/pipe-recovery.json')):'NLP/negation/evaluation.json';

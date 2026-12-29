@@ -2,6 +2,23 @@
 
 [Inspect the two-strip failure](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe#exceptions) · [Explore 900 variants](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&view=study#exceptions) · [Numerical record](pipe-study.json) · [Code](main.py#L999-L1313)
 
+## Team source and the course demonstration
+
+The [team pipeline](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/main.py#L20-L58) was checked at revision [14ec2a3](https://github.com/smsosa1000/Underwater-pipe-tracking/commit/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c). The seven speaking parts follow the modules. Their order differs from the order of execution. Open any first name in the [presentation menu](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) to jump to that part.
+
+| Module | Team source | What the website demonstrates |
+| --- | --- | --- |
+| M1 | [m1_simulator.py](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m1_simulator.py#L19-L59) | Recorded colour means for simulated water and noise. |
+| M2 | [m2_water_type.py](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m2_water_type.py#L15-L21) | Mean RGB comparison only. The full team estimator is separate. |
+| M3 | [m3_contrast.py](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m3_contrast.py#L9-L26) | Synthetic edge before and after sharpening. |
+| M4 | [m4_denoise_dehaze.py](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m4_denoise_dehaze.py#L6-L22) | Median filter on a synthetic neighbourhood. No isolated dehazing score. |
+| M5 | [m5_edges_lines.py](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m5_edges_lines.py#L8-L48) | The separate line fit can fall between two strips. The team pipeline shows the edges as a diagnostic. |
+| M6 | [m6_segmentation.py](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m6_segmentation.py#L15-L76) | The team pipeline obtains its position here. The course measurement uses its own connected region and two row checks. |
+| M7 | [m7_freq_compress.py](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m7_freq_compress.py#L20-L53) | A constant block before and after compression. The archive step in the team pipeline is optional. |
+| M8 | [m8_steering.py](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m8_steering.py#L10-L23) | Separate steering code. No eighth presentation assignment and no motor connection. |
+
+The 900 comparisons, the 523 prior holds and the recovery measurements describe [DIP/main.py](main.py). They do not evaluate the complete upstream application. A newer upstream revision needs a fresh comparison before attributing results to it.
+
 ## The 523 holds
 
 [Measure both rows in case 3](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=3&focus=rows#relief) · [Inspect every measurement](pipe-recovery.json) · [Development and confirmation](recovery-development.json) · [Calculation](main.py#L1321-L1402)
