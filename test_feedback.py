@@ -2,6 +2,7 @@
 Run python -B -m unittest -v test_feedback from the repository root. No camera, network or sample needed.
 """
 from pathlib import Path
+import re
 import json,unittest,hashlib,math,base64,struct
 from collections import Counter
 ROOT=Path(__file__).resolve().parent
@@ -197,6 +198,29 @@ class Defence(unittest.TestCase):
         self.assertFalse(t['motor_output'] or r['motor_output'])
         self.assertEqual(sum(row[i]for i,row in enumerate(m['selected']['confusion'])),1071)
         self.assertEqual(min(m['choices'],key=lambda v:v['val_loss'])['epoch'],98)
+    def test_public_style_assets(self):
+        # A file on the rehearsal computer can still be missing from Pages.
+        published = {line[66:] for line in (ROOT / 'SHA256SUMS').read_text('utf8').splitlines()}
+        for name in sorted(published):
+            if not name.endswith(('.css', '.html')):
+                continue
+            src = ROOT / name
+            text = src.read_text('utf8')
+            if name.endswith('.html'):
+                with self.subTest(page=name):
+                    self.assertTrue('rel="icon" href="./seal.svg"' in text, 'Missing site icon')
+                    self.assertIn('seal.svg', published)
+                text = '\n'.join(re.findall(r'<style\b[^>]*>(.*?)</style>', text, re.I | re.S))
+            for value in re.findall(r'url\(([^)]+)\)', text, re.I):
+                url = value.strip(" \t\n'\"")
+                if url.startswith(('data:', '#')):
+                    continue
+                path = url.split('?', 1)[0].split('#', 1)[0]
+                with self.subTest(source=name, url=url):
+                    asset = (src.parent / path).resolve().relative_to(ROOT)
+                    self.assertTrue(asset.as_posix() in published, f'{name} requests an unpublished file')
+                    self.assertTrue((ROOT / asset).is_file())
+
     def test_talks(self):
         desk=(ROOT/'DEFENSE.html').read_text('utf8')
         self.assertEqual(desk.count('<article id='),19)

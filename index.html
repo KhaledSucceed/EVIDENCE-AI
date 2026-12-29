@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061115"><meta name="referrer" content="no-referrer">
 <meta name="description" content="Follow an inspection robot through a photograph, a wrong turn and an instruction that changes with two words. Explore measured evidence for three independent course projects.">
 <meta name="evidence-edition" content="CP59">
@@ -50,7 +50,8 @@ if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
   document.documentElement.classList.add('seminar');
   for(const key of ['frame','seminar','comparison']){
    const style=document.createElement('link');style.rel='stylesheet';
-   style.href='./Studio/dive/inside/'+key+'.css?v=59';document.head.append(style)
+   const version=key==='seminar'?'59.1':'59';
+   style.href='./Studio/dive/inside/'+key+'.css?v='+version;document.head.append(style)
   }
 }else{
   for(const file of ['dive/inside/review.mjs?v=59','dive/inside/cinema.mjs?v=52','vendor/three/build/three.module.js']){

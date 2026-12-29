@@ -6,7 +6,7 @@ html.seminar{scroll-snap-type:y mandatory;--rim:clamp(34px,5vw,105px);--bottom:c
 .seminar #track{height:auto}
 .seminar #track>div{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
 .seminar #scene{background:radial-gradient(ellipse at 79% 44%,#12404175 0,#0a232940 35%,transparent 65%),linear-gradient(120deg,#061813 0,#06171a 51%,#061316 100%);isolation:isolate}
-.seminar #scene:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.12;background:linear-gradient(90deg,#02151a 3%,transparent 55%,#0b282d 100%),url("../../../Bridge/benchmark-still.jpg") center 54% /cover no-repeat;filter:grayscale(.65);mask-image:linear-gradient(85deg,transparent 5%,#000 70%);transition:opacity .8s}
+.seminar #scene:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.12;background:linear-gradient(90deg,#02151a 3%,transparent 55%,#0b282d 100%);filter:grayscale(.65);mask-image:linear-gradient(85deg,transparent 5%,#000 70%);transition:opacity .8s}
 .seminar #scene:has(#ss-view:not([data-index="0"])):before,.seminar #scene:has([data-course=AIE231]):before{opacity:0}
 .seminar header{top:max(10px,calc((var(--top) - 42px)/2));height:42px;z-index:10}
 .seminar footer{height:var(--bottom);z-index:10}
