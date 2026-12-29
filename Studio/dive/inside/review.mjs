@@ -99,7 +99,7 @@ const sections={
    "M6",
    "Fatma",
    6,
-   "m6_segmentation.py#L15-L76"
+   "m6_segmentation.py#L135-L150"
   ],
   [
    "DIP-07",
@@ -642,7 +642,7 @@ export async function start(){
  let previous=performance.now(),committed=0,elapsed=0,cinema=null,dead=false,pending=0;
  let currentHash=location.hash,landing=null,addressed=null;
  const cinemaImport=import('./cinema.mjs?v=52').then(lib=>({lib}),error=>({error}));
- const talkImport=speakingRoute?import('./talk.mjs?v=53').then(async lib=>({...await lib.loadTalk(course),paper:lib.talkPaper})).catch(()=>null):null;
+ const talkImport=speakingRoute?import('./talk.mjs?v=55').then(async lib=>({...await lib.loadTalk(course),paper:lib.talkPaper})).catch(()=>null):null;
  const ctx=await loadBank(status),{o,api,bank}=ctx;
  const talk=await talkImport;
  if(speakingRoute&&!talk)tip='Discussion data unavailable · showing the earlier study. Reload to retry.';

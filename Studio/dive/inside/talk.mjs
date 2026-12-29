@@ -45,7 +45,7 @@ function imageStep(s,n,j,i){
     const {comparisons,closest}=compareRGB(z.rgb,colour.refs),best=comparisons[0];
     return make('Which water*looks closest?',z.match?'The whole frame is reduced to three means. Case 3 is blue at 0.8. The closest training colour is blue at 1.0. We score type alone.':'Case 5 was generated as green. The closest mean is blue. Where the colours occurred has been lost.',
       'Case '+id+' · '+row.water+' → '+closest+'   /   '+colour.water.matches+' of '+rows.length+' agree',['Case 3','Case 5'],
-      {kind:'colour',id,rgb:z.rgb,closest,best,water:row.water},[original('m2_water_type.py','15-L20'),py('DIP/main.py','1549-L1605')],
+      {kind:'colour',id,rgb:z.rgb,closest,best,water:row.water},[original('m2_water_type.py','15-L20'),original('m2_water_type.py','51-L59'),py('DIP/main.py','1549-L1605')],
       [['RGB',z.rgb.map(x=>x.toFixed(2)).join(' · ')],['Nearest group',closest+' '+best.level],['Distance',best.distance.toFixed(3)],['References','191 training originals per condition'],['Scope','Mean-colour comparison only. The full team estimator has separate features.']])
  }
  // The 9 × 9 synthetic step below is reproduced in check.py on the actual
@@ -83,7 +83,7 @@ function imageStep(s,n,j,i){
       id===44?'Case 44 failed twice. The first region touched an edge. The next split into separate spans. We keep both coordinates empty.':'Case '+id+' · '+(id===225?'One connected region gave us two positions, yet both missed their references. A reading can be wrong.':'The centre of each measured span is halfway between its ends. The held-out mask only enters later, when we score the result.'),
       n===5?'y 180 → x '+z.mid+'   /   y 359 → x '+z.x:r.prior_holds.readings+' restored · '+r.prior_holds.both+' pass both · '+r.after.held+' held',
       n===5?['Two strips','One strip','Case 3']:['44 · Hold','225 · Miss','3 · Pass'],summary,
-      [py('DIP/main.py','1045-L1081'),py('DIP/main.py','1321-L1402'),py('DIP/main.py','1122-L1129'),original(n===5?'m5_edges_lines.py':'m6_segmentation.py',n===5?'8-L20':'15-L76')],
+      [py('DIP/main.py','1045-L1081'),py('DIP/main.py','1321-L1402'),py('DIP/main.py','1122-L1129'),original(n===5?'m5_edges_lines.py':'m6_segmentation.py',n===5?'8-L20':'135-L150')],
       [['Variant',id+' · '+status],['Recovery',summary.attempts.join(' → ')],['Four neighbours','One spanning component, one interval per measured row, no clipped crossing.'],
        ['Middle',bounds?bounds[0].join(' to ')+' → '+z.mid:'Withheld'],['Bottom',bounds?bounds[1].join(' to ')+' → '+z.x:'Withheld'],['Before',r.before.readings+' readings · '+r.before.both+' passed both'],['After',r.after.readings+' readings · '+r.after.both+' passed both'],['Scope','Same 900 variants of 60 source photos. This is a regression check.']])
  }
@@ -142,8 +142,9 @@ export async function loadTalk(course){
    const item=dip?imageStep(inputs,part,j,base.i):languageStep(inputs,j,base.i);
    const controls=item.choices.map((x,k)=>'<button data-do="talk'+k+'" aria-pressed="'+(k===j)+'">'+esc(x)+'</button>').join('');
    if(dip){
-     if([5,6].includes(part))item.rows.push(['Team pipeline','In process_image, M5 displays the edge map while M6 returns the position. The two-row course comparison uses its own measurements.']);
+     if([5,6].includes(part))item.rows.push(['Team pipeline','In process_image, M5 shows the edges. M6 uses detect_pipe_ml to return the position and mask. Our 900 variants test a separate two-row measurement.']);
      if(!item.links.some(([,url])=>url.includes('/main.py#L41-L50')))item.links.push(original('main.py','20-L58'));
+     if(part===6)item.links.push(original('m6_segmentation.py','50-L56'));
      if(part===7)item.links.push(original('m8_steering.py','10-L23'))
    }
    const {kind}=item.data;
