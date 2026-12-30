@@ -96,7 +96,7 @@ def build(field: Path | None = None) -> str:
     digest = encode(hashlib.sha256(entry.encode()).digest())
     changes = [
         ('"seal.svg"', f'"data:image/svg+xml;base64,{icon}"'),
-        ('<link rel="stylesheet" href="app/Studio/demo/demo.css">', "<style>" + css + "</style>"),
+        ('<link rel="stylesheet" href="app/Studio/demo/demo.css?v=2">', "<style>" + css + "</style>"),
         ("connect-src 'self' blob:", "connect-src 'none'"),
         ("script-src 'self' blob:", f"script-src 'sha256-{digest}' blob:"),
         ("worker-src 'self' blob:", "worker-src blob:"),
@@ -109,7 +109,7 @@ def build(field: Path | None = None) -> str:
         if old not in html:
             raise ValueError(f"Source page changed. Could not find {old!r}")
         html = html.replace(old, new)
-    script = '<script type="module" src="app/Studio/demo/demo.mjs"></script>'
+    script = '<script type="module" src="app/Studio/demo/demo.mjs?v=2"></script>'
     if html.count(script) != 1:
         raise ValueError("Could not find exactly one entry script")
     bundle = "".join(map(payload, ASSETS))

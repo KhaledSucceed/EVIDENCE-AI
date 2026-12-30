@@ -101,7 +101,47 @@ $('close').onclick = () => $('info').close();
 $('guide').onclick = () => {
   dialog('Presenter guide', $('presenter').content.cloneNode(true));
   $('field-cue').hidden = !hasPhotos;
+  $('start-tour').onclick = () => {
+    $('info').close();
+    $('toolbar').hidden = true;
+    $('tour').hidden = false;
+    if (tab === 'pipe') showStep();
+    else location.hash = 'pipe';
+  };
 };
+// The guide follows the same tabs and the same live inputs. Nothing advances
+// on a timer, resets a file or changes an experiment behind the presenter's back.
+const walkthrough = [
+  {id:'pipe', name:'Pipe scan', time:'0–45 s', cue:'Try 0.90, reset, then try 80% haze. Which change starts a new run?'},
+  {id:'navigation', name:'Navigation', time:'45–65 s', cue:'Move 1 cm closer. Can we grade the new prediction?'},
+  {id:'language', name:'Language', time:'65–90 s', cue:'Move “not”, then try Contradiction. What should the operator clarify?'}
+];
+function endTour() {
+  $('tour').hidden = true;
+  $('toolbar').hidden = false;
+  $('guide').focus({preventScroll:true});
+}
+function showStep() {
+  if ($('tour').hidden) return;
+  const i = walkthrough.findIndex(step => step.id === tab);
+  const step = walkthrough[i], next = walkthrough[i+1];
+  $('tour-step').replaceChildren((i+1) + ' / ' + walkthrough.length + ' · ' + step.name + ' ', element('span',step.time));
+  $('tour-cue').textContent = step.cue;
+  $('previous').disabled = !i;
+  $('previous').onclick = () => { if (i) location.hash = walkthrough[i-1].id; };
+  $('next').querySelector('span').textContent = next?.name || 'Finish';
+  $('next').querySelector('use').setAttribute('href',next ? '#i-right' : '#i-check');
+  $('next').onclick = () => {
+    if (next) { location.hash = next.id; return; }
+    endTour();
+    dialog('One question to take away',
+      element('h3','What evidence would you need before acting?'),
+      element('p','A flag points to a tile to inspect. A changed turn needs a measured label. A conflicting request needs a human answer.'),
+      element('p','The three models work independently. A person checks each result before acting.','aside'));
+  };
+  $('next').focus({preventScroll:true});
+}
+$('exit-tour').onclick = endTour;
 $('method').onclick = () => {
   dialog('How it works', $('methods').content.cloneNode(true));
   $('credits').onclick = () => {
@@ -301,6 +341,8 @@ const tileName = i => String.fromCharCode(65 + Math.floor(i/8)) + (i%8+1);
 function readScores() {
   const n = last ? last.scores.filter(v => v >= cutoff()).length : 0;
   $('count').textContent = last ? n : '—';
+  $('compact-count').textContent = last ? 'Run ' + last.id + ' · ' + n + '/64 flagged' : '';
+  $('run').textContent = last ? 'Run ' + last.id + ' · ' : '';
   $('fraction').style.width = n / 64 * 100 + '%';
   $('latency').textContent = last ? Math.round(last.latency) + ' ms' : '— ms';
   $('inspect').disabled = $('export').disabled = !last || !ready || loading;
@@ -309,12 +351,12 @@ function readScores() {
   if (last && focused != null) {
     const score = last.scores[focused], flagged = score >= cutoff();
     const rounded = score.toFixed(4);
-    $('instant').textContent = tileName(focused) + ' · ' + rounded;
+    const precise = (Number(rounded) >= cutoff()) === flagged ? rounded : String(score);
+    $('instant').textContent = tileName(focused) + ' · ' + precise;
     $('instant').classList.toggle('bottom',focused < 16);
     $('tile-name').textContent = 'Tile ' + tileName(focused);
     $('tile-state').textContent = flagged ? 'Flagged' : 'Below threshold';
     $('tile-state').classList.toggle('warm', flagged);
-    const precise = (Number(rounded) >= cutoff()) === flagged ? rounded : String(score);
     $('tile-score').textContent = precise + (flagged ? ' ≥ ' : ' < ') + cutoff().toFixed(2);
     $('tile-note').textContent = flagsVisible ? 'Choose another tile to compare scores.' : 'Show flags to see the selected tile.';
   } else {
@@ -355,12 +397,15 @@ $('stage').onkeydown = event => {
 $('overlay-toggle').onclick = () => setFlags(!flagsVisible);
 window.addEventListener('resize', outline);
 function threshold() {
+  // Hold the displayed frame still so a cutoff comparison uses one score grid.
+  pause();
   fill($('threshold'));
   $('cutoff').textContent = cutoff().toFixed(2);
   readScores();
 }
 $('threshold').oninput = threshold;
 $('default').onclick = () => { $('threshold').value = 68; threshold(); };
+$('high').onclick = () => { $('threshold').value = 90; threshold(); };
 $('haze').oninput = () => {
   pause();
   fill($('haze'));
@@ -368,6 +413,7 @@ $('haze').oninput = () => {
   rerun();
 };
 $('clear').onclick = () => { $('haze').value = 0; $('haze').oninput(); };
+$('mist').onclick = () => { $('haze').value = 80; $('haze').oninput(); };
 function watch(epoch) {
   clearTimeout(timeout);
   timeout = setTimeout(() => failed(epoch), 90000);
@@ -379,6 +425,7 @@ function failed(epoch) {
   worker?.terminate();
   worker = pending = last = null;
   ready = false;
+  $('play').disabled = true;
   pause();
   readScores();
   status('vision-status','Model unavailable','is-error');
@@ -690,6 +737,7 @@ $('export').onclick = async () => {
   pause();
   const job = last, threshold = cutoff(), scores = Array.from(job.scores);
   const record = {
+    run_id:job.id,
     model:$('model').value + '.onnx', model_sha256:digest, runtime:'onnxruntime-web 1.31.1 / wasm',
     source:active.kind === 'local' ? (player ? 'local video' : 'local image') : Object.hasOwn(fieldFrames,active.kind) ? 'Lpipe '+active.kind : active.kind + ' illustration',
     video_seconds:player ? job.time : null, haze_percent:job.haze,
@@ -710,9 +758,26 @@ $('export').onclick = async () => {
 const titles = {'Move-Forward':'Move forward', 'Slight-Right-Turn':'Slight right',
   'Sharp-Right-Turn':'Sharp right', 'Slight-Left-Turn':'Slight left'};
 const degrees = {'Move-Forward':0, 'Slight-Right-Turn':35, 'Sharp-Right-Turn':80, 'Slight-Left-Turn':-35};
+// Browsers can cache a rejected module import for the entire document. Share
+// successful imports and give only a failed network load a fresh URL on retry.
+let courseModule, importFailures = 0;
+function courseInference() {
+  if (!courseModule) {
+    const url = new URL(asset(scene + 'browser-inference.mjs'));
+    if (importFailures && !embedded.size) url.searchParams.set('retry', importFailures);
+    courseModule = import(url.href).catch(error => {
+      courseModule = null;
+      importFailures++;
+      throw error;
+    });
+  }
+  return courseModule;
+}
 async function navigation() {
+  status('nav-status','Loading weights…');
+  $('glance-turn').textContent = 'Waiting for weights…';
   const [{sensorReference}, record] = await Promise.all([
-    import(asset(scene+'browser-inference.mjs')), json('app/NN/record-5064.json')
+    courseInference(), json('app/NN/record-5064.json')
   ]);
   let trace;
   const bars = record.classes.map(c => {
@@ -742,6 +807,10 @@ async function navigation() {
       bars[i].classList.toggle('high',trace.classes[i] === trace.predicted);
     });
     $('record-type').textContent = original ? 'UCI · row 5064' : 'Edited readings';
+    const confidence = bars[trace.classes.indexOf(trace.predicted)].querySelector('output').textContent;
+    $('glance-turn').textContent = titles[trace.predicted] + ' · ' + confidence;
+    $('glance-label').textContent = original ? 'Recorded turn was ' + titles[record.actual].toLowerCase() + '.' :
+      'No label for this input.';
     $('known-label').replaceChildren(original ? element('strong','Recorded turn was ' + titles[record.actual].toLowerCase() + '. ') :
       element('strong','No label for this input. '), original ? 'The model got this one wrong.' :
       'This is a new prediction. We cannot score it without a measured turn.');
@@ -772,7 +841,8 @@ async function navigation() {
     sliders.forEach((s,i) => { s.value = (record.raw[i]*100).toFixed(1); });
     update();
   };
-  document.querySelector('[data-info="nav-details"]').onclick = () => {
+  const details = document.querySelector('[data-info="nav-details"]');
+  details.onclick = () => {
     const cells = element('div',null,'hidden-grid');
     trace.hidden_activation.forEach((v,i) => {
       const unit = element('span','Unit ' + (i+1));
@@ -785,14 +855,31 @@ async function navigation() {
       element('p','The arrow is a symbol for the class. The model does not predict an angle.','aside'));
   };
   update();
+  $('reset-sensors').disabled = details.disabled = false;
 }
 
+// Allow typing and example selection even while the first model request is in
+// flight. On a slow connection or after a retry, interpret the current text.
+const original = $('words').defaultValue, moved = 'Do not inspect pipe A but inspect pipe B';
+let refreshLanguage;
+function setRequest(text) {
+  $('words').value = text;
+  refreshLanguage?.();
+}
+$('words').oninput = () => refreshLanguage?.();
+$('swap').onclick = () => setRequest($('words').value === moved ? original : moved);
+$('reset-text').onclick = () => setRequest(original);
+$('arabic').onclick = () => setRequest('حسّن الصورة ومتتبعش الحيطة');
+$('conflict').onclick = () => setRequest('Inspect pipe A but do not inspect pipe A');
+
 async function language() {
+  status('lang-status','Loading tagger…');
+  $('readback').setAttribute('aria-busy','true');
+  $('review-text').textContent = 'Loading the tagger. You can edit the request now.';
   const [{command}, model, lex] = await Promise.all([
-    import(asset(scene+'browser-inference.mjs')),
+    courseInference(),
     json('app/NLP/readback/frozen/split.json'), json('review/questions59.json')
   ]);
-  const original = $('words').defaultValue, moved = 'Do not inspect pipe A but inspect pipe B';
   const tokens = $('tokens'), readback = $('readback'), review = $('review-text');
   function update() {
     const request = $('words').value.trim().replace(/\s+/g,' ');
@@ -834,13 +921,9 @@ async function language() {
     }
     status('lang-status','Tagger ran locally','is-ready');
   }
-  function set(text) { $('words').value = text; update(); }
-  $('words').oninput = update;
-  $('swap').onclick = () => set($('words').value === moved ? original : moved);
-  $('reset-text').onclick = () => set(original);
-  $('arabic').onclick = () => set('حسّن الصورة ومتتبعش الحيطة');
-  $('conflict').onclick = () => set('Inspect pipe A but do not inspect pipe A');
+  refreshLanguage = update;
   update();
+  readback.setAttribute('aria-busy','false');
 }
 
 const labs = {
@@ -864,14 +947,21 @@ async function switchTab() {
     else link.removeAttribute('aria-current');
   }
   window.scrollTo(0,0);
+  showStep();
   showProblem();
   if (started.has(tab)) return;
   const key = tab;
+  clearProblem(key);
   started.add(key);
   try {
     await labs[key]();
   } catch {
     started.delete(key);
+    if (key === 'language') {
+      $('readback').setAttribute('aria-busy','false');
+      $('review-text').textContent = 'Your request is still here. Retry to interpret it.';
+    }
+    if (key === 'navigation') $('glance-turn').textContent = 'Weights unavailable';
     const id = {pipe:'vision-status',navigation:'nav-status',language:'lang-status'}[key];
     status(id,'Could not load model','is-error');
     problem(key,'Could not open the saved model. Check the connection or use the standalone export.', switchTab);
