@@ -66,6 +66,7 @@ Use a disposable environment with the project’s NumPy and OpenCV versions, ONN
 python -B tools/verify_demo.py
 python -B tools/verify_demo.py --offline ../EVIDENCE-AI-Live.html
 python -B tools/verify_demo.py --browser firefox --file --offline ../EVIDENCE-AI-Live.html
+python -B tools/verify_demo.py --browser webkit --offline ../EVIDENCE-AI-Live.html
 ~~~
 
-The check reads back the input canvas, matches its SHA-256 to the exported result and runs the same bytes through ONNX Runtime on the CPU. All 64 scores must agree within 0.00005 and produce identical flags at 0.68. It also checks sample resizing, threshold changes, haze, both training sets, local file errors, video playback and seeking, the two course models, Arabic text, licences and responsive widths. The offline test disables the network and rejects unexpected requests. Use **--executable** to specify a compatible installed browser.
+The check reads back the input canvas, matches its SHA-256 to the exported result and runs the same bytes through ONNX Runtime on the CPU. All 64 scores must agree within 0.00005 and produce identical flags at 0.68. It also checks sample resizing, threshold changes, haze, both training sets, local file errors, video playback and seeking, the two course models, Arabic text, licences and responsive widths. The offline test blocks requests beyond the exported document and its in-memory resources. Chromium and Firefox also use browser offline mode. WebKit uses request filtering because its offline simulation blocks local video and worker URLs. Use **--executable** to specify a compatible installed browser.

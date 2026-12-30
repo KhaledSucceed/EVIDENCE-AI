@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 import re
 import threading
+from urllib.parse import quote
 
 import cv2 as cv
 import numpy as np
@@ -253,19 +254,31 @@ def main():
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(root))) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         origin = f"http://127.0.0.1:{server.server_port}/"
-        target = origin + (args.offline.name if args.offline else "DEMO.html")
+        target = origin + (quote(args.offline.resolve().name) if args.offline else "DEMO.html")
         if args.file:
             target = args.offline.resolve().as_uri()
         with sync_playwright() as playwright:
             browser = getattr(playwright, args.browser).launch(executable_path=args.executable)
-            page = browser.new_page(viewport={"width": 1366, "height": 768}, accept_downloads=True)
+            page = browser.new_page(viewport={"width": 1366, "height": 768}, accept_downloads=True,
+                                    service_workers="block")
             errors, requests = [], []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("request", lambda req: requests.append((req.method, req.url)))
-            if args.file:
+            # Playwright's WebKit offline switch blocks even file: and blob:
+            # URLs. Only allow the initial document and in-memory resources.
+            def offline_only(route):
+                req = route.request
+                if req.url.startswith(("blob:", "data:")) or (req.method == "GET" and req.url == target):
+                    route.continue_()
+                else:
+                    route.abort()
+
+            if args.offline:
+                page.context.route("**/*", offline_only)
+            if args.file and args.browser != "webkit":
                 page.context.set_offline(True)
             page.goto(target, wait_until="commit")
-            if args.offline:
+            if args.offline and not args.file and args.browser != "webkit":
                 page.context.set_offline(True)
             page.wait_for_load_state("domcontentloaded")
             check(page)
