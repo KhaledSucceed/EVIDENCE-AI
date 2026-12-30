@@ -24,7 +24,10 @@ function reveal(panel, action, answer) {
 async function flags(panel) {
   const {scores, threshold} = await read('./NLP/readback/fixture.json');
   panel.innerHTML = `<p>عدّ المربعات اللي درجتها ${threshold} أو أكتر. هل العدد ده يثبت وجود شروخ؟</p>
-    <table dir="ltr" aria-label="درجات المربعات"></table>`;
+    <small class="grid-hint" hidden>الجدول فيه ٨ أعمدة. مرّر الجدول بالعرض عشان تشوفها كلها.</small>
+    <div class="score-grid" dir="ltr" role="region" tabindex="0" aria-label="جدول الدرجات، مرّر أفقياً عند الحاجة">
+      <table aria-label="درجات المربعات"></table>
+    </div>`;
   const table = panel.querySelector('table');
   let count = 0;
   for (const row of scores) {
@@ -38,6 +41,13 @@ async function flags(panel) {
       }
     }
   }
+  const grid = table.parentElement;
+  const hint = panel.querySelector('.grid-hint');
+  const resize = new ResizeObserver(() => {
+    hint.hidden = grid.scrollWidth <= grid.clientWidth;
+  });
+  resize.observe(grid);
+  resize.observe(table);
   reveal(panel, 'لوّن المربعات', `عدّى الحد ${count} من ${scores.flat().length}. دي أماكن محتاجة مراجعة. مفيش تأكيد لوجود شرخ في السجل.`);
 }
 

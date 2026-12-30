@@ -34,8 +34,9 @@
 .recall { padding: .75rem 0; border-bottom: 1px solid #345153 }
 .recall summary { width: fit-content; padding: .45rem .2rem; font-size: 1rem; color: #ffd394 }
 .recall > div { max-width: 36rem; margin-inline: auto; padding-bottom: 1rem }
-.recall table { table-layout: fixed; width: 100%; font: clamp(.66rem, 3vw, 1rem) DM, sans-serif; margin-bottom: 1rem }
-.recall td { font-variant-numeric: tabular-nums; background: #12353c; text-align: center; padding: .6em 0 }
+.recall .score-grid { max-width: 100%; overflow-x: auto }
+.recall table { table-layout: auto; width: 100%; font: clamp(.66rem, 3vw, 1rem) DM, sans-serif; margin-bottom: 1rem }
+.recall td { font-variant-numeric: tabular-nums; background: #12353c; text-align: center; white-space: nowrap; padding: .6em .15em }
 .recall .revealed td.flagged { background: #ffd394; color: #09282b; font-weight: 700; text-decoration: underline }
 .strips { display: flex; gap: .75rem; margin-bottom: 1rem }
 .strips figure { margin: 0; position: relative; flex: 1 }
