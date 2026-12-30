@@ -18,7 +18,7 @@ One underwater inspection, three independent course studies, and the measurement
 
 ---
 
-[🎓 Three studies](#-three-studies) · [🌊 Underwater research](#-underwater-pipe-research) · [✨ Try it](#-try-it) · [🚀 Quick start](#-quick-start) · [📁 Project structure](#-project-structure) · [📚 Documentation](#-documentation) · [🔒 Privacy and safety](#-privacy-and-safety) · [📜 Disclosure](#-disclosure)
+[🎓 Three studies](#-three-studies) · [🌊 Underwater research](#-underwater-pipe-research) · [✨ Try it](#-try-it) · [🚀 Quick start](#-quick-start) · [📁 Project structure](#-project-structure) · [📚 Documentation](#-documentation) · [🔒 Privacy and safety](#-privacy-and-safety)
 
 ## 🎓 Three studies
 
@@ -90,7 +90,3 @@ EVIDENCE-AI
 - Motor output is disabled throughout. The site cannot capture a camera frame, send instructions or operate motors.
 - No personal photographs, original underwater frames or course PDFs are included.
 - Anything exported can contain your own text.
-
-## 📜 Disclosure
-
-OpenAI Codex assisted with design, authored examples, implementation, evaluation, documentation and visual presentation. The [current report](https://khaledsucceed.github.io/EVIDENCE-AI/REPORT.html#part-12) describes the assistance. Claude assisted with the underwater research and the folder layout. Each presenter must check the evidence and accurately identify their own work. No grade, academic acceptance, enrolment or physical autonomy is claimed.
