@@ -1,8 +1,10 @@
-# CSE281 · What changed the position?
+# 📍 CSE281 · What changed the position?
+
+![Course: CSE281 · DIP](https://img.shields.io/badge/Course-CSE281%20%C2%B7%20DIP-1565C0?style=flat-square) ![Variants: 900](https://img.shields.io/badge/Variants-900-1565C0?style=flat-square) ![Sources: 60](https://img.shields.io/badge/Sources-60-607D8B?style=flat-square) ![Motor output: disabled](https://img.shields.io/badge/Motor%20output-disabled-B71C1C?style=flat-square)
 
 Open [the M5 experiment](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#relief). Compare the one-strip, two-strip and empty software fixtures. In [M6](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#exceptions), try **Compare cases → Team pipeline**. Frame IDs are zero-based. The charts use actual recorded coordinates. No archived photograph or mask is shown.
 
-## Which numbers go together?
+## 🔢 Which numbers go together?
 
 * We take the supplied water family and use fixed presets selected on 20 source photographs. The **other 40** give 600 variants at 640 × 360. With the locator fixed, 162 inputs pass both checks before correction, 158 with only point mapping, 189 with only smoothing and 183 with both. We gained 39 positions and lost 18. The earlier 320 × 180 scores use different pixels.
 * To compare fixed filters we can use **all 60 sources**, 900 variants. The raw, median, unsharp and median-then-unsharp counts are 197, 239, 148 and 222. The extra retry keeps the earlier readings. It obtains 458 positions from 523 holds. Of those 458, 285 pass both, 173 miss one or both. The other 65 remain held. The total after retry is 507 of 900.
@@ -10,13 +12,15 @@ Open [the M5 experiment](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CS
 
 Count a middle hit only when the rounded middle position falls on a labelled pixel at row 180. Bottom error at row 359 must be strictly below 25 px. A hold counts as a miss in both. The joint count requires both checks on the same frame. There are 15 conditions per source. Keep these repeated measurements together and never add the experiment sizes.
 
-## Present the counterexample
+## 🎤 Present the counterexample
 
 In the fixed-locator study, PSNR and SSIM improve on 474 pairs while 14 of those lose a previously correct location. On case 410 the bottom error rises from 21.8 to 31.8 px. The team models pass that same case before and after. Case 353 goes from a hold to a 1.0 px error in the fixed-locator study and misses with both team models. Select **Team pipeline** to see why telling the audience which test you are showing matters.
 
 The older edge code pools endpoints into one fit. The symmetric synthetic strips leave x = 319.5 in the gap. The separate region check sees two crossings. On the original 900 inputs the default M5 settings failed earlier in the processing chain. Keep the two failure modes separate.
 
-## Reproduce
+<a id="reproduce"></a>
+
+## 🧪 Reproduce
 
 [Protocol](protocol.json) · [Fixed course locator](results.json) · [Team results](team.json) · [Earlier visibility scores](scores.json) · [Numerical examples and synthetic probes](fixtures.json)
 

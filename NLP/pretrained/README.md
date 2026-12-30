@@ -1,4 +1,6 @@
-# Pretrained models on the language tasks
+# 🤗 Pretrained models on the language tasks
+
+![Course: AIE241 · NLP](https://img.shields.io/badge/Course-AIE241%20%C2%B7%20NLP-0B7A75?style=flat-square) ![PyTorch: 2.14](https://img.shields.io/badge/PyTorch-2.14-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Transformers: 5.23](https://img.shields.io/badge/Transformers-5.23-FFD21E?style=flat-square&logo=huggingface&logoColor=black) ![Status: experiment](https://img.shields.io/badge/Status-experiment-C8553D?style=flat-square)
 
 These are experiments. Nothing here changes `main.py`, the browser demo or the station, and the current models stay in use.
 
@@ -17,7 +19,7 @@ Set before any of these models was run, except where a later addition is noted b
 
 **Other later additions:** MARBERTv2 on HuRIC and on the negation requests, the ground-directions test, one model per language, and the finer 8-bit conversion.
 
-## Models and how to run
+## 🚀 Models and how to run
 
 | Name here | Model | Revision | License on its page |
 | --- | --- | --- | --- |
@@ -35,7 +37,7 @@ python pretrained/pi.py e5
 
 Output and trained models go to `runs/nlp/`, which Git ignores.
 
-## Results
+## 📊 Results
 
 Three seeds each, in seed order. The current model is one fixed fit. All numbers are in `results.json`.
 

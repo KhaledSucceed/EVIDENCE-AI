@@ -1,8 +1,10 @@
-# AIE241 · Read it back
+# 💬 AIE241 · Read it back
+
+![Course: AIE241 · NLP](https://img.shields.io/badge/Course-AIE241%20%C2%B7%20NLP-0B7A75?style=flat-square) ![Python: 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white) ![scikit-learn: 1.8.0](https://img.shields.io/badge/scikit--learn-1.8.0-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![NLTK: 3.10.4](https://img.shields.io/badge/NLTK-3.10.4-154F5B?style=flat-square) ![Languages: English · Egyptian Arabic](https://img.shields.io/badge/Languages-English%20%C2%B7%20Egyptian%20Arabic-C8553D?style=flat-square) ![Motor output: disabled](https://img.shields.io/badge/Motor%20output-disabled-B71C1C?style=flat-square)
 
 [Present](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) · [Find your section](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html#AIE241) · [Current technical report](https://khaledsucceed.github.io/EVIDENCE-AI/REPORT.html) · [Executed notebook](Readback.ipynb) · [Test a question](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&view=frame#evidence)
 
-## Replaying the study
+## 🔁 Replaying the study
 
 Begin by [moving one “not”](contrast/README.md). Compare both models before applying the review rule. Then switch from a single label to the token roles in “Inspect pipe A but do not inspect pipe B”. The intake mode is explicit. The program predicts word roles and groups them using a written rule. Questions use a separate retrieval and validation procedure. There are no defect labels. All scientific logic is in `main.py`. The app does not interpret a request as a finding or a command to move.
 
@@ -23,9 +25,7 @@ The first request returns `want` for A and `avoid` for B. The joined negative is
 
 The notebook executes the frozen comparisons. Its environment needs the live dependencies plus a Jupyter kernel. The optional `requirements-notebook.txt` records tools for notebooks, and `readback/requirements-fit.txt` describes the separate CPU training environment. Preserve the fixed split and model choice. Optional fitting is available through `python NLP/main.py readback --help`. Use fresh output paths, select on validation only and never report a new exploratory response as a held-out score.
 
-
-
-## What changed in CP59?
+## 🆕 What changed in CP59?
 
 The 36 contrast pairs compare two training sets using frozen classifiers before applying the review policy. On the paired fit, both classifiers get 8/8 explicit negative pairs fully correct but 0/12 complete scope pairs. The paired Transformer changes its probabilities on all 12 scope pairs without changing its top class. The [position control](contrast/positions.json) repeats those inputs with the learned positions removed, without training or replacing the checkpoint.
 
@@ -37,11 +37,11 @@ OpenAI Codex assisted with writing controlled samples, implementation, testing a
 
 ---
 
-# Mission Intelligence
+# 🧭 Mission Intelligence
 
 [Open the 15 scenes](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&edition=study) · [Earlier technical report](Mission-Intelligence.pdf) · [Executed notebook](Mission-Intelligence.ipynb) · [Source](main.py) · [Data](DATA.md)
 
-## Can the model learn a prohibition?
+## 🚫 Can the model learn a prohibition?
 
 [Compare raw inspection predictions](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation#live-request) · [Compare ground directions](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&trial=negation&view=steering#request) · [Training, failure cases and replay](Transformer.md#the-paired-experiment)
 
@@ -53,7 +53,7 @@ python -X utf8 NLP/main.py --negation "Never restore this blurry frame" --detail
 
 This is a failure. The raw paired encoder says **enhance**, then the separate review withholds the suggestion. Neither the review nor any later confirmation changes the model score. No vehicle moves.
 
-## Earlier studies and controls
+## 📂 Earlier studies and controls
 
 **[Type a new request](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language#refusal)** · **[Try an Egyptian Arabic turn](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&lab=language&view=steering#request)** · [Practice pairs, held-out errors and course references](Transformer.md#what-happens-when-we-remove-not)
 
@@ -77,7 +77,7 @@ For the first request the original Transformer favors navigation at 57.79%. The 
 
 Two compact encoders were trained from scratch. They address [inspection requests](commands.csv) and [ground directions](steering/turns.csv) separately. The word-count baselines won both small tests. [Compare results and failures](steering/evaluation.json), [inspect the trained files](steering/models.json) or [check lecture pages](Academic-ledger.csv). You can try new sentences in the browser or in Python. The website and report keep the separate ground experiment outside the inspection scores.
 
-## Earlier word-model experiment
+## 🔤 Earlier word-model experiment
 
 The original word experiment retains its source hash. The notebook uses the existing independent checker to verify that earlier source and the current extended file. The source hashes differ because the Transformer and paired experiments were added later.
 
@@ -88,7 +88,7 @@ Can an inspection robot distinguish “Restore the image” from “Do not resto
 
 [Earlier technical report](Mission-Intelligence.pdf) · [Executed notebook](Mission-Intelligence.ipynb) · [Code](main.py) · [Protocol](protocol.json) · [Data](DATA.md) · [Checks](tests/independent.py)
 
-## Run the live discussion
+## 🚀 Run the live discussion
 
 Use Python 3.11.9 or a compatible 3.11 environment. Create a virtual environment and select its interpreter. From this repository root run the following.
 
@@ -119,7 +119,7 @@ Type one new English sentence per line. A blank line ends the session. No extern
 
 To save only an advisory request, use `python -B main.py --ask "Follow the wall" --save-proposal review-request.json` and type `CONFIRM` when prompted. Withholding confirmation produces no file. The program refuses to overwrite an existing output and always keeps `motor_output=false`. The standalone course program stops at the proposal. The shared presentation checks session-specific confirmation separately. The station and board are outside this course repository.
 
-## What learned?
+## 🧠 What learned?
 
 [The representation](main.py#L88-L117) is fitted on 75 training rows. The three alternatives use word counts, word TF-IDF or adjacent-pair TF-IDF. [Training](main.py#L143-L199) fixes the seed at 42, the learning rate at 0.3 and the number of full-batch updates at 180. The single linear layer outputs five scores. The stored BoW model minimized validation cross-entropy at 0.471448 and got 18/20 validation requests correct.
 
@@ -137,7 +137,7 @@ All six BoW errors occurred on no-action cases. Inspect indices 119, 120, 122, 1
 
 HuRIC contributes 656 English sentences and 4,905 tokens. Default, unigram and bigram with backoff got 1,329, 4,439 and 4,451 tags right. Separately, 284 selected HuRIC requests express unsupported tasks. The grammar refused 284, while BoW proposed 62 navigation and 10 enhancement labels. See [scope and licensing](DATA.md).
 
-## Reproduce and challenge
+## 🧪 Reproduce and challenge
 
 ```sh
 python -B tests/test_mission.py
@@ -152,7 +152,7 @@ To refit all three alternatives in a separate CPU environment, install `requirem
 
 For the companion, run `python -m pip install -r requirements-notebook.txt` in the environment selected by your Jupyter editor. Open `NLP/Mission-Intelligence.ipynb` with the **NLP folder** as the working directory. Run all 13 code cells in order. The last four reproduce the frozen evaluations, count both halves of the pairs, inspect one attention row and replay the failure. Change `live_request` for a new, unscored input. The notebook calls the same course implementation.
 
-## References and disclosure
+## 📖 References and disclosure
 
 The technical report maps each method to the supplied NLP lecture PDF and the final discussion guide. The course program is [main.py](main.py). Other Python files are tests. The project does not redistribute lecture PDFs. This package provides an independent technical review of the team's intended topic. Administrative approval is not asserted.
 
