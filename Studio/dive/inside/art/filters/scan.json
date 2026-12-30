@@ -1,0 +1,173 @@
+{
+ "picture": "merge3",
+ "picture_sha256": "dd013fc9f87a16be09dd9c53e685cba3cad7ca1409d5bac0351d2f8645be73a6",
+ "model1": {
+  "task": "pipe or not, 8 x 8 tiles",
+  "threshold": 0.68,
+  "scores": [
+   [
+    0.0866,
+    0.0579,
+    0.4016,
+    0.079,
+    0.092,
+    0.1616,
+    0.1431,
+    0.0482
+   ],
+   [
+    0.0286,
+    0.0314,
+    0.3182,
+    0.0281,
+    0.0346,
+    0.255,
+    0.0515,
+    0.0274
+   ],
+   [
+    0.0252,
+    0.0213,
+    0.0915,
+    0.0321,
+    0.0383,
+    0.051,
+    0.0291,
+    0.0274
+   ],
+   [
+    0.0387,
+    0.0434,
+    0.2847,
+    0.1111,
+    0.0521,
+    0.0293,
+    0.0238,
+    0.0229
+   ],
+   [
+    0.9021,
+    0.3771,
+    0.5979,
+    0.2652,
+    0.033,
+    0.0248,
+    0.0376,
+    0.0251
+   ],
+   [
+    0.3104,
+    0.642,
+    0.9187,
+    0.2576,
+    0.037,
+    0.0248,
+    0.039,
+    0.0332
+   ],
+   [
+    0.1755,
+    0.761,
+    0.4603,
+    0.0873,
+    0.04,
+    0.0326,
+    0.0698,
+    0.0572
+   ],
+   [
+    0.2214,
+    0.1673,
+    0.1805,
+    0.0376,
+    0.0342,
+    0.0402,
+    0.368,
+    0.0658
+   ]
+  ],
+  "flagged": 3,
+  "flagged_unfiltered": 6,
+  "weights_sha256": "01a3f5fcf562298e55db5db636ab903db0d1ed29be6aded59de05a16c831fa22"
+ },
+ "model2": {
+  "task": "crack or not, every pixel",
+  "threshold": 0.4,
+  "crack_pixels": 9994,
+  "people_pixels": 8483,
+  "overlap": 0.796,
+  "overlap_unfiltered": 0.7822,
+  "photos": {
+   "train": {
+    "concrete": 725,
+    "walls": 900,
+    "intact_pipes": 893,
+    "seabed": 653
+   },
+   "test": 156
+  },
+  "test": {
+   "atto": {
+    "iou": 0.7696229677687331,
+    "precision": 0.8321134711060084,
+    "recall": 0.9110966921949183,
+    "mean_photo_iou": 0.74363875874889
+   },
+   "canny": {
+    "iou": 0.014308809877572588,
+    "precision": 0.13333604369096502,
+    "recall": 0.015776064017137367,
+    "mean_photo_iou": 0.02163917619049195
+   },
+   "canny_closed": {
+    "iou": 0.0501992615761437,
+    "precision": 0.19141761024670917,
+    "recall": 0.06370874596939924,
+    "mean_photo_iou": 0.061373961655047715
+   },
+   "mark_everything": 0.04575188954671224
+  },
+  "pipe_test": {
+   "crack_512": {
+    "photos": 36,
+    "overlap": 0.387,
+    "precision": 0.598,
+    "recall": 0.524,
+    "median_photo_overlap": 0.474,
+    "found": 29,
+    "clean": 25,
+    "nothing_marked": 1
+   },
+   "crack_canny": {
+    "photos": 36,
+    "overlap": 0.036,
+    "precision": 0.037,
+    "recall": 0.46,
+    "median_photo_overlap": 0.034,
+    "found": 36,
+    "clean": 4,
+    "nothing_marked": 0
+   },
+   "hole_512": {
+    "photos": 10,
+    "overlap": 0.093,
+    "precision": 0.318,
+    "recall": 0.117,
+    "median_photo_overlap": 0.003,
+    "found": 1,
+    "clean": 1,
+    "nothing_marked": 3
+   },
+   "intact_underwater": {
+    "frames": 60,
+    "alarms": 0,
+    "nothing_marked": 60,
+    "median_share": 0.0,
+    "worst_share": 0.0
+   }
+  },
+  "limits": "Underwater photos of one collection of concrete blocks, plus 36 small web photos of cracked pipes on land. No cracked pipe under water and no robot footage was tested.",
+  "data": "- Underwater_crack, its own training part only (doi 10.17632/g962rbm77b.1)\n  - AfriCrack, cracked walls with clutter (doi 10.5281/zenodo.23735697)\n  - Cooperamos UJI pipes (doi 10.5281/zenodo.15792142) and Lpipe (EduardoLawson1/Lpipe), intact pipes\n  - SeaClear (doi 10.4121/4f1dff25-e157-4399-a5d4-478055461689), seabed with no cracks",
+  "weights_sha256": "007ed587e3a6ab445943669bc9d1f9a770b7fa3f748c6765dcd8fdddcf3cc770"
+ }
+}

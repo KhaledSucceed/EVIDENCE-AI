@@ -6,8 +6,16 @@ import * as T from 'three';
 import {TAU,v,mix,ease,rand,group,geo,metal,solid,paint,glow} from '../shapes.mjs';
 import {lightProbe,terrain,wetLight} from '../../reef-art.mjs';
 import {rover} from '../vehicle.mjs';
+import {makeFilters,PICTURE} from './arrival-filters.mjs';
+import {makeInside,dive,square} from './arrival-inside.mjs';
+import {makeChip,PARK,FACING} from './arrival-chip.mjs';
+import {makeWords,SPAN} from './arrival-words.mjs';
 
-const END=7,MET=6.1;                       // the words arrive while the rover settles
+const END=7;                                  // the rover has settled
+// When each stop is complete, and when its words may appear.
+const STOPS=[0,END,10,13.8,16.4,19.2,22,24.8,30.2,38.8,50.2,60.4,60.4+SPAN.end];
+const WORDS=[0,6.1,8.9,12.7,15.8,18.6,21.4,24.2,29.2,34.7,48.6,58.9,60.4+SPAN.read-.2];
+const TURN=STOPS[2],SHOW=11.1;                // it turns towards the picture
 const GO=1.35,TOP=2.62,HIT=3.95;              // launch, top of the arc, splash
 const W=4.3,H=3.5,D=4.1,BASE=-.92,YAW=-.52;   // the box sits this far down in the water
 const GAP=.035,LAND=[.45,6.9],PEAK=9.7,START=BASE+1.3;
@@ -58,9 +66,10 @@ function flight(t){
  if(t<GO)y=START-.16*ease(GO-.4,GO-.04,t);
  else if(t<HIT)y=PEAK-G2*(t-TOP)**2-.16*(1-ease(GO,GO+.12,t));
  else{const s=t-HIT;y=PEAK-G2*(HIT-TOP)**2-SINK*(1-Math.exp(-DRAG*s));y=mix(y,REST,ease(.35,2.1,s))}
- return {x:LAND[0]*q,y,z:LAND[1]*q-.35*ease(HIT,HIT+1.6,t),
+ const away=ease(TURN,TURN+2.9,t);
+ return {x:LAND[0]*q+3.05*away,y:y+.16*away,z:LAND[1]*q-.35*ease(HIT,HIT+1.6,t)+2.1*away,
   pitch:track(t,[[1.55,0],[2.25,-1.12],[2.7,-.7],[3.7,.98],[4.05,1],[5.6,-.02]]),
-  yaw:track(t,[[1.6,YAW],[3.5,-.1],[4.1,-.15],[6.3,-.4]]),
+  yaw:track(t,[[1.6,YAW],[3.5,-.1],[4.1,-.15],[6.3,-.4],[TURN,-.4],[TURN+2.9,-2.28]]),
   roll:track(t,[[1.6,0],[2.5,.2],[3.5,-.12],[4.4,.16],[5.9,0]])}
 }
 
@@ -424,6 +433,12 @@ export async function makeArrival(canvas){
  // The same copper casing as the rover in the main journey.
  body.traverse(m=>{if(m.material?.color?.getHex()===0xffa112){m.material.color.setHex(0xbc681d);m.material.metalness=.72;m.material.roughness=.34}});
  const wheels=body.children.filter(x=>x.name==='review axle').map(h=>[h,h.quaternion.clone()]);
+ // The three parts slide 3 talks about: it sees, it moves, it listens.
+ const parts=[[[0,.3,1.95]],[[1.62,-.3,1.245],[1.62,-.3,0],[1.62,-.3,-1.245],[-1.62,-.3,1.245]],[[0,1.2,-1.25]]]
+  .map((at,i)=>at.map(p=>glow(body,...p,[2.7,1.5,1.9][i],0x9ff5d8,0)));
+ const bench=makeFilters(scene,renderer,{show:SHOW,starts:STOPS.slice(3,7),merge:{at:STOPS[7]},scan:{at:STOPS[8]},inside:{at:STOPS[9]}});
+ const inside=makeInside(scene,renderer,{at:STOPS[9],from:PICTURE});
+ const chip=makeChip(scene,body,{at:STOPS[10],leave:STOPS[11]}),words=makeWords(scene,{at:STOPS[11]}),ahead3=v();
  const cones=lamps(body),spin=new T.Quaternion(),up=v(0,1,0);
  const bloom=glow(craft.root,0,H+.7,0,1,0xffa433,0),trail=glow(scene,0,0,0,1,0xff9a2e,0);
  const cool=new T.Color(0x9fe6e2),drift={x:0,y:0,gx:0,gy:0};
@@ -458,7 +473,9 @@ export async function makeArrival(canvas){
   const kick=Math.max(0,t-GO),rock=Math.max(0,t-HIT-.35);
   const heave=-.42*Math.sin(kick*5.2)*Math.exp(-kick*2.1)+.2*Math.sin(rock*4.4)*Math.exp(-rock*1.3);
   const lift=.07*Math.sin(clock*1.05)+.03*Math.sin(clock*1.73+1)+heave;
-  craft.root.position.y=BASE+lift;
+  // Once the picture appears, the empty box drifts out of its way.
+  const gone=ease(TURN+.2,TURN+4,t);
+  craft.root.position.set(5*gone+16*ease(STOPS[9]+.5,STOPS[9]+4,t),BASE+lift,-13*gone);
   craft.root.rotation.set(.035*Math.sin(clock*.87)+.1*Math.sin(rock*4.1)*Math.exp(-rock*1.2),YAW+.02*Math.sin(clock*.41),.04*Math.sin(clock*.71+2)+.05*Math.sin(kick*6)*Math.exp(-kick*2));
   const breath=.86+.14*Math.sin(clock*1.9);
   craft.halos.forEach(s=>{s.material.opacity=(.17+.28*crack)*breath*(1-.75*open)});
@@ -467,24 +484,46 @@ export async function makeArrival(canvas){
   pose.visible=t>.45;
   pose.position.set(p.x+.06*Math.sin(clock*.6)*sunk,p.y+lift*afloat+.09*Math.sin(clock*.85)*sunk,p.z);
   pose.rotation.set(p.pitch+.025*Math.sin(clock*.7+1)*sunk,p.yaw+.03*Math.sin(clock*.37)*sunk,p.roll+.02*Math.sin(clock*.53)*sunk);
-  const roll=26*ease(GO-.25,GO+.9,t)+22*Math.max(0,Math.min(t,HIT)-GO-.5)+9*(1-Math.exp(-2*Math.max(0,t-HIT)));
+  const roll=26*ease(GO-.25,GO+.9,t)+22*Math.max(0,Math.min(t,HIT)-GO-.5)+9*(1-Math.exp(-2*Math.max(0,t-HIT)))+7*ease(TURN,TURN+2.9,t);
   for(const [h,q] of wheels)h.quaternion.copy(q).multiply(spin.setFromAxisAngle(up,-roll*Math.sign(h.position.x)));
   body.userData.optics.time.value=clock;
   const rush=ease(GO,GO+.12,t)*(1-ease(TOP-.5,TOP+.15,t));
   trail.position.set(p.x,p.y-1.5,p.z);trail.material.opacity=.75*rush;trail.scale.set(3.2,5.4,1);
+  // While the camera is inside the pipe model the rover moves round to wait for it.
+  const late=t-STOPS[10],still=ease(0,2.2,late),came=ease(-.1,2.5,late);
+  if(t>STOPS[9]+7){
+   pose.visible=late>0;
+   pose.position.set(PARK.x+12*(1-came),PARK.y+.09*Math.sin(clock*.85)*(1-still),PARK.z-1.5*(1-came));
+   pose.rotation.set(0,mix(-1.25,FACING,ease(.9,2.5,late)),.05*Math.sin(late*3)*(1-still))
+  }
   // Camera: low on the water, up with the launch, back down, and under.
   const ratio=wide/high,tall=ratio<1,view=Math.tan(camera.fov*Math.PI/360);
   drift.x+=(drift.gx-drift.x)*.05;drift.y+=(drift.gy-drift.y)*.05;
   const need=track(t,[[0,3.25],[1.25,4.7],[2.4,3.6],[4,3],[5.6,3.15]]),at=track(t,[[0,1.6],[3,3],[4.1,6.5]]);
-  const back=Math.max(track(t,[[0,9.5],[1.25,9.3],[2.55,13.6],[3.9,14.4],[4.9,14.4],[END,13.7]]),at+need/(view*ratio));
-  const sway=.045*Math.sin(clock*.5);
-  camera.position.set(track(t,[[HIT+.5,.3],[END,3.1]])+drift.x*1.1,track(t,[[0,.8],[1.25,.92],[2.6,1.15],[HIT-.05,.95],[HIT+.24,.9],[HIT+.92,-2.3],[END,-2.95]])+sway-drift.y*.25*(t<GO?1:.4),back);
+  let back=Math.max(track(t,[[0,9.5],[1.25,9.3],[2.55,13.6],[3.9,14.4],[4.9,14.4],[END,13.7],[TURN-.4,13.3],[TURN+3.2,12.4],[STOPS[7]+1,12.4],[STOPS[8],11.4]]),at+need/(view*ratio));
+  // On a squarer screen, stand further back so the picture clears the words.
+  back=4.7+(back-4.7)*mix(1,Math.max(1,1.68/ratio),ease(TURN,TURN+3,t));
+  const sway=.045*Math.sin(clock*.5),deep=dive(STOPS[9],t),ahead=square(STOPS[9],t);
+  camera.position.set(track(t,[[HIT+.5,.3],[END,3.1],[TURN-.4,-.9],[TURN+3.2,1.35],[STOPS[7]+1,1.35],[STOPS[8],.75],[STOPS[8]+1.4,.45]])+drift.x*1.1,track(t,[[0,.8],[1.25,.92],[2.6,1.15],[HIT-.05,.95],[HIT+.24,.9],[HIT+.92,-2.3],[END,-2.95],[TURN-.4,-1.75],[TURN+3.2,-1.75]])+sway-drift.y*.25*(t<GO?1:.4),back);
+  // Inside the model it flies straight down the middle of the sheets.
+  camera.position.x=mix(camera.position.x,PICTURE.x+drift.x*.3,ahead);camera.position.y=mix(camera.position.y,PICTURE.y+.1+sway-drift.y*.2,ahead);camera.position.z-=deep;
   const knock=Math.exp(-Math.max(0,t-HIT)*7)*(t>HIT?1:0)*.12;
   camera.position.x+=Math.sin(t*71)*knock;camera.position.y+=Math.sin(t*59)*knock*.5;
-  camera.lookAt(0,track(t,[[0,1.5],[1.2,1.95],[2.5,7],[3,6.3],[3.85,1],[HIT+.24,.75],[HIT+.95,-2.35],[END,-2.7]]),track(t,[[0,0],[3,1],[4.2,6.5]]));
+  camera.lookAt(mix(track(t,[[TURN,0],[TURN+3.2,.55]]),PICTURE.x,ahead),mix(track(t,[[0,1.5],[1.2,1.95],[2.5,7],[3,6.3],[3.85,1],[HIT+.24,.75],[HIT+.95,-2.35],[END,-2.7],[TURN-.4,-2.55],[TURN+3.2,-2.05]]),PICTURE.y,ahead),track(t,[[0,0],[3,1],[4.2,6.5]])-deep);
+  const into=chip.camera(t,camera,ratio,sway),round=ease(STOPS[11]+2.3,STOPS[11]+4.7,t);
+  if(into){
+   const look=camera.getWorldDirection(ahead3).multiplyScalar(into.at.distanceTo(into.look)).add(camera.position).lerp(into.look,into.k);
+   camera.position.lerp(into.at,into.k);
+   // Out of the roof, and round to the front of the rover.
+   if(round>0){const to=words.view(ratio);camera.position.lerp(to.at,round);camera.position.x+=drift.x*.25*round;camera.position.y+=(sway*.5+1.1*Math.sin(Math.PI*round))*round*(2-round)*.5;look.lerp(to.look,round)}
+   camera.lookAt(look)
+  }
+  camera.updateMatrixWorld();
+  // Once the camera is down the shaft, the rover's shell would only be in the way.
+  if(into&&round<=0&&(chip.when(t)>7||camera.position.y<chip.hole.y-.25))pose.visible=false;
   camera.aspect=ratio;
   if(tall)camera.setViewOffset(wide,high,0,high*track(t,[[0,.14],[2.4,.05],[4,.05],[5.4,.16]]),wide,high);
-  else camera.setViewOffset(wide,high,-wide*track(t,[[0,.18],[2.2,.1],[4,.1],[5.4,.17]]),0,wide,high);
+  else camera.setViewOffset(wide,high,-wide*track(t,[[0,.18],[2.2,.1],[4,.1],[5.4,.17],[STOPS[7]+1,.17],[STOPS[8],.225]])*(1-.8*ahead)*(1-(into?into.flat*(1-round):0)),0,wide,high);
   camera.updateProjectionMatrix();
   // Above or below is decided by the camera alone.
   const under=camera.position.y<0,cold=under?1:0;
@@ -494,8 +533,12 @@ export async function makeArrival(canvas){
   suns.forEach(({l,warm,power},i)=>{l.color.copy(warm).lerp(cool,cold*(i===0?.3:i===1?.45:.9));l.intensity=power*(under?[1.05,1.5,.4,2.4][i]:1)});
   craft.lamp.intensity=(18*crack*(1-open)+120*open)*(under?1.5:1);
   bloom.material.opacity=.2*crack+.55*open;bloom.scale.setScalar(3+7*open);
-  bed.visible=under;drifting.o.visible=under;drifting.u.show.value=ease(HIT+.2,HIT+1.3,t);
-  cones.on.value=under?ease(HIT+.7,HIT+1.9,t):0;
+  parts.forEach((set,i)=>set.forEach(s=>{s.material.opacity=.62*ease(END+1.1+.55*i,END+1.6+.55*i,t)*(1-ease(TURN,TURN+.8,t))*(.85+.15*Math.sin(clock*2.2-i*1.4))}));
+  bench.draw(t,clock,camera);inside.draw(t,clock,camera);chip.draw(t,clock,camera);words.draw(t,clock,ratio);
+  // Inside the chip there is no sea.
+  const sea=under&&!(t>STOPS[10]&&chip.room.visible);
+  bed.visible=sea;drifting.o.visible=sea;drifting.u.show.value=ease(HIT+.2,HIT+1.3,t)*(1-.6*ease(SHOW,SHOW+1,t))*(1-ease(STOPS[10]+5,STOPS[10]+6,t)+ease(STOPS[11]+2.5,STOPS[11]+4,t));
+  cones.on.value=under?ease(HIT+.7,HIT+1.9,t)*(1+.2*ease(SHOW,SHOW+1,t))*(1-.85*ease(STOPS[11]+2,STOPS[11]+3.5,t)):0;
   beam.mesh.rotation.y=-YAW;
   for(const u of [air,water,beam.u,dust,drifting.u])u.clock.value=clock;
   water.open.value=beam.u.open.value=dust.open.value=open;
@@ -511,8 +554,10 @@ export async function makeArrival(canvas){
  if(size()){
   await renderer.compileAsync(scene,camera);
   // Send every set to the graphics card now, so the first press does not stutter.
-  for(const t of [1.6,HIT+.12,HIT+.9,END,0])draw(t,0)
+  bench.wake();inside.wake();
+  for(const t of [1.6,HIT+.12,HIT+.9,END,STOPS[4],STOPS[8]-.6,STOPS[8]+3,STOPS[8]+6,STOPS[9]+5,STOPS[10],STOPS[10]+4.4,STOPS[10]+6.5,STOPS[11],STOPS[11]+3,STOPS[12],0])draw(t,0);
+  bench.rest();inside.rest()
  }
  if(broken)throw Error(broken);
- return {END,MET,draw,look(x,y){drift.gx=x;drift.gy=y},info:renderer.info}
+ return {stops:STOPS,words:WORDS,draw,load:async()=>{const [photo]=await Promise.all([inside.load(),bench.load()]);bench.other.value=photo},look(x,y){drift.gx=x;drift.gy=y},info:renderer.info}
 }

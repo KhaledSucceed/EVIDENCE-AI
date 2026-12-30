@@ -1,68 +1,172 @@
-/* Two stops joined by one shot. The shot is a function of t alone, so Next
+/* Thirteen stops on one continuous shot. The shot is a function of t alone, so Next
    plays it, Back runs the same frames in reverse, and ?at=1.2 holds a frame. */
 const by=id=>document.getElementById(id);
 const body=document.body,scene=by('scene'),canvas=by('lens'),drawer=by('drawer');
 const query=new URLSearchParams(location.search);
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-const REWIND=2;                       // seconds for the whole shot in reverse
+const ART='./Studio/dive/inside/art/',PICS=ART+'filters/';
+const next=(to,words)=>`<button type="button" class="primary" data-go="${to}">${words} →</button>`;
+/* A magnified square of the real picture: before and after, with one pixel marked.
+   The numbers below come from art/filters/record.json. */
+const ZOOM=[245,140,80,45],PHOTO='Real underwater photo',CREDIT='S. Teng · CC BY 4.0';
+function pixels(name,[x,y],before,after){
+ const mark=`left:${(x-ZOOM[0])/ZOOM[2]*100}%;top:${(y-ZOOM[1])/ZOOM[3]*100}%`;
+ const cell=(file,label,n)=>`<figure><div class="zoom" style="background-image:url(${PICS+file}.webp)"><i style="${mark}"></i></div><figcaption>${label} <b>${n}</b></figcaption></figure>`;
+ return `<div class="pixels">${cell('original','Before',before)}<span aria-hidden="true">→</span>${cell(name,'After',after)}</div>`
+}
+/* The whole crack mask, as people drew it and as the second model drew it. */
+const masks=()=>`<div class="pixels whole">${[['people','Marked by people'],['crack','Marked by Model 2']].map(([file,label])=>`<figure><img src="${PICS+file}.webp" alt="Crack area, ${label.toLowerCase()}" width="640" height="360"><figcaption>${label}</figcaption></figure>`).join('')}</div>`;
+/* Old against new: one bar each, on the same scale. */
+const bench=(name,...rows)=>`<table class="bench"><caption>${name}</caption><tbody>${rows.map(([who,part,says],i)=>`<tr${i?' class="won"':''}><th scope="row">${who}</th><td><i style="width:${Math.round(part*100)}%"></i></td><td>${says}</td></tr>`).join('')}</tbody></table>`;
+/* Share of each test that came out fully right, averaged over three training runs. */
+const SETUPS=[['Current',93,14,66,63,'Tiny'],['e5-small',90,56,86,93,'121 MB'],['XLM-R',98,63,84,86,'282 MB'],['MARBERTv2',99,67,83,96,'166 MB'],
+ ['XLM-R Arabic + e5-small English',98,57,86,89,'403 MB'],['MARBERTv2 Arabic + e5-small English',100,72,86,99,'286 MB'],['MARBERTv2 Arabic + XLM-R English',100,78,84,96,'447 MB']];
+const scores=()=>{
+ const top=[1,2,3,4].map(k=>Math.max(...SETUPS.map(r=>r[k])));
+ return `<table class="scores"><thead><tr>${['Setup','Existing test','New wording','Published English','“Not” in directions','8-bit size'].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${SETUPS.map((r,i)=>`<tr${i===5?' class="won"':''}><th scope="row">${r[0].replace(' + ','<br>+ ')}</th>${r.slice(1).map((x,k)=>`<td>${k>3?x.replace(' ','&nbsp;'):x===top[k]?`<b>${x}%</b>`:x+'%'}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+};
 const stops=[
- {chapter:'01 / The box',title:'We wanted to think <br>a little bit <br><em>outside the box.</em>',line:'',
-  place:'Floating box',controls:'<button type="button" class="primary" data-go="1">Open the box →</button>'},
- {chapter:'02 / The robot',title:'Meet <em>Evidence-AI.</em>',
-  line:'An inspection robot concept, and three experiments that test when to believe it.',
-  place:'Concept rover',controls:'<a class="primary" href="./">Start the journey →</a><button type="button" data-go="0">Replay ↺</button>'}
+ {chapter:'01 / The box',title:'We wanted to think <br>a little bit <br><em>outside the box.</em>',name:'The box',
+  place:'Floating box',controls:next(1,'Open the box')},
+ {chapter:'02 / The robot',title:'Meet <em>Evidence-AI.</em>',name:'Meet Evidence-AI',
+  line:'An inspection robot concept.',place:'Concept rover',controls:next(2,'What is it?')},
+ {chapter:'03 / The idea',title:'What’s <br><em>Evidence-AI?</em>',name:'What’s Evidence-AI?',
+  line:'A student project with one question: when should you believe a machine? We imagined an underwater inspection robot, then ran three separate experiments.',
+  more:'<ul class="senses"><li><b>See</b>underwater pictures</li><li><b>Move</b>distance sensors</li><li><b>Listen</b>typed instructions</li></ul>',
+  place:'Concept rover',controls:next(3,'How it sees')},
+ {chapter:'04 / Digital image processing',title:'First, it has <br><em>to see.</em>',name:'First, it has to see',
+  line:'Water changes colours and blurs detail. These are four of the filters we tested.',
+  place:PHOTO,credit:CREDIT,controls:next(4,'Start with colour')},
+ {chapter:'Filter 1 of 4',title:'<em>Colour.</em>',name:'Colour',
+  method:['Linear point operation','red × 1.5 − 10, green × 1.2 − 20, blue × 1.2 − 40'],
+  rule:'<i>g</i> = <i>P</i> · <i>f</i> + <i>L</i>',
+  line:'Brightness and contrast, set for each colour.',
+  more:pixels('colour',[250,165],'red 128','red 182')+'<p class="sum">128 × 1.5 − 10 = 182</p>',
+  place:PHOTO,credit:CREDIT,controls:next(5,'Next: median')},
+ {chapter:'Filter 2 of 4',title:'<em>Median.</em>',name:'Median',
+  method:['Median filter','3 × 3 window'],
+  rule:'<i>g</i> = middle of the sorted 3 × 3',
+  line:'Sort nine neighbours and keep the fifth.',
+  more:pixels('median',[319,164],'60','57')+'<p class="sum">56 56 56 57 <b>57</b> 58 58 58 60</p>',
+  place:PHOTO,credit:CREDIT,controls:next(6,'Next: sharpen')},
+ {chapter:'Filter 3 of 4',title:'<em>Sharpen.</em>',name:'Sharpen',
+  method:['Unsharp masking','5 × 5 Gaussian blur, k = 0.5'],
+  rule:'<i>g</i> = <i>f</i> + <i>k</i> (<i>f</i> − <i class="bar">f</i>)',
+  line:'Find what blurring removes, then add some of it back.',
+  more:pixels('sharpen',[313,155],'104','108')+'<p class="sum">104 + 0.5 × (104 − 97) = 107.5, stored as 108</p>',
+  place:PHOTO,credit:CREDIT,controls:next(7,'Next: edges')},
+ {chapter:'Filter 4 of 4',title:'<em>Edges.</em>',name:'Edges',
+  method:['Canny edge detector','5 × 5 Gaussian blur (σ = 1.4), thresholds 49 and 98'],
+  rule:'<i>G</i> = √(<i>G<sub>x</sub></i>² + <i>G<sub>y</sub></i>²) <small>≈ |<i>G<sub>x</sub></i>| + |<i>G<sub>y</sub></i>|, used here</small>',
+  line:'Smooth, measure the change, thin the lines. Keep strong edges and any weak ones joined to them.',
+  more:pixels('edges',[315,155],'','')+'<p class="sum">|−52| + |−78| = 130, above 98, so it is a strong edge</p>',
+  place:PHOTO,credit:CREDIT,controls:next(8,'Put them together')},
+ {chapter:'All four',title:'All <em>together.</em>',name:'All together',
+  line:'Point operation, median, then unsharp masking, with Canny edges drawn on top.',
+  more:'<p class="ask">Does a nicer picture give a better answer? <b>Not always.</b></p>',
+  place:'Combined for this demonstration',credit:'Photo: '+CREDIT,controls:next(9,'Can a model find the crack?')+'<button type="button" data-sheet="evidence">See the results ↗</button>'},
+ {chapter:'Two ConvNeXt-Atto models',title:'Find it, then <br><em>trace it.</em>',name:'Two models look',
+  line:'Model 1 scores 64 tiles for pipe. Model 2 labels every pixel: crack or not.',
+  more:masks()+'<p class="ask">On this photo, they overlap by <b>80%</b>.</p><p class="sum">No pipe here, so Model 1’s 3 marked tiles are mistakes.</p>',
+  place:'Real model results',credit:'Photo: '+CREDIT,controls:next(10,'Look inside')+'<button type="button" data-sheet="evidence">How well does it work? ↗</button><button type="button" data-replay>Scan again ↺</button>'},
+ {chapter:'Inside the pipe model',title:'Nobody drew <br><em>these filters.</em>',name:'Inside the network',
+  line:'The network learned them from labelled photos. Stage by stage the squares get bigger, until the pipe stands out from the sand.',
+  more:'<p class="ask">Here it marked <b>16 of 18</b> pipe tiles, and one empty tile by mistake.</p><p class="sum">It trained on this same footage, so this is not a test.</p>'+bench('In a fair test <i>average precision, out of 1</i>',['Previous neural net',.265,'0.26'],['ConvNeXt-Atto ✓',.598,'0.60']),
+  place:'Real pipe photo and layer values',credit:'SubPipe, OceanScan-MST · CC BY 4.0',controls:next(11,'Now the words')+'<button type="button" data-sheet="evidence">What are we seeing? ↗</button><button type="button" data-replay>Fly again ↺</button>'},
+ {chapter:'Natural language processing',title:'Now it has <em>to listen.</em>',name:'The language chip',
+  line:'We trained three transformers and tried them in pairs.',
+  more:scores()+'<p class="sum">We picked MARBERTv2 for Arabic with e5-small for English. The current tagger still runs the demo.</p>',
+  place:'Each plate is one layer, each cell one attention head',credit:'Chip is drawn, model sizes are real',controls:next(12,'Give it a request')+'<button type="button" data-sheet="evidence">How did we test them? ↗</button><button type="button" data-replay>Go in again ↺</button>'},
+ {chapter:'Natural language processing',title:'Inside <br><em>one word.</em>',name:'Inside one word',
+  line:'The request says: “Improve the image, and don’t follow the wall.” In Egyptian Arabic, that “don’t” hides inside one word.',
+  more:bench('Requests with a hidden “not” <i>read fully right, of 18</i>',['Word left whole',0,'0'],['Word split first',1,'18'])+'<p class="sum">Across all 48 Egyptian test requests, it read 45 fully right.</p>',
+  place:'Parts and roles are our tagger’s real output',credit:'Hologram is drawn',controls:'<button type="button" class="primary" data-sheet="evidence">How does it read this? ↗</button><button type="button" data-replay>Read it again ↺</button>'}
 ];
+const LAST=stops.length-1,FILTERS=['colour','median','sharpen','edges','merge4','crack','inside'];
+const DWELL=[1.5,2.5,8,5,7,7,7,8,7,9,12,11,0];           // seconds to read each stop while Play runs
+const two=n=>String(n).padStart(2,'0');
 let film=null,reading=false,shown=-1;
-let t=0,want=0,clock=0,last=0,raf=0,dirty=true,swap=0,again=false;
+let t=0,want=0,clock=0,last=0,raf=0,dirty=true,swap=0,auto=false,rest=0,pace=1;
 const held=query.has('at')?Math.max(0,Number(query.get('at'))||0):null;
-const end=()=>film?film.END:1;
+const when=i=>film?film.stops[i]:i;
 
+function put(id,html){by(id).innerHTML=html||'';by(id).hidden=!html}
 function write(i){
  if(shown===i)return;
  const first=shown<0;shown=i;
  const s=stops[i],focused=by('interaction').contains(document.activeElement);
- scene.dataset.stop=i;
+ scene.dataset.stop=i;scene.toggleAttribute('data-filter',i>3&&i!==8&&i<11);
  if(!first||i){
   by('chapter').textContent=s.chapter;by('title').innerHTML=s.title;
-  by('storyline').textContent=s.line;by('storyline').hidden=!s.line;
+  put('method',s.method&&`<b>${s.method[0]}</b> ${s.method[1]}`);put('rule',s.rule);put('storyline',s.line);put('more',s.more);
   by('interaction').innerHTML=s.controls;
   if(focused)by('interaction').firstElementChild.focus({preventScroll:true})
  }
- by('place').innerHTML=s.place+'<br><strong>3D illustration</strong>'
+ by('place').innerHTML=`${s.place}<br><strong>${s.credit||'3D illustration'}</strong>`;
+ if(reading)still(i)
+}
+function still(i){
+ const pic=by('still'),raw=by('raw'),k=i>10?-1:i-4;
+ pic.src=i===12?ART+'words.webp':i===11?ART+'chip.webp':i<3?ART+'rover.webp':PICS+(k<0?'original':FILTERS[k])+'.webp';
+ pic.alt=i===12?'The rover throws a hologram of an Arabic request. Seven parts each have a role, and a red X covers the part that means not':i===11?'A glowing chip with three stacks of glass plates, one stack for each language model':i<3?'Six-wheeled concept inspection rover':i===9?'The crack as Model 2 marked it':i===10?'One map from each of the four stages. The squares get bigger and the pipe gets clearer':'Cracked concrete under water'+(k<0?', before any filter':', after: '+stops[i].name);
+ raw.src=PICS+(i===10?'pipe':i===9?'merge3':'original')+'.webp';raw.alt=i===10?'A pipe on the sand under water':'Cracked concrete under water, '+(i===9?'filtered':'before any filter');
+ pic.hidden=!i;raw.hidden=k<0
 }
 function mark(){
- // The words come in while the rover is still settling.
- const done=t===(want?end():0),moving=!done&&!(want&&film&&t>=film.MET),state=moving?'moving':'ready';
+ // The words come in while the picture is still settling.
+ const moving=!!film&&!reading&&(t>when(want)||t<film.words[want]),state=moving?'moving':'ready';
  if(!moving)write(want);
  if(scene.dataset.state!==state)scene.dataset.state=state;
- by('count').textContent=`0${want+1} / 02`;
- by('tape').firstElementChild.style.transform=`scaleX(${want?1:.5})`;
+ by('count').textContent=two(want+1)+' / '+two(stops.length);
+ by('tape').firstElementChild.style.transform=`scaleX(${(want+1)/stops.length})`;
+ by('play').textContent=auto?'❚❚':'▶';by('play').setAttribute('aria-label',auto?'Pause the story':'Play the story');
  // Disabling the button that has focus would drop the keyboard user's place.
- for(const [b,off] of [[by('back'),!want],[by('next'),!!want&&done]]){
+ for(const [b,off] of [[by('back'),!want],[by('next'),want===LAST&&!moving]]){
   if(off&&document.activeElement===b)by('play').focus({preventScroll:true});
   b.disabled=off
  }
 }
 function jump(){
  // No travelling: fade the picture out, change the frame, fade it back.
- clearTimeout(swap);
- const cut=()=>{t=want?end():0;mark();dirty=true;wake()};
+ clearTimeout(swap);rest=0;
+ const cut=()=>{t=when(want);mark();dirty=true;wake()};
  if(film&&!reading&&calm.matches){
   body.classList.add('swap');swap=setTimeout(()=>{cut();body.classList.remove('swap')},290)
  }else cut()
 }
-/* skip: a deliberate second press may cut the shot short. A wheel may not,
-   because one trackpad flick sends many events. */
-function go(to,skip=true){
- again=false;
- if(want===to){if(skip&&t!==(to?end():0))jump();return}
- want=to;
- if(reading||calm.matches){jump();return}
+function go(to){
+ to=Math.max(0,Math.min(LAST,to));
+ const far=Math.abs(to-want)>1;want=to;rest=0;
+ if(reading||calm.matches||far||!film){jump();return}
+ // Backwards a stop takes about two seconds, however long it took forwards.
+ pace=Math.max(1.4,(t-when(want))/2);
  mark();wake()
 }
+/* Run the last shot again from the slide before it. */
+function replay(){
+ stopAuto();if(!film||reading||calm.matches)return;
+ by('play').focus({preventScroll:true});t=when(want-1);mark();wake()
+}
+const moving=()=>scene.dataset.state==='moving';
+/* A second press in the same direction cuts the shot short. */
+function step(d){
+ stopAuto();
+ if(moving()&&(d>0?t<when(want):t>when(want))){jump();return}
+ go(want+d)
+}
+function stopAuto(){if(auto){auto=false;mark()}}
 function play(){
- if(want&&t===end()){go(0);again=!calm.matches&&!reading}
- else go(1)
+ if(auto){stopAuto();return}
+ auto=true;rest=DWELL[want];
+ if(want===LAST&&!moving()){want=0;jump();rest=DWELL[0]}
+ mark();wake();
+ if(reading||calm.matches)turn()
+}
+let page=0;
+function turn(){
+ // Without the running shot, Play turns the stops like pages.
+ clearTimeout(page);
+ page=setTimeout(()=>{if(!auto||!(reading||calm.matches))return;if(want===LAST){stopAuto();return}go(want+1);turn()},DWELL[want]*1000)
 }
 function tick(now){
  raf=0;
@@ -70,64 +174,156 @@ function tick(now){
  const dt=last?Math.min(.05,(now-last)/1000):1/60;last=now;
  if(!calm.matches){
   clock+=dt;
-  const goal=want?film.END:0,before=t;
+  const goal=when(want),before=t;
   if(t<goal)t=Math.min(goal,t+dt);
-  else if(t>goal)t=Math.max(goal,t-dt*film.END/REWIND);
+  else if(t>goal)t=Math.max(goal,t-dt*pace);
   if(before!==t)mark();
-  if(again&&t===0){again=false;go(1)}
+  if(auto&&t===goal&&!drawer.open){
+   rest+=dt;
+   if(want===LAST)stopAuto();
+   else if(rest>=DWELL[want])go(want+1)
+  }
  }
- if(held!==null){t=Math.min(film.END,held);clock=4}
+ if(held!==null){
+  t=Math.min(when(LAST),held);clock=4;want=0;
+  while(want<LAST&&t>=film.words[want+1])want++;
+  if(t>when(want))want++;
+  mark()
+ }
  if(!calm.matches||dirty){film.draw(t,clock);dirty=false;body.classList.add('drawn')}
- if(!calm.matches&&held===null)raf=requestAnimationFrame(tick)
+ // go() may already have asked for the next frame. A second request would start a second loop.
+ if(!raf&&!calm.matches&&held===null)raf=requestAnimationFrame(tick)
 }
 function wake(){if(!raf){last=0;raf=requestAnimationFrame(tick)}}
 function read(){
  reading=true;cancelAnimationFrame(raf);raf=0;
  body.classList.add('reading');body.classList.remove('drawn','swap');
- by('still').hidden=false;t=want?end():0;mark()
+ mark();still(want)
 }
 function open(tag,html){
  by('sheetTag').textContent=tag;by('paper').innerHTML=html;
  if(!drawer.open)drawer.showModal();drawer.scrollTop=0
 }
 const contents=()=>open('Contents',`<h2>Where <em>to?</em></h2><div class="routegrid">
- ${stops.map((s,i)=>`<button type="button" data-go="${i}"${i===want?' aria-current="true"':''}><b>0${i+1}</b>${['The box','Meet Evidence-AI'][i]}</button>`).join('')}</div>
+ ${stops.map((s,i)=>`<button type="button" data-go="${i}"${i===want?' aria-current="true"':''}><b>${two(i+1)}</b>${s.name}</button>`).join('')}</div>
  <h3>The detailed review</h3><p><a href="./">Full journey</a></p><p><a href="./?present=CSE281">DIP: underwater images</a></p>
  <p><a href="./?present=AIE231">NN: the wrong turn</a></p><p><a href="./?present=AIE241">NLP: the instruction</a></p>`);
-const evidence=()=>open('What is real here',`<h2>This part is <em>drawn.</em></h2>
+/* Old network against the new one, on parts of the footage each was not trained on. */
+const PIPES=`<h3>ConvNeXt against our previous neural net</h3>
+ <p><b>We picked ConvNeXt-Atto.</b> A larger version, Pico, scored slightly higher, but it is two and a half times the size.</p>
+ <p>Both looked for pipe tiles in five blocks of footage. Each block was scored by a model that had not trained on it. A perfect score is 1.</p>
+ <table><thead><tr><th scope="col">Finding pipes</th><th scope="col">Average precision</th><th scope="col">Macro-F1</th></tr></thead><tbody>
+ <tr><td>Previous neural net</td><td>0.265</td><td>0.434</td></tr><tr><td><b>ConvNeXt-Atto</b></td><td>0.598</td><td>0.665</td></tr><tr><td>ConvNeXt-Pico, larger</td><td>0.611</td><td>0.675</td></tr></tbody></table>
+ <p>The ConvNeXt scores are averages of three training runs. We then tried a pipe neither model had seen. Average precision was 0.234 for the old net and 0.527 for Atto. Atto wrongly marked fewer than 1% of the empty tiles, against 22%, but it caught only 12% of the pipe tiles, against 25%.</p>`;
+function evidence(){
+ if(want<3)open('What is real here',`<h2>This part is <em>drawn.</em></h2>
  <p>The box, the water and the rover are a 3D illustration. The rover is a concept, and it has not been tested underwater.</p>
  <p>The measurements come later, from three separate course experiments.</p><p><a href="./REPORT.html">Read the report</a></p>`);
+ else if(want===12)open('What is real here',`<h2>One word, <em>four parts.</em></h2>
+ <p>The rover and the hologram are drawn. The parts and their roles are what our current tagger returned for this sentence. This exact sentence is not one of the test requests, but its long word does appear in some of them.</p>
+ <table><thead><tr><th scope="col">Part</th><th scope="col">In English</th><th scope="col">Role</th></tr></thead><tbody>
+ <tr><td lang="ar">حسن</td><td>improve</td><td>Requested</td></tr><tr><td lang="ar">الصورة</td><td>the image</td><td>Target</td></tr><tr><td lang="ar">و</td><td>and</td><td>Other</td></tr><tr><td lang="ar">ما</td><td>not</td><td>Negative cue</td></tr><tr><td lang="ar">تتبع</td><td>follow</td><td>Forbidden</td></tr><tr><td lang="ar">ش</td><td>second half of “not”</td><td>Other</td></tr><tr><td lang="ar">الحيطة</td><td>the wall</td><td>Target</td></tr></tbody></table>
+ <h3>What the X means</h3>
+ <p>The X marks the part that means “not”. Because of it, “follow the wall” becomes something to avoid. The X is ours. The tagger only gives the roles.</p>
+ <h3>How it works</h3>
+ <p>First, a fixed list written by us splits the word <span lang="ar">ومتتبعش</span> into four parts. It also puts back the full <span lang="ar">ما</span>, which is shortened in the written word. Then the tagger, which learned from labelled requests, gives each part a role. It looks at the part and at the role before it.</p>
+ <h3>Why we split words</h3>
+ <table><thead><tr><th scope="col">Requests read fully right</th><th scope="col">Word left whole</th><th scope="col">Word split first</th></tr></thead><tbody>
+ <tr><td>With a hidden “not”</td><td>0 of 18</td><td>18 of 18</td></tr><tr><td>All Egyptian Arabic</td><td>26 of 48</td><td>45 of 48</td></tr></tbody></table>
+ <h3>What it does not show</h3>
+ <p>The project wrote these test requests, so they are not real operator speech. A joined word that is not on our list stays whole, and the tagger then asks a person to confirm it. This is the current tagger, not the new pair of models from the last slide. No request moves the rover.</p><p><a href="./NLP/README.md">Read the language notes</a></p>`);
+ else if(want===11)open('What is real here',`<h2>Three real models on <em>a drawn chip.</em></h2>
+ <p>The rover, the doors, the chip and its colours are drawn. The models are real. Each has 12 layers and 12 attention heads. MARBERTv2 and XLM-R are 768 wide, and e5-small is 384 wide.</p>
+ <h3>What we picked</h3>
+ <p><b>MARBERTv2 for Arabic with e5-small for English.</b> It had the best or joint-best score on three of the four tests. MARBERTv2 with XLM-R did better on new wording, but it takes 447 MB instead of 286 MB.</p>
+ <p>The current models still run the language demo. We chose the pair after seeing these scores, so it needs a new test first. Requests that mix both languages are untested.</p>
+ <h3>What we tested</h3>
+ <table><thead><tr><th scope="col">Test</th><th scope="col">Size</th><th scope="col">A point means</th></tr></thead><tbody>
+ <tr><td>Existing test</td><td>84 requests</td><td>Every word role is right</td></tr><tr><td>New wording</td><td>36 requests</td><td>Every word role is right</td></tr><tr><td>Published English</td><td>120 requests</td><td>Every word role is right</td></tr><tr><td>“Not” in directions</td><td>24 pairs</td><td>Both sentences are right</td></tr></tbody></table>
+ <p>Word roles say what is wanted, what to avoid, the target and so on. A “not” pair is a direction and the same direction forbidden. Half of those pairs, and half of the new requests, are in Egyptian Arabic. Published English is a public set called HuRIC.</p>
+ <p>We trained each new model three times and averaged the scores. “Current” is our word-pair tagger for the first three tests and our word-count model for “not”. The sizes are for a compressed 8-bit copy, and the scores are for the full models.</p>
+ <h3>What it does not show</h3>
+ <p>The tests are small. Claude wrote and labelled the 36 new requests, so they are not real operator speech. Joined Arabic words were split first with our own rules, a step we added for the new models after seeing a test result.</p>
+ <p>None of these models runs on a rover, and none is safe without written checks and a person confirming. We have not timed them on a Raspberry Pi.</p>
+ <h3>Where the models come from</h3>
+ <p>We did not build them from nothing. We started from <a href="https://huggingface.co/UBC-NLP/MARBERTv2">MARBERTv2</a>, <a href="https://huggingface.co/FacebookAI/xlm-roberta-base">XLM-R base</a> and <a href="https://huggingface.co/intfloat/multilingual-e5-small">multilingual e5-small</a>, then trained them on our requests, and on HuRIC for the published test. MARBERTv2 lists no licence, so its weights are not shared here.</p><p><a href="./NLP/pretrained/README.md">Read the full comparison</a></p>`);
+ else if(want===10)open('What is real here',`<h2>Real values from <em>inside the model.</em></h2>
+ <p>This is our own pipe model, a ConvNeXt-Atto, reading one real underwater photo. Every square you flew past is a value the network worked out. The colours are ours: dark is low, gold is high.</p>
+ <table><thead><tr><th scope="col">Stage</th><th scope="col">Squares</th><th scope="col">Maps it makes</th></tr></thead><tbody>
+ <tr><td>1</td><td>64 × 64</td><td>40</td></tr><tr><td>2</td><td>32 × 32</td><td>80</td></tr><tr><td>3</td><td>16 × 16</td><td>160</td></tr><tr><td>4</td><td>8 × 8</td><td>320</td></tr></tbody></table>
+ <p>We show four maps from each stage and picked the ones that follow the pipe most closely. Most of the others look much less like a pipe. The model reads a square picture, so we stretched the maps back to the photo’s shape.</p>
+ <h3>The answer</h3>
+ <p>The model marked 20 of the 64 tiles in gold. People had outlined the pipe: 16 of those tiles are pipe, 1 is empty and 3 are only partly pipe, so we did not count them. It missed 2 pipe tiles.</p>
+ <h3>Is it a test?</h3>
+ <p>No. This exact photo was not used in training, but others from the same footage were, some taken about a second apart. For a fairer check we trained the same recipe with part of the footage held back. On the held-back parts it caught 84% of the pipe tiles and wrongly marked 5% of the empty ones. No third pipe has been tried.</p>
+ ${PIPES}
+ <h3>Not the same version as the last slide</h3>
+ <p>Model 1 on the last slide learned from one set of footage and never saw this one. On 643 photos from here it caught only 12% of the pipe tiles. This version learned from both sets.</p>
+ <h3>The photo</h3><p>SubPipe by OceanScan-MST, <a href="https://doi.org/10.5281/zenodo.12666132">Zenodo</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We made it smaller. The model also trained on <a href="https://huggingface.co/datasets/EduardoLawson1/Lpipe">Lpipe</a>, CC BY 4.0.</p>`);
+ else if(want===9)open('What is real here',`<h2>Tested on concrete, <em>then on pipes.</em></h2>
+ <p>We scored Model 2 on photos it was not trained on. Overlap is the area that the model and people both marked, divided by the area that either marked.</p>
+ <table><thead><tr><th scope="col">156 photos of concrete under water</th><th scope="col">Overlap</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead><tbody>
+ <tr><td>Model 2</td><td>77%</td><td>83%</td><td>91%</td></tr><tr><td>Canny, gaps filled</td><td>5%</td><td>19%</td><td>6%</td></tr></tbody></table>
+ <table><thead><tr><th scope="col">36 photos of cracked pipes on land</th><th scope="col">Overlap</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead><tbody>
+ <tr><td>Model 2</td><td>39%</td><td>60%</td><td>52%</td></tr><tr><td>Canny, gaps filled</td><td>4%</td><td>4%</td><td>46%</td></tr></tbody></table>
+ <p>Precision is how much of the marked area is really crack. Recall is how much of the crack was marked. Canny only draws outlines, so we filled the small gaps between its lines to give it a fairer chance.</p>
+ <h3>Why there was a second round</h3>
+ <p>Our first version learned from concrete only. On the same pipes it overlapped by just 8%, because it marked shadows and soil. We retrained it with cracked walls, intact pipes, seabed and cracks blended onto pipe photos. The pipe test photos were never used for training, but seeing that failure shaped the second round, so this is a second look at them. The first version was scored on the same concrete photos too, with 76% overlap.</p>
+ <h3>What it does not show</h3>
+ <p>We found no labelled photos of a cracked pipe under water, so that is untested. So is this robot. The pipe photos are few and small. The model finds cracks, not holes: it found 1 of 10 pipes that only had holes. The concrete photos come from one collection, so the same block may appear in training from another side.</p>
+ <h3>The two models</h3>
+ <p>They share a ConvNeXt-Atto body. Model 1 learned pipe from an earlier set of seabed footage and marks a tile at 0.68 or above. This photo has no pipe, but it still marked 3 of the 64 tiles. On the unfiltered photo it marked 6. Model 2 gives each pixel a score and marks it at 0.40 or above.</p>
+ <p>Each network reads the whole picture at once. The moving scan is there so you can follow it. The models saw the filtered picture without the drawn edges. On the unfiltered photo, Model 2’s overlap was 78%.</p>
+ <p>Model 2’s training photos: Underwater_crack, <a href="https://doi.org/10.5281/zenodo.23735697">AfriCrack</a>, <a href="https://doi.org/10.5281/zenodo.15792142">Cooperamos UJI pipes</a>, <a href="https://huggingface.co/datasets/EduardoLawson1/Lpipe">Lpipe</a> and <a href="https://doi.org/10.4121/4f1dff25-e157-4399-a5d4-478055461689">SeaClear</a>, all CC BY 4.0. The <a href="https://universe.roboflow.com/manjari/image-segmentation-pipe-crack">pipe test photos</a> are not shown here because their rights are unclear.</p>
+ <h3>The photo</h3><p>Shuai Teng, <a href="https://doi.org/10.17632/g962rbm77b.1">Underwater_crack</a>, Mendeley Data, 2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We cropped, enlarged and filtered it. It was one of the test photos, chosen by eye before any model saw it.</p>`);
+ else open('What is real here',`<h2>Nicer is not always <em>better.</em></h2>
+ <p>We filtered 900 test pictures, then asked the same program to find the pipe. This is how often it passed both position checks.</p>
+ <table><thead><tr><th scope="col">Filter</th><th scope="col">Passed, out of 900</th></tr></thead><tbody>
+ <tr><td>None</td><td>197</td></tr><tr><td>Median</td><td>239</td></tr><tr><td>Sharpen</td><td>148</td></tr><tr><td>Median, then sharpen</td><td>222</td></tr></tbody></table>
+ <p>The 900 pictures are 15 simulated water conditions of the same 60 photographs. Colour was tested in a separate study, and Edges was only used for checking.</p>
+ <h3>The photo in the beam</h3>
+ <p>It is a real underwater photo of cracked concrete, and it is not one of the 900. The project’s own code made every filtered version. The four-filter mix was made for this demonstration and was never scored.</p>
+ <p>Photo: Shuai Teng, <a href="https://doi.org/10.17632/g962rbm77b.1">Underwater_crack</a>, Mendeley Data, 2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We cropped, enlarged and filtered it.</p>
+ <p><a href="./DIP/paired/README.md">How the test worked</a></p><p><a href="./?present=CSE281">Open the full image study</a></p>`)
+}
 
-by('next').onclick=()=>go(1);by('back').onclick=()=>go(0);by('play').onclick=play;
+by('next').onclick=()=>step(1);by('back').onclick=()=>step(-1);by('play').onclick=play;
 by('list').onclick=by('count').onclick=contents;by('proof').onclick=evidence;
 by('close').onclick=()=>drawer.close();
 drawer.addEventListener('click',e=>{if(e.target===drawer)drawer.close()});
 document.addEventListener('click',e=>{
+ if(e.target.closest('[data-sheet]')){evidence();return}
+ if(e.target.closest('[data-replay]')){replay();return}
  const b=e.target.closest('[data-go]');if(!b)return;
  if(drawer.open)drawer.close();
- if(b.textContent.startsWith('Replay'))play();else go(Number(b.dataset.go))
+ stopAuto();if(Number(b.dataset.go)!==want||moving())go(Number(b.dataset.go))
 });
 addEventListener('keydown',e=>{
  if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||drawer.open)return;
  const onControl=e.target.closest?.('button,a'),k=e.key;
- if(['ArrowRight','ArrowDown','PageDown'].includes(k)){e.preventDefault();go(1)}
- else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();go(0)}
+ if(['ArrowRight','ArrowDown','PageDown'].includes(k)){e.preventDefault();step(1)}
+ else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();step(-1)}
  else if(k===' '&&!onControl){e.preventDefault();play()}
  else if(k==='m'||k==='M')contents();
  else if(k==='e'||k==='E')evidence()
 });
-addEventListener('wheel',e=>{if(!drawer.open&&!e.ctrlKey&&Math.abs(e.deltaY)>12)go(e.deltaY>0?1:0,false)},{passive:true});
+/* One flick of a trackpad sends many events for up to a second. It counts once. */
+let flick=0;
+addEventListener('wheel',e=>{
+ const fresh=e.timeStamp-flick>260;flick=e.timeStamp;
+ if(fresh&&!drawer.open&&!e.ctrlKey&&!moving()&&Math.abs(e.deltaY)>3)step(e.deltaY>0?1:-1)
+},{passive:true});
 let from=null;
 canvas.parentElement.addEventListener('pointerdown',e=>{from=e.pointerType==='mouse'||!e.isPrimary||e.target.closest('button,a')?null:[e.clientX,e.clientY]});
 addEventListener('pointerup',e=>{
  if(!from)return;
  const dx=e.clientX-from[0],dy=e.clientY-from[1],most=Math.abs(dx)>Math.abs(dy)?dx:dy;from=null;
- if(Math.abs(most)>36)go(most<0?1:0)
+ if(Math.abs(most)>36)step(most<0?1:-1)
 });
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')film?.look(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)},{passive:true});
 addEventListener('resize',()=>{dirty=true;wake()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){dirty=true;wake()}});
-calm.addEventListener('change',()=>{t=want?end():0;mark();dirty=true;wake()});
+calm.addEventListener('change',()=>{t=when(want);mark();dirty=true;wake()});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();read()});
 
 mark();
@@ -135,6 +331,8 @@ if(query.get('graphics')==='read')read();
 else import('./arrival-scene.mjs').then(async m=>{
  const made=await m.makeArrival(canvas);
  if(reading)return;
- film=made;if(calm.matches)t=want?end():0;
- mark();dirty=true;wake()
+ film=made;t=calm.matches||want?when(want):0;
+ mark();dirty=true;wake();
+ // The filtered pictures are not needed for the first stops, so they come last.
+ film.load().then(()=>{dirty=true;wake()}).catch(e=>console.warn('Filter pictures:',e.message||'could not be loaded'))
 }).catch(e=>{console.warn('Opening in reading view:',e.message);read()});
