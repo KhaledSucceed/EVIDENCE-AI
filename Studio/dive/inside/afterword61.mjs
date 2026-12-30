@@ -5,7 +5,9 @@ const origin='https://github.com/KhaledSucceed/EVIDENCE-AI/blob/49d91b842e0a8cb5
 const url='DIP/paired/results.json',seal='186d7e5c2975ac3a567f9c668df7443bd72f8ff8babe298247fbc004840ae3b2';
 const fmt=(v,d=1)=>v.toFixed(d);
 export async function conclusion61(){
- const file=await read(url,seal,AbortSignal.timeout(12000));
+ // The common reader retries interrupted transfers and times out stalled
+ // reads. Never discard a valid closing record while bytes are arriving.
+ const file=await read(url,seal);
  const card=JSON.parse(new TextDecoder().decode(file)).records[410];
  if(card?.id!==410||!card.raw.both||card.corrected.both)throw Error('The closing pair is unavailable.');
  const before=Math.abs(card.raw.x-card.truth),after=Math.abs(card.corrected.x-card.truth);
