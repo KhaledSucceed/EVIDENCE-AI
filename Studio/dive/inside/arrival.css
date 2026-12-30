@@ -1,0 +1,34 @@
+/* Additions for the two opening stops. Everything else comes from review.css. */
+body{overflow:hidden}
+#lens{opacity:0;transition:opacity .8s;touch-action:none}
+.drawn #lens{opacity:1}
+.drawn.swap #lens{opacity:0;transition-duration:.28s}
+#scene #title{font-size:min(5.5vw,10.6vh,100px)}
+#scene[data-stop="1"] #title{font-size:min(6.6vw,12.4vh,120px)}
+#scene #title em{white-space:nowrap}#scene #title em:before{content:none}
+#story{width:min(37vw,590px)}
+[data-state=moving] #story{opacity:0;visibility:hidden}
+#scene #shade{transition:opacity .6s}#scene[data-state=moving] #shade{opacity:.3}
+#interaction a{border:1px solid var(--line);background:#0a1b20dc;border-radius:50px;font-weight:550}
+#interaction a.primary{background:var(--aqua);color:#062222;padding:12px 22px;min-height:44px;line-height:1.24;border-color:transparent}
+#interaction a.primary:hover{background:#fff;color:#052521}
+.legend61{position:absolute;display:flex;align-items:flex-end;gap:15px;right:var(--rim);bottom:calc(var(--bottom) + clamp(24px,3vh,68px));color:#dbe8e2;font:500 clamp(13px,1.1vw,22px)/1.4 DM,sans-serif;letter-spacing:-.028em;text-align:right;text-shadow:0 1px 5px #000;pointer-events:none}
+.legend61 strong{font:500 .77em/1.2 DM,sans-serif;color:#baede2;letter-spacing:.11em;text-transform:uppercase}
+.legend61 i{width:19px;height:19px;border-left:1px solid #c1efdeaa;border-bottom:1px solid #c1efdeaa;transform:translateY(-5px)}
+#tape span{transition:transform .5s;transform:scaleX(.5)}
+#plain{position:fixed;z-index:9;left:var(--rim);bottom:calc(var(--bottom) + 24px);color:var(--muted)}#plain a{color:var(--aqua)}
+#still{position:absolute;z-index:-4;right:0;top:50%;width:62vw;transform:translateY(-50%)}
+/* Without 3D, slide 1 keeps the surprise too. */
+#scene:not([data-stop="1"]) #still{display:none}
+@media(max-width:700px){
+ #scene #title{font-size:min(11.6vw,6vh)}#scene[data-stop="1"] #title{font-size:min(14vw,7.4vh)}
+ #scene #story{width:calc(100vw - 2*var(--rim))}
+ .legend61{display:none}
+ #still{width:100vw;top:27vh}
+}
+@media(min-width:701px) and (max-aspect-ratio:1/1){
+ #scene #story{top:auto;bottom:calc(var(--bottom) + 5vh);transform:none;width:min(74vw,640px)}
+ #scene #title,#scene[data-stop="1"] #title{font-size:min(9.4vw,7vh)}
+ #scene #shade{background:linear-gradient(180deg,#020c11d0,transparent 17%,transparent 44%,#010c12c9 70%,#041115)}
+ #still{width:100vw;top:32vh}
+}
