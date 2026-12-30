@@ -75,6 +75,10 @@ async function decodeTarget(r,picture){
 // Each complete record in the public JSON can be checked independently.
 // The index pins every encoded picture, the native pixel arrays and a trace.
 // Show only verified records, keeping the full archive check on the same request.
+// The pixel lab uses the green input from this same public archive. Access is
+// read-only and scoped to the open presentation. User files never enter it.
+let sample;
+export function greenInput(){return sample?.()}
 export function gallery(index,waitForWater){
  const cards=new Map(),jobs=new Map();
  let signalFirst,signalWater;
@@ -129,6 +133,10 @@ export function gallery(index,waitForWater){
    $('meter').value=1;
    if(cards.size!==d.caseData.length)throw Error('Missing target.')
  });
+ sample=async()=>{
+   await Promise.race([water,complete]);
+   return cards.get(7).urls.input.split(',')[1]
+ };
  // Fallback for embedded editions and browsers without a streaming response.
  return {cards,changes,complete,ready:Promise.race([waitForWater?water:opening,complete])}
 }

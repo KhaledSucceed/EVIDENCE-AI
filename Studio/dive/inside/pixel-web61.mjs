@@ -124,9 +124,11 @@ export function photo(body,open,signal){
  async function target(){
    const stamp=busy();
    try{
-     const data=await readJSON('DIP/target-images.json','0e80b66378b9a705372089f777d84068a23ed54a2f814c97b5ab9a1ea9f74403',signal);
+     put('Checking the green target. You can choose your own photo now.');
+     const shared=by('visibility')?(await import('./visibility-record.mjs?v=59.3')).greenInput():null;
+     const png=shared?await shared:(await readJSON('DIP/target-images.json','0e80b66378b9a705372089f777d84068a23ed54a2f814c97b5ab9a1ea9f74403',signal)).pictures[7].input;
      if(!fresh(stamp))return;
-     const bytes=Uint8Array.from(atob(data.pictures[7].input),ch=>ch.charCodeAt(0));
+     const bytes=Uint8Array.from(atob(png),ch=>ch.charCodeAt(0));
      await apply(await decode(new Blob([bytes],{type:'image/png'}),true),stamp)
    }catch{fail(Error('Calibration target unavailable. Choose your own photo or retry.'),stamp)}
  }

@@ -16,8 +16,14 @@ export function stage({course,desk,getIndex,chapters,pause,notes,go}){
  const current=()=>chapters[getIndex()],speaker=()=>desk.lookup(current().slot)||current().short;
  const root=document.documentElement;
  root.classList.add('show60');
- const script=document.createElement('link');script.rel='stylesheet';script.href=new URL('./defense-stage.css?v=60.5',import.meta.url);
- document.head.append(script);
+ // Pages includes this sheet before the header is painted. Keep the
+ // fallback for standalone entries that load the controls on demand.
+ if(!by('presenter-style61')){
+   const style=document.createElement('link');
+   style.rel='stylesheet';style.id='presenter-style61';
+   style.href=new URL('./defense-stage.css?v=60.5',import.meta.url);
+   document.head.append(style)
+ }
  if(course==='AIE231'){
   rehearsalClock({chapters,getIndex,desk,pause});return
  }
