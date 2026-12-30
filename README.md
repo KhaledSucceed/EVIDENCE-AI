@@ -4,7 +4,19 @@
 
 ## CP61 · One inspection, three independent studies
 
-**Start here.** [Find your name and practise a chapter](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html). For the timed image discussion, open [Present 4:45](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&guided=1&reserve=15) and start with Space. This cut reserves 15 seconds for handovers. The times in the ordinary rehearsal add up to five minutes.
+**[Open the CP61 materials](https://khaledsucceed.github.io/EVIDENCE-AI/materials/CP61/)** for the five-minute talk, individual course decks, research brief, speaker handbook and [offline pack](materials/CP61/EVIDENCE-AI-CP61.zip). The PDFs show the audience slides. PowerPoint includes speaker notes.
+
+**Practise the discussion.** In the [presenter guide](DEFENSE.html), choose your name or keep everyone. Open **Answer & English script** for each turn, or choose **Practise questions** to test yourself. Answer aloud before revealing the evidence. Mark difficult questions for another round and try the follow-ups. The Egyptian Arabic cues and English scripts share the room timings. Practice results stay in the open dialog.
+
+| What changed? | What can we report? | What is still unknown? |
+| --- | --- | --- |
+| We asked for a tile count, then for cracks. | 10 of 64 scores met 0.68. | The record has no verified crack count. |
+| We added a second strip. | The pooled line stayed at x = 319.5 px, in the gap. | A single fit cannot identify the intended strip. |
+| We changed the front reading from 90 to 89 cm. | The leading prediction switched from forward to sharp right. | The edited reading has no recorded action. |
+
+**Pack a copy for offline practice.** Run `python -B tools/export_practice.py ../Practice.html` from the project root with a new output filename. Open the saved HTML in a browser. The three exercises, questions and rehearsal clocks work offline. Full presentations, reports and code links need internet.
+
+**Use the live demos.** [Find your name and practise a chapter](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html). For the timed image discussion, open [Present 4:45](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&guided=1&reserve=15) and start with Space. This cut reserves 15 seconds for handovers. The times in the ordinary rehearsal add up to five minutes.
 
 - [Try a picture](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&try=photo#relief). Choose an opaque JPEG or PNG. The web lab works on decoded pixels in this tab, with a maximum long side of 1,280 px. Inspect a neighbourhood, change colour channel or try a stored preset. An unpaired input has no reference grade. [Case 410](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&try=case410#exceptions) has an actual measured reference.
 - [Ask about the flags](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&try=claim#evidence). Try **Count**, **Cracks** and **Request**. Inspect the matched field. The score grid belongs to one archived training-source still, independent of the paired position cases and any chosen photo. [Inspect 36 diagnostic probes](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&try=diagnostic&case=32#evidence) separately from the frozen evaluation.
@@ -60,7 +72,7 @@ For developers, the frozen session retains the original six experiment records. 
 3. In [location case 410](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#exceptions), both image scores rise but bottom error grows from 21.8 to 31.8 pixels. Select 353, then **Compare cases → Team pipeline**. The team's two fitted models and the fixed course locator answer different questions.
 4. The [NN edit](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#turn) changes the front distance. Only the original has a recorded class. No physical action is available.
 
-The three course experiments use independent data. The navigation topic remains a candidate. Speaking cues do not document individual contributions or professor approval. This site performs the new input calculations in the browser. It cannot capture a camera frame, send instructions or operate motors. No personal photographs, original underwater frames, course PDFs or rehearsal scripts are included.
+The three course experiments use independent data. The navigation topic remains a candidate. Speaking cues do not document individual contributions or professor approval. This site performs the new input calculations in the browser. It cannot capture a camera frame, send instructions or operate motors. No personal photographs, original underwater frames or course PDFs are included.
 
 ## Reproduce the CP61 public edition and its preserved CP59 results
 
