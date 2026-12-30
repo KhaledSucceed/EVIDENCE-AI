@@ -4,6 +4,8 @@
 
 ## CP61 · One inspection, three independent studies
 
+**[Open the CP61 materials](https://khaledsucceed.github.io/EVIDENCE-AI/materials/CP61/)** for the five-minute talk, individual course decks, research brief, speaker handbook and [offline pack](materials/CP61/EVIDENCE-AI-CP61.zip). The PDFs show the audience slides. PowerPoint includes speaker notes.
+
 **Practise the discussion.** In the [presenter guide](DEFENSE.html), choose your name or keep everyone. Open **Answer & English script** for each turn, or choose **Practise questions** to test yourself. Answer aloud before revealing the evidence. Mark difficult questions for another round and try the follow-ups. The Egyptian Arabic cues and English scripts share the room timings. Practice results stay in the open dialog.
 
 | What changed? | What can we report? | What is still unknown? |

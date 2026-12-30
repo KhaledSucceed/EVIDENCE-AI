@@ -208,8 +208,18 @@ class Defence(unittest.TestCase):
             text = src.read_text('utf8')
             if name.endswith('.html'):
                 with self.subTest(page=name):
-                    self.assertTrue('rel="icon" href="./seal.svg"' in text, 'Missing site icon')
                     self.assertIn('seal.svg', published)
+                    icon = re.search(r'<link\s+rel="icon" href="([^"]+)"', text)
+                    self.assertIsNotNone(icon, 'Missing site icon')
+                    href = icon[1]
+                    prefix = 'data:image/svg+xml;base64,'
+                    seal = ROOT / 'seal.svg'
+                    self.assertTrue(seal.is_file())
+                    if href.startswith(prefix):
+                        embedded = base64.b64decode(href[len(prefix):], validate=True)
+                        self.assertEqual(embedded, seal.read_bytes())
+                    else:
+                        self.assertEqual((src.parent / href).resolve(), seal)
                 text = '\n'.join(re.findall(r'<style\b[^>]*>(.*?)</style>', text, re.I | re.S))
             for value in re.findall(r'url\(([^)]+)\)', text, re.I):
                 url = value.strip(" \t\n'\"")
@@ -220,6 +230,35 @@ class Defence(unittest.TestCase):
                     asset = (src.parent / path).resolve().relative_to(ROOT)
                     self.assertTrue(asset.as_posix() in published, f'{name} requests an unpublished file')
                     self.assertTrue((ROOT / asset).is_file())
+
+    def test_presentation_materials(self):
+        from zipfile import ZipFile
+        from urllib.parse import urlsplit
+        published = {line[66:] for line in (ROOT / 'SHA256SUMS').read_text('utf8').splitlines()}
+        folder = ROOT / 'materials' / 'CP61'
+        page = (folder / 'index.html').read_text('utf8')
+        self.assertIn('href="./materials/CP61/"', (ROOT / 'DEFENSE.html').read_text('utf8'))
+        # Test both navigation back to the guide and every standalone download.
+        links = re.findall(r'<a\b[^>]*\bhref="([^"]+)"', page)
+        files = set()
+        for link in links:
+            path = (folder / urlsplit(link).path).resolve()
+            with self.subTest(link=link):
+                self.assertIn(path.relative_to(ROOT).as_posix(), published)
+                self.assertTrue(path.is_file())
+            if path.parent == folder:
+                files.add(path)
+        self.assertEqual(files, {ROOT / name for name in published
+                                 if (ROOT / name).parent == folder and not name.endswith('/index.html')})
+        archive = folder / 'EVIDENCE-AI-CP61.zip'
+        with ZipFile(archive) as pack:
+            start = pack.read('Start here.html').decode('utf-8')
+            entries = set(re.findall(r'href="([^"]+)"', start))
+            self.assertEqual(entries, set(pack.namelist()) - {'Start here.html'})
+            self.assertEqual(len(entries), 13)
+            self.assertCountEqual(
+                [hashlib.sha256(pack.read(name)).digest() for name in entries],
+                [hashlib.sha256(path.read_bytes()).digest() for path in files - {archive}])
 
     def test_equal_language_turns(self):
         inside=ROOT/'Studio/dive/inside'

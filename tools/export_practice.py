@@ -120,7 +120,10 @@ Questions, timers and exercises work here. Presentations, reports and source lin
 <nav>''')
     licenses = '<details class="font-notes"><summary>Font licences</summary>'
     for face, filename in [('DM Sans', 'DMSans-OFL.txt'), ('Instrument Serif', 'InstrumentSerif-OFL.txt')]:
-        licenses += '<h4>' + face + '</h4><pre>' + html.escape(text(root / 'Studio/fonts' / filename)) + '</pre>'
+        notice = html.escape(text(root / 'Studio/fonts' / filename))
+        # Keep literal licence whitespace in the rendered text and clean line endings in Git.
+        notice = re.sub(r' +$', lambda m: '&#32;' * len(m[0]), notice, flags=re.M)
+        licenses += '<h4>' + face + '</h4><pre>' + notice + '</pre>'
     page = once(page, '</footer>', licenses + '</details></footer>')
     # Local file origins cannot reliably replace a query string. Use a fragment for the filter.
     page = once(page, "const wanted=new URL(location.href).searchParams.get('speaker');",
