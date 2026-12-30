@@ -32,10 +32,11 @@ The three experiments use independent data. The navigation topic remains a candi
 
 ## 🌊 Underwater pipe research
 
-A separate study compares ways to find pipes in underwater images. It is not one of the three courses, and the website does not run its models. The [Raspberry Pi timings](app/Bridge/README.md) for models named `atto` and `atto-both` are recorded separately. Read the [results and limits](docs/Underwater-plan.md), see the [evaluation script](hardware/training/rgb/blocks_eval.py) or [run a saved model](hardware/training/rgb/models/README.md).
+A separate study compares ways to find pipes in underwater images. The three course presentations use their own evidence. The [local live lab](docs/LIVE-DEMO.md) runs the saved pipe models on a still image or video and shows all 64 scores. The [Raspberry Pi timings](app/Bridge/README.md) for models named `atto` and `atto-both` are recorded separately. Read the [results and limits](docs/Underwater-plan.md), see the [evaluation script](hardware/training/rgb/blocks_eval.py) or [run a saved model](hardware/training/rgb/models/README.md).
 
 ## ✨ Try it
 
+- 🔬 **[Run the live lab offline](docs/LIVE-DEMO.md).** Change an image, a sensor distance or a word and inspect the prediction. A 90-second walkthrough is included.
 - 📦 **[Open the CP61 materials](https://khaledsucceed.github.io/EVIDENCE-AI/materials/CP61/).** Slides, course decks, the speaker handbook and an [offline pack](materials/CP61/EVIDENCE-AI-CP61.zip).
 - 🎤 **[Practise the discussion](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html).** Choose your name, answer aloud, then reveal the evidence.
 - 📷 **[Try a picture](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&try=photo#relief).** Change a colour channel or apply a stored preset. The work happens in your browser tab.

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08171e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Live lab · EVIDENCE AI</title>
+<link rel="icon" href="seal.svg">
+<link rel="stylesheet" href="app/Studio/demo/demo.css">
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-pipe" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5M3 12h18"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24"><path d="m4 11 16-7-7 16-2-7-7-2Z"/></symbol>
+<symbol id="i-words" viewBox="0 0 24 24"><path d="M5 18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4zM7 9h10M7 13h6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2zm9 2v15"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M3 14v5q0 2 2 2h14q2 0 2-2v-5M12 3v12m-5-7 5-5 5 5"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M3 14v5q0 2 2 2h14q2 0 2-2v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8 8 0 1 1 1 7"/></symbol>
+<symbol id="i-hide" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zm3 0V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4q4-2 7 0t7 0v10q-4 2-7 0t-7 0"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</defs></svg>
+<header>
+ <div class="bar wrap">
+  <a class="brand" href="#pipe" aria-label="EVIDENCE AI live lab"><img src="seal.svg" width="36" height="36" alt="">EVIDENCE <b>AI</b></a>
+  <nav aria-label="Choose an experiment">
+   <a href="#pipe" aria-current="page"><svg><use href="#i-pipe"/></svg>Pipe scan</a>
+   <a href="#navigation"><svg><use href="#i-nav"/></svg>Navigation</a>
+   <a href="#language"><svg><use href="#i-words"/></svg>Language</a>
+  </nav>
+  <div class="end"><button id="guide"><svg><use href="#i-book"/></svg>Guide</button><button class="icon" id="fullscreen" title="Full screen" aria-label="Full screen"><svg><use href="#i-full"/></svg></button></div>
+ </div>
+</header>
+<main class="wrap">
+ <noscript>Enable JavaScript in a recent browser to run the models.</noscript>
+ <div id="notice" role="alert" hidden><span></span><button id="retry">Try again</button></div>
+ <section id="pipe" aria-labelledby="pipe-title">
+  <div class="intro"><div><p class="eyebrow">COMPUTER VISION <span>/</span> RESEARCH</p><h1 id="pipe-title">Where is the <em>pipe?</em></h1></div>
+    <div class="status" id="vision-status" role="status">Starting model…</div></div>
+  <div class="lab">
+   <div class="primary">
+    <div class="media">
+     <div id="stage" tabindex="0" role="group" aria-label="Inspection frame. Click a tile, or use the arrow keys to inspect a score." aria-describedby="tile-note">
+      <canvas id="frame" width="1024" height="576">Captured image for the model.</canvas>
+      <canvas id="overlay" aria-hidden="true" width="1024" height="576"></canvas>
+      <span id="instant" hidden></span>
+      <div id="splash">Loading the inspection frame…</div>
+     </div>
+     <div class="frame-bar"><div class="frame-label"><span id="scene-label">Pipe · illustration</span><span id="clock" hidden></span></div>
+      <button class="quiet" id="overlay-toggle" aria-pressed="true"><svg><use href="#i-hide"/></svg><span>Hide flags</span></button>
+     </div>
+    </div>
+    <div class="sources">
+     <button id="play" class="primary-btn" disabled><svg><use href="#i-play"/></svg><span>Play clip</span></button>
+     <button data-sample="pipe" aria-pressed="true"><i class="thumb" id="pipe-thumb"></i>Pipe</button>
+     <button data-sample="rover" aria-pressed="false"><i class="thumb" id="rover-thumb"></i>Rover</button>
+     <button id="photos" hidden><i class="thumb" id="photo-thumb"></i>Photos</button>
+     <button id="open"><svg><use href="#i-open"/></svg>Open file</button>
+     <input id="file" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime" hidden>
+    </div>
+    <div id="video-controls" hidden><input id="timeline" type="range" min="0" max="4" step="0.01" value="0" aria-label="Seek video"><span id="duration"></span></div>
+    <div class="haze line"><label for="haze">Add haze</label><input type="range" id="haze" min="0" max="85" step="1" value="0"><output for="haze" id="fog">0%</output><button class="icon" id="clear" title="Reset haze" aria-label="Reset haze"><svg><use href="#i-reset"/></svg></button></div>
+   </div>
+   <aside class="panel result" aria-label="Pipe model output">
+    <div class="overline"><h2>Model output</h2><span class="duration" id="latency">— ms</span></div>
+    <div class="tally"><span id="count">—</span><small>/ 64</small><span class="unit">tiles flagged</span></div>
+    <div class="meter" aria-hidden="true"><i id="fraction"></i></div>
+    <div class="threshold"><div class="pair"><label for="threshold">Flag threshold</label><output for="threshold" id="cutoff">0.68</output></div><input id="threshold" type="range" min="0" max="100" value="68" step="1">
+     <div class="ends"><span>0.00</span><button class="quiet" id="default">Reset to 0.68</button><span>1.00</span></div>
+    </div>
+    <div class="legend"><span>Flagged</span><span>Selected</span><button id="inspect" class="quiet" disabled>See input <svg><use href="#i-right"/></svg></button></div>
+    <div class="reading">
+     <div class="pair"><span class="tile-name" id="tile-name">Selected tile</span><span class="pill" id="tile-state">Pending</span></div>
+     <div class="formula" aria-live="off" id="tile-score">Awaiting scores</div>
+     <p id="tile-note">Pick a tile on the image to see its score.</p>
+    </div>
+    <label class="model-row" for="model"><span>Training set</span><select id="model"><option value="atto-both">Lpipe + SubPipeMini</option><option value="atto">Lpipe only</option></select></label>
+    <div class="engine"><span id="engine">ConvNeXt Atto</span><button class="quiet" id="export" disabled><svg><use href="#i-save"/></svg>Scores</button></div>
+   </aside>
+  </div>
+  <div class="note"><span class="bullet"></span><p id="vision-note"><b>Try it.</b> Add haze to change the pixels and run the model again. Move the threshold to change the flags on the same scores.</p></div>
+ </section>
+ <section id="navigation" aria-labelledby="nav-title" hidden>
+  <div class="intro"><div><p class="eyebrow">AIE231 <span>/</span> NEURAL NETWORKS</p><h1 id="nav-title">Can <em>one centimetre</em> change a turn?</h1></div>
+   <div class="status" id="nav-status" role="status">Loading weights…</div></div>
+  <div class="lab">
+   <div class="panel inputs">
+    <div class="overline"><h2>Distance sensors</h2><button class="quiet" id="reset-sensors"><svg><use href="#i-reset"/></svg>Reset</button></div>
+    <p class="sub">Start with the four readings from a real held-out example. Change any value to make a new input.</p>
+    <div id="sensors"></div>
+    <div class="challenge"><button class="primary-btn" id="cm">Move 1 cm closer</button><span id="record-type"></span></div>
+   </div>
+   <aside class="panel nav-out">
+    <div class="overline"><h2>Predicted turn</h2><span class="duration">4 → 12 → 4</span></div>
+    <div class="nav-result"><svg class="move-icon" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><path id="move-dir" d="M40 60V20m-15 15 15-15 15 15"/></svg><strong id="turn" aria-live="polite">—</strong></div>
+    <div id="bars"></div>
+    <div class="reading"><p id="known-label"></p></div>
+    <button class="quiet details" data-info="nav-details">See the 12 hidden activations <svg><use href="#i-right"/></svg></button>
+   </aside>
+  </div>
+  <div class="note"><span class="bullet"></span><p><b>Ask the room.</b> If the prediction flips, did the robot become correct? We only have a recorded answer for the original input.</p></div>
+ </section>
+ <section id="language" aria-labelledby="lang-title" hidden>
+  <div class="intro"><div><p class="eyebrow">AIE241 <span>/</span> LANGUAGE</p><h1 id="lang-title">Which instruction is <em>forbidden?</em></h1></div>
+    <div class="status" id="lang-status" role="status">Loading tagger…</div></div>
+  <div class="lab">
+   <div class="panel inputs lang-in">
+    <div class="overline"><h2><label for="words">Operator request</label></h2><span class="duration">EN / عربي</span></div>
+    <textarea id="words" maxlength="200" dir="auto" spellcheck="false" autocomplete="off" rows="3" placeholder="Enter a short inspection request">Inspect pipe A but do not inspect pipe B</textarea>
+    <div class="examples"><button class="primary-btn" id="swap">Move “not”</button><button id="arabic" lang="ar">مصري</button><button id="conflict">Contradiction</button><button class="icon" id="reset-text" title="Reset request" aria-label="Reset request"><svg><use href="#i-reset"/></svg></button></div>
+    <h3 class="mini-title">Predicted roles</h3>
+    <div id="tokens" dir="auto"></div>
+    <p class="sub" id="token-foot">The tagger reads each word in context.</p>
+   </div>
+   <aside class="panel lang-out">
+    <div class="overline"><h2>Readback</h2><span class="duration">Bigram</span></div>
+    <div id="readback" aria-live="polite"></div>
+    <div class="reading" id="review-text"></div>
+    <p class="sub">A human reviews the interpretation. The robot receives no instructions.</p>
+   </aside>
+  </div>
+  <div class="note"><span class="bullet"></span><p><b>Try it.</b> Move “not” between the two clauses. The words stay the same, but the prohibited target switches.</p></div>
+ </section>
+ <footer><div><svg><use href="#i-lock"/></svg>Runs on this device · No uploads or motor commands</div><button class="quiet" id="method">How it works <svg><use href="#i-right"/></svg></button></footer>
+</main>
+<dialog id="info" aria-labelledby="info-title">
+ <div class="overline"><h2 id="info-title"></h2><button class="icon" id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div><div id="info-body"></div>
+</dialog>
+<template id="presenter">
+ <p class="eyebrow">90-SECOND WALKTHROUGH</p>
+ <h3>1 · Let the audience choose a tile.</h3>
+ <p>“The model sees this frame as an 8 × 8 grid. Which parts look like pipe to you?” Tap a tile to show its actual score. Play the clip, pause and add haze. Then move the threshold and watch the same scores produce different flags.</p>
+ <p id="field-cue" hidden>For real footage, choose Photos and open frame 160. Use See input to compare the model scores with the annotated pipe. The model trained on that frame. Then try 434 or 449 without claiming accuracy.</p>
+ <h3>2 · Try a one-centimetre change.</h3>
+ <p>Open Navigation. The network gets the original example wrong. Ask for a prediction, then move the front sensor from 90 to 89 cm. The decision flips. Only the original measurement has a label.</p>
+ <h3>3 · Move one word.</h3>
+ <p>Open Language. Move “not” and point to the two targets. Try the contradiction. A request that needs clarification stays with the operator.</p>
+ <p class="aside">These are three independent experiments. The picture does not supply the distances. The language result cannot drive the robot.</p>
+</template>
+<template id="methods">
+ <h3>Pipe scan · research model</h3>
+ <p>ConvNeXt Atto runs in ONNX Runtime Web on this device. It receives RGB bytes resized in two area-sampling steps, first to 512 × 512 and then to 256 × 256. The 64 scores map back onto the whole displayed frame. A score at or above the threshold flags that tile for inspection.</p>
+ <p>The supplied scenes are illustrations. A score is neither a defect diagnosis nor a measure of accuracy. The two saved models have different training sets. Generalization to a third pipe is untested.</p>
+ <p>The final weights have seen their training sets in full. The two-set model was intended for the SubPipeMini site. Neither model has a measured accuracy on these demo inputs. Use the flags to guide human review.</p>
+ <p>Open a local JPEG, PNG, WebP or supported video. A frame wider or taller than 2,560 pixels is scaled down first. Playback samples frames as inference finishes. Each overlay belongs to the displayed frame. Haze is an illustrative color blend. The timer measures the model call only.</p>
+ <h3>Navigation · AIE231</h3>
+ <p>Four standardized distances feed a 12-unit ReLU layer and a four-way softmax. The original test item is UCI row index 5064. The selected candidate matched 1,071 of 1,092 held-out readings.</p>
+ <h3>Language · AIE241</h3>
+ <p>The selected context tagger uses bigram counts with backoff and split word forms. It matched every role in 78 of 84 test instructions. Rules assemble the readback and flag ambiguity.</p>
+ <p class="aside">Everything here is for human review. The lab never connects to a device or sends an action.</p>
+ <button id="credits" class="quiet">Sources and licenses <svg><use href="#i-right"/></svg></button>
+</template>
+<script type="module" src="app/Studio/demo/demo.mjs"></script>
+</body>
+</html>
