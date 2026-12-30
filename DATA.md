@@ -1,4 +1,10 @@
-# CP59 evidence map
+# 🌍 CP59 evidence map
+
+![HuRIC: Apache 2.0](https://img.shields.io/badge/HuRIC-Apache%202.0-D22128?style=flat-square&logo=apache&logoColor=white) ![UCI wall following: CC BY 4.0](https://img.shields.io/badge/UCI%20wall%20following-CC%20BY%204.0-EF9421?style=flat-square&logo=creativecommons&logoColor=white) ![Original photographs: not included](https://img.shields.io/badge/Original%20photographs-not%20included-607D8B?style=flat-square)
+
+[🏠 Home](README.md) · [🎤 Presenting](docs/PRESENTING.md) · [🏗️ Architecture](docs/ARCHITECTURE.md) · [✅ Verification](docs/VERIFICATION.md) · [📚 Data](DATA.md) · [🕰️ Earlier studies](docs/EARLIER-STUDIES.md) · [🤝 Contributing](docs/CONTRIBUTING.md)
+
+---
 
 | Source | What belongs in the denominator | Records |
 | --- | --- | --- |
@@ -12,11 +18,11 @@
 
 The [synthetic target](tools/public_target.py) and synthetic strips illustrate operations and are excluded from measured scene counts. The laboratory runs on fixed software examples with no motor output. The older studies below retain their original scoring units.
 
-# Data and source register
+# 📚 Data and source register
 
 [Review index](README.md)
 
-## CSE281 · Digital Image Processing
+## 📷 CSE281 · Digital Image Processing
 
 A team-supplied archive contains 300 original underwater files. The recorded index uses 60 of them and 15 controlled variants per original. Development used 20 originals, and the comparison used 40 different originals. The 600 comparison rows are related through their 40 sources.
 
@@ -26,13 +32,13 @@ A team-supplied archive contains 300 original underwater files. The recorded ind
 
 **CP51 paired recovery and colour.** [Source groups, methods and commands](app/DIP/README.md#the-523-holds) · [Positions](app/DIP/pipe-recovery.json) · [Development](app/DIP/recovery-development.json) · [Colour references](app/DIP/water-colours.json) · [Means](app/DIP/water-study.json). The same numeric IDs join the 900 rows. These are alternative observations on the same photographs. References for colour use training originals only. All originals, masks and personal filenames stay private.
 
-## AIE231 · Neural Networks
+## 🔗 AIE231 · Neural Networks
 
 Freire, Veloso and Barreto (2009), [Wall-Following Robot Navigation Data](https://doi.org/10.24432/C57C8W), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We include the complete, unmodified four-reading file from the [recorded mirror](https://github.com/bugsNburgers/wall-following-robot/blob/main/data/sensor_readings_4.csv). [Attribution and checksum](app/NN/Attribution.txt).
 
 The first 3,273 rows are training, the next 1,091 are validation and the last 1,092 are evaluation. The CSV has no header. The first row has index 0. For example, [file line 5065](app/NN/sensor_readings_4.csv#L5065) is record 5064. The historical note in [results.json](app/NN/results.json) records an earlier download failure. The full CSV was subsequently recovered and verified. The smaller example file contains only teaching examples. Keep the order fixed.
 
-## AIE241 · Natural Language Processing
+## 💬 AIE241 · Natural Language Processing
 
 The [English command file](app/NLP/commands.csv) has 75 training, 20 validation and 34 previously examined test requests. These are examples authored for this project. Test numbers are zero-based after the header. The [six errors](app/NLP/errors.csv) are attributed to the selected classifier. The grammar is evaluated separately.
 
@@ -51,6 +57,6 @@ This work is separate from the three courses. [Results and limits](docs/Underwat
 - **SeaClear.** [4TU.ResearchData](https://doi.org/10.4121/4f1dff25-e157-4399-a5d4-478055461689), CC BY 4.0. 247 frames from an unofficial copy were tried in training.
 - **SubPipeMini.** [Zenodo 12666132](https://zenodo.org/records/12666132), CC BY 4.0. 643 masked frames were used for testing, and 184 of them for training in a second experiment. SubPipe is a public dataset of a submarine outfall pipeline, property of Oceanscan-MST. This dataset was acquired with a Light Autonomous Underwater Vehicle by Oceanscan-MST, within the scope of Challenge Camp 1 of the H2020 REMARO project.
 
-## Review boundaries
+## 🚧 Review boundaries
 
 The robot joins these studies at human review. It does not derive the distance vector from image pixels or treat a predicted intent as permission. Teams can demonstrate the independent programs from this repository without hardware. The paired photograph archive, private profiles, voting records, instructor handouts and device addresses remain outside this public edition. Use the code links and the cited page numbers with the course materials you received.
