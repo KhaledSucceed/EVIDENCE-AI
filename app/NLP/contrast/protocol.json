@@ -1,0 +1,22 @@
+{
+  "question": "If both messages contain not, can a model distinguish a fact from an instruction?",
+  "origin": "Authored English prompts for classroom diagnosis. No spoken, field or survey utterances. Labels are an intended reading, subject to team review.",
+  "held_out": "Entire pairs reserved. Neither message is fitted, used for validation, used for threshold selection, or used to change a safety rule. Check normalized uniqueness within and across earlier datasets. Compare each sentence independently with no pair identifier as input.",
+  "labels": "Use the original mission classes. A positive imperative maps to the requested action or kind of evidence. A prohibition or cancellation is reject. A factual clause describes the situation. A label does not authorize hardware. Positive labels are intended meaning, even if a safety gate would withhold.",
+  "scope": "12 pairs, three per positive intent. Both sides have exactly one not and identical counts including repeats. It negates a factual clause on A, the instruction on B. Six factual clauses precede the request and six follow. All words must belong to each fitted mission vocabulary.",
+  "explicit": "8 pairs. Add not after do. Other tokens stay fixed.",
+  "implicit": "8 pairs. Cancel or stop conveys cancellation without the word not. These lexical cues are deliberately narrow. Success would not establish general pragmatic understanding.",
+  "paraphrase": "8 pairs. Both sentences request the same intent, with different wording. Count both correct. Agreement on a wrong answer is insufficient.",
+  "encoding": "Display the original punctuation. Use main.tokenize to produce words and join them with spaces. The five-label CLI does not accept internal punctuation. Show this normalized input explicitly. No replacement of any word.",
+  "compare": [
+    "original_counts",
+    "original_encoder",
+    "paired_counts",
+    "paired_encoder"
+  ],
+  "gates": "For each frozen Transformer, show the original discussion_gate reason and review/withhold separately. Never count a veto as a correct classifier prediction.",
+  "measure": "Report exact correct sentences and pairs by category, class confusion, both sides, invariance of scores when counts agree, training class counts and not frequencies. Report original held-out results separately. No retraining or post-test adjustment.",
+  "limits": "Different length, contexts and a small, deliberately composed sample affect interpretation. Every scope prohibition has do not, so even perfect results would not prove semantic understanding.",
+  "motor_output": false,
+  "publication": "Scored pairs only. Removed an unrelated, unscored illustration from the public export. No model, test pair, score or selection changed."
+}

@@ -12,6 +12,62 @@ from xml.etree import ElementTree as ET
 
 BASE = Path(__file__).resolve().parents[1]
 ROOT = BASE/'NLP' if (BASE/'NLP').is_dir() else BASE
+CP50={'NLP': 'f484f407e9b27dd198b86599a1d372ee9d708d6e869b70f22daf9725c37c4eea', 'DIP': 'a56b5052f9078ccf39b93f9f711ba8ac61743259feba915204555a1b1cc1e92c'}
+
+
+def cp50_source(blob, course):
+    """Strip only the exact CP51 additions, preserving every pre-existing byte."""
+    marker = b'RECOVERY' if course == 'DIP' else b'NEGATION'
+    first, begin, body = blob.partition(b'# CP51 '+marker+b' BEGIN\n')
+    _, end, tail = body.partition(b'# CP51 '+marker+b' END\n\n\n')
+    if not begin or not end:
+        raise ValueError('Missing study boundary.')
+    previous = first + tail
+    if course == 'NLP':
+        first, begin, body = previous.partition(b'    # CP51 SHARED BEGIN\n')
+        _, end, tail = body.partition(b'    # CP51 SHARED END\n')
+        if not begin or not end:
+            raise ValueError('Missing fitting boundary.')
+        previous = first + tail
+    if hashlib.sha256(previous).hexdigest() != CP50[course]:
+        raise ValueError('Unexpected change to the historical source.')
+    return previous
+
+
+def verify_extension(root,original):
+    # Remove only the appended section and restore the preceding CLI dispatch
+    # in memory. Each original byte, the extended version and its model set are pinned.
+    program=(root/'main.py').read_bytes()
+    if hashlib.sha256(program).hexdigest()!='753150b8a67048204d6183511b6e2301169acef02694f0d98444957740b2fa8a':
+        return False
+    # Verify that the original 2,039 lines and previous dispatch survive the
+    # role-study extension. The earlier hashes and all checks below still apply.
+    head, marker, rest=program.partition(b'# CP57 ')
+    _, cli, rest=rest.partition(b"if __name__ == '__main__':\n")
+    entry, start, rest=rest.partition(b"        if sys.argv[1:2]==['readback']")
+    _, end, tail=rest.partition(b"        else:main_with_transformer()\n")
+    if not all((marker, cli, start, end)):
+        return False
+    program=head+cli+entry+b'        main_with_transformer()\n'+tail
+    if hashlib.sha256(program).hexdigest()!='d3d605d4a1203b4936c205df0a90abf3d72e619cba43caa554f7572ccacf52e9':
+        return False
+    program=cp50_source(program,'NLP')
+    if hashlib.sha256(program).hexdigest()!='f484f407e9b27dd198b86599a1d372ee9d708d6e869b70f22daf9725c37c4eea':
+        return False
+    left,begin,body=program.partition(b'# CP50 LANGUAGE BEGIN\n')
+    _,end,tail=body.partition(b'# CP50 LANGUAGE END\n\n\n')
+    if not begin or not end:
+        return False
+    program=left+tail
+    start=program.index(b'\n# 12 | AIE241')
+    tail=program[program.rindex(b"if __name__ == '__main__':"):]
+    prior=program[:start]+tail.replace(b'main_with_transformer()',b'main()')
+    report=json.loads((root/'steering/evaluation.json').read_bytes())
+    return (hashlib.sha256(prior).hexdigest()==original and
+        hashlib.sha256(program).hexdigest()==report['implementation']=='e6e3fd8e3ba3a0fbefef88be0555fae8bd21c6a289e5118c794b590f66a6fcfd' and
+        all(hashlib.sha256((root/'steering'/name).read_bytes()).hexdigest()==oid
+            for name,oid in report['models']['files'].items()))
+
 def data(name):
     return json.loads((ROOT/name).read_bytes())
 def sha(f):
@@ -101,7 +157,7 @@ def pos_check(report):
 def verify():
     report=data('results.json')
     run=data('model.json')
-    require(sha(ROOT/'main.py')==report['implementation'] and sha(ROOT/'model.json')==report['model'],'Model or code changed')
+    require(verify_extension(ROOT,report['implementation']) and sha(ROOT/'model.json')==report['model'],'Model or code changed')
     require(all(sha(ROOT/k)==v for k,v in report['files'].items()),'Inputs changed')
     with (ROOT/'commands.csv').open(encoding='utf-8-sig',newline='') as f:
         rows=list(csv.DictReader(f))

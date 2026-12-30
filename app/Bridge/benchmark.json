@@ -1,0 +1,13 @@
+{
+  "source": "historical Pi 4 inference only · one repeated benchmark image, 4 CPU threads",
+  "samples": 300,
+  "files": {
+    "benchmark_raw_samples.csv": "cb8939c2386165affaf049b5f7589a5b9fff99c6e9b8368cc3bec45229136502",
+    "benchmark_results.json": "6b56fb8d6777994f570c3cc4dc4c42acfe99d789e405b3ee84c867c2fc70c048",
+    "CONVNEXT_ATTO_RASPBERRY_PI_BENCHMARK.md": "cdefc2c494917a0acb576e51cd51ed93bda7d58e701268627ef7b4de06ae2f7e"
+  },
+  "four": {
+    "atto": 118.09989879333334,
+    "atto-both": 118.26631357
+  }
+}

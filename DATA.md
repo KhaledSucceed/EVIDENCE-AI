@@ -1,3 +1,17 @@
+# CP59 evidence map
+
+| Source | What belongs in the denominator | Records |
+| --- | --- | --- |
+| AIE241 controlled word roles | 681 training, 88 validation, 84 held-out authored English and Egyptian Arabic requests. | [Protocol](app/NLP/readback/protocol.json) · [Per-item results](app/NLP/readback/evaluation.json) |
+| AIE241 HuRIC | Separate published English study. The 120 test items have their own roles. | [Access](app/NLP/DATA.md) · [Public browser replay](review/corpus59.json) |
+| Word order | 36 authored pairs, 72 class decisions. No unscored example contributes to the study. | [Protocol and per-model outcomes](app/NLP/contrast/README.md) |
+| Answering | 26 validation and 48 test questions over 12 fields. A withheld answer can be correct. | [Protocol](app/NLP/readback/qa-protocol.json) · [Evidence hashes](app/NLP/readback/evidence-lock.json) |
+| CSE281 | 60 distinct sources × 15 simulations. Only 40 sources are held out for the visibility experiment. Numerical results only. | [Course and team analyses](app/DIP/paired/README.md) |
+| AIE231 | Published UCI four-distance data, 5,456 records. The hypothetical 89 cm edit has no label. | [Method](app/NN/README.md) · [History](review/history.json) |
+| Engineering | One recorded visual training example, 64 tile scores. Timings are repeated inferences. | [Stored numeric fixture](app/NLP/readback/fixture.json) · [Timings](app/Bridge/README.md) |
+
+The [synthetic target](tools/public_target.py) and synthetic strips illustrate operations and are excluded from measured scene counts. The laboratory runs on fixed software examples with no motor output. The older studies below retain their original scoring units.
+
 # Data and source register
 
 [Review index](README.md)
@@ -7,6 +21,10 @@
 A team-supplied archive contains 300 original underwater files. The recorded index uses 60 of them and 15 controlled variants per original. Development used 20 originals, and the comparison used 40 different originals. The 600 comparison rows are related through their 40 sources.
 
 [Stage measurements](app/DIP/stages.csv) use case numbers starting at zero. [Stored results](app/DIP/results.json) include the operator settings and summary. The team has not verified upstream provenance or permission to redistribute the photographs. Use an authorised local copy for the full comparison. A new input does not acquire reference scores.
+
+**PipeFollow.** The separate [900-variant table](app/DIP/pipe-study.json) contains numeric records and five synthetic strip probes. The 900 simulated-water variants use 60 test sources and compare two settings under the [team scoring convention](app/DIP/README.md#how-many-passes). No new test data was collected. The earlier 600 image-quality pairs draw on the same archive. Do not combine their denominators or treat repeated conditions as independent photographs. The archive and the masks stay private.
+
+**CP51 paired recovery and colour.** [Source groups, methods and commands](app/DIP/README.md#the-523-holds) · [Positions](app/DIP/pipe-recovery.json) · [Development](app/DIP/recovery-development.json) · [Colour references](app/DIP/water-colours.json) · [Means](app/DIP/water-study.json). The same numeric IDs join the 900 rows. These are alternative observations on the same photographs. References for colour use training originals only. All originals, masks and personal filenames stay private.
 
 ## AIE231 · Neural Networks
 
@@ -19,6 +37,10 @@ The first 3,273 rows are training, the next 1,091 are validation and the last 1,
 The [English command file](app/NLP/commands.csv) has 75 training, 20 validation and 34 previously examined test requests. These are examples authored for this project. Test numbers are zero-based after the header. The [six errors](app/NLP/errors.csv) are attributed to the selected classifier. The grammar is evaluated separately.
 
 The original [HuRIC corpus and terms](app/NLP/DATA.md) cover the separate part-of-speech and language-boundary analyses. HuRIC does not supply the five intent labels in the authored file. See [provenance](app/NLP/HuRIC_full_provenance.json) and [Apache 2.0](app/NLP/HuRIC-LICENSE).
+
+The separate [280 ground requests](app/NLP/steering/turns.csv) are authored English and Egyptian Arabic text. [The two Transformer studies](app/NLP/Transformer.md) compare recorded baselines and use their own fixed splits. [Their measured results](app/NLP/steering/evaluation.json) include the mistakes. The 12 extra replay examples have no test score. The [new discussion lab](app/NLP/language-study.json) also includes four separate, unscored inspection pairs. Its language checks were evaluated on previously examined inputs. Live typed sentences are processed in browser memory and have no reference label.
+
+**CP51 negation experiment.** The [paired additions](app/NLP/DATA.md#paired-supervision) and their [fitted weights](app/NLP/negation/models.json) are separate from the archived checkpoints. The [results](app/NLP/negation/evaluation.json) compare raw top labels before any rule. The 96 new challenge requests were excluded from training and selection.
 
 ## Underwater pipe research
 

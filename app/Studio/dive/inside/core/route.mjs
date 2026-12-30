@@ -1,6 +1,8 @@
+import {naming61} from '../scene/language61.mjs';
 // Directed camera stops. The lab, drawings and keyboard use these same IDs.
 // id / chapter / short title / title / anchor / seconds per guided stop / distance in scroll viewports
 import {sequence} from './sequence.mjs';
+const original61=typeof location!=='undefined'&&(new URLSearchParams(location.search).get('baseline')==='1'||new URLSearchParams(location.search).get('talk')==='0');
 export const shots=[
  ['begin',0,'The instruction','Before it*moves.', 'left',8,1.1],
  ['eye',0,'The lens','Look closer.', 'left',7,.95],
@@ -20,7 +22,7 @@ export const shots=[
  ['step',2,'A training update','A single*update.', 'left',14,1.2],
  ['epochs',2,'Training over time','Watch it*learn.', 'left',23,1.3],
  ['turn',2,'One centimetre','How close*was the call?', 'right',13,1.35],
- ...sequence.map(s=>[s.id,3,s.name,s.title,s.side,s.seconds,s.span]),
+ ...sequence.map((s,n)=>[s.id,3,original61?s.name:naming61[n],s.title,s.side,s.seconds,s.span]),
  ['command',4,'The operator','Can it say*no?', 'left',13,1.23],
  ['return',4,'The return','Your*decision.', 'left',10,1]
 ].map(([id,part,name,title,side,seconds,span],i)=>({id,part,name,title,side,seconds,span,i}));
@@ -94,6 +96,20 @@ export const screenOptions={
  res:[.6,1.45,1,.05,'Render scale']
 };
 export const defaults=()=>Object.fromEntries(Object.entries(screenOptions).map(([key,a])=>[key,a[2]]));
+// Magnetism applies only in the dim space BETWEEN two readable poses.
+// Sparse wheel notches must accumulate. Never return a slow gesture to its origin.
+// The second speaker at the shared camera is fully visible from .18 through .34.
+export function readableStop(q,direction,shared){
+ const lo=Math.floor(q),part=q-lo;
+ if(part<=.152||part>=.848)return q;
+ const handoff=shared&&(lo===2||lo===6);
+ if(handoff&&part<=.34){
+   if(part<.18&&direction>0)return lo+.252;
+   return q
+ }
+ const forward=direction>0||!direction&&part>=.5;
+ return forward?lo+1:lo+(handoff ? .252 : 0)
+}
 export function itinerary(settings,edits={}){
  const amount=settings.glide;
  const drift=x=>lerp(x,x*x*(3-2*x),amount);

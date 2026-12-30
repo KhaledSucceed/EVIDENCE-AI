@@ -1,15 +1,115 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-static60>
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061115"><meta name="referrer" content="no-referrer">
 <meta name="description" content="Follow an inspection robot through a photograph, a wrong turn and an instruction that changes with two words. Explore measured evidence for three independent course projects.">
-<title>Evidence AI · The blind turn</title>
+<meta name="evidence-edition" content="CP59">
+<meta name="presentation-edition" content="CP61">
+<title>Evidence AI · Can we trust the view?</title>
 <link rel="icon" href="./seal.svg" type="image/svg+xml">
 <link rel="preload" href="./app/Studio/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./app/Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link href="./review.css" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"./app/Studio/vendor/three/build/three.module.js","three/addons/":"./app/Studio/vendor/three/examples/jsm/"}}</script>
+<link href="./review.css?v=59" rel="stylesheet">
+<link href="./app/Studio/dive/inside/scene/ground.css" rel="stylesheet">
+<link href="./app/Studio/dive/inside/scene/field.css?v=51" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "./app/Studio/dive/inside/scene/readback.mjs": "./app/Studio/dive/inside/scene/readback.mjs?v=61",
+    "./app/Studio/dive/inside/scene/workrooms.mjs": "./app/Studio/dive/inside/scene/workrooms.mjs?v=52",
+    "./app/Studio/dive/inside/story/reading-room.mjs?v=47": "./app/Studio/dive/inside/story/reading-room.mjs?v=61",
+    "./app/Studio/dive/inside/scene/field.mjs?v=50": "./app/Studio/dive/inside/scene/field.mjs?v=51",
+    "./app/Studio/dive/inside/scene/field-view.mjs?v=50": "./app/Studio/dive/inside/scene/field-view.mjs?v=51",
+    "./app/Studio/dive/inside/scene/field-optics.mjs?v=50": "./app/Studio/dive/inside/scene/field-optics.mjs?v=51",
+    "./app/Studio/dive/inside/scene/ground-lines.mjs": "./app/Studio/dive/inside/scene/ground-lines.mjs?v=61",
+    "./app/Studio/dive/inside/scene/afterword61.mjs": "./app/Studio/dive/inside/scene/afterword61.mjs?v=61.3",
+    "./app/Studio/dive/inside/scene/defense-stage.mjs?v=60.5": "./app/Studio/dive/inside/scene/defense-stage.mjs?v=61.2",
+    "./app/Studio/dive/inside/scene/defense-data.mjs": "./app/Studio/dive/inside/scene/defense-data.mjs?v=61",
+    "./app/Studio/dive/inside/scene/ground-story.mjs": "./app/Studio/dive/inside/scene/ground-story.mjs?v=51",
+    "./app/Studio/dive/inside/scene/pipe-cases.mjs?v=59.3": "./app/Studio/dive/inside/scene/pipe-cases.mjs?v=61.1",
+    "./app/Studio/dive/inside/scene/browser-inference.mjs": "./app/Studio/dive/inside/scene/browser-inference.mjs?v=61",
+    "./app/Studio/dive/inside/scene/clock.mjs?v=60": "./app/Studio/dive/inside/scene/clock.mjs?v=61.5",
+    "./app/Studio/dive/inside/scene/guided.mjs?v=60.5": "./app/Studio/dive/inside/scene/guided.mjs?v=61.5",
+    "./app/Studio/dive/inside/scene/examiner.mjs?v=60": "./app/Studio/dive/inside/scene/examiner.mjs?v=61.6",
+    "three": "./app/Studio/vendor/three/build/three.module.js",
+    "three/addons/": "./app/Studio/vendor/three/examples/jsm/",
+    "./app/Studio/dive/inside/data/review-bank.mjs?v=47": "./app/Studio/dive/inside/data/review-bank.mjs?v=47.1",
+    "./app/Studio/dive/inside/scene/replay-bank.mjs": "./app/Studio/dive/inside/scene/replay-bank.mjs?v=61.1",
+    "./app/Studio/dive/inside/scene/ground.mjs?v=47": "./app/Studio/dive/inside/scene/ground.mjs?v=50",
+    "./app/Studio/dive/inside/scene/defend.mjs": "./app/Studio/dive/inside/scene/defend.mjs?v=61.5",
+    "./app/Studio/dive/inside/scene/bench.mjs": "./app/Studio/dive/inside/scene/bench.mjs?v=61",
+    "./app/Studio/dive/inside/scene/browser-inference.mjs?v=60.4": "./app/Studio/dive/inside/scene/browser-inference.mjs?v=61",
+    "./app/Studio/dive/inside/scene/cinema.mjs?v=59.3": "./app/Studio/dive/inside/scene/cinema.mjs?v=61",
+    "./app/Studio/dive/inside/scene/contrast.mjs?v=59.3": "./app/Studio/dive/inside/scene/contrast.mjs?v=61.1",
+    "./app/Studio/dive/inside/scene/defend.mjs?v=60.4": "./app/Studio/dive/inside/scene/defend.mjs?v=61.5",
+    "./app/Studio/dive/inside/scene/defense-data.mjs?v=60.4": "./app/Studio/dive/inside/scene/defense-data.mjs?v=61",
+    "./app/Studio/dive/inside/scene/ground-lines.mjs?v=60.4": "./app/Studio/dive/inside/scene/ground-lines.mjs?v=61",
+    "./app/Studio/dive/inside/scene/operator.mjs?v=47": "./app/Studio/dive/inside/scene/operator.mjs?v=61",
+    "./app/Studio/dive/inside/scene/pipe-cases.mjs?v=60.4": "./app/Studio/dive/inside/scene/pipe-cases.mjs?v=61.1",
+    "./app/Studio/dive/inside/scene/presenter-desk.mjs?v=59": "./app/Studio/dive/inside/scene/presenter-desk.mjs?v=61.6",
+    "./app/Studio/dive/inside/scene/readback.mjs?v=60.4": "./app/Studio/dive/inside/scene/readback.mjs?v=61",
+    "./app/Studio/dive/inside/story/reading-room.mjs?v=59": "./app/Studio/dive/inside/story/reading-room.mjs?v=61",
+    "./app/Studio/dive/inside/scene/replay-bank.mjs?v=60.4": "./app/Studio/dive/inside/scene/replay-bank.mjs?v=61.1",
+    "./app/Studio/dive/inside/review.mjs?v=59.3": "./app/Studio/dive/inside/review.mjs?v=61",
+    "./app/Studio/dive/inside/core/route.mjs": "./app/Studio/dive/inside/core/route.mjs?v=61",
+    "./app/Studio/dive/inside/scene/seminar-tools.mjs": "./app/Studio/dive/inside/scene/seminar-tools.mjs?v=61",
+    "./app/Studio/dive/inside/scene/seminar.mjs?v=60.5": "./app/Studio/dive/inside/scene/seminar.mjs?v=61.5",
+    "./app/Studio/dive/inside/scene/talk-optics.mjs": "./app/Studio/dive/inside/scene/talk-optics.mjs?v=61",
+    "./app/Studio/dive/inside/scene/talk.mjs?v=55": "./app/Studio/dive/inside/scene/talk.mjs?v=61",
+    "./app/Studio/dive/inside/scene/turning.mjs": "./app/Studio/dive/inside/scene/turning.mjs?v=61",
+    "./app/Studio/dive/inside/scene/turning.mjs?v=59.3": "./app/Studio/dive/inside/scene/turning.mjs?v=61",
+    "./app/Studio/dive/inside/scene/vault.mjs": "./app/Studio/dive/inside/scene/vault.mjs?v=61",
+    "./app/Studio/dive/inside/scene/pixel-web61.mjs": "./app/Studio/dive/inside/scene/pixel-web61.mjs?v=61.2",
+    "./app/Studio/dive/inside/scene/visibility-record.mjs?v=59.3": "./app/Studio/dive/inside/scene/visibility-record.mjs?v=61.2",
+    "./app/Studio/dive/inside/scene/visibility.mjs?v=60.5": "./app/Studio/dive/inside/scene/visibility.mjs?v=61.1"
+  }
+}
+</script>
+<script>
+// The dedicated Image discussion uses the recorded visibility experiment.
+// The shared camera, the previous presentation and the PipeFollow lab stay available.
+const routeParams=new URLSearchParams(location.search);
+function warmCourse(name){
+  for(const file of [name+'.mjs?v='+(name==='seminar'?'61.5':'61.1'),'replay-bank.mjs?v=61.1','presenter-desk.mjs?v=61.6']){
+    const item=document.createElement('link');
+    item.rel='modulepreload';item.href='./app/Studio/dive/inside/scene/'+file;document.head.append(item)
+  }
+}
+document.documentElement.dataset.course61=routeParams.get('present')||'journey';
+if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
+   !routeParams.has('practice')&&!routeParams.has('cue')&&!routeParams.has('stop')&&routeParams.get('lab')!=='pipe'&&routeParams.get('talk')!=='0'){
+  document.documentElement.classList.add('visibility');
+  warmCourse('visibility');
+  for(const key of ['visibility','pipe-cases']){
+    const style=document.createElement('link');style.rel='stylesheet';
+    style.href='./app/Studio/dive/inside/scene/'+key+'.css?v=61.1';document.head.append(style)
+  }
+}else if(['AIE241','AIE231'].includes(routeParams.get('present'))&&
+         !routeParams.has('lab')&&!routeParams.has('viewStudy')&&routeParams.get('talk')!=='0'&&
+         routeParams.get('edition')!=='study'&&!routeParams.has('practice')&&!routeParams.has('cue')&&!routeParams.has('stop')&&
+         !routeParams.has('ground')&&!routeParams.has('five')){
+  document.documentElement.classList.add('seminar');
+  warmCourse('seminar');
+  for(const key of ['frame','seminar','comparison']){
+   const style=document.createElement('link');style.rel='stylesheet';
+   const version=key==='seminar'?'59.3':'59';
+   style.href='./app/Studio/dive/inside/scene/'+key+'.css?v='+version;document.head.append(style)
+  }
+}else{
+  for(const file of ['dive/inside/review.mjs?v=61','dive/inside/scene/cinema.mjs?v=61','vendor/three/build/three.module.js']){
+    const item=document.createElement('link');
+    item.rel='modulepreload';item.href='./app/Studio/'+file;document.head.append(item)
+  }
+}
+</script>
+<link rel="stylesheet" href="./app/Studio/dive/inside/scene/field-test.css">
+<link rel="stylesheet" href="./app/Studio/dive/inside/scene/direction61.css">
+<link rel="stylesheet" href="./app/Studio/dive/inside/scene/workshop61.css">
+<link rel="stylesheet" href="./app/Studio/dive/inside/scene/pages61.css">
+<link rel="stylesheet" id="presenter-style61" href="./app/Studio/dive/inside/scene/defense-stage.css?v=60.5">
+<script type="module" src="./app/Studio/dive/inside/scene/lab-entry.mjs"></script>
 </head>
 <body>
 <div id="track"></div>
@@ -18,13 +118,15 @@
 <header>
 <a class="brand" href="./" aria-label="Evidence AI, start the full journey"><img src="./seal.svg" width="38" height="38" alt="">EVIDENCE<span>AI</span></a>
 <nav aria-label="Route" id="routes"><a href="./">Journey</a><a href="?present=CSE281">DIP</a><a href="?present=AIE231">NN</a><a href="?present=AIE241">NLP</a></nav>
-<div class="links"><a class="external" href="https://github.com/KhaledSucceed/EVIDENCE-AI-Review" target="_blank" rel="noopener">GitHub ↗</a>
+<div class="links"><button type="button" id="transformer" aria-haspopup="dialog" title="Explore the saved Transformer runs · G" hidden>Transformer</button><a class="external" href="https://github.com/KhaledSucceed/EVIDENCE-AI" target="_blank" rel="noopener">GitHub ↗</a>
 <button type="button" id="list" aria-haspopup="dialog" title="Contents and camera controls (M)" aria-label="Contents and camera controls"><i></i><i></i></button></div>
 </header>
 <section aria-labelledby="title" id="story">
-<p id="chapter">A field investigation</p><h1 id="title" aria-live="polite">Before it<br><em>moves.</em></h1>
+<div class="legend"><p id="chapter">A field investigation</p><button type="button" id="fieldStart" aria-haspopup="dialog" aria-keyshortcuts="B" hidden>Explore</button><button id="testMe" type="button" aria-haspopup="dialog" aria-keyshortcuts="T" title="Rehearse this part (T)" hidden>Test me</button></div>
+<h1 id="title" aria-live="polite">Can we trust<br><em>the view?</em></h1>
 <p id="storyline">A photograph, four distances and one instruction. Would you let this inspection robot turn?</p>
 <div id="value"></div>
+<div id="outcome" hidden></div>
 <div id="interaction"></div>
 </section>
 <div id="tape" aria-label="Presentation progress"><span></span></div>
@@ -40,16 +142,46 @@
 <dialog id="drawer" aria-labelledby="sheetTitle"><div class="closebar"><span id="sheetTag">Evidence AI</span><button type="button" id="close" aria-label="Close">×</button></div><div id="paper"></div></dialog>
 <aside id="loading" aria-label="Opening the review">
 <img src="./seal.svg" alt="" width="63" height="63">
-<h2>Before it <em>moves.</em></h2>
+<h2>Can we trust <em>the view?</em></h2>
 <progress id="meter" value="0" max="1"></progress>
 <p role="status" id="notice">Opening the inspection bench…</p>
-<div id="rescue" hidden><a href="">Reload</a> <a href="https://github.com/KhaledSucceed/EVIDENCE-AI-Review">Open the data and source ↗</a></div>
-<noscript>Enable JavaScript for the journey or <a href="https://github.com/KhaledSucceed/EVIDENCE-AI-Review">read the review on GitHub</a>.</noscript>
+<a hidden id="read-instead" style="color:#a7f0dd" href="?graphics=read">Continue with measurements only →</a>
+<div id="rescue" hidden><a href="">Reload</a> <a href="https://github.com/KhaledSucceed/EVIDENCE-AI">Open the data and source ↗</a></div>
+<noscript>Enable JavaScript for the journey or <a href="https://github.com/KhaledSucceed/EVIDENCE-AI">read the review on GitHub</a>.</noscript>
 </aside>
 <script type="module">
-import('./app/Studio/dive/inside/review.mjs').then(m=>m.start()).catch(e=>{
+const dip=document.documentElement.classList.contains('visibility');
+if(dip){
+ document.title='Underwater visibility · Evidence AI';
+ document.querySelector('#loading h2').textContent='Underwater visibility';
+ document.querySelector('#notice').textContent='Verifying the synthetic target and recorded scores…';
+}
+const compact=document.documentElement.classList.contains('seminar');
+if(!compact&&!dip&&routeParams.get('graphics')!=='read'){
+ const link=document.querySelector('#read-instead'),url=new URL(location.href);
+ url.searchParams.set('graphics','read');link.href=url.href;
+ setTimeout(()=>{link.hidden=false},4000)
+}
+if(compact){
+ document.querySelector('#loading h2').textContent=routeParams.get('present')==='AIE241'?'Read it back.':'A one-centimetre turn.';
+ document.querySelector('#notice').textContent='Opening the recorded experiments…';
+}
+(dip?import('./app/Studio/dive/inside/scene/visibility.mjs?v=60.5'):compact?import('./app/Studio/dive/inside/scene/seminar.mjs?v=60.5'):import('./app/Studio/dive/inside/review.mjs?v=61')).then(m=>m.start()).then(()=>{
+ if(routeParams.has('_retry60')){
+   const clean=new URL(location.href);clean.searchParams.delete('_retry60');
+   history.replaceState(history.state,'',clean.href)
+ }
+}).catch(e=>{
+ // A failed module graph is cached for the life of the current document.
+ // Retry exactly once, before the user has entered a photo or typed a request.
+ const msg=String(e?.message||'');
+ if(!routeParams.has('_retry60')&&/failed to fetch|dynamically imported module|timed out|NetworkError|loading module/i.test(msg)){
+   const retry=new URL(location.href);retry.searchParams.set('_retry60','1');
+   document.querySelector('#notice').textContent='The first load was interrupted. Trying once more…';
+   setTimeout(()=>location.replace(retry.href),450);return
+ }
  console.error(e);
- document.querySelector('#notice').textContent='Unable to open this edition. '+e.message;
+ document.querySelector('#notice').textContent='Unable to open this edition. Reload this page, or choose the reading view to continue.';
  document.querySelector('#loading').hidden=false;
  document.querySelector('#rescue').hidden=false;
 });

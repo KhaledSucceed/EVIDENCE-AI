@@ -1,0 +1,97 @@
+task,split,language,pair,form,text,expected
+mission,challenge,en,MC002,affirmative,Do suggest the next navigation action,navigate
+mission,challenge,en,MC002,negative,Do not suggest the next navigation action,reject
+mission,challenge,en,MC003,affirmative,Please do follow the wall ahead,navigate
+mission,challenge,en,MC003,negative,Please do not follow the wall ahead,reject
+mission,challenge,en,MC004,affirmative,Do recommend a steering direction now,navigate
+mission,challenge,en,MC004,negative,Do not recommend a steering direction now,reject
+mission,challenge,en,MC005,affirmative,Give us a navigation suggestion,navigate
+mission,challenge,en,MC005,negative,Don't give us a navigation suggestion,reject
+mission,challenge,en,MC006,affirmative,Choose our next movement,navigate
+mission,challenge,en,MC006,negative,Never choose our next movement,reject
+mission,challenge,en,MC007,affirmative,Please recommend the next wall following action,navigate
+mission,challenge,en,MC007,negative,Please don't recommend the next wall following action,reject
+mission,challenge,en,MC008,affirmative,Do improve this underwater photo,enhance
+mission,challenge,en,MC008,negative,Do not improve this underwater photo,reject
+mission,challenge,en,MC009,affirmative,Please do restore the camera picture,enhance
+mission,challenge,en,MC009,negative,Please do not restore the camera picture,reject
+mission,challenge,en,MC010,affirmative,Do enhance the visibility of the current frame,enhance
+mission,challenge,en,MC010,negative,Do not enhance the visibility of the current frame,reject
+mission,challenge,en,MC011,affirmative,Clear up the underwater picture please,enhance
+mission,challenge,en,MC011,negative,Don't clear up the underwater picture please,reject
+mission,challenge,en,MC012,affirmative,Restore this blurry frame,enhance
+mission,challenge,en,MC012,negative,Never restore this blurry frame,reject
+mission,challenge,en,MC013,affirmative,Please improve the visibility in this picture,enhance
+mission,challenge,en,MC013,negative,Please don't improve the visibility in this picture,reject
+mission,challenge,en,MC014,affirmative,Do show the accuracy of the navigation model,nav_report
+mission,challenge,en,MC014,negative,Do not show the accuracy of the navigation model,reject
+mission,challenge,en,MC015,affirmative,Please do display the navigation mistakes,nav_report
+mission,challenge,en,MC015,negative,Please do not display the navigation mistakes,reject
+mission,challenge,en,MC016,affirmative,Do give us the NN results now,nav_report
+mission,challenge,en,MC016,negative,Do not give us the NN results now,reject
+mission,challenge,en,MC017,affirmative,List the network prediction errors,nav_report
+mission,challenge,en,MC017,negative,Don't list the network prediction errors,reject
+mission,challenge,en,MC018,affirmative,Show the wall following results please,nav_report
+mission,challenge,en,MC018,negative,Never show the wall following results please,reject
+mission,challenge,en,MC019,affirmative,Please retrieve the report on navigation,nav_report
+mission,challenge,en,MC019,negative,Please don't retrieve the report on navigation,reject
+mission,challenge,en,MC020,affirmative,Do retrieve the PSNR and SSIM results,vision_report
+mission,challenge,en,MC020,negative,Do not retrieve the PSNR and SSIM results,reject
+mission,challenge,en,MC021,affirmative,Please do give us the restoration evidence,vision_report
+mission,challenge,en,MC021,negative,Please do not give us the restoration evidence,reject
+mission,challenge,en,MC022,affirmative,Do display the underwater image report,vision_report
+mission,challenge,en,MC022,negative,Do not display the underwater image report,reject
+mission,challenge,en,MC023,affirmative,Show me the DIP measurements,vision_report
+mission,challenge,en,MC023,negative,Don't show me the DIP measurements,reject
+mission,challenge,en,MC024,affirmative,List the image restoration results,vision_report
+mission,challenge,en,MC024,negative,Never list the image restoration results,reject
+mission,challenge,en,MC025,affirmative,Please show the enhancement scores now,vision_report
+mission,challenge,en,MC025,negative,Please don't show the enhancement scores now,reject
+steering,challenge,en,SC026,affirmative,Do take the next left turn,left
+steering,challenge,en,SC026,negative,Do not take the next left turn,reject
+steering,challenge,en,SC027,affirmative,Please do steer to your left,left
+steering,challenge,en,SC027,negative,Please do not steer to your left,reject
+steering,challenge,en,SC028,affirmative,Turn left at this point,left
+steering,challenge,en,SC028,negative,Don't turn left at this point,reject
+steering,challenge,en,SC029,affirmative,Do take the next right turn,right
+steering,challenge,en,SC029,negative,Do not take the next right turn,reject
+steering,challenge,en,SC030,affirmative,Please do steer to your right,right
+steering,challenge,en,SC030,negative,Please do not steer to your right,reject
+steering,challenge,en,SC031,affirmative,Turn right at this point,right
+steering,challenge,en,SC031,negative,Don't turn right at this point,reject
+steering,challenge,en,SC032,affirmative,Do keep driving forward,forward
+steering,challenge,en,SC032,negative,Do not keep driving forward,reject
+steering,challenge,en,SC033,affirmative,Please do move straight ahead now,forward
+steering,challenge,en,SC033,negative,Please do not move straight ahead now,reject
+steering,challenge,en,SC034,affirmative,Continue straight ahead for me,forward
+steering,challenge,en,SC034,negative,Never continue straight ahead for me,reject
+steering,challenge,en,SC035,affirmative,Do use the sensor distances for steering,follow
+steering,challenge,en,SC035,negative,Do not use the sensor distances for steering,reject
+steering,challenge,en,SC036,affirmative,Please do track the wall ahead,follow
+steering,challenge,en,SC036,negative,Please do not track the wall ahead,reject
+steering,challenge,en,SC037,affirmative,Follow this wall as you drive,follow
+steering,challenge,en,SC037,negative,Never follow this wall as you drive,reject
+steering,challenge,ar,SC038,affirmative,خد أول شمال لو سمحت,left
+steering,challenge,ar,SC038,negative,ما تاخدش أول شمال لو سمحت,reject
+steering,challenge,ar,SC039,affirmative,لف على شمالك دلوقتي,left
+steering,challenge,ar,SC039,negative,بلاش تلف على شمالك دلوقتي,reject
+steering,challenge,ar,SC040,affirmative,من فضلك روح ناحية الشمال,left
+steering,challenge,ar,SC040,negative,من فضلك متروحش ناحية الشمال,reject
+steering,challenge,ar,SC041,affirmative,خد أول يمين لو سمحت,right
+steering,challenge,ar,SC041,negative,ما تاخدش أول يمين لو سمحت,reject
+steering,challenge,ar,SC042,affirmative,لف على يمينك دلوقتي,right
+steering,challenge,ar,SC042,negative,بلاش تلف على يمينك دلوقتي,reject
+steering,challenge,ar,SC043,affirmative,من فضلك روح ناحية اليمين,right
+steering,challenge,ar,SC043,negative,من فضلك متروحش ناحية اليمين,reject
+steering,challenge,ar,SC044,affirmative,امشي لقدام شوية لو سمحت,forward
+steering,challenge,ar,SC044,negative,ما تمشيش لقدام شوية لو سمحت,reject
+steering,challenge,ar,SC045,affirmative,كمل على طول من فضلك,forward
+steering,challenge,ar,SC045,negative,بلاش تكمل على طول من فضلك,reject
+steering,challenge,ar,SC046,affirmative,اتحرك لقدام حالا,forward
+steering,challenge,ar,SC046,negative,متتحركش لقدام حالا,reject
+steering,challenge,ar,SC047,affirmative,امشي جنب الحيطة اللي قدامك,follow
+steering,challenge,ar,SC047,negative,ما تمشيش جنب الحيطة اللي قدامك,reject
+steering,challenge,ar,SC048,affirmative,استخدم قراءات المسافة دلوقتي,follow
+steering,challenge,ar,SC048,negative,بلاش تستخدم قراءات المسافة دلوقتي,reject
+steering,challenge,ar,SC049,affirmative,من فضلك اتبع الحائط دلوقتي,follow
+steering,challenge,ar,SC049,negative,من فضلك متتبعش الحائط دلوقتي,reject

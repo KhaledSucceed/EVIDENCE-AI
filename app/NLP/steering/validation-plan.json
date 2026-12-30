@@ -1,0 +1,29 @@
+{
+  "title": "Additional AIE241 validation comparison, before held-out evaluation",
+  "reason": "The first 24-wide encoder correctly classified 26 of 56 steering validation commands at its loss minimum. The count model classified 51. Compare broader embeddings and lower initial query/key weight magnitude before testing. Keep the first trial.",
+  "preregistered_choice": "Per task, use the trained encoder with lowest validation cross-entropy across all candidates and both learning rates. Ties use the earlier epoch, then the configuration order and the rate order. The count classifier is an independent comparator. Record all validation attempts. No parameter selection based on the test set.",
+  "unaltered": "Keep the data, labels, split, optimizer, fixed random seed, pass count, position construction, output readout and unscaled dot-product attention unchanged. The multiplier is applied once at weight initialization, never to scores at inference.",
+  "designs": [
+    {
+      "id": "original",
+      "width": 24,
+      "heads": 2,
+      "hidden": 48,
+      "query_key_start": 1
+    },
+    {
+      "id": "medium",
+      "width": 64,
+      "heads": 2,
+      "hidden": 96,
+      "query_key_start": 0.1
+    },
+    {
+      "id": "wide",
+      "width": 96,
+      "heads": 4,
+      "hidden": 128,
+      "query_key_start": 0.1
+    }
+  ]
+}

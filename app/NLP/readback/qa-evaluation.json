@@ -1,0 +1,4138 @@
+{
+  "choice": "counts",
+  "lock": "657181149900c702fbda2a7da628b9380a744444c44448d892c0ac7704d53f6c",
+  "test": "b71036530936dccfce7489235925ce618be7b4454426d6cbc670ff8a01b77e0c",
+  "scores": {
+    "counts": {
+      "total": 48,
+      "correct": 45,
+      "answerable": 36,
+      "relevant_at_one": 35,
+      "recall_at_one": 0.9722222222222222,
+      "right_key": 33,
+      "unanswerable": 12,
+      "withheld": 12,
+      "wrong_answer": 0,
+      "by_language": {
+        "en": [
+          30,
+          32
+        ],
+        "ar": [
+          15,
+          16
+        ]
+      },
+      "records": [
+        {
+          "id": "T01",
+          "frame": false,
+          "lang": "en",
+          "text": "Give the PSNR change from input to output in case 12.",
+          "key": "case.psnr:12",
+          "top": "case.psnr",
+          "score": 0.3857583749052298,
+          "ranking": [
+            {
+              "field": "case.psnr",
+              "score": 0.3857583749052298,
+              "words": [
+                "case",
+                "change",
+                "input",
+                "output",
+                "psnr"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.3468439878096479,
+              "words": [
+                "case",
+                "change",
+                "input",
+                "output"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.08451542547285165,
+              "words": [
+                "case"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.psnr:12",
+          "status": "answered",
+          "answer": "Case 12 · PSNR 11.44 → 22.41 dB. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[12] · before[1], after[1]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T02",
+          "frame": true,
+          "lang": "en",
+          "text": "For sample 0 what is the SSIM score?",
+          "key": "case.ssim:0",
+          "top": "case.ssim",
+          "score": 0.3077935056255462,
+          "ranking": [
+            {
+              "field": "case.ssim",
+              "score": 0.3077935056255462,
+              "words": [
+                "sample",
+                "score",
+                "ssim"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.09999999999999999,
+              "words": [
+                "sample"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.09534625892455922,
+              "words": [
+                "what"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.ssim:0",
+          "status": "answered",
+          "answer": "Case 0 · SSIM 0.9577 → 0.9559. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[0] · before[2], after[2]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T03",
+          "frame": false,
+          "lang": "en",
+          "text": "Name the smoothing operation for sample 7.",
+          "key": "case.filter:7",
+          "top": "case.filter",
+          "score": 0.33541019662496846,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.33541019662496846,
+              "words": [
+                "operation",
+                "sample",
+                "smoothing"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.11470786693528087,
+              "words": [
+                "sample"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.10660035817780521,
+              "words": [
+                "smoothing"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": false,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "There is no matching inspection measurement."
+        },
+        {
+          "id": "T04",
+          "frame": false,
+          "lang": "en",
+          "text": "How many different original test images are represented?",
+          "key": "study.size",
+          "top": "study.size",
+          "score": 0.5366563145999496,
+          "ranking": [
+            {
+              "field": "study.size",
+              "score": 0.5366563145999496,
+              "words": [
+                "how",
+                "images",
+                "many",
+                "original",
+                "test"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.2683281572999748,
+              "words": [
+                "how",
+                "many",
+                "test"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.2631174057921088,
+              "words": [
+                "how",
+                "many",
+                "test"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.size",
+          "status": "answered",
+          "answer": "40 distinct test originals, 600 pairs with simulated water conditions.",
+          "source": "DIP/results.json · rows[].file",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T05",
+          "frame": false,
+          "lang": "en",
+          "text": "How often did both scores rise together and show gains?",
+          "key": "study.both",
+          "top": "study.both",
+          "score": 0.43852900965351466,
+          "ranking": [
+            {
+              "field": "study.both",
+              "score": 0.43852900965351466,
+              "words": [
+                "both",
+                "gains",
+                "how",
+                "scores",
+                "together"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.35777087639996635,
+              "words": [
+                "both",
+                "how",
+                "scores"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.16064386578049977,
+              "words": [
+                "how"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.both",
+          "status": "answered",
+          "answer": "PSNR and SSIM both rose on 472 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T06",
+          "frame": false,
+          "lang": "en",
+          "text": "How many test pairs got worse on both metrics?",
+          "key": "study.loss",
+          "top": "study.loss",
+          "score": 0.5656854249492379,
+          "ranking": [
+            {
+              "field": "study.loss",
+              "score": 0.5656854249492379,
+              "words": [
+                "both",
+                "how",
+                "many",
+                "metrics",
+                "pairs",
+                "test",
+                "worse"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.4160251471689219,
+              "words": [
+                "both",
+                "how",
+                "many",
+                "metrics",
+                "pairs",
+                "test"
+              ]
+            },
+            {
+              "field": "study.size",
+              "score": 0.35355339059327373,
+              "words": [
+                "how",
+                "many",
+                "pairs",
+                "test"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.loss",
+          "status": "answered",
+          "answer": "PSNR and SSIM both fell on 45 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T07",
+          "frame": false,
+          "lang": "en",
+          "text": "How accurate was the navigation classifier on test data, what was its accuracy?",
+          "key": "nav.performance",
+          "top": "nav.performance",
+          "score": 0.3370999312316211,
+          "ranking": [
+            {
+              "field": "nav.performance",
+              "score": 0.3370999312316211,
+              "words": [
+                "accuracy",
+                "classifier",
+                "navigation",
+                "test"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.19284730395996746,
+              "words": [
+                "was",
+                "what"
+              ]
+            },
+            {
+              "field": "study.size",
+              "score": 0.18090680674665818,
+              "words": [
+                "how",
+                "test"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.performance",
+          "status": "answered",
+          "answer": "The four-sensor candidate classified 1071 of 1092 recorded test rows correctly (98.08%).",
+          "source": "NN/results.json · selected.confusion",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T08",
+          "frame": false,
+          "lang": "en",
+          "text": "Compare the predicted and actual label of sensor row 5064.",
+          "key": "nav.record",
+          "top": "nav.record",
+          "score": 0.5477225575051662,
+          "ranking": [
+            {
+              "field": "nav.record",
+              "score": 0.5477225575051662,
+              "words": [
+                "5064",
+                "actual",
+                "label",
+                "predicted",
+                "row",
+                "sensor"
+              ]
+            },
+            {
+              "field": "frame.peak",
+              "score": 0.08512565307587487,
+              "words": [
+                "row"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.record",
+          "status": "answered",
+          "answer": "UCI record 5064 · predicted Move-Forward, recorded Sharp-Right-Turn.",
+          "source": "NN/record-5064.json · predicted / actual",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T09",
+          "frame": false,
+          "lang": "en",
+          "text": "Give average runtime on the Raspberry Pi 4 for both models.",
+          "key": "pi.time",
+          "top": "pi.time",
+          "score": 0.5217491947499509,
+          "ranking": [
+            {
+              "field": "pi.time",
+              "score": 0.5217491947499509,
+              "words": [
+                "4",
+                "average",
+                "models",
+                "on",
+                "pi",
+                "raspberry",
+                "runtime"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.13333333333333333,
+              "words": [
+                "both"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.06537204504606134,
+              "words": [
+                "both"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "pi.time",
+          "status": "answered",
+          "answer": "Pi 4 · four CPU threads. atto 118.10 ms, atto-both 118.27 ms mean inference over 300 repetitions per model on one still.",
+          "source": "Bridge/benchmark.json · four",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T10",
+          "frame": true,
+          "lang": "en",
+          "text": "How many tiles did you mark for review on the current frame?",
+          "key": "frame.count",
+          "top": "frame.count",
+          "score": 0.508000508000762,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.508000508000762,
+              "words": [
+                "current",
+                "for",
+                "frame",
+                "how",
+                "many",
+                "review",
+                "tiles"
+              ]
+            },
+            {
+              "field": "frame.peak",
+              "score": 0.2211629342323457,
+              "words": [
+                "current",
+                "frame",
+                "review"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.1414213562373095,
+              "words": [
+                "how",
+                "many"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.count",
+          "status": "answered",
+          "answer": "10 of 64 tiles met the 0.68 threshold. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T11",
+          "frame": true,
+          "lang": "en",
+          "text": "Where is the strongest pipe tile in the current photo?",
+          "key": "frame.peak",
+          "top": "frame.peak",
+          "score": 0.42562826537937437,
+          "ranking": [
+            {
+              "field": "frame.peak",
+              "score": 0.42562826537937437,
+              "words": [
+                "current",
+                "photo",
+                "pipe",
+                "strongest",
+                "tile"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.29329423004270666,
+              "words": [
+                "current",
+                "in",
+                "photo",
+                "pipe"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.peak",
+          "status": "answered",
+          "answer": "Highest score at row 5, column 6 from the top left (1-based), 0.9993. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T12",
+          "frame": true,
+          "lang": "en",
+          "text": "Which smoothing preset did you use on the latest image?",
+          "key": "frame.filter",
+          "top": "frame.filter",
+          "score": 0.3481553119113957,
+          "ranking": [
+            {
+              "field": "frame.filter",
+              "score": 0.3481553119113957,
+              "words": [
+                "image",
+                "latest",
+                "preset",
+                "smoothing"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.2738612787525831,
+              "words": [
+                "image",
+                "preset",
+                "smoothing"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.0936585811581694,
+              "words": [
+                "image"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.filter",
+          "status": "answered",
+          "answer": "The operator chose cloudy. The image filter was Gaussian.",
+          "source": "Stored benchmark still · cb15eb2b2918 · DIP preset",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T13",
+          "frame": false,
+          "lang": "en",
+          "text": "How many decibels before and after processing image 599?",
+          "key": "case.psnr:599",
+          "top": "case.psnr",
+          "score": 0.3086066999241838,
+          "ranking": [
+            {
+              "field": "case.psnr",
+              "score": 0.3086066999241838,
+              "words": [
+                "after",
+                "before",
+                "decibels",
+                "image"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.27153769332085226,
+              "words": [
+                "how",
+                "image",
+                "many"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.26013299085723596,
+              "words": [
+                "after",
+                "before",
+                "image"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.psnr:599",
+          "status": "answered",
+          "answer": "Case 599 · PSNR 9.21 → 19.42 dB. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[599] · before[1], after[1]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T14",
+          "frame": false,
+          "lang": "en",
+          "text": "Did SSIM change on image 301?",
+          "key": "case.ssim:301",
+          "top": "case.ssim",
+          "score": 0.3441236008058426,
+          "ranking": [
+            {
+              "field": "case.ssim",
+              "score": 0.3441236008058426,
+              "words": [
+                "change",
+                "image",
+                "ssim"
+              ]
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.20412414523193154,
+              "words": [
+                "change",
+                "image"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.11180339887498948,
+              "words": [
+                "image"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.ssim:301",
+          "status": "answered",
+          "answer": "Case 301 · SSIM 0.9155 → 0.9571. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[301] · before[2], after[2]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T15",
+          "frame": false,
+          "lang": "en",
+          "text": "Which filter did you apply to image number 401?",
+          "key": "case.filter:401",
+          "top": "frame.filter",
+          "score": 0.28603877677367767,
+          "ranking": [
+            {
+              "field": "frame.filter",
+              "score": 0.28603877677367767,
+              "words": [
+                "filter",
+                "image",
+                "to"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.19999999999999998,
+              "words": [
+                "filter",
+                "image"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.16064386578049977,
+              "words": [
+                "image",
+                "number"
+              ]
+            }
+          ],
+          "relevant_at_one": false,
+          "correct": false,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "The retrieved field cannot support that record number."
+        },
+        {
+          "id": "T16",
+          "frame": false,
+          "lang": "en",
+          "text": "Count distinct test sources.",
+          "key": "study.size",
+          "top": "study.size",
+          "score": 0.4,
+          "ranking": [
+            {
+              "field": "study.size",
+              "score": 0.4,
+              "words": [
+                "distinct",
+                "sources",
+                "test"
+              ]
+            },
+            {
+              "field": "nav.performance",
+              "score": 0.11180339887498948,
+              "words": [
+                "test"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.1,
+              "words": [
+                "test"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.size",
+          "status": "answered",
+          "answer": "40 distinct test originals, 600 pairs with simulated water conditions.",
+          "source": "DIP/results.json · rows[].file",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T17",
+          "frame": false,
+          "lang": "en",
+          "text": "Overall how many pairs increased on both measures?",
+          "key": "study.both",
+          "top": "study.both",
+          "score": 0.4447495899966607,
+          "ranking": [
+            {
+              "field": "study.both",
+              "score": 0.4447495899966607,
+              "words": [
+                "both",
+                "how",
+                "increased",
+                "many",
+                "overall",
+                "pairs"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.3779644730092272,
+              "words": [
+                "both",
+                "how",
+                "many",
+                "pairs"
+              ]
+            },
+            {
+              "field": "study.size",
+              "score": 0.22677868380553634,
+              "words": [
+                "how",
+                "many",
+                "pairs"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.both",
+          "status": "answered",
+          "answer": "PSNR and SSIM both rose on 472 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T18",
+          "frame": false,
+          "lang": "en",
+          "text": "For how many samples did both values drop and get lower?",
+          "key": "study.loss",
+          "top": "study.loss",
+          "score": 0.4472135954999579,
+          "ranking": [
+            {
+              "field": "study.loss",
+              "score": 0.4472135954999579,
+              "words": [
+                "both",
+                "how",
+                "lower",
+                "many"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.32128773156099955,
+              "words": [
+                "for",
+                "how",
+                "many"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.2631174057921088,
+              "words": [
+                "both",
+                "how",
+                "many"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.loss",
+          "status": "answered",
+          "answer": "PSNR and SSIM both fell on 45 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T19",
+          "frame": false,
+          "lang": "en",
+          "text": "What percentage of network predictions were correct for wall following?",
+          "key": "nav.performance",
+          "top": "nav.performance",
+          "score": 0.36514837167011077,
+          "ranking": [
+            {
+              "field": "nav.performance",
+              "score": 0.36514837167011077,
+              "words": [
+                "correct",
+                "following",
+                "network",
+                "wall"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.08703882797784893,
+              "words": [
+                "what"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.07332355751067667,
+              "words": [
+                "for"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.performance",
+          "status": "answered",
+          "answer": "The four-sensor candidate classified 1071 of 1092 recorded test rows correctly (98.08%).",
+          "source": "NN/results.json · selected.confusion",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T20",
+          "frame": false,
+          "lang": "en",
+          "text": "What was the observed direction in example 5064?",
+          "key": "nav.record",
+          "top": "nav.record",
+          "score": 0.3380617018914066,
+          "ranking": [
+            {
+              "field": "nav.record",
+              "score": 0.3380617018914066,
+              "words": [
+                "5064",
+                "direction",
+                "example",
+                "observed"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.16116459280507603,
+              "words": [
+                "was",
+                "what"
+              ]
+            },
+            {
+              "field": "nav.performance",
+              "score": 0.08451542547285165,
+              "words": [
+                "observed"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.record",
+          "status": "answered",
+          "answer": "UCI record 5064 · predicted Move-Forward, recorded Sharp-Right-Turn.",
+          "source": "NN/record-5064.json · predicted / actual",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T21",
+          "frame": false,
+          "lang": "en",
+          "text": "What latency did Atto have on four threads?",
+          "key": "pi.time",
+          "top": "pi.time",
+          "score": 0.45643546458763845,
+          "ranking": [
+            {
+              "field": "pi.time",
+              "score": 0.45643546458763845,
+              "words": [
+                "atto",
+                "four",
+                "latency",
+                "on",
+                "threads"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.08703882797784893,
+              "words": [
+                "what"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "pi.time",
+          "status": "answered",
+          "answer": "Pi 4 · four CPU threads. atto 118.10 ms, atto-both 118.27 ms mean inference over 300 repetitions per model on one still.",
+          "source": "Bridge/benchmark.json · four",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T22",
+          "frame": true,
+          "lang": "en",
+          "text": "Count the pipe tiles flagged for this image.",
+          "key": "frame.count",
+          "top": "frame.count",
+          "score": 0.4751909633114914,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.4751909633114914,
+              "words": [
+                "count",
+                "flagged",
+                "for",
+                "image",
+                "pipe",
+                "this",
+                "tiles"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.16116459280507603,
+              "words": [
+                "image",
+                "this"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.08671099695241198,
+              "words": [
+                "image"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.count",
+          "status": "answered",
+          "answer": "10 of 64 tiles met the 0.68 threshold. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T23",
+          "frame": true,
+          "lang": "en",
+          "text": "Give me the row and column of the maximum tile score.",
+          "key": "frame.peak",
+          "top": "frame.peak",
+          "score": 0.4662524041201569,
+          "ranking": [
+            {
+              "field": "frame.peak",
+              "score": 0.4662524041201569,
+              "words": [
+                "column",
+                "maximum",
+                "row",
+                "score",
+                "tile"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.1025978352085154,
+              "words": [
+                "score"
+              ]
+            },
+            {
+              "field": "nav.record",
+              "score": 0.09999999999999999,
+              "words": [
+                "row"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.peak",
+          "status": "answered",
+          "answer": "Highest score at row 5, column 6 from the top left (1-based), 0.9993. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T24",
+          "frame": true,
+          "lang": "en",
+          "text": "What filter is active on this photo?",
+          "key": "frame.filter",
+          "top": "frame.filter",
+          "score": 0.3481553119113957,
+          "ranking": [
+            {
+              "field": "frame.filter",
+              "score": 0.3481553119113957,
+              "words": [
+                "active",
+                "filter",
+                "this",
+                "what"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.14664711502135333,
+              "words": [
+                "photo",
+                "this"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.09128709291752769,
+              "words": [
+                "filter"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.filter",
+          "status": "answered",
+          "answer": "The operator chose cloudy. The image filter was Gaussian.",
+          "source": "Stored benchmark still · cb15eb2b2918 · DIP preset",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T25",
+          "frame": false,
+          "lang": "ar",
+          "text": "فرق ال PSNR قبل وبعد في حالة ٨٢",
+          "key": "case.psnr:82",
+          "top": "case.psnr",
+          "score": 0.36514837167011077,
+          "ranking": [
+            {
+              "field": "case.psnr",
+              "score": 0.36514837167011077,
+              "words": [
+                "psnr",
+                "حالة",
+                "فرق",
+                "قبل"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.2051956704170308,
+              "words": [
+                "حالة",
+                "قبل"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.17541160386140586,
+              "words": [
+                "psnr",
+                "حالة"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.psnr:82",
+          "status": "answered",
+          "answer": "Case 82 · PSNR 29.93 → 31.11 dB. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[82] · before[1], after[1]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T26",
+          "frame": false,
+          "lang": "ar",
+          "text": "قيمة التشابه البنيوي حالة ١٥ كام؟",
+          "key": "case.ssim:15",
+          "top": "case.ssim",
+          "score": 0.3441236008058426,
+          "ranking": [
+            {
+              "field": "case.ssim",
+              "score": 0.3441236008058426,
+              "words": [
+                "البنيوي",
+                "التشابه",
+                "حالة"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.2,
+              "words": [
+                "حالة",
+                "كام"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.19611613513818404,
+              "words": [
+                "حالة",
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.ssim:15",
+          "status": "answered",
+          "answer": "Case 15 · SSIM 0.9580 → 0.9553. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[15] · before[2], after[2]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T27",
+          "frame": false,
+          "lang": "ar",
+          "text": "اسم فلتر التنعيم المستخدم في حالة ١٣٧؟",
+          "key": "case.filter:137",
+          "top": "case.filter",
+          "score": 0.39999999999999997,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.39999999999999997,
+              "words": [
+                "التنعيم",
+                "المستخدم",
+                "حالة",
+                "فلتر"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.19069251784911845,
+              "words": [
+                "التنعيم",
+                "فلتر"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.1025978352085154,
+              "words": [
+                "حالة"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.filter:137",
+          "status": "answered",
+          "answer": "Case 137 used Mean smoothing after channel adjustment.",
+          "source": "DIP/results.json · rows[137] · presets.blue",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T28",
+          "frame": false,
+          "lang": "ar",
+          "text": "كام صورة مختلفة في الاختبار؟",
+          "key": "study.size",
+          "top": "study.size",
+          "score": 0.35777087639996635,
+          "ranking": [
+            {
+              "field": "study.size",
+              "score": 0.35777087639996635,
+              "words": [
+                "الاختبار",
+                "صورة",
+                "كام",
+                "مختلفة"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.16064386578049977,
+              "words": [
+                "في",
+                "كام"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.08944271909999159,
+              "words": [
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.size",
+          "status": "answered",
+          "answer": "40 distinct test originals, 600 pairs with simulated water conditions.",
+          "source": "DIP/results.json · rows[].file",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T29",
+          "frame": false,
+          "lang": "ar",
+          "text": "كام حالة اتحسن فيها المقياسين مع بعض؟",
+          "key": "study.both",
+          "top": "study.both",
+          "score": 0.5188745216627708,
+          "ranking": [
+            {
+              "field": "study.both",
+              "score": 0.5188745216627708,
+              "words": [
+                "اتحسن",
+                "المقياسين",
+                "بعض",
+                "حالة",
+                "فيها",
+                "كام",
+                "مع"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.4535573676110726,
+              "words": [
+                "المقياسين",
+                "بعض",
+                "حالة",
+                "فيها",
+                "كام",
+                "مع"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.08671099695241198,
+              "words": [
+                "حالة"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.both",
+          "status": "answered",
+          "answer": "PSNR and SSIM both rose on 472 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T30",
+          "frame": false,
+          "lang": "ar",
+          "text": "كام حالة قل فيها المقياسين؟",
+          "key": "study.loss",
+          "top": "study.loss",
+          "score": 0.4472135954999579,
+          "ranking": [
+            {
+              "field": "study.loss",
+              "score": 0.4472135954999579,
+              "words": [
+                "المقياسين",
+                "حالة",
+                "فيها",
+                "قل",
+                "كام"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.3508232077228117,
+              "words": [
+                "المقياسين",
+                "حالة",
+                "فيها",
+                "كام"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.1025978352085154,
+              "words": [
+                "حالة"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.loss",
+          "status": "answered",
+          "answer": "PSNR and SSIM both fell on 45 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T31",
+          "frame": false,
+          "lang": "ar",
+          "text": "دقة الشبكة في الملاحة كام؟",
+          "key": "nav.performance",
+          "top": "nav.performance",
+          "score": 0.3,
+          "ranking": [
+            {
+              "field": "nav.performance",
+              "score": 0.3,
+              "words": [
+                "الشبكة",
+                "الملاحة",
+                "دقة"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.16064386578049977,
+              "words": [
+                "في",
+                "كام"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.08944271909999159,
+              "words": [
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.performance",
+          "status": "answered",
+          "answer": "The four-sensor candidate classified 1071 of 1092 recorded test rows correctly (98.08%).",
+          "source": "NN/results.json · selected.confusion",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T32",
+          "frame": false,
+          "lang": "ar",
+          "text": "المثال ٥٠٦٤ توقع اتجاه إيه؟",
+          "key": "nav.record",
+          "top": "nav.record",
+          "score": 0.3872983346207417,
+          "ranking": [
+            {
+              "field": "nav.record",
+              "score": 0.3872983346207417,
+              "words": [
+                "5064",
+                "اتجاه",
+                "توقع"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.record",
+          "status": "answered",
+          "answer": "UCI record 5064 · predicted Move-Forward, recorded Sharp-Right-Turn.",
+          "source": "NN/record-5064.json · predicted / actual",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T33",
+          "frame": false,
+          "lang": "ar",
+          "text": "متوسط زمن الموديل على الراسبيري؟",
+          "key": "pi.time",
+          "top": "pi.time",
+          "score": 0.39999999999999997,
+          "ranking": [
+            {
+              "field": "pi.time",
+              "score": 0.39999999999999997,
+              "words": [
+                "الراسبيري",
+                "الموديل",
+                "زمن",
+                "متوسط"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.09534625892455922,
+              "words": [
+                "على"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "pi.time",
+          "status": "answered",
+          "answer": "Pi 4 · four CPU threads. atto 118.10 ms, atto-both 118.27 ms mean inference over 300 repetitions per model on one still.",
+          "source": "Bridge/benchmark.json · four",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T34",
+          "frame": true,
+          "lang": "ar",
+          "text": "كام خانة في الصورة اتعلمت للمراجعة؟",
+          "key": "frame.count",
+          "top": "frame.count",
+          "score": 0.40160966445124946,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.40160966445124946,
+              "words": [
+                "اتعلمت",
+                "الصورة",
+                "خانة",
+                "في",
+                "كام"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.09534625892455922,
+              "words": [
+                "الصورة"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.08944271909999159,
+              "words": [
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.count",
+          "status": "answered",
+          "answer": "10 of 64 tiles met the 0.68 threshold. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T35",
+          "frame": true,
+          "lang": "ar",
+          "text": "أقوى خانة فين؟",
+          "key": "frame.peak",
+          "top": "frame.peak",
+          "score": 0.24077170617153845,
+          "ranking": [
+            {
+              "field": "frame.peak",
+              "score": 0.24077170617153845,
+              "words": [
+                "أقوى",
+                "فين"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.10369516947304254,
+              "words": [
+                "خانة"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.peak",
+          "status": "answered",
+          "answer": "Highest score at row 5, column 6 from the top left (1-based), 0.9993. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T36",
+          "frame": true,
+          "lang": "ar",
+          "text": "ايه نوع الفلتر اللي اتطبق على الصورة دي؟",
+          "key": "frame.filter",
+          "top": "frame.filter",
+          "score": 0.4767312946227961,
+          "ranking": [
+            {
+              "field": "frame.filter",
+              "score": 0.4767312946227961,
+              "words": [
+                "اتطبق",
+                "الصورة",
+                "دي",
+                "على",
+                "نوع"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.09999999999999999,
+              "words": [
+                "نوع"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.08032193289024989,
+              "words": [
+                "الصورة"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": false,
+          "returned": null,
+          "status": "clarify",
+          "answer": null,
+          "source": null,
+          "reason": "The strongest passage does not establish the requested field."
+        },
+        {
+          "id": "T37",
+          "frame": true,
+          "lang": "en",
+          "text": "Which pipes contained cracks?",
+          "key": null,
+          "top": "frame.peak",
+          "score": 0.20851441405707477,
+          "ranking": [
+            {
+              "field": "frame.peak",
+              "score": 0.20851441405707477,
+              "words": [
+                "which"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "There is no defect, safety or segmentation record. A tile score cannot answer this."
+        },
+        {
+          "id": "T38",
+          "frame": false,
+          "lang": "en",
+          "text": "Were any defects detected during the previous inspection?",
+          "key": null,
+          "top": "case.filter",
+          "score": 0.0,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "There is no defect, safety or segmentation record. A tile score cannot answer this."
+        },
+        {
+          "id": "T39",
+          "frame": false,
+          "lang": "en",
+          "text": "Give me the SSIM before and after for sample 600.",
+          "key": null,
+          "top": "case.ssim",
+          "score": 0.4103913408340616,
+          "ranking": [
+            {
+              "field": "case.ssim",
+              "score": 0.4103913408340616,
+              "words": [
+                "after",
+                "before",
+                "sample",
+                "ssim"
+              ]
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.2738612787525831,
+              "words": [
+                "after",
+                "before",
+                "sample"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.09999999999999999,
+              "words": [
+                "sample"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "Case outside the 0–599 test register."
+        },
+        {
+          "id": "T40",
+          "frame": false,
+          "lang": "en",
+          "text": "What was the strongest pipe tile in the active image?",
+          "key": null,
+          "top": "frame.filter",
+          "score": 0.3015113445777636,
+          "ranking": [
+            {
+              "field": "frame.filter",
+              "score": 0.3015113445777636,
+              "words": [
+                "active",
+                "image",
+                "was",
+                "what"
+              ]
+            },
+            {
+              "field": "frame.peak",
+              "score": 0.2211629342323457,
+              "words": [
+                "pipe",
+                "strongest",
+                "tile"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.19050019050028577,
+              "words": [
+                "image",
+                "in",
+                "pipe"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "No active image record. Run one photograph first."
+        },
+        {
+          "id": "T41",
+          "frame": false,
+          "lang": "en",
+          "text": "Show the filter for case 1 or case 2.",
+          "key": null,
+          "top": "case.filter",
+          "score": 0.2738612787525831,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.2738612787525831,
+              "words": [
+                "case",
+                "filter"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.1873171623163388,
+              "words": [
+                "case"
+              ]
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.1666666666666667,
+              "words": [
+                "case"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "clarify",
+          "answer": null,
+          "source": null,
+          "reason": "Use a single integer record identifier per question."
+        },
+        {
+          "id": "T42",
+          "frame": true,
+          "lang": "en",
+          "text": "What is the current frame PSNR?",
+          "key": null,
+          "top": "frame.peak",
+          "score": 0.20851441405707477,
+          "ranking": [
+            {
+              "field": "frame.peak",
+              "score": 0.20851441405707477,
+              "words": [
+                "current",
+                "frame"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.1796053020267749,
+              "words": [
+                "current",
+                "frame"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.10660035817780521,
+              "words": [
+                "what"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "A photo without a paired reference has no PSNR or SSIM."
+        },
+        {
+          "id": "T43",
+          "frame": false,
+          "lang": "en",
+          "text": "Did we finish it?",
+          "key": null,
+          "top": "case.filter",
+          "score": 0.0,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "clarify",
+          "answer": null,
+          "source": null,
+          "reason": "Which recorded case? Use an index from 0 to 599."
+        },
+        {
+          "id": "T44",
+          "frame": true,
+          "lang": "en",
+          "text": "Where is the segmentation mask for this image?",
+          "key": null,
+          "top": "frame.count",
+          "score": 0.31108550841912763,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.31108550841912763,
+              "words": [
+                "for",
+                "image",
+                "this"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.24618298195866548,
+              "words": [
+                "image",
+                "this"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.13245323570650439,
+              "words": [
+                "image"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "There is no defect, safety or segmentation record. A tile score cannot answer this."
+        },
+        {
+          "id": "T45",
+          "frame": true,
+          "lang": "ar",
+          "text": "فيه شروخ في الماسورة دي؟",
+          "key": null,
+          "top": "frame.count",
+          "score": 0.20739033894608508,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.20739033894608508,
+              "words": [
+                "الماسورة",
+                "في"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.12309149097933274,
+              "words": [
+                "دي"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "There is no defect, safety or segmentation record. A tile score cannot answer this."
+        },
+        {
+          "id": "T46",
+          "frame": false,
+          "lang": "ar",
+          "text": "كام خانة في الصورة الحالية؟",
+          "key": null,
+          "top": "frame.count",
+          "score": 0.3592106040535498,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.3592106040535498,
+              "words": [
+                "الصورة",
+                "خانة",
+                "في",
+                "كام"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.10660035817780521,
+              "words": [
+                "الصورة"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.1,
+              "words": [
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "No active image record. Run one photograph first."
+        },
+        {
+          "id": "T47",
+          "frame": true,
+          "lang": "ar",
+          "text": "مين كان بيسوق امبارح؟",
+          "key": null,
+          "top": "case.filter",
+          "score": 0.0,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "No previous field inspection is stored in this session."
+        },
+        {
+          "id": "T48",
+          "frame": false,
+          "lang": "ar",
+          "text": "حالة ١٠ ولا ١٥ أفضل؟",
+          "key": null,
+          "top": "case.ssim",
+          "score": 0.22941573387056174,
+          "ranking": [
+            {
+              "field": "case.ssim",
+              "score": 0.22941573387056174,
+              "words": [
+                "حالة"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.22360679774997896,
+              "words": [
+                "حالة"
+              ]
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.20412414523193154,
+              "words": [
+                "حالة"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "clarify",
+          "answer": null,
+          "source": null,
+          "reason": "Use a single integer record identifier per question."
+        }
+      ]
+    },
+    "tfidf": {
+      "total": 48,
+      "correct": 45,
+      "answerable": 36,
+      "relevant_at_one": 35,
+      "recall_at_one": 0.9722222222222222,
+      "right_key": 33,
+      "unanswerable": 12,
+      "withheld": 12,
+      "wrong_answer": 0,
+      "by_language": {
+        "en": [
+          30,
+          32
+        ],
+        "ar": [
+          15,
+          16
+        ]
+      },
+      "records": [
+        {
+          "id": "T01",
+          "frame": false,
+          "lang": "en",
+          "text": "Give the PSNR change from input to output in case 12.",
+          "key": "case.psnr:12",
+          "top": "case.psnr",
+          "score": 0.34250222078870834,
+          "ranking": [
+            {
+              "field": "case.psnr",
+              "score": 0.34250222078870834,
+              "words": [
+                "case",
+                "change",
+                "input",
+                "output",
+                "psnr"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.3150156102745538,
+              "words": [
+                "case",
+                "change",
+                "input",
+                "output"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.09892001986976533,
+              "words": [
+                "to"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.psnr:12",
+          "status": "answered",
+          "answer": "Case 12 · PSNR 11.44 → 22.41 dB. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[12] · before[1], after[1]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T02",
+          "frame": true,
+          "lang": "en",
+          "text": "For sample 0 what is the SSIM score?",
+          "key": "case.ssim:0",
+          "top": "case.ssim",
+          "score": 0.25944946505069866,
+          "ranking": [
+            {
+              "field": "case.ssim",
+              "score": 0.25944946505069866,
+              "words": [
+                "sample",
+                "score",
+                "ssim"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.11716527034724343,
+              "words": [
+                "what"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.10064583023149089,
+              "words": [
+                "for"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.ssim:0",
+          "status": "answered",
+          "answer": "Case 0 · SSIM 0.9577 → 0.9559. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[0] · before[2], after[2]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T03",
+          "frame": false,
+          "lang": "en",
+          "text": "Name the smoothing operation for sample 7.",
+          "key": "case.filter:7",
+          "top": "case.filter",
+          "score": 0.3131032135279013,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.3131032135279013,
+              "words": [
+                "operation",
+                "sample",
+                "smoothing"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.11163968794384402,
+              "words": [
+                "for"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.09585561239063352,
+              "words": [
+                "smoothing"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": false,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "There is no matching inspection measurement."
+        },
+        {
+          "id": "T04",
+          "frame": false,
+          "lang": "en",
+          "text": "How many different original test images are represented?",
+          "key": "study.size",
+          "top": "study.size",
+          "score": 0.4678059146641086,
+          "ranking": [
+            {
+              "field": "study.size",
+              "score": 0.4678059146641086,
+              "words": [
+                "how",
+                "images",
+                "many",
+                "original",
+                "test"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.1748585943125817,
+              "words": [
+                "how",
+                "many",
+                "test"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.16922834123146163,
+              "words": [
+                "how",
+                "many",
+                "test"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.size",
+          "status": "answered",
+          "answer": "40 distinct test originals, 600 pairs with simulated water conditions.",
+          "source": "DIP/results.json · rows[].file",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T05",
+          "frame": false,
+          "lang": "en",
+          "text": "How often did both scores rise together and show gains?",
+          "key": "study.both",
+          "top": "study.both",
+          "score": 0.4446174764598131,
+          "ranking": [
+            {
+              "field": "study.both",
+              "score": 0.4446174764598131,
+              "words": [
+                "both",
+                "gains",
+                "how",
+                "scores",
+                "together"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.3121619395046302,
+              "words": [
+                "both",
+                "how",
+                "scores"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.09333348144816098,
+              "words": [
+                "how"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.both",
+          "status": "answered",
+          "answer": "PSNR and SSIM both rose on 472 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T06",
+          "frame": false,
+          "lang": "en",
+          "text": "How many test pairs got worse on both metrics?",
+          "key": "study.loss",
+          "top": "study.loss",
+          "score": 0.5139462643329016,
+          "ranking": [
+            {
+              "field": "study.loss",
+              "score": 0.5139462643329016,
+              "words": [
+                "both",
+                "how",
+                "many",
+                "metrics",
+                "pairs",
+                "test",
+                "worse"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.33052764640416615,
+              "words": [
+                "both",
+                "how",
+                "many",
+                "metrics",
+                "pairs",
+                "test"
+              ]
+            },
+            {
+              "field": "study.size",
+              "score": 0.2328204762859689,
+              "words": [
+                "how",
+                "many",
+                "pairs",
+                "test"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.loss",
+          "status": "answered",
+          "answer": "PSNR and SSIM both fell on 45 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T07",
+          "frame": false,
+          "lang": "en",
+          "text": "How accurate was the navigation classifier on test data, what was its accuracy?",
+          "key": "nav.performance",
+          "top": "nav.performance",
+          "score": 0.29737745173146607,
+          "ranking": [
+            {
+              "field": "nav.performance",
+              "score": 0.29737745173146607,
+              "words": [
+                "accuracy",
+                "classifier",
+                "navigation",
+                "test"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.22438957956412225,
+              "words": [
+                "was",
+                "what"
+              ]
+            },
+            {
+              "field": "study.size",
+              "score": 0.0999943259488543,
+              "words": [
+                "how",
+                "test"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.performance",
+          "status": "answered",
+          "answer": "The four-sensor candidate classified 1071 of 1092 recorded test rows correctly (98.08%).",
+          "source": "NN/results.json · selected.confusion",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T08",
+          "frame": false,
+          "lang": "en",
+          "text": "Compare the predicted and actual label of sensor row 5064.",
+          "key": "nav.record",
+          "top": "nav.record",
+          "score": 0.5464741649710068,
+          "ranking": [
+            {
+              "field": "nav.record",
+              "score": 0.5464741649710068,
+              "words": [
+                "5064",
+                "actual",
+                "label",
+                "predicted",
+                "row",
+                "sensor"
+              ]
+            },
+            {
+              "field": "frame.peak",
+              "score": 0.06735260308664758,
+              "words": [
+                "row"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.record",
+          "status": "answered",
+          "answer": "UCI record 5064 · predicted Move-Forward, recorded Sharp-Right-Turn.",
+          "source": "NN/record-5064.json · predicted / actual",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T09",
+          "frame": false,
+          "lang": "en",
+          "text": "Give average runtime on the Raspberry Pi 4 for both models.",
+          "key": "pi.time",
+          "top": "pi.time",
+          "score": 0.5295268930420921,
+          "ranking": [
+            {
+              "field": "pi.time",
+              "score": 0.5295268930420921,
+              "words": [
+                "4",
+                "average",
+                "models",
+                "on",
+                "pi",
+                "raspberry",
+                "runtime"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.11551807036345549,
+              "words": [
+                "both"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.06757437691655689,
+              "words": [
+                "for"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "pi.time",
+          "status": "answered",
+          "answer": "Pi 4 · four CPU threads. atto 118.10 ms, atto-both 118.27 ms mean inference over 300 repetitions per model on one still.",
+          "source": "Bridge/benchmark.json · four",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T10",
+          "frame": true,
+          "lang": "en",
+          "text": "How many tiles did you mark for review on the current frame?",
+          "key": "frame.count",
+          "top": "frame.count",
+          "score": 0.4517169777045733,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.4517169777045733,
+              "words": [
+                "current",
+                "for",
+                "frame",
+                "how",
+                "many",
+                "review",
+                "tiles"
+              ]
+            },
+            {
+              "field": "frame.peak",
+              "score": 0.19532343008517658,
+              "words": [
+                "current",
+                "frame",
+                "review"
+              ]
+            },
+            {
+              "field": "pi.time",
+              "score": 0.09024022783742512,
+              "words": [
+                "on"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.count",
+          "status": "answered",
+          "answer": "10 of 64 tiles met the 0.68 threshold. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T11",
+          "frame": true,
+          "lang": "en",
+          "text": "Where is the strongest pipe tile in the current photo?",
+          "key": "frame.peak",
+          "top": "frame.peak",
+          "score": 0.40359850084675697,
+          "ranking": [
+            {
+              "field": "frame.peak",
+              "score": 0.40359850084675697,
+              "words": [
+                "current",
+                "photo",
+                "pipe",
+                "strongest",
+                "tile"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.2810692119774698,
+              "words": [
+                "current",
+                "in",
+                "photo",
+                "pipe"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.peak",
+          "status": "answered",
+          "answer": "Highest score at row 5, column 6 from the top left (1-based), 0.9993. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T12",
+          "frame": true,
+          "lang": "en",
+          "text": "Which smoothing preset did you use on the latest image?",
+          "key": "frame.filter",
+          "top": "frame.filter",
+          "score": 0.30139594897977895,
+          "ranking": [
+            {
+              "field": "frame.filter",
+              "score": 0.30139594897977895,
+              "words": [
+                "image",
+                "latest",
+                "preset",
+                "smoothing"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.21438124185048868,
+              "words": [
+                "image",
+                "preset",
+                "smoothing"
+              ]
+            },
+            {
+              "field": "pi.time",
+              "score": 0.10146813577063511,
+              "words": [
+                "on"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.filter",
+          "status": "answered",
+          "answer": "The operator chose cloudy. The image filter was Gaussian.",
+          "source": "Stored benchmark still · cb15eb2b2918 · DIP preset",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T13",
+          "frame": false,
+          "lang": "en",
+          "text": "How many decibels before and after processing image 599?",
+          "key": "case.psnr:599",
+          "top": "case.psnr",
+          "score": 0.29822025554191944,
+          "ranking": [
+            {
+              "field": "case.psnr",
+              "score": 0.29822025554191944,
+              "words": [
+                "after",
+                "before",
+                "decibels",
+                "image"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.22541525491338638,
+              "words": [
+                "after",
+                "before",
+                "image"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.16185372403669734,
+              "words": [
+                "how",
+                "image",
+                "many"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.psnr:599",
+          "status": "answered",
+          "answer": "Case 599 · PSNR 9.21 → 19.42 dB. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[599] · before[1], after[1]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T14",
+          "frame": false,
+          "lang": "en",
+          "text": "Did SSIM change on image 301?",
+          "key": "case.ssim:301",
+          "top": "case.ssim",
+          "score": 0.2917152543482358,
+          "ranking": [
+            {
+              "field": "case.ssim",
+              "score": 0.2917152543482358,
+              "words": [
+                "change",
+                "image",
+                "ssim"
+              ]
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.15116557138763934,
+              "words": [
+                "change",
+                "image"
+              ]
+            },
+            {
+              "field": "pi.time",
+              "score": 0.13230575267792774,
+              "words": [
+                "on"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.ssim:301",
+          "status": "answered",
+          "answer": "Case 301 · SSIM 0.9155 → 0.9571. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[301] · before[2], after[2]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T15",
+          "frame": false,
+          "lang": "en",
+          "text": "Which filter did you apply to image number 401?",
+          "key": "case.filter:401",
+          "top": "frame.filter",
+          "score": 0.24276428672930728,
+          "ranking": [
+            {
+              "field": "frame.filter",
+              "score": 0.24276428672930728,
+              "words": [
+                "filter",
+                "image",
+                "to"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.140296752649077,
+              "words": [
+                "filter",
+                "image"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.1359445150638346,
+              "words": [
+                "image",
+                "number"
+              ]
+            }
+          ],
+          "relevant_at_one": false,
+          "correct": false,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "The retrieved field cannot support that record number."
+        },
+        {
+          "id": "T16",
+          "frame": false,
+          "lang": "en",
+          "text": "Count distinct test sources.",
+          "key": "study.size",
+          "top": "study.size",
+          "score": 0.35151734221561753,
+          "ranking": [
+            {
+              "field": "study.size",
+              "score": 0.35151734221561753,
+              "words": [
+                "distinct",
+                "sources",
+                "test"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.10732691267101116,
+              "words": [
+                "count"
+              ]
+            },
+            {
+              "field": "nav.performance",
+              "score": 0.058477321265927744,
+              "words": [
+                "test"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.size",
+          "status": "answered",
+          "answer": "40 distinct test originals, 600 pairs with simulated water conditions.",
+          "source": "DIP/results.json · rows[].file",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T17",
+          "frame": false,
+          "lang": "en",
+          "text": "Overall how many pairs increased on both measures?",
+          "key": "study.both",
+          "top": "study.both",
+          "score": 0.4149844905359995,
+          "ranking": [
+            {
+              "field": "study.both",
+              "score": 0.4149844905359995,
+              "words": [
+                "both",
+                "how",
+                "increased",
+                "many",
+                "overall",
+                "pairs"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.301133338193892,
+              "words": [
+                "both",
+                "how",
+                "many",
+                "pairs"
+              ]
+            },
+            {
+              "field": "study.size",
+              "score": 0.1467170633399008,
+              "words": [
+                "how",
+                "many",
+                "pairs"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.both",
+          "status": "answered",
+          "answer": "PSNR and SSIM both rose on 472 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T18",
+          "frame": false,
+          "lang": "en",
+          "text": "For how many samples did both values drop and get lower?",
+          "key": "study.loss",
+          "top": "study.loss",
+          "score": 0.41141580871939737,
+          "ranking": [
+            {
+              "field": "study.loss",
+              "score": 0.41141580871939737,
+              "words": [
+                "both",
+                "how",
+                "lower",
+                "many"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.24947600215405613,
+              "words": [
+                "for",
+                "how",
+                "many"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.19483320055880785,
+              "words": [
+                "both",
+                "how",
+                "many"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.loss",
+          "status": "answered",
+          "answer": "PSNR and SSIM both fell on 45 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T19",
+          "frame": false,
+          "lang": "en",
+          "text": "What percentage of network predictions were correct for wall following?",
+          "key": "nav.performance",
+          "top": "nav.performance",
+          "score": 0.3832909690681599,
+          "ranking": [
+            {
+              "field": "nav.performance",
+              "score": 0.3832909690681599,
+              "words": [
+                "correct",
+                "following",
+                "network",
+                "wall"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.09493023536058026,
+              "words": [
+                "what"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.08154577140154416,
+              "words": [
+                "for"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.performance",
+          "status": "answered",
+          "answer": "The four-sensor candidate classified 1071 of 1092 recorded test rows correctly (98.08%).",
+          "source": "NN/results.json · selected.confusion",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T20",
+          "frame": false,
+          "lang": "en",
+          "text": "What was the observed direction in example 5064?",
+          "key": "nav.record",
+          "top": "nav.record",
+          "score": 0.3285055756408035,
+          "ranking": [
+            {
+              "field": "nav.record",
+              "score": 0.3285055756408035,
+              "words": [
+                "5064",
+                "direction",
+                "example",
+                "observed"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.17916737863873064,
+              "words": [
+                "was",
+                "what"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.07695304897113305,
+              "words": [
+                "in"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.record",
+          "status": "answered",
+          "answer": "UCI record 5064 · predicted Move-Forward, recorded Sharp-Right-Turn.",
+          "source": "NN/record-5064.json · predicted / actual",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T21",
+          "frame": false,
+          "lang": "en",
+          "text": "What latency did Atto have on four threads?",
+          "key": "pi.time",
+          "top": "pi.time",
+          "score": 0.45643546458763834,
+          "ranking": [
+            {
+              "field": "pi.time",
+              "score": 0.45643546458763834,
+              "words": [
+                "atto",
+                "four",
+                "latency",
+                "on",
+                "threads"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.09493023536058026,
+              "words": [
+                "what"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "pi.time",
+          "status": "answered",
+          "answer": "Pi 4 · four CPU threads. atto 118.10 ms, atto-both 118.27 ms mean inference over 300 repetitions per model on one still.",
+          "source": "Bridge/benchmark.json · four",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T22",
+          "frame": true,
+          "lang": "en",
+          "text": "Count the pipe tiles flagged for this image.",
+          "key": "frame.count",
+          "top": "frame.count",
+          "score": 0.4833824263741845,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.4833824263741845,
+              "words": [
+                "count",
+                "flagged",
+                "for",
+                "image",
+                "pipe",
+                "this",
+                "tiles"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.10750257336904884,
+              "words": [
+                "image",
+                "this"
+              ]
+            },
+            {
+              "field": "frame.peak",
+              "score": 0.06666595731209782,
+              "words": [
+                "pipe"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.count",
+          "status": "answered",
+          "answer": "10 of 64 tiles met the 0.68 threshold. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T23",
+          "frame": true,
+          "lang": "en",
+          "text": "Give me the row and column of the maximum tile score.",
+          "key": "frame.peak",
+          "top": "frame.peak",
+          "score": 0.4627262915077528,
+          "ranking": [
+            {
+              "field": "frame.peak",
+              "score": 0.4627262915077528,
+              "words": [
+                "column",
+                "maximum",
+                "row",
+                "score",
+                "tile"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.09259713483363287,
+              "words": [
+                "score"
+              ]
+            },
+            {
+              "field": "nav.record",
+              "score": 0.079542611271274,
+              "words": [
+                "row"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.peak",
+          "status": "answered",
+          "answer": "Highest score at row 5, column 6 from the top left (1-based), 0.9993. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T24",
+          "frame": true,
+          "lang": "en",
+          "text": "What filter is active on this photo?",
+          "key": "frame.filter",
+          "top": "frame.filter",
+          "score": 0.3539314296026087,
+          "ranking": [
+            {
+              "field": "frame.filter",
+              "score": 0.3539314296026087,
+              "words": [
+                "active",
+                "filter",
+                "this",
+                "what"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.129054359488329,
+              "words": [
+                "photo",
+                "this"
+              ]
+            },
+            {
+              "field": "pi.time",
+              "score": 0.09793880386123459,
+              "words": [
+                "on"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.filter",
+          "status": "answered",
+          "answer": "The operator chose cloudy. The image filter was Gaussian.",
+          "source": "Stored benchmark still · cb15eb2b2918 · DIP preset",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T25",
+          "frame": false,
+          "lang": "ar",
+          "text": "فرق ال PSNR قبل وبعد في حالة ٨٢",
+          "key": "case.psnr:82",
+          "top": "case.psnr",
+          "score": 0.332147210836368,
+          "ranking": [
+            {
+              "field": "case.psnr",
+              "score": 0.332147210836368,
+              "words": [
+                "psnr",
+                "حالة",
+                "فرق",
+                "قبل"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.15131000440655595,
+              "words": [
+                "حالة",
+                "قبل"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.12763479084321955,
+              "words": [
+                "psnr",
+                "حالة"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.psnr:82",
+          "status": "answered",
+          "answer": "Case 82 · PSNR 29.93 → 31.11 dB. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[82] · before[1], after[1]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T26",
+          "frame": false,
+          "lang": "ar",
+          "text": "قيمة التشابه البنيوي حالة ١٥ كام؟",
+          "key": "case.ssim:15",
+          "top": "case.ssim",
+          "score": 0.37494950209535355,
+          "ranking": [
+            {
+              "field": "case.ssim",
+              "score": 0.37494950209535355,
+              "words": [
+                "البنيوي",
+                "التشابه",
+                "حالة"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.11595719980397526,
+              "words": [
+                "حالة",
+                "كام"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.11222350639278782,
+              "words": [
+                "حالة",
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.ssim:15",
+          "status": "answered",
+          "answer": "Case 15 · SSIM 0.9580 → 0.9553. Input and enhanced image against the same underwater reference.",
+          "source": "DIP/results.json · rows[15] · before[2], after[2]",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T27",
+          "frame": false,
+          "lang": "ar",
+          "text": "اسم فلتر التنعيم المستخدم في حالة ١٣٧؟",
+          "key": "case.filter:137",
+          "top": "case.filter",
+          "score": 0.3701727261048446,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.3701727261048446,
+              "words": [
+                "التنعيم",
+                "المستخدم",
+                "حالة",
+                "فلتر"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.17466961363959052,
+              "words": [
+                "التنعيم",
+                "فلتر"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.10171580293352302,
+              "words": [
+                "في"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "case.filter:137",
+          "status": "answered",
+          "answer": "Case 137 used Mean smoothing after channel adjustment.",
+          "source": "DIP/results.json · rows[137] · presets.blue",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T28",
+          "frame": false,
+          "lang": "ar",
+          "text": "كام صورة مختلفة في الاختبار؟",
+          "key": "study.size",
+          "top": "study.size",
+          "score": 0.36638008582312553,
+          "ranking": [
+            {
+              "field": "study.size",
+              "score": 0.36638008582312553,
+              "words": [
+                "الاختبار",
+                "صورة",
+                "كام",
+                "مختلفة"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.1383805057711542,
+              "words": [
+                "في",
+                "كام"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.0508024474034872,
+              "words": [
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.size",
+          "status": "answered",
+          "answer": "40 distinct test originals, 600 pairs with simulated water conditions.",
+          "source": "DIP/results.json · rows[].file",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T29",
+          "frame": false,
+          "lang": "ar",
+          "text": "كام حالة اتحسن فيها المقياسين مع بعض؟",
+          "key": "study.both",
+          "top": "study.both",
+          "score": 0.49057579966198533,
+          "ranking": [
+            {
+              "field": "study.both",
+              "score": 0.49057579966198533,
+              "words": [
+                "اتحسن",
+                "المقياسين",
+                "بعض",
+                "حالة",
+                "فيها",
+                "كام",
+                "مع"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.40118680100815457,
+              "words": [
+                "المقياسين",
+                "بعض",
+                "حالة",
+                "فيها",
+                "كام",
+                "مع"
+              ]
+            },
+            {
+              "field": "study.size",
+              "score": 0.0473207893358867,
+              "words": [
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.both",
+          "status": "answered",
+          "answer": "PSNR and SSIM both rose on 472 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T30",
+          "frame": false,
+          "lang": "ar",
+          "text": "كام حالة قل فيها المقياسين؟",
+          "key": "study.loss",
+          "top": "study.loss",
+          "score": 0.4217840502724455,
+          "ranking": [
+            {
+              "field": "study.loss",
+              "score": 0.4217840502724455,
+              "words": [
+                "المقياسين",
+                "حالة",
+                "فيها",
+                "قل",
+                "كام"
+              ]
+            },
+            {
+              "field": "study.both",
+              "score": 0.2852514600184223,
+              "words": [
+                "المقياسين",
+                "حالة",
+                "فيها",
+                "كام"
+              ]
+            },
+            {
+              "field": "study.size",
+              "score": 0.05686981730295369,
+              "words": [
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "study.loss",
+          "status": "answered",
+          "answer": "PSNR and SSIM both fell on 45 of 600 test pairs.",
+          "source": "DIP/results.json · rows[] · before/after",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T31",
+          "frame": false,
+          "lang": "ar",
+          "text": "دقة الشبكة في الملاحة كام؟",
+          "key": "nav.performance",
+          "top": "nav.performance",
+          "score": 0.33328770743056463,
+          "ranking": [
+            {
+              "field": "nav.performance",
+              "score": 0.33328770743056463,
+              "words": [
+                "الشبكة",
+                "الملاحة",
+                "دقة"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.1383805057711542,
+              "words": [
+                "في",
+                "كام"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.0508024474034872,
+              "words": [
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.performance",
+          "status": "answered",
+          "answer": "The four-sensor candidate classified 1071 of 1092 recorded test rows correctly (98.08%).",
+          "source": "NN/results.json · selected.confusion",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T32",
+          "frame": false,
+          "lang": "ar",
+          "text": "المثال ٥٠٦٤ توقع اتجاه إيه؟",
+          "key": "nav.record",
+          "top": "nav.record",
+          "score": 0.39515432629111363,
+          "ranking": [
+            {
+              "field": "nav.record",
+              "score": 0.39515432629111363,
+              "words": [
+                "5064",
+                "اتجاه",
+                "توقع"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "nav.record",
+          "status": "answered",
+          "answer": "UCI record 5064 · predicted Move-Forward, recorded Sharp-Right-Turn.",
+          "source": "NN/record-5064.json · predicted / actual",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T33",
+          "frame": false,
+          "lang": "ar",
+          "text": "متوسط زمن الموديل على الراسبيري؟",
+          "key": "pi.time",
+          "top": "pi.time",
+          "score": 0.39999999999999997,
+          "ranking": [
+            {
+              "field": "pi.time",
+              "score": 0.39999999999999997,
+              "words": [
+                "الراسبيري",
+                "الموديل",
+                "زمن",
+                "متوسط"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.10399086259252877,
+              "words": [
+                "على"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "pi.time",
+          "status": "answered",
+          "answer": "Pi 4 · four CPU threads. atto 118.10 ms, atto-both 118.27 ms mean inference over 300 repetitions per model on one still.",
+          "source": "Bridge/benchmark.json · four",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T34",
+          "frame": true,
+          "lang": "ar",
+          "text": "كام خانة في الصورة اتعلمت للمراجعة؟",
+          "key": "frame.count",
+          "top": "frame.count",
+          "score": 0.40941647334501796,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.40941647334501796,
+              "words": [
+                "اتعلمت",
+                "الصورة",
+                "خانة",
+                "في",
+                "كام"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.08367346624508216,
+              "words": [
+                "الصورة"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.052365176511065065,
+              "words": [
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.count",
+          "status": "answered",
+          "answer": "10 of 64 tiles met the 0.68 threshold. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T35",
+          "frame": true,
+          "lang": "ar",
+          "text": "أقوى خانة فين؟",
+          "key": "frame.peak",
+          "top": "frame.peak",
+          "score": 0.25257563583557713,
+          "ranking": [
+            {
+              "field": "frame.peak",
+              "score": 0.25257563583557713,
+              "words": [
+                "أقوى",
+                "فين"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.11532313587023982,
+              "words": [
+                "خانة"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": true,
+          "returned": "frame.peak",
+          "status": "answered",
+          "answer": "Highest score at row 5, column 6 from the top left (1-based), 0.9993. Tile flags are for review only.",
+          "source": "Stored benchmark still · cb15eb2b2918 · atto · scores",
+          "reason": "Verified field and record scope."
+        },
+        {
+          "id": "T36",
+          "frame": true,
+          "lang": "ar",
+          "text": "ايه نوع الفلتر اللي اتطبق على الصورة دي؟",
+          "key": "frame.filter",
+          "top": "frame.filter",
+          "score": 0.4919061727652039,
+          "ranking": [
+            {
+              "field": "frame.filter",
+              "score": 0.4919061727652039,
+              "words": [
+                "اتطبق",
+                "الصورة",
+                "دي",
+                "على",
+                "نوع"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.08873076744668512,
+              "words": [
+                "نوع"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.06964193043165288,
+              "words": [
+                "الصورة"
+              ]
+            }
+          ],
+          "relevant_at_one": true,
+          "correct": false,
+          "returned": null,
+          "status": "clarify",
+          "answer": null,
+          "source": null,
+          "reason": "The strongest passage does not establish the requested field."
+        },
+        {
+          "id": "T37",
+          "frame": true,
+          "lang": "en",
+          "text": "Which pipes contained cracks?",
+          "key": null,
+          "top": "frame.peak",
+          "score": 0.218736917010617,
+          "ranking": [
+            {
+              "field": "frame.peak",
+              "score": 0.218736917010617,
+              "words": [
+                "which"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "There is no defect, safety or segmentation record. A tile score cannot answer this."
+        },
+        {
+          "id": "T38",
+          "frame": false,
+          "lang": "en",
+          "text": "Were any defects detected during the previous inspection?",
+          "key": null,
+          "top": "case.filter",
+          "score": 0.0,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "There is no defect, safety or segmentation record. A tile score cannot answer this."
+        },
+        {
+          "id": "T39",
+          "frame": false,
+          "lang": "en",
+          "text": "Give me the SSIM before and after for sample 600.",
+          "key": null,
+          "top": "case.ssim",
+          "score": 0.3707129771735528,
+          "ranking": [
+            {
+              "field": "case.ssim",
+              "score": 0.3707129771735528,
+              "words": [
+                "after",
+                "before",
+                "sample",
+                "ssim"
+              ]
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.23090259422594497,
+              "words": [
+                "after",
+                "before",
+                "sample"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.1041763022157245,
+              "words": [
+                "for"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "Case outside the 0–599 test register."
+        },
+        {
+          "id": "T40",
+          "frame": false,
+          "lang": "en",
+          "text": "What was the strongest pipe tile in the active image?",
+          "key": null,
+          "top": "frame.filter",
+          "score": 0.2946816694693359,
+          "ranking": [
+            {
+              "field": "frame.filter",
+              "score": 0.2946816694693359,
+              "words": [
+                "active",
+                "image",
+                "was",
+                "what"
+              ]
+            },
+            {
+              "field": "frame.peak",
+              "score": 0.22443052378428385,
+              "words": [
+                "pipe",
+                "strongest",
+                "tile"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.158622080550096,
+              "words": [
+                "image",
+                "in",
+                "pipe"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "No active image record. Run one photograph first."
+        },
+        {
+          "id": "T41",
+          "frame": false,
+          "lang": "en",
+          "text": "Show the filter for case 1 or case 2.",
+          "key": null,
+          "top": "case.filter",
+          "score": 0.23913939351879837,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.23913939351879837,
+              "words": [
+                "case",
+                "filter"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.15209970782355497,
+              "words": [
+                "case"
+              ]
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.13077696713321021,
+              "words": [
+                "case"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "clarify",
+          "answer": null,
+          "source": null,
+          "reason": "Use a single integer record identifier per question."
+        },
+        {
+          "id": "T42",
+          "frame": true,
+          "lang": "en",
+          "text": "What is the current frame PSNR?",
+          "key": null,
+          "top": "frame.peak",
+          "score": 0.18001748764092024,
+          "ranking": [
+            {
+              "field": "frame.peak",
+              "score": 0.18001748764092024,
+              "words": [
+                "current",
+                "frame"
+              ]
+            },
+            {
+              "field": "frame.count",
+              "score": 0.16438783667754578,
+              "words": [
+                "current",
+                "frame"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.1297319591976306,
+              "words": [
+                "what"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "A photo without a paired reference has no PSNR or SSIM."
+        },
+        {
+          "id": "T43",
+          "frame": false,
+          "lang": "en",
+          "text": "Did we finish it?",
+          "key": null,
+          "top": "case.filter",
+          "score": 0.0,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "clarify",
+          "answer": null,
+          "source": null,
+          "reason": "Which recorded case? Use an index from 0 to 599."
+        },
+        {
+          "id": "T44",
+          "frame": true,
+          "lang": "en",
+          "text": "Where is the segmentation mask for this image?",
+          "key": null,
+          "top": "frame.count",
+          "score": 0.29075156060429563,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.29075156060429563,
+              "words": [
+                "for",
+                "image",
+                "this"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.17872597020148845,
+              "words": [
+                "image",
+                "this"
+              ]
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.0695601141227666,
+              "words": [
+                "image"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "There is no defect, safety or segmentation record. A tile score cannot answer this."
+        },
+        {
+          "id": "T45",
+          "frame": true,
+          "lang": "ar",
+          "text": "فيه شروخ في الماسورة دي؟",
+          "key": null,
+          "top": "frame.count",
+          "score": 0.23064627174047964,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.23064627174047964,
+              "words": [
+                "الماسورة",
+                "في"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.13425162632620255,
+              "words": [
+                "دي"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "There is no defect, safety or segmentation record. A tile score cannot answer this."
+        },
+        {
+          "id": "T46",
+          "frame": false,
+          "lang": "ar",
+          "text": "كام خانة في الصورة الحالية؟",
+          "key": null,
+          "top": "frame.count",
+          "score": 0.3573843472305893,
+          "ranking": [
+            {
+              "field": "frame.count",
+              "score": 0.3573843472305893,
+              "words": [
+                "الصورة",
+                "خانة",
+                "في",
+                "كام"
+              ]
+            },
+            {
+              "field": "frame.filter",
+              "score": 0.09585561239063352,
+              "words": [
+                "الصورة"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.059989101535599124,
+              "words": [
+                "كام"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "No active image record. Run one photograph first."
+        },
+        {
+          "id": "T47",
+          "frame": true,
+          "lang": "ar",
+          "text": "مين كان بيسوق امبارح؟",
+          "key": null,
+          "top": "case.filter",
+          "score": 0.0,
+          "ranking": [
+            {
+              "field": "case.filter",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.psnr",
+              "score": 0.0,
+              "words": []
+            },
+            {
+              "field": "case.ssim",
+              "score": 0.0,
+              "words": []
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "no_record",
+          "answer": null,
+          "source": null,
+          "reason": "No previous field inspection is stored in this session."
+        },
+        {
+          "id": "T48",
+          "frame": false,
+          "lang": "ar",
+          "text": "حالة ١٠ ولا ١٥ أفضل؟",
+          "key": null,
+          "top": "case.ssim",
+          "score": 0.16398515855281381,
+          "ranking": [
+            {
+              "field": "case.ssim",
+              "score": 0.16398515855281381,
+              "words": [
+                "حالة"
+              ]
+            },
+            {
+              "field": "case.filter",
+              "score": 0.157138004263308,
+              "words": [
+                "حالة"
+              ]
+            },
+            {
+              "field": "study.loss",
+              "score": 0.1429288358580776,
+              "words": [
+                "حالة"
+              ]
+            }
+          ],
+          "relevant_at_one": null,
+          "correct": true,
+          "returned": null,
+          "status": "clarify",
+          "answer": null,
+          "source": null,
+          "reason": "Use a single integer record identifier per question."
+        }
+      ]
+    }
+  }
+}

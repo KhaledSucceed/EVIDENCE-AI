@@ -2,21 +2,12 @@
 import {records} from './manifest.mjs';
 import {example,forwardLayout,fromHistory,argmax} from './measure.mjs';
 import {verifiedTrace,models} from './request.mjs';
+import {read as verifiedBytes} from '../scene/replay-bank.mjs';
 
 
 export const ids=[12,0,2,120,122,132,599];
 const check=(x,v)=>{if(!x)throw Error('Check failed · '+v)};
 const close=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every((x,i)=>Math.abs(x-b[i])<1e-8);
-async function read(name){
- const [path,expected]=records[name],r=await fetch('./'+path,{credentials:'omit',signal:AbortSignal.timeout(24000)});
- if(!r.ok)throw Error('HTTP '+r.status+' · '+name);
- const b=await r.arrayBuffer();
- if(crypto.subtle){
-   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
-   check(digest===expected,'reload this edition · '+name);
- }else throw Error('Use the secure review link to check the data.');
- return JSON.parse(new TextDecoder().decode(b))
-}
 // Four whole-frame measurements and a reference label. Never render a photo.
 function badge(k,d){
  const sheet=document.createElement('canvas');sheet.width=320;sheet.height=180;
@@ -33,10 +24,24 @@ function badge(k,d){
 export async function loadBank(status){
  const bank={},o=example(),files=Object.keys(records);let loaded=0;
  const ds={action:{state:'idle'},trial:{state:'idle'},comparison:{state:'idle'}};
- await Promise.all(files.map(async k=>{
-    const obj=await read(k);bank[k]=obj;ds[k]={state:'ready',value:obj};
-    status('Checking the measured data…',.26*(++loaded/files.length))
- }));
+ const stop=new AbortController(),sizes=new Map();
+ let lastUpdate=0;
+ try{
+   await Promise.all(files.map(async k=>{
+     const [path,hash]=records[k];
+     const bytes=await verifiedBytes(path,hash,stop.signal,(size,retry)=>{
+       sizes.set(k,size);
+       if(performance.now()-lastUpdate<180&&(!retry||size))return;
+       lastUpdate=performance.now();
+       const kb=Math.floor([...sizes.values()].reduce((a,b)=>a+b,0)/1024);
+       const msg=retry&&!size?'Retrying '+k+'…':'Reading evidence · '+kb.toLocaleString('en')+' KiB';
+       status(msg,.26*loaded/files.length)
+     });
+     const obj=JSON.parse(new TextDecoder().decode(bytes));
+     bank[k]=obj;ds[k]={state:'ready',value:obj};
+     status('Verified '+(++loaded)+' of '+files.length+' records…',.26*loaded/files.length)
+   }))
+ }catch(e){stop.abort();throw e}
  const {mission:m,history:h,navigation:n,observations:ob}=bank;
  check(ob.images.rows.length===600&&ob.distance.rows.length===1092,'observations');
  check(m.rows.length===129&&m.missed.length===6&&models.every(k=>m.training[k].history.length===180),'language histories');
@@ -86,10 +91,10 @@ export async function loadBank(status){
    o.mAttempts[0]={draft:q.input,answer:q,issue:'',expect:q.expected||''};o.mAttempts[1]={draft:m.traces.negated.input,answer:m.traces.negated,issue:'',expect:''};o.mSlot=0;
  }
  function reset(){
-    Object.assign(o,example());setFrame(12);setRow(5064);choose('0');o.metricCase=0;o.epoch=98
+    Object.assign(o,example());o.recheck=null;setFrame(12);setRow(5064);choose('0');o.metricCase=0;o.epoch=98
  }
  reset();
- const api={ds,ready:key=>bank[key]??null,plotSample:()=>null,
+  const api={ds,ready:key=>bank[key]??null,plotSample:()=>null,sweepAt:j=>sweep[j],
    active(i){return i===15||i===16?fromHistory(h,o,i):i===17&&o.metres?bank.trial:bank.record}
  };
  return {bank,o,api,choose,setFrame,setRow,setSweep,reset}

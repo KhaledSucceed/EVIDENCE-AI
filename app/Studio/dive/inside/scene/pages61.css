@@ -1,0 +1,55 @@
+/* Static edition. Use the same inspection stage, speaker header and type scale. */
+@media(max-width:740px){[data-course61="AIE241"] #scene #bring60 span:after{content:"Ask"}}
+#deck61 .websplit61{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(285px,1fr);gap:clamp(20px,4vw,84px);align-items:start;flex:1;max-width:1660px;margin:0 auto;width:100%}
+#deck61 .websplit61 section{min-width:0}
+#deck61 .websplit61 p,#deck61 .websplit61 details,#deck61 #alertWeb61,#deck61 #tileWeb61{color:var(--muted);font-size:var(--sm);line-height:1.45;margin:.47em 0}
+#deck61 .websplit61 #captionWeb61,#deck61 #tileWeb61{color:var(--mint);font-size:var(--font);font-weight:550}
+#deck61 .websplit61 details summary{color:var(--brass);cursor:pointer}
+#deck61 #alertWeb61.bad61{color:var(--brass)}
+#deck61 .browserbar61{margin:0;gap:.45em}
+#deck61 .browserbar61 button,#deck61 .browserbar61 select{min-height:36px}
+#deck61 .webglass61{position:relative;width:min(100%,calc(46dvh * var(--ratio)));margin:1em auto;cursor:crosshair;line-height:0;background:#031415;border:1px solid var(--hair)}
+#deck61 .webglass61 canvas{position:static;opacity:1;display:block;width:100%;height:auto;pointer-events:auto;touch-action:manipulation}
+#deck61 .webglass61 i{pointer-events:none;position:absolute;transform:translate(-50%,-50%);height:16px;width:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #021921,0 0 0 3px #04222485,inset 0 0 0 1px #021921}
+#deck61 .websplit61 #pixel61{display:grid;grid-template-columns:min-content minmax(0,1fr);align-items:center;gap:10px}
+#deck61 .websplit61 #patch61{--cell61:clamp(29px,3.1vw,52px);position:static;transform:none;max-height:none;pointer-events:auto}
+#deck61 .websplit61 #gridbar61 button{min-height:34px}
+#deck61 .websplit61 #webfacts61{grid-column:1/-1;min-width:0}
+#deck61 .websplit61 #webfacts61 table{width:100%;table-layout:fixed;font-size:var(--sm);border-collapse:collapse}
+#deck61 .websplit61 #webfacts61 button{min-height:31px;padding:.22em .55em}
+#deck61 .websplit61 #webfacts61 th:first-child{width:29%;text-align:left}
+#deck61 #webfacts61 th,#deck61 #webfacts61 td{border-bottom:1px solid var(--hair)}
+#deck61 .websplit61 #pixel61 .calculation61{grid-template-columns:1fr 1fr}
+#deck61 .distinct61{width:min(47dvh,36vw);aspect-ratio:1;background-color:#11323a}
+#deck61 .distinct61 i.flag61{background:#87dfbf}
+#deck61 .bottomWeb61{padding-top:8px}
+#deck61 .bottomWeb61 button{min-height:32px}
+#deck61 .questionWeb61{grid-template-columns:minmax(0,.93fr) minmax(0,1.16fr);max-width:1360px}
+#deck61 .questionWeb61 .switch61{gap:6px;margin:.75em 0}
+#deck61 .questionWeb61 :is(button,select){min-height:36px}
+#deck61 .questionWeb61 :is(label,small){color:var(--muted);font-size:var(--sm)}
+#deck61 #tilesWeb61{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,55dvh);margin:.76em auto;gap:3px}
+#deck61 #tilesWeb61 button{aspect-ratio:1;min-height:0;width:100%;padding:0;border-radius:5px;font-weight:450;background:color-mix(in srgb,#337584 var(--tone),#07232a);color:#bcdbd7}
+#deck61 #tilesWeb61 button.yes61{background:var(--mint);color:var(--ink);font-weight:700}
+#deck61 #tilesWeb61 button[aria-pressed=true]{outline:3px solid var(--brass);outline-offset:-3px}
+#deck61 #wordsWeb61{resize:vertical;width:100%;font-size:max(16px,var(--font));line-height:1.4;margin-top:.4em;border-color:#aed3ce9c}
+#deck61 #resultWeb61{padding:1em 0;line-height:1.46;border-block:1px solid var(--hair);overflow-wrap:anywhere}
+#deck61 #resultWeb61 b{font-size:1.1em;color:var(--mint)}
+#deck61 #resultWeb61 .piecesWeb61{font-size:1.25em;display:flex;flex-wrap:wrap;gap:.4em;margin:.5em 0}
+#deck61 .piecesWeb61 bdi{color:var(--brass);border-bottom:1px solid var(--hair)}
+#deck61 .websplit61 .feedbackWeb61 button{margin:.25em}
+@media(max-width:820px){
+ #deck61 .websplit61,#deck61 .questionWeb61{grid-template-columns:minmax(0,1fr);gap:16px}
+ #deck61 .websplit61 #patch61{--cell61:32px}
+ #deck61 .distinct61{width:min(41dvh,65vw)}
+ #deck61 #tilesWeb61{width:min(100%,39dvh)}
+ #deck61 .websplit61 #pixel61{margin:.5em 0}
+ #deck61 .websplit61 #webfacts61 table{font-size:14px}
+ #deck61 .bottomWeb61{flex-wrap:wrap}
+ #deck61 .websplit61 #webfacts61 button{font-size:13px}
+}
+@media(max-width:380px){
+ #deck61 .websplit61 #webfacts61 table{font-size:12px}
+ #deck61 .websplit61 #webfacts61 button{font-size:12px;padding:.12em}
+ #deck61 .websplit61 #pixel61 .calculation61{grid-template-columns:1fr}
+}

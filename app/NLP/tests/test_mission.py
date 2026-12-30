@@ -7,6 +7,10 @@ import tempfile
 import unittest
 import sys
 import copy
+if __package__:
+    from .independent import verify_extension
+else:
+    from independent import verify_extension
 
 BASE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BASE))
@@ -168,8 +172,22 @@ class Review(unittest.TestCase):
         self.assertEqual(archive['comparisons'],m.evaluate())
         self.assertEqual(archive['audit'],m.audit_splits())
         self.assertEqual(archive['challenge'],m.challenge())
-        self.assertEqual(archive['pos'],json.loads(json.dumps(m.full_huric_pos_evaluation())))
-        self.assertEqual(m.digest(m.__file__),archive['implementation'])
+        # The frozen CPython 3.11 run accumulated its F1 scores sequentially.
+        # Some interpreters sum floats differently. Prove BOTH exact results
+        # independently, including all per-tag numbers and all predictions.
+        old_pos = json.loads(json.dumps(archive['pos']))
+        new_pos = json.loads(json.dumps(m.full_huric_pos_evaluation()))
+        for name, old in old_pos['models'].items():
+            new = new_pos['models'][name]
+            self.assertEqual(old['per_class'], new['per_class'])
+            scores = [r['f1'] for r in old['per_class']]
+            sequential = 0.0
+            for score in scores:
+                sequential += score
+            self.assertEqual(old.pop('macro_f1'), sequential / len(scores), name)
+            self.assertEqual(new.pop('macro_f1'), sum(scores) / len(scores), name)
+        self.assertEqual(old_pos, new_pos)
+        self.assertTrue(verify_extension(m.HERE,archive['implementation']))
         self.assertEqual(m.digest(m.HERE/'model.json'),archive['model'])
 
 if __name__=='__main__':unittest.main(verbosity=2)

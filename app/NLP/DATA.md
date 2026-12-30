@@ -1,8 +1,34 @@
+# Current role and evidence study
+
+For the current discussion use [the data register](../../DATA.md), [role protocol](readback/protocol.json) and [question protocol](readback/qa-protocol.json). The 129 requests described below belong to the earlier sentence classifier only.
+
+## Historical controls
+
+---
+
 # Data access and provenance
 
 ## Authored mission requests
 
 [commands.csv](commands.csv) contains English requests authored from the EVIDENCE-AI mission specification. The fixed label order is navigate, enhance, nav_report, vision_report, reject. Row numbering is zero-based after the header. Every training class has 15 examples and every validation class has four. Test support is 6, 6, 6, 6 and 10. No microphone recording or independent operator study is claimed. See [the protocol](protocol.json) and [audit](main.py#L817-L868).
+
+## Ground directions
+
+[turns.csv](steering/turns.csv) contains 280 separately authored typed examples, with English and Egyptian Arabic text, label, split, language, origin and phrase group. These are classroom instructions, independent of the 129 English inspection examples, HuRIC annotations, robot telemetry and images. Use [the fixed protocol](steering/protocol.json) and [validation plan](steering/validation-plan.json). Only 168 rows fit the models. The other 56 validation and 56 test examples have separate roles. The five-class Transformer reuses the original 129 inspection requests. [Source and evaluation instructions](Transformer.md).
+
+## Paired supervision
+
+In CP51 the two archived sources retain all their rows and splits. The following CSV files contain **additional authored requests**, with one affirmative and one negative per pair. Work on a single task at a time. No camera, microphone, actual rider or live user supplied these rows. OpenAI Codex assisted in writing the examples and the implementation.
+
+| Source | Inspection | Ground | Purpose |
+| --- | ---: | ---: | --- |
+| [train.csv](negation/train.csv) | 64 | 64 | Join only the training split for paired models |
+| [validation.csv](negation/validation.csv) | 16 | 16 | Join only validation to select the new checkpoints |
+| [challenge.csv](negation/challenge.csv) | 48 | 48 | Extra evaluation after fitting, kept out of vocabulary and selection |
+
+`task` chooses the label set. `language` marks the wording, `pair` links two forms and `expected` is the target. New prohibitions have the label `reject`. The two tasks do not share a model or vocabulary. The [separation check](main.py#L1917-L1946) rejects repeated token sequences across the additions and against 421 existing task and practice inputs. Phrase patterns can still recur. The 656 HuRIC sentences remain part of the separate language study. They are not these training rows.
+
+[Protocol](negation/protocol.json) · [Six fitted models](negation/models.json) · [Raw evaluation](negation/evaluation.json) · [Commands](Transformer.md#replay-and-reproduce-cp51)
 
 ## HuRIC 2.1
 
@@ -17,3 +43,5 @@ The experiment holds out each complete English source release. It counts 656 sen
 ## File integrity and access
 
 The implementation and input hashes are stored in [results.json](results.json). The CLI rejects inconsistent measurements. The [independent checks](tests/independent.py) examine frozen predictions and reconstruct the original tag comparisons. Keep the private team version separate from any future public submission. Before wider distribution, confirm redistribution rights for retained project data and parameters. No instructor pages, local paths, hardware identifiers or credentials are needed.
+
+The public QA protocol omits the local filename of the visual example. The freeze and evaluation files reflect that metadata change. All predictions and scores are unchanged. See the [scored comparison set](contrast/README.md) for its publication details.

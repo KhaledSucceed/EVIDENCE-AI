@@ -1,0 +1,19 @@
+{
+  "source": "Authored development and reserved test questions. The fields, titles and limits are project configuration. No natural question log or multilingual claim.",
+  "systems": [
+    "counts",
+    "tfidf"
+  ],
+  "selection": "Choose by correct end-to-end records on validation, then relevant field at rank one on answerable queries, then the first system. No fitted threshold. No edits from test scores.",
+  "reference": "One evidence field or null when the system should withhold. A case ID is part of the expected answer key. Count a missing field as a miss. A null key does not distinguish clarification from refusal.",
+  "retrieval": "Recall@1 uses the highest cosine score before validation on questions with a field. Include failures to answer. Order ties by field identifier. No positive overlap counts as a miss. Report validation and final answers independently.",
+  "validation": "Record the first three retrieved field identifiers, lexical similarities and final field key. Answers are formatted from the locked files or the single recorded fixture. This measures field and case correctness, not generated language quality.",
+  "fixture": "Stored benchmark still from the timing run, Atto, cloudy. The file is part of the visual training collection. No visual accuracy estimate. An empty session has no frame.",
+  "bindings": [
+    "passages.json",
+    "evidence-lock.json",
+    "fixture.json",
+    "questions-validation.json",
+    "qa-protocol.json"
+  ]
+}

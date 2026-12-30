@@ -3,7 +3,7 @@ import {environment} from './atrium.mjs';
 import {station} from './cutaway.mjs';
 import {vaultLight,vaultUniforms,gallery} from './vault.mjs';
 import {bench} from './bench.mjs';
-import {rover} from '../../vehicle.mjs';
+import {rover,eye as frontElement} from '../../vehicle.mjs';
 import {lensPass} from '../../optics.mjs';
 import {shots,course} from '../core/route.mjs';
 import {atPosition} from '../core/direction.mjs';
@@ -12,7 +12,7 @@ import {picture} from './image/picture.mjs';
 import {signals,hiddenPosition} from './network/neurons.mjs';
 import {elbow,lossCenter} from './network/anatomy.mjs';
 import {language} from './language/language.mjs';
-import {operator} from './operator.mjs';
+import {operator} from './operator.mjs?v=47';
 import {checkpoints} from './crossings.mjs';
 import {engrave} from './casting.mjs';
 
@@ -20,6 +20,29 @@ import {engrave} from './casting.mjs';
 // In particular 9–17 share a physical network. We fly through it twice.
 // The start and end share one dry inspection bay and the original rover.
 export const still=(n)=>n<1.61||n>32.85;
+function openingRing(craft,camera){
+ const matrix=new T.Matrix4(),point=v(),shape=[];
+ const rim=Array.from({length:80},(_,i)=>{
+   const theta=2*Math.PI*i/80;
+   return v(frontElement[0]+.444*Math.cos(theta),frontElement[1]+.444*Math.sin(theta),frontElement[2]+.037)
+ });
+ return (p,width,height)=>{
+    if(p<=.173||p>=.726)return '';
+    craft.updateWorldMatrix(true,false);
+    matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(craft.matrixWorld);
+    const closing=ease(.173,.432,p);
+    for(let i=0;i<rim.length;i++){
+       point.copy(rim[i]).applyMatrix4(matrix);
+       if(!(point.z>0&&point.z<1))return '';
+       const a=2*Math.PI*i/rim.length;
+       const radius=Math.hypot(width,height)*.53*(1-closing);
+       const x=width*(.5+point.x*.5*closing)+Math.cos(a)*radius;
+       const y=height*(.5-point.y*.5*closing)-Math.sin(a)*radius;
+       shape[i]=x.toFixed(1)+'px '+y.toFixed(1)+'px'
+    }
+    return 'polygon('+shape.join(',')+')'
+ }
+}
 function tangent(a,b,c,k){
  const h=b[0]-a[0],g=c[0]-b[0];
  if(!h||!g)return 0;
@@ -43,12 +66,13 @@ function cameraScore(){
   // pos  target x/y/z      azimuth, elevation, radius, full width, optical centre x/y, roll
   // Approach the lens across the dry inspection bench.
   [0,0,.32,1.853+.72*s.optic,.874,.231,3.882,3.442,.702,.464,-.102],
-  [.135,0,.32,2.36,.742,.217,3.84,3.8,.719,.498,-.077],
-  [.31,.128,.266,.871,.814,.133,7.42,8.26,.553,.432,-.067],
-  [.507, .214,.181,.3, .696,.198,8.16,10.05,.544,.38,-.052],
-  [.687,.018,.242,1.431, .332,.088,4.92,5.74,.572,.439,.052],
-  [.79,0,.297,1.63, .165,.05,3.39,3.96,.69,.481,.017],
-  [1,0,.32,1.82,.025,0,2.31,2.54,.675,.48,.012],
+  [.294,0,.32,2.18,.062,.011,1.57,1.83,.531,.492,.003],
+  [.461,0,.32,2.06,.014,.005,2.02,2.36,.501,.50,.007],
+  [.608,.072,.293,1.472,.265,.136,3.89,4.41,.558,.458,-.061],
+  [.781,.094,.16,.65,.591,.283,6.64,7.35,.623,.409,-.041],
+  [1,0,.024,.28,.666,.327,7.18,8.51,.697,.446,-.019],
+  [1.13,0,.184,.862,.17,.16,5.174,5.31,.677,.451,.019],
+  [1.219,0,.312,1.713,.023,.028,2.54,2.824,.675,.472,.009],
   [1.29,0,.32,1.82,.002,0,1.12,1.29,.641,.49,0],
   [1.5,0,.32,1.82,0,0,.343,.465,.695,.5,0],
   [1.64,0,.29,-1.14,0,0,2.94,3.61,.515,.49,0],
@@ -211,10 +235,10 @@ function twilight(scene){
 }
 function palette(p){
  const stop=[[0,[.17,.82,.81]],[4.5,[.13,.71,.79]],[7,[.12,.59,.77]],[9,[.31,.6,1]],
-   [13,[.78,.34,.27]],[14,[.59,.48,.97]],[16,[.24,.62,.94]],[18,[.57,.32,.64]],[19,[.31,.42,.73]],[20,[.23,.37,.77]],
-    [21,[.43,.32,.9]],[22,[.34,.37,.79]],[23,[.47,.27,.57]],[24,[.27,.37,.79]],
-    [25,[.16,.56,.61]],[26,[.24,.29,.64]],[27,[.61,.29,.19]],[28,[.6,.32,.29]],
-    [29,[.31,.37,.64]],[30,[.43,.27,.7]],[31,[.28,.45,.68]],[32,[.34,.39,.69]],[34,[.18,.91,.72]]];
+   [13,[.78,.34,.27]],[14,[.59,.48,.97]],[16,[.24,.62,.94]],[18,[.16,.68,.69]],[19,[.14,.55,.74]],[20,[.13,.49,.72]],
+    [21,[.21,.65,.74]],[22,[.212,.55,.71]],[23,[.18,.7,.69]],[24,[.16,.56,.77]],
+    [25,[.11,.58,.64]],[26,[.14,.54,.68]],[27,[.65,.325,.176]],[28,[.18,.51,.65]],
+    [29,[.18,.57,.65]],[30,[.17,.69,.63]],[31,[.15,.55,.73]],[32,[.17,.65,.62]],[34,[.18,.91,.72]]];
  let i=0;while(i<stop.length-2&&p>stop[i+1][0])i++;
  return stop[i][1].map((n,j)=>mix(n,stop[i+1][1][j],ease(stop[i][0],stop[i+1][0],p)))
 }
@@ -226,6 +250,10 @@ export function makeCinema(canvas,onProblem){
  if(!canvas.getContext('webgl2',attributes)&&!canvas.getContext('webgl',attributes))
    throw Error('This browser does not offer WebGL.');
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false});
+ // Software WebGL can spend tens of seconds drawing invisible warm-up
+ // frames. Keep the same scene and camera, but render only requested views.
+ const context=renderer.getContext(),info=context.getExtension('WEBGL_debug_renderer_info');
+ const software=!!info&&/swiftshader|llvmpipe|software rasterizer/i.test(context.getParameter(info.UNMASKED_RENDERER_WEBGL));
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.07;
  renderer.debug.onShaderError=(gl,prg,vs,fs)=>{
    const info=[gl.getProgramInfoLog(prg),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs)].join(' ');
@@ -236,14 +264,38 @@ export function makeCinema(canvas,onProblem){
  const ocean=environment(renderer,scene,innerWidth<700,false);
  const body=rover(scene),craft=course?null:body,optic=body.userData.optics,model=station(scene);
  body.visible=!course;
+ // The same copper casing and light balance as the dry-bench camera study.
+ scene.environmentIntensity=.56;
+ const treated=new Set();
+ ocean.exterior.traverse(m=>{
+   if(!m.isMesh||!m.material||treated.has(m.material))return;
+   treated.add(m.material);
+   if(m.material.isShaderMaterial)m.material.fragmentShader=m.material.fragmentShader.replace('gl_FragColor=vec4(c,1.)','gl_FragColor=vec4(c*.37,1.)');
+   else if(m.material.color)m.material.color.multiplyScalar(.38)
+ });
+ body.traverse(m=>{
+   if(m.material?.color?.getHex()===0xffa112){
+     m.material.color.setHex(0xbc681d);m.material.metalness=.72;m.material.roughness=.34
+   }
+ });
+ const beams=scene.children.filter(m=>m.isDirectionalLight);
+ beams[0].intensity=2.35;beams[1].intensity=5.02;beams[2].intensity=1.52;
+ scene.children.find(m=>m.isHemisphereLight).intensity=.61;
  const lens=craft&&lensPass(renderer,camera),cutaway=mechanism(body),aperture=craft&&passage(renderer);
  const drawing=new T.Vector2(),cloud=twilight(scene),snow=flakes(scene);
  const insideSpace=group(scene);
  const mobileBench=bench(insideSpace,body);
  const boundary=!course?checkpoints(insideSpace):null;
- const scans=(!course||course==='CSE281')?picture(insideSpace):null;
+ const photoSpace=group(insideSpace),wordSpace=group(insideSpace);
+ const scans=(!course||course==='CSE281')?picture(photoSpace):null;
+ // The opening cut passes the rendered illustration through the actual radius of
+ // the rover model's front optic. Project points with the same camera and offsets
+ // so reversing, resizing and changing a saved viewpoint keep both images aligned.
+ const opening=craft?openingRing(craft,camera):null;
+ const instrumentSpace=group(insideSpace);
+ let showInstrument;
  const network=(!course||course==='AIE231')?signals(insideSpace):null;
- const words=(!course||course==='AIE241')?language(insideSpace):null,review=craft&&operator(craft);
+ const words=(!course||course==='AIE241')?language(wordSpace):null,review=craft&&operator(craft);
  const lamps=scene.children.filter(a=>a.isLight).map(o=>[o,o.intensity]);
  let width=0,height=0,lastScale=0,ratio=1,compact=false,px=1,frustum=1,stats={};
  // Resize only on a viewport, pixel ratio or director change. Reading
@@ -270,6 +322,7 @@ export function makeCinema(canvas,onProblem){
    device=dpr;
    width=w;height=h;ratio=w/h;compact=ratio<=1.08||w<500||w<670&&h>500;lastScale=s.res;
    px=Math.min(Math.sqrt((compact?1200000:2150000)/(w*h)),(devicePixelRatio||1)*s.res,compact?2:1.65);
+   if(software)px=Math.min(px,Math.sqrt(230400/(w*h)));
    renderer.setPixelRatio(px);renderer.setSize(w,h,false);renderer.getDrawingBufferSize(drawing);
  }
  function project(group,point){
@@ -436,17 +489,26 @@ export function makeCinema(canvas,onProblem){
    snow(t,s.particles*inside,px,tint);
    const data={...ctx,mark,pick,projectedPick,edge,compact,camera,width,height,px,frustum,focus,project};
    data.seam=boundary?.(data)??0;
-   scans?.draw(data);network?.(data);words?.(data);
+   const instrument=ctx.instrument;
+   instrumentSpace.visible=!!instrument;
+   photoSpace.visible=wordSpace.visible=!instrument;
+   if(instrument){
+     showInstrument??=instrument.build(instrumentSpace);
+     showInstrument(data,instrument.data)
+   }else{
+     scans?.draw(data);network?.(data);words?.(data)
+   }
    data.bench=mobileBench(data,[cx,cy],d,inside,[az,el,roll]);
    const outer=p<18?data:{...data,p:p>32?p-10:18};
    review?.draw(outer);
+   view.returnLens=outer.returnLens??null;
    // Keep the camera, scientific state and picking in sync. When the
    // full-screen iris is opaque, only its surface can reach the viewer.
    const hiddenScene=aperture&&!outer.path?.exterior&&shutterAmount(outer.p,outer.seam)===1;
    if(!hiddenScene)updateVisible();
    if(hiddenScene){
       stats={calls:0,triangles:0}
-   }else if(lens&&craft.visible&&s.res>.67){
+   }else if(lens&&!software&&craft.visible&&s.res>.67){
       const [calls,triangles]=lens(scene,Math.max(.04,d-mix(.025,1.16,ease(3.3,7.8,d))-.214*openLens),ease(4.8,2,d)*(.95-openLens*.48),cx,cy,inside*.97);
       stats={calls,triangles}
    }else{
@@ -457,7 +519,8 @@ export function makeCinema(canvas,onProblem){
    if(plate){stats.calls+=plate.calls;stats.triangles+=plate.triangles}
    const tunnel=aperture?.(outer,drawing,cx,cy);
    if(tunnel){stats.calls+=tunnel.calls;stats.triangles+=tunnel.triangles}
-   Object.assign(view,stats,{bench:data.bench,typeBed:data.typeBed??null,caliper:data.caliper??null,stock:data.stock??null,survey:data.survey??null,quality:data.quality??null,reviewGate:data.reviewGate??null,boundary:data.boundary??null,fixture:data.fixture??null,specimen:data.specimen??null,experiment:data.experiment??null,transfer:data.transfer??null,pose:{yaw:s.yaw,tilt:s.tilt,roll:s.roll||0,zoom:s.zoom,shift:s.shift,rise:s.rise,light:s.light},center:[cx,cy],at:p,camera:camera.position.toArray(),look:focus.toArray(),fov:camera.fov,px,
+   view.window61=motion&&opening?opening(p,width,height):'';
+   Object.assign(view,stats,{resultPlate:outer.resultPlate??null,registered61:data.registered61??null,bench:data.bench,typeBed:data.typeBed??null,caliper:data.caliper??null,stock:data.stock??null,survey:data.survey??null,quality:data.quality??null,reviewGate:data.reviewGate??null,boundary:data.boundary??null,fixture:data.fixture??null,specimen:data.specimen??null,experiment:data.experiment??null,transfer:data.transfer??null,pose:{yaw:s.yaw,tilt:s.tilt,roll:s.roll||0,zoom:s.zoom,shift:s.shift,rise:s.rise,light:s.light},center:[cx,cy],at:p,camera:camera.position.toArray(),look:focus.toArray(),fov:camera.fov,px,
      triangles:stats.triangles,renderer:renderer.capabilities.isWebGL2?'WebGL2':'WebGL',compact,
      width,height,count:picks.length,links:edgeTracks.length,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures});
    return notes
@@ -468,6 +531,11 @@ export function makeCinema(canvas,onProblem){
  const breathe=()=>globalThis.scheduler?.yield?.()??new Promise(resolve=>setTimeout(resolve,0));
  async function prepare(ctx,progress){
    const {api}=ctx;
+   if(software){
+     progress('Opening the selected 3D view…',.95);
+     await breathe();
+     return
+   }
    const jobs=[];
    const compile=root=>{
      if(renderer.compileAsync){
@@ -476,6 +544,9 @@ export function makeCinema(canvas,onProblem){
    };
    progress('Focusing the optics…',0);
    await breathe();
+   // Prime the actual lab apparatus before the first camera pass. This includes
+   // the metal tube and instanced flag shaders that only appear at 20 and 30.
+   if(ctx.primer)showInstrument??=ctx.primer.build(instrumentSpace);
    compile(insideSpace);compile(model.root);compile(body);compile(ocean.exterior);
    if(craft){
      const active=renderer.getRenderTarget();
@@ -515,7 +586,9 @@ export function makeCinema(canvas,onProblem){
    if(network&&api.ready('record'))work.push(['Tracing the saved network…',[8,8.5,9.48,10.6,11.65,12.64,13.51,14.52,15.485,15.72,16.5]]);
    if(boundary&&api.ready('record')&&api.ready('mission'))work.push(['Linking the three studies…',[7.5,17.5,32.5]]);
    if(network&&api.ready('observations')&&api.ready('history'))work.push(['Verifying the comparison…',[[16,1],[16,2]]]);
-   if(words&&api.ready('mission')){
+   if(ctx.primer){
+     work.push(['Focusing on language and evidence…',[18,20,24,25,28,30]]);
+   }else if(words&&api.ready('mission')){
      work.push(['Aligning the request with the model…',[18,19,20,21,22,23,24,25]],
        ['Preparing the recorded decisions…',[26,27,28,29,30,31,32]],
         ['Following the evidence…',[18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5]])
@@ -535,7 +608,8 @@ export function makeCinema(canvas,onProblem){
        for(const p of positions){
          const [where,mode]=Array.isArray(p)?p:[p,0];
          const o=mode==='quality'?{...ctx.o,metricCase:120}:mode?{...ctx.o,evidenceView:mode}:ctx.o;
-         drawFrame({...ctx,o,p:where,t:0,dt:0,motion:false});
+         const instrument=ctx.primer&&where>=18&&where<=32&&Number.isInteger(where)?ctx.primer.at(where):null;
+         drawFrame({...ctx,instrument,o,p:where,t:0,dt:0,motion:false});
          if(performance.now()-cut>=9){await breathe();cut=performance.now()}
        }
      }
@@ -564,7 +638,21 @@ export function makeCinema(canvas,onProblem){
    }
    previousView=null
  }
- const render=drawFrame;
+ // On a software driver allow at most one in-flight camera draw. The
+ // next render takes the latest scroll position, even after a direction change.
+ let pendingFrame=null;
+ function render(ctx){
+   if(!software||!context.fenceSync)return drawFrame(ctx);
+   if(pendingFrame){
+     const state=context.clientWaitSync(pendingFrame,0,0);
+     if(state===context.TIMEOUT_EXPIRED)return null;
+     context.deleteSync(pendingFrame);pendingFrame=null
+   }
+   const tags=drawFrame(ctx);
+   pendingFrame=context.fenceSync(context.SYNC_GPU_COMMANDS_COMPLETE,0);
+   context.flush();
+   return tags
+ }
  function displayStation(ctl,s,dt,t){
    resize(s);
    if(!ctl.box||!width||!height)return false;
@@ -658,5 +746,15 @@ export function makeCinema(canvas,onProblem){
      links:edgeTracks.length,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures});
    return notes
  }
- return {render,displayStation,endStation,prepare,pickAt,view,hover,picks,edgeTracks,drawStudy,studyPick,endStudy,ready:ocean.ready}
+ const boards=new Map();
+ function drawReview(build,state){
+   resize(state.settings);
+   if(!width||!height)return;
+   if(!boards.has(build))boards.set(build,build(scene.environment));
+   const board=boards.get(build);
+   const {space,eye,pose}=board.draw(state,width,height);
+   renderer.render(space,eye);
+   return {...pose,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}
+ }
+ return {software,drawReview,render,displayStation,endStation,prepare,pickAt,view,hover,picks,edgeTracks,drawStudy,studyPick,endStudy,ready:ocean.ready}
 }

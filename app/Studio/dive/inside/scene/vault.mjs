@@ -16,8 +16,8 @@ export function gallery(u,p,s){
  const yellow=tint([.774,.604,.364],[.943,.439,.166],mind);
  const fire=.5+.5*Math.cos((p-12.36)*1.46);
  const hour=.5+.5*Math.sin(.969*p);
- u.wall.value.set(...tint(base,[.5,.379,.738],office));
- u.wash.value.set(...tint(yellow,[.867,.623,.438],office));
+ u.wall.value.set(...tint(base,[.135,.572,.625],office));
+ u.wash.value.set(...tint(yellow,[.776,.523,.313],office));
  u.aisle.value.set(mind-office,office,.5+.26*Math.sin(p*.867));
  u.depths.value.set(.238*p+.18*hour,.35+.44*fire,Math.sin(Math.PI*p)**2)
 }

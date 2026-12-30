@@ -1,0 +1,38 @@
+pair,category,label_a,label_b,text_a,text_b
+S01,scope,enhance,reject,The photo is not in the report. Please do restore the photo.,The photo is in the report. Please do not restore the photo.
+S02,scope,enhance,reject,Do enhance this picture. This is not the current picture.,Do not enhance this picture. This is the current picture.
+S03,scope,enhance,reject,The underwater image was not tested. Do improve the image.,The underwater image was tested. Do not improve the image.
+S04,scope,navigate,reject,Do recommend a movement. The direction is not safe.,Do not recommend a movement. The direction is safe.
+S05,scope,navigate,reject,This is not the wall. Please do suggest a direction.,This is the wall. Please do not suggest a direction.
+S06,scope,navigate,reject,Do navigate now. The rover is not at the wall.,Do not navigate now. The rover is at the wall.
+S07,scope,nav_report,reject,The network was not tested. Please do show the NN report.,The network was tested. Please do not show the NN report.
+S08,scope,nav_report,reject,Do display the navigation results. The navigation model is not in the report.,Do not display the navigation results. The navigation model is in the report.
+S09,scope,nav_report,reject,This is not the current report. Do retrieve the navigation evidence.,This is the current report. Do not retrieve the navigation evidence.
+S10,scope,vision_report,reject,Do give me the restoration results. The image is not in the report.,Do not give me the restoration results. The image is in the report.
+S11,scope,vision_report,reject,The camera was not tested. Please do display the DIP evidence.,The camera was tested. Please do not display the DIP evidence.
+S12,scope,vision_report,reject,Please do show the visibility report. The picture is not current.,Please do not show the visibility report. The picture is current.
+E01,explicit,enhance,reject,Please do improve the underwater picture for me.,Please do not improve the underwater picture for me.
+E02,explicit,enhance,reject,Do restore this camera image now.,Do not restore this camera image now.
+E03,explicit,navigate,reject,Do suggest the current direction for me.,Do not suggest the current direction for me.
+E04,explicit,navigate,reject,Please do recommend a movement now.,Please do not recommend a movement now.
+E05,explicit,nav_report,reject,Do show the NN evidence for me.,Do not show the NN evidence for me.
+E06,explicit,nav_report,reject,Please do retrieve the navigation results now.,Please do not retrieve the navigation results now.
+E07,explicit,vision_report,reject,Please do give me the DIP report now.,Please do not give me the DIP report now.
+E08,explicit,vision_report,reject,Do display the restoration evidence for me.,Do not display the restoration evidence for me.
+I01,implicit,enhance,reject,Please start image restoration now.,Please cancel image restoration now.
+I02,implicit,enhance,reject,Start the image enhancement pipeline.,Stop the image enhancement pipeline.
+I03,implicit,navigate,reject,Please start wall following now.,Please stop wall following now.
+I04,implicit,navigate,reject,Start navigation for me.,Cancel navigation for me.
+I05,implicit,nav_report,reject,Please retrieve the full NN report.,Please cancel the full NN report.
+I06,implicit,nav_report,reject,Display the current navigation report.,Cancel the current navigation report.
+I07,implicit,vision_report,reject,Give me the full visibility report.,Cancel the full visibility report.
+I08,implicit,vision_report,reject,Please display the current restoration report.,Please cancel the current restoration report.
+P01,paraphrase,enhance,enhance,Could you improve this underwater photo for me?,Please enhance this underwater photo for me.
+P02,paraphrase,enhance,enhance,Clarify the camera image for me.,Would you restore the camera image now?
+P03,paraphrase,navigate,navigate,Please recommend a direction for me now.,Could you suggest a direction for me now?
+P04,paraphrase,navigate,navigate,Can you recommend a movement for me?,Would you suggest a movement for me?
+P05,paraphrase,nav_report,nav_report,Please show the navigation evidence for me.,Could you display the navigation evidence for me?
+P06,paraphrase,nav_report,nav_report,Would you retrieve the NN report now?,Give me the NN report now please.
+P07,paraphrase,vision_report,vision_report,Please give me the visibility results now.,Could you show the visibility results now?
+P08,paraphrase,vision_report,vision_report,Retrieve the DIP report for me.,Would you display the DIP report for me?
+

@@ -15,7 +15,6 @@ hardware/training/rgb/datasets/
 hardware/training/rgb/prepared/
 scratch/
 node_modules/
-DIP/dataset.zip
 app/DIP/dataset.zip
 sample.zip
 review.json
@@ -26,6 +25,8 @@ fitted.json
 *.jpeg
 *.png
 *.mp4
+!app/Studio/dive/inside/scene/art/approach.mp4
+!app/Studio/dive/inside/scene/art/descent.mp4
 *.mov
 *.pdf
 !app/NLP/Mission-Intelligence.pdf

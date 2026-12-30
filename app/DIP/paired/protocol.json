@@ -1,0 +1,26 @@
+{
+  "study": "CSE281 / paired localisation / CP59",
+  "origin": "Team archive. Each reference is an underwater photograph. Three simulated water families each use five levels. No claims about other recording sites.",
+  "archive": "75ee6362c019f6a27f9dde51294384c50cf0780e0fd446efa8a4715dd8445213",
+  "upstream": "14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c",
+  "test": "No selection, fitting or threshold changes. Retrospective within-frame comparisons. CP50 and CP51 aggregate results were already known. Fit-source IDs excluded from the preset comparison.",
+  "frames": "60 valid test originals x 3 water families x 5 levels, full 640 x 360 throughout. One fixed dark-band locator and two checks, from the existing program.",
+  "filters": [
+    "raw",
+    "median",
+    "unsharp",
+    "filtered"
+  ],
+  "filter_detail": "One 3 x 3 median, one unsharp operation with the existing 5 x 5 Gaussian and k=0.5, or both in that order. Compare each against raw and both against each single stage. Compare CP51 retries separately.",
+  "visibility": [
+    "raw",
+    "point",
+    "spatial",
+    "corrected"
+  ],
+  "visibility_detail": "Subset of 40 originals x 15. Exclude first 20 sorted test sources used by the visibility study to select settings. Reuse its supplied family and fixed gain / offset and mean or Gaussian smoothing at native size. Recompute quality at native size. The historical 320 x 180 scores stay separate.",
+  "checks": "Count a middle hit only on a positive mask pixel at row 180 at the rounded middle position. Count a bottom hit when absolute error at row 359 is strictly less than 25 px. Both requires both hits. A withheld position fails both checks. No ROI chosen from reference data.",
+  "changes": "For each comparison count gain, loss, pass twice and fail twice on both, middle and bottom separately. Show by family and level, original group and retained position. Quality uses both higher, both lower, or other. No independence or significance claims.",
+  "examples": "Use the first indexed gain, loss, unchanged pass and unchanged miss where available. Include the first gain and loss after better quality, an unresolved hold, an incorrect recovery, and a controlled two-strip fixture. Never use these examples for tuning.",
+  "motor_output": false
+}

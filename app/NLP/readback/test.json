@@ -1,0 +1,1504 @@
+[
+  {
+    "id": "I0793",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e0",
+    "text": "inspect the pipe but do not enhance the image",
+    "roles": [
+      "want",
+      "other",
+      "target",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0794",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e0",
+    "text": "do not inspect the pipe but enhance the image",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0795",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e1",
+    "text": "inspect pipe a but do not enhance the photo",
+    "roles": [
+      "want",
+      "target",
+      "target",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0796",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e1",
+    "text": "do not inspect pipe a but enhance the photo",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0797",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e2",
+    "text": "inspect pipe b but do not enhance the frame",
+    "roles": [
+      "want",
+      "target",
+      "target",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0798",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e2",
+    "text": "do not inspect pipe b but enhance the frame",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0799",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e3",
+    "text": "inspect the pipes for cracks but do not enhance image",
+    "roles": [
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0800",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e3",
+    "text": "do not inspect the pipes for cracks but enhance image",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0801",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e4",
+    "text": "inspect the valves but do not restore the picture",
+    "roles": [
+      "want",
+      "other",
+      "target",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0802",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e4",
+    "text": "do not inspect the valves but restore the picture",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0803",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e5",
+    "text": "check the valve for damage but do not restore the image",
+    "roles": [
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0804",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e5",
+    "text": "do not check the valve for damage but restore the image",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0805",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e6",
+    "text": "check the pipes for leaks but do not improve the photo",
+    "roles": [
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0806",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e6",
+    "text": "do not check the pipes for leaks but improve the photo",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0807",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e7",
+    "text": "check pipe b for cracks but do not follow the wall",
+    "roles": [
+      "want",
+      "target",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0808",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e7",
+    "text": "do not check pipe b for cracks but follow the wall",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0809",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e8",
+    "text": "examine the pipe for damage but do not follow the pipe",
+    "roles": [
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0810",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e8",
+    "text": "do not examine the pipe for damage but follow the pipe",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0811",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e9",
+    "text": "examine the valves for leaks but do not follow the line",
+    "roles": [
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0812",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e9",
+    "text": "do not examine the valves for leaks but follow the line",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0813",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e10",
+    "text": "scan the valve but do not track the pipe",
+    "roles": [
+      "want",
+      "other",
+      "target",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0814",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e10",
+    "text": "do not scan the valve but track the pipe",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0815",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e11",
+    "text": "scan pipe a for damage but do not track the wall",
+    "roles": [
+      "want",
+      "target",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0816",
+    "split": "test",
+    "language": "en",
+    "form": "en-contrast",
+    "pair": "e11",
+    "text": "do not scan pipe a for damage but track the wall",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0817",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a0",
+    "text": "ممكن تفحص الماسورة بس اوعى تحسن الصورة",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "negator",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0818",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a0",
+    "text": "اوعى تفحص الماسورة بس ممكن تحسن الصورة",
+    "roles": [
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0819",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "افحص الماسورة ومتحسنش الصورة",
+    "roles": [
+      "want",
+      "target",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0820",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "ماتفحصش الماسورة بس حسن الصورة دلوقتي",
+    "roles": [
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0821",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a1",
+    "text": "ممكن تفحص المواسير عشان الشروخ بس اوعى تحسن اللقطة",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "negator",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0822",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a1",
+    "text": "اوعى تفحص المواسير عشان الشروخ بس ممكن تحسن اللقطة",
+    "roles": [
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0823",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "افحص المواسير عشان الشروخ ومتحسنش اللقطة",
+    "roles": [
+      "want",
+      "target",
+      "other",
+      "condition",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0824",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "ماتفحصش المواسير عشان الشروخ بس حسن اللقطة دلوقتي",
+    "roles": [
+      "avoid",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0825",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a2",
+    "text": "ممكن تفحص ماسورة أ بس اوعى توضح الصورة",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "target",
+      "other",
+      "negator",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0826",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a2",
+    "text": "اوعى تفحص ماسورة أ بس ممكن توضح الصورة",
+    "roles": [
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0827",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "افحص ماسورة أ ومتوضحش الصورة",
+    "roles": [
+      "want",
+      "target",
+      "target",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0828",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "ماتفحصش ماسورة أ بس وضح الصورة دلوقتي",
+    "roles": [
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0829",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a3",
+    "text": "ممكن تفحص ماسورة ب بس اوعى تظبط الصورة",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "target",
+      "other",
+      "negator",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0830",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a3",
+    "text": "اوعى تفحص ماسورة ب بس ممكن تظبط الصورة",
+    "roles": [
+      "negator",
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0831",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "افحص ماسورة ب ومتظبطش الصورة",
+    "roles": [
+      "want",
+      "target",
+      "target",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0832",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "ماتفحصش ماسورة ب بس ظبط الصورة دلوقتي",
+    "roles": [
+      "avoid",
+      "target",
+      "target",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0833",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a4",
+    "text": "ممكن تراجع المحبس بس اوعى تعدل اللقطة",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "negator",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0834",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a4",
+    "text": "اوعى تراجع المحبس بس ممكن تعدل اللقطة",
+    "roles": [
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0835",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "راجع المحبس ومتعدلش اللقطة",
+    "roles": [
+      "want",
+      "target",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0836",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "ماتراجعش المحبس بس عدل اللقطة دلوقتي",
+    "roles": [
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0837",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a5",
+    "text": "ممكن تراجع المواسير عشان التسريب بس اوعى تتبع الحيطة",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "negator",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0838",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a5",
+    "text": "اوعى تراجع المواسير عشان التسريب بس ممكن تتبع الحيطة",
+    "roles": [
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0839",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "راجع المواسير عشان التسريب ومتتبعش الحيطة",
+    "roles": [
+      "want",
+      "target",
+      "other",
+      "condition",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0840",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "ماتراجعش المواسير عشان التسريب بس اتبع الحيطة دلوقتي",
+    "roles": [
+      "avoid",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0841",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a6",
+    "text": "ممكن تراجع الصورة بس اوعى تتبع الخط",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "negator",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0842",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a6",
+    "text": "اوعى تراجع الصورة بس ممكن تتبع الخط",
+    "roles": [
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0843",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "راجع الصورة ومتتبعش الخط",
+    "roles": [
+      "want",
+      "target",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0844",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "ماتراجعش الصورة بس اتبع الخط دلوقتي",
+    "roles": [
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0845",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a7",
+    "text": "ممكن تشوف الماسورة عشان الشرخ بس اوعى تتابع الماسورة",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "negator",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0846",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a7",
+    "text": "اوعى تشوف الماسورة عشان الشرخ بس ممكن تتابع الماسورة",
+    "roles": [
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0847",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "شوف الماسورة عشان الشرخ ومتتابعش الماسورة",
+    "roles": [
+      "want",
+      "target",
+      "other",
+      "condition",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0848",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "ماتشوفش الماسورة عشان الشرخ بس تابع الماسورة دلوقتي",
+    "roles": [
+      "avoid",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0849",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a8",
+    "text": "ممكن تشوف المحابس بس اوعى تمشي جنب الحيطة",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0850",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-cue-position",
+    "pair": "a8",
+    "text": "اوعى تشوف المحابس بس ممكن تمشي جنب الحيطة",
+    "roles": [
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0851",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "شوف المحابس ومتمشيش جنب الحيطة",
+    "roles": [
+      "want",
+      "target",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0852",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-joined-negative",
+    "pair": "",
+    "text": "ماتشوفش المحابس بس امشي جنب الحيطة دلوقتي",
+    "roles": [
+      "avoid",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0853",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "kindly inspect the pipes for damage",
+    "roles": [
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0854",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "right away check pipe a for leaks",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0855",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "this time never inspect pipe b",
+    "roles": [
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "target"
+    ]
+  },
+  {
+    "id": "I0856",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "today examine the valve for cracks",
+    "roles": [
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0857",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "only restore the frame and then follow the wall",
+    "roles": [
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0858",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "this time follow the pipe but do not follow the line",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0859",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "first don't track the wall then improve the picture",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0860",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "please do not enhance the image and do not inspect the valves now",
+    "roles": [
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0861",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "first check the pipe for leaks then restore the image then track the line",
+    "roles": [
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition",
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "want",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0862",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "immediately inspect the valve for corrosion",
+    "roles": [
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0863",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "please survey the pipe for damage",
+    "roles": [
+      "other",
+      "want",
+      "other",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0864",
+    "split": "test",
+    "language": "en",
+    "form": "en-held-phrasing",
+    "pair": "",
+    "text": "please never polish the frame",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0865",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "لو ينفع وضح اللقطة دلوقتي",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other"
+    ]
+  },
+  {
+    "id": "I0866",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "دلوقتي متحسنش الصورة",
+    "roles": [
+      "other",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0867",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "يلا راجع الماسورة عشان التسريب",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0868",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "ما تتبعش الخط خالص وبعدين وضح الصورة",
+    "roles": [
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0869",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "لو تكرمت افحص المحبس عشان الشرخ",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0870",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "حالاً حسن الصورة بس اوعى تمشي جنب الحيطة",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "negator",
+      "avoid",
+      "other",
+      "target"
+    ]
+  },
+  {
+    "id": "I0871",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "ممكن تراجع المحابس بس ما تشوفش الصورة",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "negator",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0872",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "الأول حسن الصورة وبعدين راجع الماسورة وبعدها اتبع الخط",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "want",
+      "target",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0873",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "بلاش تحسن اللقطة",
+    "roles": [
+      "other",
+      "avoid",
+      "target"
+    ]
+  },
+  {
+    "id": "I0874",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "لو سمحت عاين المحبس",
+    "roles": [
+      "other",
+      "other",
+      "want",
+      "target"
+    ]
+  },
+  {
+    "id": "I0875",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "بسرعة افحص الماسورة عشان الصدأ",
+    "roles": [
+      "other",
+      "want",
+      "target",
+      "other",
+      "condition"
+    ]
+  },
+  {
+    "id": "I0876",
+    "split": "test",
+    "language": "arz",
+    "form": "arz-held-phrasing",
+    "pair": "",
+    "text": "خليك ما تتبعش الحيطة وبعدها ما تتبعش الخط",
+    "roles": [
+      "other",
+      "negator",
+      "avoid",
+      "target",
+      "other",
+      "negator",
+      "avoid",
+      "target"
+    ]
+  }
+]

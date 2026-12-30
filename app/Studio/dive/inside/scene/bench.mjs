@@ -133,6 +133,10 @@ export function bench(root,hero){
    // changes sides, the plinth swings through an arc under the projection.
    const layout=n=>{let [sx,sy,sw]=cradles[n]??fallbackSeat;
      if((sx<.5)!==(stopSide(n,edits)<0))sx=1-sx;
+     // Keep the rover clear of the language readouts on landscape phones.
+     if(n>=18&&n<=32&&height<490&&ratio>1.5){
+        sx=sx<.5?.067:.933;sy=.742;sw=.154
+     }
      return [sx,sy,sw]};
    const start=layout(a),end=layout(j);
    let x=mix(start[0],end[0],part),y=mix(start[1],end[1],part)-.213*passing*(1-node);

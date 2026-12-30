@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "title": "AIE241 · Command understanding and a simulated ground turn",
+  "scope": "Course-based Transformer experiments for review. No hardware, speech recognition or confirmed final acceptance.",
+  "course": "NLP Full Lec..pdf",
+  "lecture_sha256": "268fc9b09f6a1a0fad0b9f99205d48f01cba55fe589567773e0b0c7465954f9a",
+  "references": {
+    "tokenization": [
+      48,
+      49,
+      62,
+      68
+    ],
+    "encoding": [
+      126,
+      127,
+      130,
+      156,
+      158,
+      160
+    ],
+    "attention": [
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      140,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154
+    ],
+    "feedforward": [
+      130,
+      156,
+      157
+    ],
+    "classification": [
+      158,
+      160,
+      169
+    ],
+    "training": [
+      161,
+      212,
+      213
+    ],
+    "baseline": [
+      265,
+      266,
+      267
+    ],
+    "evaluation": [
+      101,
+      102,
+      103,
+      104
+    ]
+  },
+  "experiments": {
+    "steering": {
+      "input": "steering/turns.csv",
+      "sha256": "e39edc8cbf918d5213f717c4691175a944ae3ad5ca8e5cac8d003dc8a3c38e83",
+      "labels": [
+        "left",
+        "right",
+        "forward",
+        "follow",
+        "hold",
+        "reject"
+      ],
+      "split": [
+        168,
+        56,
+        56
+      ],
+      "provenance": "280 short, controlled English and Egyptian Arabic examples authored for this simulation with AI assistance. No microphone, camera, person or independent driver study. Left/right variants of a phrase stay together. Related phrasing and vocabulary remain across splits. Text is not taken from the original 129 rows or the 656 HuRIC sentences.",
+      "comparison": "Most frequent training label, learned unigram counts and learned encoder on the same task. Evaluate the veto separately from the predictions."
+    },
+    "mission": {
+      "input": "commands.csv",
+      "sha256": "ac6ce0227d7ca790f491388999534cf86305b5c6898de6d42bbdaaf363a5aa2d",
+      "labels": [
+        "navigate",
+        "enhance",
+        "nav_report",
+        "vision_report",
+        "reject"
+      ],
+      "split": [
+        75,
+        20,
+        34
+      ],
+      "provenance": "Previously examined authored requests. Test results here are regression evidence. Preserve the original labels and models. No features, weights or labels are shared with steering.",
+      "comparison": "Previously frozen BoW, TF-IDF and Bigram TF-IDF models vs a new encoder. The existing rules and the learned suggestion remain distinct."
+    }
+  },
+  "design": {
+    "layers": 1,
+    "heads": 2,
+    "width": 24,
+    "hidden": 48,
+    "positions": 16,
+    "readout": "Use the contextual representation of the first word as a project choice. No decoder, pre-trained weights or external model.",
+    "attention": "Per head use the lecture's worked query-key dot products, row SoftMax and weighted sums (pp. 148–152). Concatenate the heads and project (p. 153). No unshown square-root formula is added. Page 154 separately labels the scaled variant.",
+    "positions_source": "Trainable position vectors added to word vectors as the project implementation of pp. 158 and 160. No unseen word receives a trained embedding. Position limits and the movement veto are engineering decisions."
+  },
+  "training": {
+    "seed": 42,
+    "epochs": 300,
+    "rates": [
+      0.1,
+      0.3
+    ],
+    "optimizer": "Full-batch gradient descent, no momentum or regularization",
+    "measure": "Loss is cross-entropy. Record training and validation metrics after each update. Use minimum validation cross-entropy, then earlier epoch, then configured rate order. Hold-out is inaccessible to the fitting functions. Fit the vocabulary on training text only.",
+    "precision": "CPU float32, one worker. Inference replay independently uses NumPy float64 from the saved tensors."
+  },
+  "decision": "Steering is an opt-in simulation. The model proposes the direction. Reject a mismatched, ambiguous, negative or unsupported utterance. In follow mode consult the independently frozen AIE231 output. Require adequate range for the chosen virtual preview, explicit confirmation and one unexpired, unchanged review. Geometry is an illustration, not a physical safety guarantee. motor_output remains false."
+}

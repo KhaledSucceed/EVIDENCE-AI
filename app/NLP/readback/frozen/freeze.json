@@ -1,0 +1,151 @@
+{
+  "inputs": {
+    "protocol.json": "70b9b48a562fe82f1988c19f85b97e8f25bf4e3d3febca57d3c20228495c7964",
+    "train.json": "25e0ed78ccaac3ccb2f3787696297a633cd4a87ea29809d990983cebeff085bc",
+    "validation.json": "14396712aa2e0c3bc7b14d5313083bcbff2a3300ef5ecc619bcf8f7605f4fdab",
+    "HuRIC_full.zip": "8cd74ab1e78b22f8b2edf3aba3af93acc28e67394989edb877399a07c7200f64"
+  },
+  "studies": {
+    "huric": {
+      "sha256": "9bc9b9231eec281d09b1639f7a47ef83c44f417b326e83b713d70f33805b8b1c",
+      "selected": "context",
+      "validation": {
+        "word": {
+          "exact": 78,
+          "n": 87,
+          "tp": 169,
+          "predicted": 181,
+          "gold": 178,
+          "precision": 0.9337016574585635,
+          "recall": 0.949438202247191,
+          "f1": 0.9415041782729805,
+          "polarity_swaps": 0,
+          "both": 0,
+          "pairs": 0
+        },
+        "context": {
+          "exact": 79,
+          "n": 87,
+          "tp": 170,
+          "predicted": 181,
+          "gold": 178,
+          "precision": 0.9392265193370166,
+          "recall": 0.9550561797752809,
+          "f1": 0.947075208913649,
+          "polarity_swaps": 0,
+          "both": 0,
+          "pairs": 0
+        },
+        "attention": {
+          "exact": 74,
+          "n": 87,
+          "tp": 161,
+          "predicted": 178,
+          "gold": 178,
+          "precision": 0.9044943820224719,
+          "recall": 0.9044943820224719,
+          "f1": 0.9044943820224719,
+          "polarity_swaps": 0,
+          "both": 0,
+          "pairs": 0
+        }
+      },
+      "epoch": 20,
+      "vocab": 411
+    },
+    "plain": {
+      "sha256": "91da9165ebf33a45c83ac9251e1e4493621ebafd8b1aeffa12aad378f955e092",
+      "selected": "context",
+      "validation": {
+        "word": {
+          "exact": 38,
+          "n": 88,
+          "tp": 244,
+          "predicted": 294,
+          "gold": 294,
+          "precision": 0.8299319727891157,
+          "recall": 0.8299319727891157,
+          "f1": 0.8299319727891157,
+          "polarity_swaps": 50,
+          "both": 0,
+          "pairs": 0
+        },
+        "context": {
+          "exact": 88,
+          "n": 88,
+          "tp": 294,
+          "predicted": 294,
+          "gold": 294,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "polarity_swaps": 0,
+          "both": 0,
+          "pairs": 0
+        },
+        "attention": {
+          "exact": 20,
+          "n": 88,
+          "tp": 242,
+          "predicted": 341,
+          "gold": 294,
+          "precision": 0.7096774193548387,
+          "recall": 0.8231292517006803,
+          "f1": 0.7622047244094489,
+          "polarity_swaps": 41,
+          "both": 0,
+          "pairs": 0
+        }
+      },
+      "epoch": 18,
+      "vocab": 99
+    },
+    "split": {
+      "sha256": "3f425269c4759eac906f36101d4c897cb51a3ed63d6e575fb7e7e3087c0e958d",
+      "selected": "context",
+      "validation": {
+        "word": {
+          "exact": 38,
+          "n": 88,
+          "tp": 244,
+          "predicted": 294,
+          "gold": 294,
+          "precision": 0.8299319727891157,
+          "recall": 0.8299319727891157,
+          "f1": 0.8299319727891157,
+          "polarity_swaps": 50,
+          "both": 0,
+          "pairs": 0
+        },
+        "context": {
+          "exact": 88,
+          "n": 88,
+          "tp": 294,
+          "predicted": 294,
+          "gold": 294,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "polarity_swaps": 0,
+          "both": 0,
+          "pairs": 0
+        },
+        "attention": {
+          "exact": 11,
+          "n": 88,
+          "tp": 242,
+          "predicted": 337,
+          "gold": 294,
+          "precision": 0.7181008902077152,
+          "recall": 0.8231292517006803,
+          "f1": 0.7670364500792393,
+          "polarity_swaps": 40,
+          "both": 0,
+          "pairs": 0
+        }
+      },
+      "epoch": 14,
+      "vocab": 90
+    }
+  }
+}
