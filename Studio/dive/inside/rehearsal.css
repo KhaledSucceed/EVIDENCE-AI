@@ -1,0 +1,59 @@
+.cue-clock, .recall {
+  font: 1rem/1.6 Tahoma, Arial, sans-serif;
+  scroll-margin-top: 1rem;
+}
+.cue-clock, .distances {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+}
+.cue-clock { padding: .75rem 0 }
+.cue-clock bdi { font: 600 1.25rem DM, sans-serif; font-variant-numeric: tabular-nums }
+.cue-clock progress { width: 100%; height: .45rem; accent-color: #95eed6 }
+.cue-clock button, .recall button {
+  cursor: pointer;
+  background: #12363b;
+  color: #b0f4de;
+  border: 1px solid #609e94;
+  border-radius: .45rem;
+  font: inherit;
+  min-height: 44px;
+  padding: .4rem .85rem;
+}
+.cue-clock button:first-child, .recall button[aria-pressed=true] {
+  background: #95eed6;
+  color: #09282b;
+}
+:is(.cue-clock,.recall) :focus-visible { outline: 2px solid #ffd394; outline-offset: 3px }
+@media screen {
+  .practising li:not([aria-current]), .practising:not(.finished) .pass60,
+  .practising.finished ol { display: none }
+  .practising li[aria-current] { border-color: #95eed6 }
+}
+.recall { padding: .75rem 0; border-bottom: 1px solid #345153 }
+.recall summary { width: fit-content; padding: .45rem .2rem; font-size: 1rem; color: #ffd394 }
+.recall > div { max-width: 36rem; margin-inline: auto; padding-bottom: 1rem }
+.recall .score-grid { max-width: 100%; overflow-x: auto }
+.recall table { table-layout: auto; width: 100%; font: clamp(.66rem, 3vw, 1rem) DM, sans-serif; margin-bottom: 1rem }
+.recall td { font-variant-numeric: tabular-nums; background: #12353c; text-align: center; white-space: nowrap; padding: .6em .15em }
+.recall .revealed td.flagged { background: #ffd394; color: #09282b; font-weight: 700; text-decoration: underline }
+.strips { display: flex; gap: .75rem; margin-bottom: 1rem }
+.strips figure { margin: 0; position: relative; flex: 1 }
+.strips img { display: block; width: 100% }
+.revealed .strips figure::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--fit);
+  border-left: 2px dashed #ff5023;
+}
+.recall svg, .recall input { display: block; width: 100%; margin: .5rem 0 }
+.recall polyline { stroke-width: 2.5; fill: none }
+.recall input { accent-color: #95eed6; min-height: 2rem }
+.recall span:first-of-type { color: #95eed6 }
+.recall span:last-of-type { color: #ffd394 }
+.distances { justify-content: space-between }
+.distances button { padding-inline: .56rem; font: 1rem DM, sans-serif }
+@media print { .cue-clock, .recall { display: none } }
