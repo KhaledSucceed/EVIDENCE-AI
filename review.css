@@ -18,6 +18,9 @@ header{top:max(13px,env(safe-area-inset-top),3.2vh);font-size:14px}footer{bottom
 #routes,#flight{position:absolute;left:50%;transform:translateX(-50%)}
 #routes{gap:clamp(12px,2.5vw,45px)}#routes a{font-size:13px;color:#cbdadd;padding:12px 4px;white-space:nowrap;position:relative}
 #routes a[aria-current],#routes a:hover{color:var(--aqua)}#routes a[aria-current]:after{content:"";position:absolute;bottom:3px;height:2px;width:14px;background:var(--aqua);left:calc(50% - 7px)}
+html:not([data-course61="journey"]) #routes .live-demo{display:none}
+#routes a.live-demo{color:var(--aqua);font-weight:650}
+@media(max-width:370px){html[data-course61="journey"] #scene #routes:has(.live-demo){gap:14px}}
 .links{gap:26px}.external{color:#c5d9d4}
 #list{border:0;background:none;width:44px;padding:6px}#list i{display:block;height:1.5px;width:28px;background:currentColor;margin:6px 0}#list i+i{width:18px;margin-left:10px}
 #story{position:absolute;left:var(--rim);width:min(34vw,520px);top:calc(50% - 4px);transform:translateY(-50%);transition:opacity .22s,filter .26s;pointer-events:none;text-shadow:0 2px 16px #000c}

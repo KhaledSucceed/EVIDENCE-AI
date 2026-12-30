@@ -4,7 +4,7 @@
 
 [Review index](../README.md) · [Data and source register](../DATA.md)
 
-Research record, separate from the three course programs and the website. The station, its release files and its verification tools stay in the private engineering repository.
+This research is separate from the three course programs. The [live demo](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html) runs the saved weights on the viewer’s device. The station, its release files and its verification tools stay in the private engineering repository.
 
 Status, 27 December 2026: features and pretrained networks compared on the restored frames. The station is unchanged. The deployed profile stays on stored images under human review.
 

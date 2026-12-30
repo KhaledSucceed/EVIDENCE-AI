@@ -2,11 +2,13 @@
 
 **Invite a prediction before touching the controls.** Ask where the pipe is, which way the robot would turn, or which inspection the operator forbids. Change one input and let the audience explain the result.
 
-The local lab runs saved models on the presenter’s computer. It uses no camera, network service, robot connection or motor commands. The three experiments have independent inputs. The course journey, the recorded evidence and the private station remain separate.
+[Open the live demo](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html) on a phone or laptop. Pipe scan downloads about 28 MB of weights and runtime files on first use. **Play clip** loads an additional 8 MB. [Navigation](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html#navigation) and [Language](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html#language) open independently without downloading the vision model.
+
+The browser runs saved models on your device. Only fixed site assets are requested. Your selected images, video, text and measurements stay on your device. The lab has no camera stream, robot connection or motor commands. The three experiments have independent inputs. The course journey, the recorded evidence and the private station remain separate.
 
 ## Before the talk
 
-With a recent Chrome, Edge or Firefox, open the **exported** HTML file, wait for a tile count and play the four-second clip. Try Navigation and Language. Disconnect Wi-Fi, reload and confirm the three examples still work. The guide in the header contains the short script.
+Use a recent Chrome, Edge or Firefox. Wait for a tile count and play the four-second clip. Try Navigation and Language. For offline use, prepare the **exported** HTML file below. Open it directly, disconnect Wi-Fi, reload and confirm the three examples still work. The guide in the header contains the short script.
 
 To make a single offline file from this checkout, run the following in the repository root with Python 3.11 or later. No package installation is needed to export it.
 

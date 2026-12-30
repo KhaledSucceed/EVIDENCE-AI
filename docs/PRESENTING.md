@@ -27,7 +27,9 @@
 - [Replay the recorded training](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231&try=learn#adjust). Compare a weight update with a held-out inference. Edited readings have no observed label.
 - [Run the six-step review](https://khaledsucceed.github.io/EVIDENCE-AI/?try=mission). Compare 410 with 353. Review separate observations, then confirm or decline a simulated note. The 3D vehicle and seabed are illustrations. Motor output is disabled throughout.
 
-The public page performs image adjustment, smoothing, sensor inference and language experiments in the browser. The private frame archive, full camera processing, phone pairing and live tile models stay off Pages. **L** opens the lab, **Q** opens oral practice in the short image and NLP talks, **U** opens pixels or the recorded grid, and **Esc** returns to the speaker. Anything exported can contain your own text.
+The [live demo](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html) runs the saved pipe models on the device. Select **Play clip**, pause, then open **See input** to see the captured pixels and all 64 scores. The [presenter guide](LIVE-DEMO.md) explains the independent navigation and language experiments and the offline option.
+
+The main journey performs image adjustment, smoothing, sensor inference and language experiments in the browser. The private frame archive, camera feed and phone pairing stay off Pages. **L** opens the lab, **Q** opens oral practice in the short image and NLP talks, **U** opens pixels or the recorded grid, and **Esc** returns to the speaker. Anything exported can contain your own text.
 
 ### 📣 Speaking order
 

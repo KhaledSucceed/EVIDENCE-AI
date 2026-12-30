@@ -18,6 +18,12 @@ function status(id, label, state = '') {
 }
 const decoder = new TextDecoder();
 const embedded = new Map(all('script[data-asset]').map(n => [n.dataset.asset, n]));
+// The standalone version has no journey page on disk.
+if (!embedded.size) {
+  const brand = document.querySelector('.brand');
+  brand.href = './';
+  brand.setAttribute('aria-label', 'Return to the EVIDENCE AI journey');
+}
 const urls = new Map();
 const scene = 'app/Studio/dive/inside/scene/';
 const art = scene + 'art/';
@@ -390,7 +396,7 @@ async function loadModel() {
   ready = false;
   $('play').disabled = true;
   readScores();
-  status('vision-status',embedded.size ? 'Opening model…' : 'Loading model…');
+  status('vision-status',embedded.size ? 'Opening model…' : 'Loading model · 28 MB');
   const name = $('model').value, file = name + '.onnx';
   watch(epoch);
   try {
