@@ -39,7 +39,7 @@ def cp50_source(blob, course):
 
 def check_insertion(course):
     """Verify today's live source AND recover the historical source by excluding the recorded additions."""
-    buf=(ROOT/course/'main.py').read_bytes()
+    buf=(ROOT/'app'/course/'main.py').read_bytes()
     require(hashlib.sha256(buf).hexdigest()==LIVE[course],course+' live source')
     if course=='NLP':
         # Verify both the full read-back source above and the archived pre-extension path.
@@ -61,8 +61,8 @@ def check_insertion(course):
 def field_records():
     for course in LIVE:
         check_insertion(course)
-    pipe=json.loads((ROOT/'DIP/pipe-study.json').read_bytes())
-    lang=json.loads((ROOT/'NLP/language-study.json').read_bytes())
+    pipe=json.loads((ROOT/'app/DIP/pipe-study.json').read_bytes())
+    lang=json.loads((ROOT/'app/NLP/language-study.json').read_bytes())
     require(pipe['source']==CP50['DIP'] and lang['implementation']==CP50['NLP'],'Study sources')
     require(pipe['motor_output'] is lang['motor_output'] is False,'No output')
     require(len(pipe['records'])==900 and pipe['sources']==60 and
@@ -83,7 +83,7 @@ def field_records():
     require(all(not v['reading']['motor_output'] for v in pipe['fixtures'].values()),'Probe output')
     require(pipe['fixtures']['two']['original_x']==319.5 and
             pipe['fixtures']['two']['reading']['reason']=='multiple_regions','Earlier midpoint failure')
-    saved=json.loads((ROOT/'NLP/steering/evaluation.json').read_bytes())
+    saved=json.loads((ROOT/'app/NLP/steering/evaluation.json').read_bytes())
     for task in ('mission','steering'):
         rows=lang[task]['observations']
         for k,name in [('counts','BoW'),('encoder','Transformer')]:
@@ -111,13 +111,13 @@ def replay_field():
         if type(x) is list:return len(x)==len(y) and all(agree(a,b) for a,b in zip(x,y))
         return x==y
     def load(course):
-        spec=importlib.util.spec_from_file_location('verified_'+course,ROOT/course/'main.py')
+        spec=importlib.util.spec_from_file_location('verified_'+course,ROOT/'app'/course/'main.py')
         module=importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         return module
     n=load('NLP')
     current=n.discussion_study()
-    stored=json.loads((ROOT/'NLP/language-study.json').read_bytes())
+    stored=json.loads((ROOT/'app/NLP/language-study.json').read_bytes())
     require(stored.pop('policy')==n.discussion_policy(),'Shared pattern table')
     for key,row in stored.pop('examples').items():
         require(any(r['id']==key and r['text']==row['text'] and r['expected']==row['expected']
@@ -154,7 +154,7 @@ def replay_field():
                 quant[0,0]==stored and d.np.all(d.cv2.idct(quant*16)+128==restored),
                 'Constant 8 x 8 block at quality 50')
     print('Presentation   Two median inputs and three constant blocks reproduced.')
-    stored=json.loads((ROOT/'DIP/pipe-study.json').read_bytes())
+    stored=json.loads((ROOT/'app/DIP/pipe-study.json').read_bytes())
     for key,fixture in stored['fixtures'].items():
         result,stages=d.pipe_stages(d.pipe_fixture(key),'bright')
         require(agree(result,fixture['reading']) and stages['signed'][0].tolist()==fixture['signed'] and
@@ -176,7 +176,7 @@ def replay_field():
 
 def encoders():
     import gzip
-    root=ROOT/'NLP'
+    root=ROOT/'app/NLP'
     study=root/'steering'
     report=json.loads((study/'evaluation.json').read_bytes())
     def hash_file(file):
@@ -187,12 +187,12 @@ def encoders():
     require(pinned['schedule']==hash_file(study/'validation-plan.json') and
             pinned['experiments']==hash_file(study/'protocol.json'),'Study plan')
     for f,h in pinned['files'].items():require(hash_file(study/f)==h,f)
-    require(Counter(t['split'] for t in csv_rows('NLP/steering/turns.csv'))==
+    require(Counter(t['split'] for t in csv_rows('app/NLP/steering/turns.csv'))==
             {'train':168,'validation':56,'test':56},'Ground study splits')
     bank=ROOT/'review/transformer'
     meta=json.loads((bank/'index.json').read_bytes())
     require(meta['motor_output'] is False and meta['source']==report['implementation'] and
-            hash_file(bank/'index.json') in (ROOT/'Studio/dive/inside/replay-bank.mjs').read_text('utf8'),'Replay bank')
+            hash_file(bank/'index.json') in (ROOT/'app/Studio/dive/inside/scene/replay-bank.mjs').read_text('utf8'),'Replay bank')
     for task,total,correct,baseline,examples in [('mission',34,25,28,129),('steering',56,39,51,280)]:
         test=report[task]['test']
         for model,n in [('Transformer',correct),('BoW',baseline)]:
@@ -229,9 +229,9 @@ def replay():
     print('AIE241   Two single requests and two withheld compounds. All motor outputs false.')
     with TemporaryDirectory() as d:
         dest=Path(d)/'replay.json'
-        subprocess.run([sys.executable,'-I','-B','-X','utf8',ROOT/'NLP/main.py','--test-encoders',dest],
+        subprocess.run([sys.executable,'-I','-B','-X','utf8',ROOT/'app/NLP/main.py','--test-encoders',dest],
                        cwd=ROOT,check=True,capture_output=True,timeout=120)
-        saved=json.loads((ROOT/'NLP/steering/evaluation.json').read_bytes())
+        saved=json.loads((ROOT/'app/NLP/steering/evaluation.json').read_bytes())
         fresh=json.loads(dest.read_bytes())
         def close(x,y):
             if isinstance(x,float):return isinstance(y,float) and abs(x-y)<1e-10
@@ -250,16 +250,16 @@ def cp51_records():
         return json.loads((ROOT/p).read_bytes())
     def sha(p):
         return hashlib.sha256((ROOT/p).read_bytes()).hexdigest()
-    report=data('NLP/negation/evaluation.json')
-    require(report['challenge']==sha('NLP/negation/challenge.csv') and
-            report['lock']==sha('NLP/negation/protocol.json'),'Negation data pins')
-    plan=data('NLP/negation/protocol.json')
-    require(all(sha('NLP/negation/'+k+'.csv')==v for k,v in plan['files'].items()),'Development data')
-    require(report['models']==data('NLP/negation/models.json')['sha256'] and
+    report=data('app/NLP/negation/evaluation.json')
+    require(report['challenge']==sha('app/NLP/negation/challenge.csv') and
+            report['lock']==sha('app/NLP/negation/protocol.json'),'Negation data pins')
+    plan=data('app/NLP/negation/protocol.json')
+    require(all(sha('app/NLP/negation/'+k+'.csv')==v for k,v in plan['files'].items()),'Development data')
+    require(report['models']==data('app/NLP/negation/models.json')['sha256'] and
             len(report['models'])==6 and not report['motor_output'],'Experiment registry')
     for name,h in report['models'].items():
-        require(h==sha('NLP/negation/'+name),name)
-        m=data('NLP/negation/'+name)
+        require(h==sha('app/NLP/negation/'+name),name)
+        m=data('app/NLP/negation/'+name)
         ranked=[(r['validation_loss'],r['epoch'],i)
                 for i,run in enumerate(m['runs']) for r in run['history']]
         require(min(ranked)==(m['validation_loss'],m['epoch'],m['run']) and
@@ -282,9 +282,9 @@ def cp51_records():
                  challenge['paired_encoder']['pairs']['all']['negative'],
                  challenge['paired_encoder']['pairs']['all']['both'],
                  study['regression']['scores']['paired_encoder']['correct'])==expected,task+' raw labels')
-    study=data('DIP/pipe-recovery.json')
-    base=data('DIP/pipe-study.json')['records']
-    require(sha('DIP/pipe-study.json')==study['parent'] and not study['motor_output'],'Image study source')
+    study=data('app/DIP/pipe-recovery.json')
+    base=data('app/DIP/pipe-study.json')['records']
+    require(sha('app/DIP/pipe-study.json')==study['parent'] and not study['motor_output'],'Image study source')
     require(Counter(r['group'] for r in study['records'])=={g:15 for g in range(1,61)},'60 groups')
     hold_counts=Counter()
     def check_measurement(r):
@@ -319,8 +319,8 @@ def cp51_records():
         totals.update(total=len(rows),readings=len(rows)-totals['held'],
                       middle=sum(r['middle'] for r in rows),bottom=sum(r['bottom'] for r in rows))
         require(totals==study[key],key+' counts')
-    colours=data('DIP/water-study.json')
-    require(colours['parent']==study['parent'] and colours['references']==sha('DIP/water-colours.json') and
+    colours=data('app/DIP/water-study.json')
+    require(colours['parent']==study['parent'] and colours['references']==sha('app/DIP/water-colours.json') and
             len(colours['records'])==900 and not colours['motor_output'],'Colour reference data')
     require(all(r['id']==i and r['match']==(r['closest']==base[i]['water'])
                 for i,r in enumerate(colours['records'])) and
@@ -329,7 +329,7 @@ def cp51_records():
 
 
 def replay_cp51(n,d):
-    require(n.negation_evaluation()==json.loads((ROOT/'NLP/negation/evaluation.json').read_bytes()),
+    require(n.negation_evaluation()==json.loads((ROOT/'app/NLP/negation/evaluation.json').read_bytes()),
             'Recompute all raw comparisons, confusion matrices and unseen pairs')
     for task in ('mission','steering'):
         examples=n.challenge_sets()[task]
@@ -348,7 +348,7 @@ def replay_cp51(n,d):
         r=d.pipe_recovery(im)
         require(r['recovery']['source']==reason and not r['motor_output'],'Synthetic dark strips')
     require(d.darker_levels(d.np.ones(640),3)[0] is None,'Flat row')
-    study=json.loads((ROOT/'DIP/water-study.json').read_bytes())
+    study=json.loads((ROOT/'app/DIP/water-study.json').read_bytes())
     refs=d.water_colours()
     for record in study['records']:
         answer=d.compare_colours(record['rgb'],refs)
@@ -368,19 +368,19 @@ def verify():
         count+=1
     require(count>=30,'Incomplete list')
     print(count,'local review files match SHA256SUMS.')
-    with (ROOT/'NN/sensor_readings_4.csv').open(encoding='ascii',newline='')as f:obs=list(csv.reader(f))
+    with (ROOT/'app/NN/sensor_readings_4.csv').open(encoding='ascii',newline='')as f:obs=list(csv.reader(f))
     require(len(obs)==5456 and obs[5064]==['0.900','0.692','1.573','1.375','Sharp-Right-Turn'],'Sensor example')
-    result=json.loads((ROOT/'NN/results.json').read_bytes())['selected']
+    result=json.loads((ROOT/'app/NN/results.json').read_bytes())['selected']
     matrix=result['confusion']
     require(sum(map(sum,matrix))==1092 and sum(row[i] for i,row in enumerate(matrix))==1071,'Test predictions')
     print('AIE231   5,456 readings. Matrix has 1,071 matches and 21 errors.')
-    requests=csv_rows('NLP/commands.csv')
+    requests=csv_rows('app/NLP/commands.csv')
     require(Counter(x['split']for x in requests)=={'train':75,'validation':20,'test':34},'Request counts')
-    errors=csv_rows('NLP/errors.csv')
+    errors=csv_rows('app/NLP/errors.csv')
     require(len(errors)==6 and all(x['Text']==requests[int(x['Authored row'])]['text'] and
         x['Expected']==x['Rules']=='reject' and x['BoW']!='reject'for x in errors),'Misses')
     print('AIE241   129 authored requests, six held-out classifier misses, all refused by the rule.')
-    stages=csv_rows('DIP/stages.csv')
+    stages=csv_rows('app/DIP/stages.csv')
     directions=Counter()
     for i,row in enumerate(stages):
         require(int(row['case'])==i,'Study order')
@@ -393,7 +393,7 @@ def verify():
     cp51_records()
 
 def run(course,*args):
-    p=subprocess.run([sys.executable,'-I','-B','-X','utf8',ROOT/course/'main.py',*args],cwd=ROOT,
+    p=subprocess.run([sys.executable,'-I','-B','-X','utf8',ROOT/'app'/course/'main.py',*args],cwd=ROOT,
                      check=True,capture_output=True,encoding='utf8',timeout=120)
     return p.stdout if course=='DIP'else json.loads(p.stdout)
 

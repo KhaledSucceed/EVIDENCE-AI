@@ -1,0 +1,27 @@
+{
+  "model": "convnext_atto.d2_in1k",
+  "parameters": 3374841,
+  "seed": 231,
+  "epochs": 1,
+  "training_frames": 714,
+  "input": "uint8 RGB, 1 x 256 x 256 x 3, resized to 512 then 256 with INTER_AREA",
+  "output": "pipe score per tile, 1 x 8 x 8, rows from the top",
+  "threshold": 0.68,
+  "threshold_source": "best mean macro-F1 on held-out blocks, three seeds of the same recipe",
+  "held_out_macro_f1_at_threshold": 0.6812876449545723,
+  "accuracy_note": "This model has seen every Lpipe block. Its own accuracy is unmeasured.",
+  "onnx_max_difference": 6.377696990966797e-06,
+  "onnx_changed_flags": 0,
+  "tiles_compared": 45696,
+  "sha256": {
+    "atto.onnx": "4c3523436e603936744ae28baa7019083a06215675a16f11746ddc6378f76d14"
+  },
+  "versions": {
+    "torch": "2.14.0",
+    "timm": "1.0.31",
+    "onnxruntime": "1.32.0"
+  },
+  "data": "Lpipe, EduardoLawson1/Lpipe on Hugging Face, CC BY 4.0",
+  "seconds": 58.3,
+  "pretrained_weights": "timm/convnext_atto.d2_in1k, Apache-2.0, trained on ImageNet-1k"
+}

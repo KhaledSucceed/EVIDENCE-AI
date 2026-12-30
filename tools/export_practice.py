@@ -10,7 +10,7 @@ from urllib.parse import urljoin
 
 PROJECT = Path(__file__).resolve().parents[1]
 WEB = 'https://khaledsucceed.github.io/EVIDENCE-AI/'
-INSIDE = 'Studio/dive/inside/'
+INSIDE = 'app/Studio/dive/inside/scene/'
 
 
 def once(text, old, new):
@@ -41,19 +41,19 @@ def recall(root):
     math = nn[nn.index('const dot='):nn.index('const cache=')]
     sensor = nn[nn.index('export function sensorReference('):nn.index('function readWords(')].removeprefix('export ')
     refs = {p: json.loads((root / p).read_bytes()) for p in
-            ('NLP/readback/fixture.json', 'DIP/paired/fixtures.json', 'NN/record-5064.json')}
-    fixtures = refs['DIP/paired/fixtures.json']['fixtures']
-    refs['DIP/paired/fixtures.json'] = {'fixtures': {name: {
+            ('app/NLP/readback/fixture.json', 'app/DIP/paired/fixtures.json', 'app/NN/record-5064.json')}
+    fixtures = refs['app/DIP/paired/fixtures.json']['fixtures']
+    refs['app/DIP/paired/fixtures.json'] = {'fixtures': {name: {
         'image': fixtures[name]['image'], 'fitted': fixtures[name]['fitted'],
         'answer': {'size': fixtures[name]['answer']['size']}
     } for name in ('center', 'two')}}
-    scores = refs['NLP/readback/fixture.json']
-    refs['NLP/readback/fixture.json'] = {key: scores[key] for key in ('scores', 'threshold')}
+    scores = refs['app/NLP/readback/fixture.json']
+    refs['app/NLP/readback/fixture.json'] = {key: scores[key] for key in ('scores', 'threshold')}
     data = json.dumps({'./' + k: v for k, v in refs.items()}, ensure_ascii=False, separators=(',', ':'))
     src = src[src.index('function reveal('):]
     src = once(src, """const [{sensorReference}, record] = await Promise.all([
-    import('./browser-inference.mjs'), read('./NN/record-5064.json')
-  ]);""", """const record = await read('./NN/record-5064.json');""")
+    import('./browser-inference.mjs'), read('./app/NN/record-5064.json')
+  ]);""", """const record = await read('./app/NN/record-5064.json');""")
     if set(re.findall(r"read\('([^']+)'\)", src)) != {'./' + k for k in refs}:
         raise ValueError('Check exercise fixture paths')
     return math + sensor + '\nconst fixturesByPath = ' + data + ';\nasync function read(path){return fixturesByPath[path]}\n' + src
@@ -97,8 +97,8 @@ def build(root=PROJECT):
         if n != 1:
             raise ValueError('Script reference changed for ' + name)
     page = once(page, 'href="./seal.svg"', 'href="' + data_url(root / 'seal.svg', 'image/svg+xml') + '"')
-    for font in (root / 'Studio/fonts').glob('*.woff2'):
-        page = page.replace('./Studio/fonts/' + font.name, data_url(font, 'font/woff2'))
+    for font in (root / 'app/Studio/fonts').glob('*.woff2'):
+        page = page.replace('./app/Studio/fonts/' + font.name, data_url(font, 'font/woff2'))
     styles = '\n'.join(re.findall(r'<style>(.*?)</style>', page, re.S))
     if re.search(r'url\((?![\x22\x27]?(?:data:|#))', styles, re.I):
         raise ValueError('Unexpected CSS resource URL')
@@ -120,7 +120,7 @@ Questions, timers and exercises work here. Presentations, reports and source lin
 <nav>''')
     licenses = '<details class="font-notes"><summary>Font licences</summary>'
     for face, filename in [('DM Sans', 'DMSans-OFL.txt'), ('Instrument Serif', 'InstrumentSerif-OFL.txt')]:
-        notice = html.escape(text(root / 'Studio/fonts' / filename))
+        notice = html.escape(text(root / 'app/Studio/fonts' / filename))
         # Keep literal licence whitespace in the rendered text and clean line endings in Git.
         notice = re.sub(r' +$', lambda m: '&#32;' * len(m[0]), notice, flags=re.M)
         licenses += '<h4>' + face + '</h4><pre>' + notice + '</pre>'

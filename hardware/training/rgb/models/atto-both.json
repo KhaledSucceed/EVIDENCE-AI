@@ -1,0 +1,41 @@
+{
+  "model": "convnext_atto.d2_in1k",
+  "parameters": 3374841,
+  "epochs": 1,
+  "input": "uint8 RGB, 1 x 256 x 256 x 3, resized to 512 then 256 with INTER_AREA",
+  "output": "pipe score per tile, 1 x 8 x 8, rows from the top",
+  "threshold": 0.68,
+  "seed": 231,
+  "training_frames": {
+    "Lpipe": 714,
+    "SubPipeMini": 184
+  },
+  "threshold_source": "best mean macro-F1 on held-out Lpipe blocks and SubPipeMini stretches, both sets weighted equally, three seeds",
+  "held_out_at_threshold": {
+    "Lpipe": {
+      "caught": 0.5946,
+      "flagged": 0.0809,
+      "macro_f1": 0.7136
+    },
+    "SubPipeMini": {
+      "caught": 0.8432,
+      "flagged": 0.0488,
+      "macro_f1": 0.8977
+    }
+  },
+  "accuracy_note": "This model has seen both sets in full. Its own accuracy is unmeasured, and no third pipe has been tried.",
+  "data": "Lpipe, EduardoLawson1/Lpipe on Hugging Face, CC BY 4.0; SubPipe by OceanScan-MST, doi 10.5281/zenodo.12666132, CC BY 4.0",
+  "onnx_max_difference": 6.645917892456055e-06,
+  "onnx_changed_flags": 0,
+  "tiles_compared": 86848,
+  "sha256": {
+    "atto-both.onnx": "30ba7949e4873622d7c73ae5e2c71d5867d1d871f7dc94b92f552e26f7721c75"
+  },
+  "versions": {
+    "torch": "2.14.0",
+    "timm": "1.0.31",
+    "onnxruntime": "1.32.0"
+  },
+  "seconds": 150.6,
+  "pretrained_weights": "timm/convnext_atto.d2_in1k, Apache-2.0, trained on ImageNet-1k"
+}

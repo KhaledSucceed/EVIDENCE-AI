@@ -2,15 +2,15 @@
 from pathlib import Path
 import tempfile, argparse, json, math, hashlib
 import numpy as np
-from NN import main as nn
-from NLP import main as lang
+from app.NN import main as nn
+from app.NLP import main as lang
 ROOT=Path(__file__).resolve().parent
 read=lang.read
 def examine_nn(replay=False):
     history=read(ROOT/'review/history.json')
     old=history['sources']
     for source in ['NN/results.json','NN/sensor_readings_4.csv']:
-        assert lang.digest(ROOT/source)==old[source]
+        assert lang.digest(ROOT/'app'/source)==old[source]
     X,y=nn.load(nn.HERE/'sensor_readings_4.csv')
     p=nn.predict(X[4364:])
     match=int(sum(p.argmax(axis=1)==y[4364:]))

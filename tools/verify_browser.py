@@ -5,8 +5,8 @@ from pathlib import Path
 import json, os, sys, subprocess, tempfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from NN import main as NN
-from NLP import main as NLP
+from app.NN import main as NN
+from app.NLP import main as NLP
 
 def records():
     data=NN.load(NN.HERE/'sensor_readings_4.csv')

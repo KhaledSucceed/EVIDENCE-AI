@@ -9,61 +9,61 @@
 <meta name="presentation-edition" content="CP61">
 <title>Evidence AI · Can we trust the view?</title>
 <link rel="icon" href="./seal.svg" type="image/svg+xml">
-<link rel="preload" href="./Studio/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./app/Studio/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./app/Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link href="./review.css?v=59" rel="stylesheet">
-<link href="./Studio/dive/inside/ground.css" rel="stylesheet">
-<link href="./Studio/dive/inside/field.css?v=51" rel="stylesheet">
+<link href="./app/Studio/dive/inside/scene/ground.css" rel="stylesheet">
+<link href="./app/Studio/dive/inside/scene/field.css?v=51" rel="stylesheet">
 <script type="importmap">
 {
   "imports": {
-    "./Studio/dive/inside/readback.mjs": "./Studio/dive/inside/readback.mjs?v=61",
-    "./Studio/dive/inside/workrooms.mjs": "./Studio/dive/inside/workrooms.mjs?v=52",
-    "./Studio/dive/inside/reading-room.mjs?v=47": "./Studio/dive/inside/reading-room.mjs?v=61",
-    "./Studio/dive/inside/field.mjs?v=50": "./Studio/dive/inside/field.mjs?v=51",
-    "./Studio/dive/inside/field-view.mjs?v=50": "./Studio/dive/inside/field-view.mjs?v=51",
-    "./Studio/dive/inside/field-optics.mjs?v=50": "./Studio/dive/inside/field-optics.mjs?v=51",
-    "./Studio/dive/inside/ground-lines.mjs": "./Studio/dive/inside/ground-lines.mjs?v=61",
-    "./Studio/dive/inside/afterword61.mjs": "./Studio/dive/inside/afterword61.mjs?v=61.3",
-    "./Studio/dive/inside/defense-stage.mjs?v=60.5": "./Studio/dive/inside/defense-stage.mjs?v=61.2",
-    "./Studio/dive/inside/defense-data.mjs": "./Studio/dive/inside/defense-data.mjs?v=61",
-    "./Studio/dive/inside/ground-story.mjs": "./Studio/dive/inside/ground-story.mjs?v=51",
-    "./Studio/dive/inside/pipe-cases.mjs?v=59.3": "./Studio/dive/inside/pipe-cases.mjs?v=61.1",
-    "./Studio/dive/inside/browser-inference.mjs": "./Studio/dive/inside/browser-inference.mjs?v=61",
-    "./Studio/dive/inside/clock.mjs?v=60": "./Studio/dive/inside/clock.mjs?v=61.5",
-    "./Studio/dive/inside/guided.mjs?v=60.5": "./Studio/dive/inside/guided.mjs?v=61.5",
-    "./Studio/dive/inside/examiner.mjs?v=60": "./Studio/dive/inside/examiner.mjs?v=61.6",
-    "three": "./Studio/vendor/three/build/three.module.js",
-    "three/addons/": "./Studio/vendor/three/examples/jsm/",
-    "./Studio/dive/inside/review-bank.mjs?v=47": "./Studio/dive/inside/review-bank.mjs?v=47.1",
-    "./Studio/dive/inside/replay-bank.mjs": "./Studio/dive/inside/replay-bank.mjs?v=61.1",
-    "./Studio/dive/inside/ground.mjs?v=47": "./Studio/dive/inside/ground.mjs?v=50",
-    "./Studio/dive/inside/defend.mjs": "./Studio/dive/inside/defend.mjs?v=61.5",
-    "./Studio/dive/inside/bench.mjs": "./Studio/dive/inside/bench.mjs?v=61",
-    "./Studio/dive/inside/browser-inference.mjs?v=60.4": "./Studio/dive/inside/browser-inference.mjs?v=61",
-    "./Studio/dive/inside/cinema.mjs?v=59.3": "./Studio/dive/inside/cinema.mjs?v=61",
-    "./Studio/dive/inside/contrast.mjs?v=59.3": "./Studio/dive/inside/contrast.mjs?v=61.1",
-    "./Studio/dive/inside/defend.mjs?v=60.4": "./Studio/dive/inside/defend.mjs?v=61.5",
-    "./Studio/dive/inside/defense-data.mjs?v=60.4": "./Studio/dive/inside/defense-data.mjs?v=61",
-    "./Studio/dive/inside/ground-lines.mjs?v=60.4": "./Studio/dive/inside/ground-lines.mjs?v=61",
-    "./Studio/dive/inside/operator.mjs?v=47": "./Studio/dive/inside/operator.mjs?v=61",
-    "./Studio/dive/inside/pipe-cases.mjs?v=60.4": "./Studio/dive/inside/pipe-cases.mjs?v=61.1",
-    "./Studio/dive/inside/presenter-desk.mjs?v=59": "./Studio/dive/inside/presenter-desk.mjs?v=61.6",
-    "./Studio/dive/inside/readback.mjs?v=60.4": "./Studio/dive/inside/readback.mjs?v=61",
-    "./Studio/dive/inside/reading-room.mjs?v=59": "./Studio/dive/inside/reading-room.mjs?v=61",
-    "./Studio/dive/inside/replay-bank.mjs?v=60.4": "./Studio/dive/inside/replay-bank.mjs?v=61.1",
-    "./Studio/dive/inside/review.mjs?v=59.3": "./Studio/dive/inside/review.mjs?v=61",
-    "./Studio/dive/inside/route.mjs": "./Studio/dive/inside/route.mjs?v=61",
-    "./Studio/dive/inside/seminar-tools.mjs": "./Studio/dive/inside/seminar-tools.mjs?v=61",
-    "./Studio/dive/inside/seminar.mjs?v=60.5": "./Studio/dive/inside/seminar.mjs?v=61.5",
-    "./Studio/dive/inside/talk-optics.mjs": "./Studio/dive/inside/talk-optics.mjs?v=61",
-    "./Studio/dive/inside/talk.mjs?v=55": "./Studio/dive/inside/talk.mjs?v=61",
-    "./Studio/dive/inside/turning.mjs": "./Studio/dive/inside/turning.mjs?v=61",
-    "./Studio/dive/inside/turning.mjs?v=59.3": "./Studio/dive/inside/turning.mjs?v=61",
-    "./Studio/dive/inside/vault.mjs": "./Studio/dive/inside/vault.mjs?v=61",
-    "./Studio/dive/inside/pixel-web61.mjs": "./Studio/dive/inside/pixel-web61.mjs?v=61.2",
-    "./Studio/dive/inside/visibility-record.mjs?v=59.3": "./Studio/dive/inside/visibility-record.mjs?v=61.2",
-    "./Studio/dive/inside/visibility.mjs?v=60.5": "./Studio/dive/inside/visibility.mjs?v=61.1"
+    "./app/Studio/dive/inside/scene/readback.mjs": "./app/Studio/dive/inside/scene/readback.mjs?v=61",
+    "./app/Studio/dive/inside/scene/workrooms.mjs": "./app/Studio/dive/inside/scene/workrooms.mjs?v=52",
+    "./app/Studio/dive/inside/story/reading-room.mjs?v=47": "./app/Studio/dive/inside/story/reading-room.mjs?v=61",
+    "./app/Studio/dive/inside/scene/field.mjs?v=50": "./app/Studio/dive/inside/scene/field.mjs?v=51",
+    "./app/Studio/dive/inside/scene/field-view.mjs?v=50": "./app/Studio/dive/inside/scene/field-view.mjs?v=51",
+    "./app/Studio/dive/inside/scene/field-optics.mjs?v=50": "./app/Studio/dive/inside/scene/field-optics.mjs?v=51",
+    "./app/Studio/dive/inside/scene/ground-lines.mjs": "./app/Studio/dive/inside/scene/ground-lines.mjs?v=61",
+    "./app/Studio/dive/inside/scene/afterword61.mjs": "./app/Studio/dive/inside/scene/afterword61.mjs?v=61.3",
+    "./app/Studio/dive/inside/scene/defense-stage.mjs?v=60.5": "./app/Studio/dive/inside/scene/defense-stage.mjs?v=61.2",
+    "./app/Studio/dive/inside/scene/defense-data.mjs": "./app/Studio/dive/inside/scene/defense-data.mjs?v=61",
+    "./app/Studio/dive/inside/scene/ground-story.mjs": "./app/Studio/dive/inside/scene/ground-story.mjs?v=51",
+    "./app/Studio/dive/inside/scene/pipe-cases.mjs?v=59.3": "./app/Studio/dive/inside/scene/pipe-cases.mjs?v=61.1",
+    "./app/Studio/dive/inside/scene/browser-inference.mjs": "./app/Studio/dive/inside/scene/browser-inference.mjs?v=61",
+    "./app/Studio/dive/inside/scene/clock.mjs?v=60": "./app/Studio/dive/inside/scene/clock.mjs?v=61.5",
+    "./app/Studio/dive/inside/scene/guided.mjs?v=60.5": "./app/Studio/dive/inside/scene/guided.mjs?v=61.5",
+    "./app/Studio/dive/inside/scene/examiner.mjs?v=60": "./app/Studio/dive/inside/scene/examiner.mjs?v=61.6",
+    "three": "./app/Studio/vendor/three/build/three.module.js",
+    "three/addons/": "./app/Studio/vendor/three/examples/jsm/",
+    "./app/Studio/dive/inside/data/review-bank.mjs?v=47": "./app/Studio/dive/inside/data/review-bank.mjs?v=47.1",
+    "./app/Studio/dive/inside/scene/replay-bank.mjs": "./app/Studio/dive/inside/scene/replay-bank.mjs?v=61.1",
+    "./app/Studio/dive/inside/scene/ground.mjs?v=47": "./app/Studio/dive/inside/scene/ground.mjs?v=50",
+    "./app/Studio/dive/inside/scene/defend.mjs": "./app/Studio/dive/inside/scene/defend.mjs?v=61.5",
+    "./app/Studio/dive/inside/scene/bench.mjs": "./app/Studio/dive/inside/scene/bench.mjs?v=61",
+    "./app/Studio/dive/inside/scene/browser-inference.mjs?v=60.4": "./app/Studio/dive/inside/scene/browser-inference.mjs?v=61",
+    "./app/Studio/dive/inside/scene/cinema.mjs?v=59.3": "./app/Studio/dive/inside/scene/cinema.mjs?v=61",
+    "./app/Studio/dive/inside/scene/contrast.mjs?v=59.3": "./app/Studio/dive/inside/scene/contrast.mjs?v=61.1",
+    "./app/Studio/dive/inside/scene/defend.mjs?v=60.4": "./app/Studio/dive/inside/scene/defend.mjs?v=61.5",
+    "./app/Studio/dive/inside/scene/defense-data.mjs?v=60.4": "./app/Studio/dive/inside/scene/defense-data.mjs?v=61",
+    "./app/Studio/dive/inside/scene/ground-lines.mjs?v=60.4": "./app/Studio/dive/inside/scene/ground-lines.mjs?v=61",
+    "./app/Studio/dive/inside/scene/operator.mjs?v=47": "./app/Studio/dive/inside/scene/operator.mjs?v=61",
+    "./app/Studio/dive/inside/scene/pipe-cases.mjs?v=60.4": "./app/Studio/dive/inside/scene/pipe-cases.mjs?v=61.1",
+    "./app/Studio/dive/inside/scene/presenter-desk.mjs?v=59": "./app/Studio/dive/inside/scene/presenter-desk.mjs?v=61.6",
+    "./app/Studio/dive/inside/scene/readback.mjs?v=60.4": "./app/Studio/dive/inside/scene/readback.mjs?v=61",
+    "./app/Studio/dive/inside/story/reading-room.mjs?v=59": "./app/Studio/dive/inside/story/reading-room.mjs?v=61",
+    "./app/Studio/dive/inside/scene/replay-bank.mjs?v=60.4": "./app/Studio/dive/inside/scene/replay-bank.mjs?v=61.1",
+    "./app/Studio/dive/inside/review.mjs?v=59.3": "./app/Studio/dive/inside/review.mjs?v=61",
+    "./app/Studio/dive/inside/core/route.mjs": "./app/Studio/dive/inside/core/route.mjs?v=61",
+    "./app/Studio/dive/inside/scene/seminar-tools.mjs": "./app/Studio/dive/inside/scene/seminar-tools.mjs?v=61",
+    "./app/Studio/dive/inside/scene/seminar.mjs?v=60.5": "./app/Studio/dive/inside/scene/seminar.mjs?v=61.5",
+    "./app/Studio/dive/inside/scene/talk-optics.mjs": "./app/Studio/dive/inside/scene/talk-optics.mjs?v=61",
+    "./app/Studio/dive/inside/scene/talk.mjs?v=55": "./app/Studio/dive/inside/scene/talk.mjs?v=61",
+    "./app/Studio/dive/inside/scene/turning.mjs": "./app/Studio/dive/inside/scene/turning.mjs?v=61",
+    "./app/Studio/dive/inside/scene/turning.mjs?v=59.3": "./app/Studio/dive/inside/scene/turning.mjs?v=61",
+    "./app/Studio/dive/inside/scene/vault.mjs": "./app/Studio/dive/inside/scene/vault.mjs?v=61",
+    "./app/Studio/dive/inside/scene/pixel-web61.mjs": "./app/Studio/dive/inside/scene/pixel-web61.mjs?v=61.2",
+    "./app/Studio/dive/inside/scene/visibility-record.mjs?v=59.3": "./app/Studio/dive/inside/scene/visibility-record.mjs?v=61.2",
+    "./app/Studio/dive/inside/scene/visibility.mjs?v=60.5": "./app/Studio/dive/inside/scene/visibility.mjs?v=61.1"
   }
 }
 </script>
@@ -74,7 +74,7 @@ const routeParams=new URLSearchParams(location.search);
 function warmCourse(name){
   for(const file of [name+'.mjs?v='+(name==='seminar'?'61.5':'61.1'),'replay-bank.mjs?v=61.1','presenter-desk.mjs?v=61.6']){
     const item=document.createElement('link');
-    item.rel='modulepreload';item.href='./Studio/dive/inside/'+file;document.head.append(item)
+    item.rel='modulepreload';item.href='./app/Studio/dive/inside/scene/'+file;document.head.append(item)
   }
 }
 document.documentElement.dataset.course61=routeParams.get('present')||'journey';
@@ -84,7 +84,7 @@ if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
   warmCourse('visibility');
   for(const key of ['visibility','pipe-cases']){
     const style=document.createElement('link');style.rel='stylesheet';
-    style.href='./Studio/dive/inside/'+key+'.css?v=61.1';document.head.append(style)
+    style.href='./app/Studio/dive/inside/scene/'+key+'.css?v=61.1';document.head.append(style)
   }
 }else if(['AIE241','AIE231'].includes(routeParams.get('present'))&&
          !routeParams.has('lab')&&!routeParams.has('viewStudy')&&routeParams.get('talk')!=='0'&&
@@ -95,21 +95,21 @@ if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
   for(const key of ['frame','seminar','comparison']){
    const style=document.createElement('link');style.rel='stylesheet';
    const version=key==='seminar'?'59.3':'59';
-   style.href='./Studio/dive/inside/'+key+'.css?v='+version;document.head.append(style)
+   style.href='./app/Studio/dive/inside/scene/'+key+'.css?v='+version;document.head.append(style)
   }
 }else{
-  for(const file of ['dive/inside/review.mjs?v=61','dive/inside/cinema.mjs?v=61','vendor/three/build/three.module.js']){
+  for(const file of ['dive/inside/review.mjs?v=61','dive/inside/scene/cinema.mjs?v=61','vendor/three/build/three.module.js']){
     const item=document.createElement('link');
-    item.rel='modulepreload';item.href='./Studio/'+file;document.head.append(item)
+    item.rel='modulepreload';item.href='./app/Studio/'+file;document.head.append(item)
   }
 }
 </script>
-<link rel="stylesheet" href="./Studio/dive/inside/field-test.css">
-<link rel="stylesheet" href="./Studio/dive/inside/direction61.css">
-<link rel="stylesheet" href="./Studio/dive/inside/workshop61.css">
-<link rel="stylesheet" href="./Studio/dive/inside/pages61.css">
-<link rel="stylesheet" id="presenter-style61" href="./Studio/dive/inside/defense-stage.css?v=60.5">
-<script type="module" src="./Studio/dive/inside/lab-entry.mjs"></script>
+<link rel="stylesheet" href="./app/Studio/dive/inside/scene/field-test.css">
+<link rel="stylesheet" href="./app/Studio/dive/inside/scene/direction61.css">
+<link rel="stylesheet" href="./app/Studio/dive/inside/scene/workshop61.css">
+<link rel="stylesheet" href="./app/Studio/dive/inside/scene/pages61.css">
+<link rel="stylesheet" id="presenter-style61" href="./app/Studio/dive/inside/scene/defense-stage.css?v=60.5">
+<script type="module" src="./app/Studio/dive/inside/scene/lab-entry.mjs"></script>
 </head>
 <body>
 <div id="track"></div>
@@ -166,7 +166,7 @@ if(compact){
  document.querySelector('#loading h2').textContent=routeParams.get('present')==='AIE241'?'Read it back.':'A one-centimetre turn.';
  document.querySelector('#notice').textContent='Opening the recorded experiments…';
 }
-(dip?import('./Studio/dive/inside/visibility.mjs?v=60.5'):compact?import('./Studio/dive/inside/seminar.mjs?v=60.5'):import('./Studio/dive/inside/review.mjs?v=61')).then(m=>m.start()).then(()=>{
+(dip?import('./app/Studio/dive/inside/scene/visibility.mjs?v=60.5'):compact?import('./app/Studio/dive/inside/scene/seminar.mjs?v=60.5'):import('./app/Studio/dive/inside/review.mjs?v=61')).then(m=>m.start()).then(()=>{
  if(routeParams.has('_retry60')){
    const clean=new URL(location.href);clean.searchParams.delete('_retry60');
    history.replaceState(history.state,'',clean.href)
