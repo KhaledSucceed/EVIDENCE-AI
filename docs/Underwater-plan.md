@@ -138,6 +138,18 @@ python -B blocks_eval.py report
 
 [blocks_eval.py](../hardware/training/rgb/blocks_eval.py) needs PyTorch, timm, scikit-learn and scikit-image. It downloads ImageNet weights from the timm project on first use. Data and scores stay in ignored folders.
 
+The commands above use only Lpipe. To compare all three seeds in `subpipe_eval.py report` or calculate the threshold for `blocks_eval.py final`, repeat the plain Atto fit with `--seed 232` and `--seed 233` as well.
+
+**SeaClear and diver experiments.** These tables report archived results. Reproducing them requires the original frame selections, tile exclusions and preparation code, which are absent from this repository. Downloading the public datasets alone cannot recreate the selections.
+
+| Experiment | Files required under `hardware/training/rgb/prepared/` |
+| --- | --- |
+| `blocks_eval.py fit atto --extra seaclear` | `underwater-extra-seaclear.npz` |
+| `blocks_eval.py fit atto --extra divers` | `underwater-extra-divers.npz` |
+| Both extras together, `subpipe_eval.py empty` or `subpipe_eval.py empty-report` | Both files |
+
+You can skip both files for the Lpipe baseline and for [running the saved models](../hardware/training/rgb/models/README.md). The prepared arrays and original images stay out of version control.
+
 ## Saved candidate
 
 One Atto was trained on all 714 Lpipe frames with the plain recipe: seed 231, one epoch, no extra footage and no preprocessing beyond resizing. It is not released and the station does not use it.

@@ -89,6 +89,7 @@ def cache():
     rows = [dict(id=int(i), original_split='train', split='train') for i in ids]
     edges = conflicts(rows, list(thumbs))   # same similarity rule as the recorded study
     block = np.array([next(b for b, (s, e) in enumerate(BLOCKS) if s <= i <= e) for i in ids])
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
     np.savez(CACHE, ids=ids, block=block, cluster=[r['cluster'] for r in rows], small=small, cover=cover,
              base=base, context=ctx, bands=band)
     print(len(ids), 'frames', len(edges), 'similar pairs')
