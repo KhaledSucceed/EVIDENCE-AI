@@ -1,4 +1,6 @@
-# CP59 · Underwater visibility and localisation
+# 🌊 CP59 · Underwater visibility and localisation
+
+![Course: CSE281 · DIP](https://img.shields.io/badge/Course-CSE281%20%C2%B7%20DIP-1565C0?style=flat-square) ![Python: 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white) ![OpenCV: 5.0.0](https://img.shields.io/badge/OpenCV-5.0.0-5C3EE8?style=flat-square&logo=opencv&logoColor=white) ![NumPy: 2.4.6](https://img.shields.io/badge/NumPy-2.4.6-013243?style=flat-square&logo=numpy&logoColor=white) ![Motor output: disabled](https://img.shields.io/badge/Motor%20output-disabled-B71C1C?style=flat-square)
 
 [Seven presenters](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) · [Slide times and code](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html#CSE281) · [M5 gap](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#relief) · [M6 measured cases](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#exceptions) · [M7 compression](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#return) · [Full comparison](paired/README.md)
 
@@ -6,11 +8,11 @@ The current talk connects M1–M7 to five synthetic examples and measured result
 
 ---
 
-# PipeFollow and underwater visibility · CSE281
+# 📷 PipeFollow and underwater visibility · CSE281
 
 [Inspect the two-strip failure](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe#exceptions) · [Explore 900 variants](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&view=study#exceptions) · [Numerical record](pipe-study.json) · [Code](main.py#L999-L1313)
 
-## Team source and the course demonstration
+## 👥 Team source and the course demonstration
 
 The [team pipeline](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/main.py#L20-L58) was checked at revision [14ec2a3](https://github.com/smsosa1000/Underwater-pipe-tracking/commit/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c). The seven speaking parts follow the modules. Their order differs from the order of execution. Open any first name in the [presentation menu](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) to jump to that part.
 
@@ -27,7 +29,9 @@ The [team pipeline](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/
 
 The 900 comparisons, the 523 prior holds and the recovery measurements describe [DIP/main.py](main.py). They do not evaluate the complete upstream application. A newer upstream revision needs a fresh comparison before attributing results to it.
 
-## The 523 holds
+<a id="the-523-holds"></a>
+
+## 🛑 The 523 holds
 
 [Measure both rows in case 3](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=recovery&pick=3&focus=rows#relief) · [Inspect every measurement](pipe-recovery.json) · [Development and confirmation](recovery-development.json) · [Calculation](main.py#L1321-L1402)
 
@@ -43,7 +47,7 @@ Which is worse, a blank position or a confident mark on the background? The prev
 
 There are **458 new readings**. Of these, 285 pass both checks, 111 pass the middle alone, 15 pass the bottom alone and 47 miss both. The remaining 65 include 43 disconnected regions, 20 split regions and 2 clipped regions. A hold counts as a miss. The 900 variants share 60 source photographs. The earlier comparison had already exposed failures on this sample, so this is a paired regression result.
 
-### Follow one decision
+### 🧭 Follow one decision
 
 1. Use the same [median then sharpening](main.py#L1116-L1119). Keep the existing [baseline](main.py#L1084-L1113). The Canny map is diagnostic. Its pixels do not set the reported centre.
 2. Only on a hold, smooth the green channel with a 251 × 157 box average and replicated borders. Inspect rows 180 through 359. On a row split at T into values above T and values at or below T. The next threshold is half the sum of the group means. Stop at a change below 0.01. Repeat inside the darker group for three levels, including the first. If no crossing is accepted, retry the filtered image at 171 × 91 and four levels. The [code](main.py#L1016-L1081) also handles empty groups and guards against ambiguous geometry.
@@ -52,7 +56,7 @@ There are **458 new readings**. Of these, 285 pass both checks, 111 pass the mid
 
 We compared settings on 164 training originals and one simulated version of each. On the simulated frames, the filtered baseline passed both checks on 8, the first pass alone on 43, the second alone on 40 and the sequence on 57. On the originals the second alone scored 29 and the sequence 27. We chose the sequence for simulated water. On the other 27 training sources, the number passing both checks rose from 13 to 111 out of 405 simulated variants. A separate check on the other 27 valid **test originals** outside the 900-variant index showed an increase from 7 to 13 passing both checks. Neither set of 27 is part of the main denominator.
 
-### Water colour is a different question
+### 🎨 Water colour is a different question
 
 [Compare 15 references](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=colour&pick=3#exposure) · [Training sums](water-colours.json) · [All 900 means](water-study.json) · [Code](main.py#L1549-L1605)
 
@@ -66,7 +70,7 @@ The team [extracts channel averages](https://github.com/smsosa1000/Underwater-pi
 
 The type agrees in **678 of 900** cases. Case 3 is blue 0.8, nearest to blue 1.0 at distance 7.519. [Case 5](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&lab=pipe&trial=colour&pick=5#exposure) is green 0.2 but nearer to blue 0.2. A mean cannot retain where each colour occurs. We do not infer real water composition, measure the full team estimator or feed a true type into the pipe study.
 
-### Reproduce CP51
+### 🧪 Reproduce CP51
 
 Use Python 3.11 and [the pinned packages](requirements.txt). From the repository root the first two commands use only public numerical data. The remaining commands require a local frame or authorised archive. All output paths must be new.
 
@@ -84,7 +88,7 @@ Use a 640 × 360 BGR-readable image for recovery. In a private setup with the fu
 
 To regenerate the colour references from authorised data, use [the team fixture generator](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m1_simulator.py#L19-L35) at revision 14ec2a3. Iterate the 191 valid training originals in `PipeSample.index(True)`. For each of blue, green and cloudy and levels 0.2, 0.4, 0.6, 0.8 and 1.0, use `zlib.crc32(f'{stem}{water}{level}'.encode())`. Encode each generated frame as JPEG at quality 95 and decode it in colour. Sum each channel as an integer in RGB order. Divide by 191 × 640 × 360 per reference. The published sums let others check all distances without access to images.
 
-### Where the course applies
+### 🎓 Where the course applies
 
 | Part | Course material | Boundary |
 | --- | --- | --- |
@@ -98,13 +102,13 @@ To regenerate the colour references from authorised data, use [the team fixture 
 
 The M1–M7 sequence is for the discussion. M4 median precedes M3 sharpening in the evaluated branch. The M2 comparison and M7 exercise are independent. The camera, rover and steering are outside this image evaluation. AI assistance was used for code, case studies, tests, interfaces and notes. No vote, student name or ownership is encoded here.
 
-## Can we report a position?
+## 📍 Can we report a position?
 
 Imagine a frame with two bright strips, centred at x = 180 and 460. The earlier M5 path returned **319.5**. It gave the same answer on a single centred strip. In the two-strip frame the answer lands in empty space.
 
 Choose **Image layers → Mask**. The two measured rows each have foreground at x = 137–223 and 417–503 after smoothing and thresholding. Each region extends from the middle to the bottom. The program withholds both coordinates. Change to **One in the middle** to recover a single centre at 320. Raise the threshold until the foreground vanishes. No missing position is replaced with zero.
 
-### What connects to the team code?
+### 🔗 What connects to the team code?
 
 The project source is pinned to revision **14ec2a3**. Its [image experiment](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/main.py#L41-L58) measures a line from segmentation. Its [rover path](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/rover.py#L66-L76) can use [M5 on the input frame](https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/m5_edges_lines.py#L8-L48). The strip result above is a recorded software probe of that earlier branch.
 
@@ -122,7 +126,9 @@ This review reads the same sample layout and applies the team's two scoring chec
 
 Canny is a separate diagnostic view. The threshold mask supplies the coordinates. A region must reach both rows, have one interval on each intervening row and avoid the side edges. If two regions cross, or the selected region branches or clips, we withhold. This conservative choice still permits some wrong readings.
 
-### Three cases to demonstrate
+<a id="three-cases-to-demonstrate"></a>
+
+### 🎬 Three cases to demonstrate
 
 Choose **900 trials**. The case numbers below are zero-based positions in the team index. They belong to this experiment only.
 
@@ -132,7 +138,9 @@ Choose **900 trials**. The case numbers below are zero-based positions in the te
 | 3 · blue 0.8 | x = 207 and 143. Both pass. | The region splits. Both readings are withheld. |
 | 301 · blue 0.4 | Clipped, withheld | The region looks continuous. x = 244 and 154 both miss. |
 
-### How many passes?
+<a id="how-many-passes"></a>
+
+### 🔢 How many passes?
 
 The sample contains 300 paired originals. Of 210 training originals, 191 have valid references. We used those 191 for development, including a check of five mean-window pairs. The 101 and 321 pair achieved 101 middle hits and 16 bottom hits. The next pair, 91 and 241, also achieved 101 middle hits but only 14 bottom hits. Settings were fixed before evaluating the 900 variants. No classifier is trained here.
 
@@ -145,7 +153,7 @@ The index selects 60 of the 87 valid test originals. Three water conditions and 
 
 These are related observations of the same 60 sources. The supplied bottom reference is a fitted position. A centre read on the visible mask can disagree with it. The measurements do not establish tracking performance on a moving rover.
 
-### Reproduce it
+### 🔁 Reproduce it
 
 Run from the repository root after installing [the DIP packages](requirements.txt).
 
@@ -163,17 +171,17 @@ Use **Open trace** to view a local JSON with pixels. Files with pixels must stay
 
 AI assistance was used to implement and test the comparison, prepare the synthetic demonstrations and draft these notes. The team repository is linked at its original revision. This comparison makes no claim about individual contributions or physical rover performance.
 
-## Earlier visibility study
+## 📂 Earlier visibility study
 
 [All courses](../../README.md) · [Data access](../../DATA.md) · [Program](main.py) · [600 recorded comparisons](stages.csv)
 
 **Question.** Does the correction bring a controlled degradation closer to its source image? Each source is itself an underwater photograph. The experiment does not measure what a human would recognise underwater or show a rover operating there.
 
-## Inspect one pixel
+## 🔬 Inspect one pixel
 
 Open [case 12](cases/case-12.json) at zero-based coordinates (160, 90). Its channels in stored BGR order start at 136, 164, 138. For green the point operation uses gain 0.6 and offset 20. The stored byte is 118. The Gaussian calculation on the nine adjusted neighbours gives 117 after rounding. Check the recorded patch, coefficients and before/after values against [the implementation](main.py#L63-L139). See the supplied DIP lecture PDF pp. 332–334 and 419–446.
 
-## Compare a gain with a loss
+## 📊 Compare a gain with a loss
 
 At 320 × 180 the two cases move in different directions.
 
@@ -184,7 +192,7 @@ At 320 × 180 the two cases move in different directions.
 
 Across 600 comparisons both scores improved in 472, both declined in 45 and their directions differed in 83. Check the [stage table](stages.csv), [summary](results.json) and [evaluation loop](main.py#L359). The supplied lecture PDF p. 461 covers the reference measures. No model is trained in this study.
 
-## Try a photograph you may use
+## 📸 Try a photograph you may use
 
 After [setup](../../README.md), use a local colour image and an output filename that does not exist. Run from the directory containing DIP.
 

@@ -1,4 +1,6 @@
-# Improving the underwater pipe profile
+# 🌊 Improving the underwater pipe profile
+
+![Status: research record](https://img.shields.io/badge/Status-research%20record-C8553D?style=flat-square) ![Deployed station: unchanged](https://img.shields.io/badge/Deployed%20station-unchanged-607D8B?style=flat-square)
 
 [Review index](../README.md) · [Data and source register](../DATA.md)
 
@@ -6,7 +8,7 @@ Research record, separate from the three course programs and the website. The st
 
 Status, 27 December 2026: features and pretrained networks compared on the restored frames. The station is unchanged. The deployed profile stays on stored images under human review.
 
-## Results
+## 📊 Results
 
 Each model was trained on four blocks of frames and scored on the fifth, five times over. Every number is the mean of the five held-out blocks. Fine-tuned rows are also the mean of three seeds.
 
@@ -138,7 +140,7 @@ python -B blocks_eval.py report
 
 [blocks_eval.py](../hardware/training/rgb/blocks_eval.py) needs PyTorch, timm, scikit-learn and scikit-image. It downloads ImageNet weights from the timm project on first use. Data and scores stay in ignored folders.
 
-## Saved candidate
+## 📦 Saved candidate
 
 One Atto was trained on all 714 Lpipe frames with the plain recipe: seed 231, one epoch, no extra footage and no preprocessing beyond resizing. It is not released and the station does not use it.
 
@@ -157,7 +159,7 @@ One Atto was trained on all 714 Lpipe frames with the plain recipe: seed 231, on
 
 `python -B blocks_eval.py final` rebuilds it. That needs the three saved baseline runs, `onnx`, `onnxscript` and `onnxruntime`.
 
-## Test on another pipe
+## 🧪 Test on another pipe
 
 The saved Atto was scored once on SubPipeMini, with nothing tuned or retrained. The frames, tile rule, threshold and measures were written down before scoring. The original network was added afterwards for comparison, at its own threshold of 0.24.
 
@@ -265,7 +267,7 @@ The 247 SeaClear and 144 diver frames were added to the second Atto's training d
 - **Without the frames, false alarms depend heavily on the seed:** 21.0%, 14.5% and 3.8%. With them, 6.2%, 6.0% and 7.0%. The saved second Atto is the first of those seeds, the worst of the three.
 - No model from this test is saved.
 
-## What the saved result says
+## 🔎 What the saved result says
 
 The saved test matrix, kept in the engineering repository, covers 8,671 graded tiles.
 
@@ -279,7 +281,7 @@ The saved test matrix, kept in the engineering repository, covers 8,671 graded t
 
 **Moving the threshold will probably not be enough.** One operating point cannot give a full curve. Under a standard equal-variance assumption, it implies a ranking AUC near 0.65 and a best possible macro-F1 near 0.58. The saved `scores.csv` can replace this estimate with the real curve.
 
-## Likely causes, from the code
+## 🤔 Likely causes, from the code
 
 1. **Each tile is judged alone.** [describe](../hardware/training/rgb/vision.py#L34) computes 63 values inside a 64-pixel tile. A pipe crosses many tiles, and the middle of a wide pipe can look like plain seabed.
 2. **Color and brightness are absolute.** Water color and lighting change between scenes, so a value learned in one scene can mean something else in another.
@@ -288,7 +290,7 @@ The saved test matrix, kept in the engineering repository, covers 8,671 graded t
 
 The results fit cause 3: the current features score no better than never flagging once whole blocks are held out. Fixing causes 1 and 2 with hand-made features was not enough.
 
-## Evaluation first
+## ✅ Evaluation first
 
 Build this before changing features, and score the current model with it.
 
@@ -301,7 +303,7 @@ Build this before changing features, and score the current model with it.
 
 The old test block has already been inspected. Rotation gives a fairer estimate, not an untouched test. That needs footage from a separate dive.
 
-## Features, in order
+## 🔢 Features, in order
 
 | Step | Change | Why | Added cost per view |
 | --- | --- | --- | ---: |
@@ -326,7 +328,7 @@ Compare logistic regression with the existing 32-unit network at every step. Wit
 
 This shows that the code idea works and that a threshold can fail to transfer between scenes. **It says nothing about accuracy on Lpipe.** The scenes were built with the color shifts and straight pipes that these features look for. Timings are from one Mac.
 
-## Decide the bar before looking
+## 🎯 Decide the bar before looking
 
 Proposed rule for replacing the current features, all measured with the rotation above:
 
@@ -336,14 +338,14 @@ Proposed rule for replacing the current features, all measured with the rotation
 
 The context features did not pass. The pretrained networks did.
 
-## Next steps
+## 🧭 Next steps
 
 1. Get the gain from averaging three models into a single Atto. Training changes, extra pipe-free frames and preprocessing did not fix the false alarms.
 2. Done: the saved Atto was scored once on SubPipeMini. See Test on another pipe.
 3. Done: one Atto is trained on all five blocks and exported. See Saved candidate.
 4. Measure memory and time on the physical Pi before any release decision.
 
-## Candidate footage
+## 🎬 Candidate footage
 
 Checked on 27 December 2026 from dataset records and pages. SeaClear, the diver camera images and the masked SubPipeMini frames have been used, as described above. The others have not been inspected. Sizes are compressed.
 
@@ -373,7 +375,7 @@ Both come from the same operator and vehicle type, so they count as one source.
 - [TrashCan](https://doi.org/10.13020/g1gx-y834) is not openly licensed: commercial use needs permission from JAMSTEC.
 - [SUIM](https://github.com/xahidbuffon/SUIM) has divers, robots, fish and seabed with masks. Its MIT file names the software and does not clearly cover the images.
 
-## Keep the release intact
+## 🔐 Keep the release intact
 
 - `describe` also serves the industrial profile. Put new features in a separate underwater function and give the model a new version name.
 - Work in `hardware/training/rgb` only. In the engineering repository, files in `hardware/station` are hash-pinned to the current release, and `tools/review.py` fails if they change.
