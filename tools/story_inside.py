@@ -14,7 +14,7 @@ import hashlib, json, sys
 import cv2 as cv, numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT/'Studio/dive/inside/art/filters'
+ART = ROOT/'app/Studio/dive/inside/scene/art/filters'
 FRAME, KEPT, CELL = '1693574217.098', 4, 64
 MEAN, STD = (.485, .456, .406), (.229, .224, .225)
 sha = lambda b: hashlib.sha256(b).hexdigest()

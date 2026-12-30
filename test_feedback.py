@@ -12,13 +12,13 @@ def sha(q):return hashlib.sha256((ROOT/q).read_bytes()).hexdigest()
 class Reading(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.r=data('NLP/contrast/results.json')
+        cls.r=data('app/NLP/contrast/results.json')
         cls.pairs=cls.r['pairs']
     def test_frozen_inputs_and_model_files(self):
-        lock=data('NLP/contrast/lock.json')
-        self.assertEqual(self.r['lock'],sha('NLP/contrast/lock.json'))
+        lock=data('app/NLP/contrast/lock.json')
+        self.assertEqual(self.r['lock'],sha('app/NLP/contrast/lock.json'))
         for name,want in lock['hashes'].items():
-            self.assertEqual(sha(Path('NLP')/name),want,name)
+            self.assertEqual(sha(Path('app/NLP')/name),want,name)
         self.assertEqual((lock['normalized_overlap'],lock['out_of_vocabulary'],lock['previous_strings'],lock['shared_vocabulary']),(0,0,1024,105))
         self.assertEqual(self.r['splits']['expanded']['not_labels'],{'reject':22})
         self.assertIs(self.r['motor_output'],False)
@@ -63,8 +63,8 @@ class Reading(unittest.TestCase):
                 if category=='scope' and name.startswith('paired'):self.assertEqual(sum(full),12)
         self.assertEqual([self.r['groups']['all']['models'][m]['correct']for m in order[2:]],[50,49])
     def test_distinguish_score_from_output(self):
-        diag=data('NLP/contrast/positions.json')
-        self.assertEqual(diag['source'],sha('NLP/contrast/results.json'))
+        diag=data('app/NLP/contrast/positions.json')
+        self.assertEqual(diag['source'],sha('app/NLP/contrast/results.json'))
         self.assertEqual(diag['lock'],self.r['lock'])
         pairs=[q['sides']for q in self.pairs if q['category']=='scope']
         for model,ref in diag['summary'].items():
@@ -76,11 +76,11 @@ class Reading(unittest.TestCase):
 class Locations(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.d=data('DIP/paired/results.json')
+        cls.d=data('app/DIP/paired/results.json')
         cls.rows=cls.d['records']
-        cls.z=data('DIP/paired/fixtures.json')
+        cls.z=data('app/DIP/paired/fixtures.json')
     def test_all_per_row_checks(self):
-        self.assertEqual(self.d['program'],sha('DIP/main.py'))
+        self.assertEqual(self.d['program'],sha('app/DIP/main.py'))
         self.assertFalse(self.d['motor_output'] or self.d['historical_disagreements'])
         self.assertEqual([r['id']for r in self.rows],list(range(900)))
         self.assertEqual(Counter(Counter(r['group']for r in self.rows).values()),{15:60})
@@ -121,20 +121,20 @@ class Locations(unittest.TestCase):
                     self.assertEqual(r['filtered'][field],r['retry'][field])
     def test_stored_aggregates_and_synthetic_target(self):
         import cv2 as cv, numpy as np
-        from DIP import main as dip
-        self.assertEqual(self.z['source'],sha('DIP/paired/results.json'))
+        from app.DIP import main as dip
+        self.assertEqual(self.z['source'],sha('app/DIP/paired/results.json'))
         self.assertEqual(len(self.z['photos']),11)
         for record in self.z['photos'].values():
             self.assertNotIn('base64',str(record))
             if 'archive' in record:
                 for trial in record['archive']['trials']:
                     self.assertAlmostEqual(691200/trial['bytes'], trial['ratio'])
-        book=data('DIP/target.json')
-        layers=data('DIP/target-images.json')['pictures']
-        self.assertNotIn('frames',data('DIP/paired/team.json'))
+        book=data('app/DIP/target.json')
+        layers=data('app/DIP/target-images.json')['pictures']
+        self.assertNotIn('frames',data('app/DIP/paired/team.json'))
         self.assertEqual(len(layers),5)
         self.assertEqual(set(layers),{str(r['id']) for r in book['caseData']})
-        presets=data('DIP/paired/scores.json')['presets']
+        presets=data('app/DIP/paired/scores.json')['presets']
         for r in book['caseData']:
             files=layers[str(r['id'])]
             q={}
@@ -149,7 +149,7 @@ class Locations(unittest.TestCase):
             for k,mat in outputs.items():
                 self.assertTrue(np.array_equal(mat,q[k]))
                 np.testing.assert_allclose(dip.quality(mat,q['ref']),r['scores'][k],rtol=1e-7)
-        files=data('DIP/target-storage.json')
+        files=data('app/DIP/target-storage.json')
         ref=cv.imdecode(np.frombuffer(base64.b64decode(layers['12']['both']),np.uint8),cv.IMREAD_COLOR)
         for a,b in zip(dip.compression(ref),files['trials'],strict=True):
             self.assertEqual(a['bytes'],b['bytes'])
@@ -162,9 +162,9 @@ class Locations(unittest.TestCase):
         self.assertEqual(case['edge_columns'],[155,204,435,484])
         self.assertEqual((case['answer']['reason'],case['answer']['x']),('multiple_regions',None))
     def test_team_segmentation_and_default_edges_are_separate(self):
-        s=data('DIP/paired/team.json')
+        s=data('app/DIP/paired/team.json')
         self.assertEqual(s['archive'],self.d['archive'])
-        self.assertEqual(s['revision'],data('DIP/paired/protocol.json')['upstream'])
+        self.assertEqual(s['revision'],data('app/DIP/paired/protocol.json')['upstream'])
         self.assertFalse(s['motor_output'])
         self.assertEqual(Counter(r['edge_stage']for r in s['rows']),dict(no_pixels=886,no_segment=14))
         for r,a in zip(s['rows'],self.rows,strict=True):
@@ -208,8 +208,18 @@ class Defence(unittest.TestCase):
             text = src.read_text('utf8')
             if name.endswith('.html'):
                 with self.subTest(page=name):
-                    self.assertTrue('rel="icon" href="./seal.svg"' in text, 'Missing site icon')
                     self.assertIn('seal.svg', published)
+                    icon = re.search(r'<link\s+rel="icon" href="([^"]+)"', text)
+                    self.assertIsNotNone(icon, 'Missing site icon')
+                    href = icon[1]
+                    prefix = 'data:image/svg+xml;base64,'
+                    seal = ROOT / 'seal.svg'
+                    self.assertTrue(seal.is_file())
+                    if href.startswith(prefix):
+                        embedded = base64.b64decode(href[len(prefix):], validate=True)
+                        self.assertEqual(embedded, seal.read_bytes())
+                    else:
+                        self.assertEqual((src.parent / href).resolve(), seal)
                 text = '\n'.join(re.findall(r'<style\b[^>]*>(.*?)</style>', text, re.I | re.S))
             for value in re.findall(r'url\(([^)]+)\)', text, re.I):
                 url = value.strip(" \t\n'\"")
@@ -221,8 +231,37 @@ class Defence(unittest.TestCase):
                     self.assertTrue(asset.as_posix() in published, f'{name} requests an unpublished file')
                     self.assertTrue((ROOT / asset).is_file())
 
+    def test_presentation_materials(self):
+        from zipfile import ZipFile
+        from urllib.parse import urlsplit
+        published = {line[66:] for line in (ROOT / 'SHA256SUMS').read_text('utf8').splitlines()}
+        folder = ROOT / 'materials' / 'CP61'
+        page = (folder / 'index.html').read_text('utf8')
+        self.assertIn('href="./materials/CP61/"', (ROOT / 'DEFENSE.html').read_text('utf8'))
+        # Test both navigation back to the guide and every standalone download.
+        links = re.findall(r'<a\b[^>]*\bhref="([^"]+)"', page)
+        files = set()
+        for link in links:
+            path = (folder / urlsplit(link).path).resolve()
+            with self.subTest(link=link):
+                self.assertIn(path.relative_to(ROOT).as_posix(), published)
+                self.assertTrue(path.is_file())
+            if path.parent == folder:
+                files.add(path)
+        self.assertEqual(files, {ROOT / name for name in published
+                                 if (ROOT / name).parent == folder and not name.endswith('/index.html')})
+        archive = folder / 'EVIDENCE-AI-CP61.zip'
+        with ZipFile(archive) as pack:
+            start = pack.read('Start here.html').decode('utf-8')
+            entries = set(re.findall(r'href="([^"]+)"', start))
+            self.assertEqual(entries, set(pack.namelist()) - {'Start here.html'})
+            self.assertEqual(len(entries), 13)
+            self.assertCountEqual(
+                [hashlib.sha256(pack.read(name)).digest() for name in entries],
+                [hashlib.sha256(path.read_bytes()).digest() for path in files - {archive}])
+
     def test_equal_language_turns(self):
-        inside=ROOT/'Studio/dive/inside'
+        inside=ROOT/'app/Studio/dive/inside/scene'
         source=(inside/'presenter-desk.mjs').read_text('utf8')
         schedule=re.findall(r"\['([a-z]+)','(MI-[A-E])',(\d+)\]",source)
         guide=(inside/'guided.mjs').read_text('utf8').split(' AIE241:[',1)[1].split(' AIE231:[',1)[0]
@@ -279,7 +318,7 @@ class Defence(unittest.TestCase):
                 self.assertTrue({'pass','demo','script'}.isdisjoint(slide))
         self.assertNotIn('stages',sess['review'])
         t=sess['review']['tile']
-        self.assertEqual(t['scores'],data('NLP/readback/fixture.json')['scores'])
+        self.assertEqual(t['scores'],data('app/NLP/readback/fixture.json')['scores'])
         self.assertEqual(t['flagged'],sum(v>=t['threshold'] for row in t['scores'] for v in row))
 
 if __name__=='__main__':unittest.main()

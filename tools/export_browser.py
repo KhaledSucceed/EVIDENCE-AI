@@ -5,7 +5,7 @@ from pathlib import Path
 import argparse, ast, json, sys
 base=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(base))
-from NLP import main as language
+from app.NLP import main as language
 
 def write(directory,name,record):
     target=directory/(name+'.json')
@@ -27,7 +27,7 @@ def measurements():
         for idx in range(600)if field.startswith('case.')else [None]:
             key=field+(':'+str(idx)if idx is not None else '')
             info['answers'][key]=language.rb_answer(field,idx,fixture)
-    root=ast.parse((base/'NLP/main.py').read_text('utf8'))
+    root=ast.parse((base/'app/NLP/main.py').read_text('utf8'))
     checks=next(f for f in root.body if isinstance(f,ast.FunctionDef)and f.name=='rb_validate')
     for node in checks.body:
         if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Name):

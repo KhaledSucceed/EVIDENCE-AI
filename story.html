@@ -8,15 +8,15 @@
 <meta name="description" content="Meet Evidence-AI, an inspection robot concept and three experiments that test when to believe it.">
 <title>Evidence AI · Outside the box</title>
 <link rel="icon" href="./seal.svg" type="image/svg+xml">
-<link rel="preload" href="./Studio/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link href="./review.css?v=59" rel="stylesheet">
-<link href="./Studio/dive/inside/arrival.css" rel="stylesheet">
+<link rel="preload" href="./app/Studio/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./app/Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link href="./review.css?v=61.1" rel="stylesheet">
+<link href="./app/Studio/dive/inside/scene/arrival.css" rel="stylesheet">
 <script type="importmap">
 {
   "imports": {
-    "three": "./Studio/vendor/three/build/three.module.js",
-    "three/addons/": "./Studio/vendor/three/examples/jsm/"
+    "three": "./app/Studio/vendor/three/build/three.module.js",
+    "three/addons/": "./app/Studio/vendor/three/examples/jsm/"
   }
 }
 </script>
@@ -24,8 +24,8 @@
 <body>
 <main id="scene" data-state="ready" aria-label="Evidence AI · opening">
 <canvas id="lens" aria-hidden="true"></canvas><div id="shade"></div>
-<img id="still" src="./Studio/dive/inside/art/rover.webp" alt="Six-wheeled concept inspection rover" hidden>
-<img id="raw" src="./Studio/dive/inside/art/filters/original.webp" alt="Cracked concrete under water, before any filter" loading="lazy" hidden>
+<img id="still" src="./app/Studio/dive/inside/scene/art/rover.webp" alt="Six-wheeled concept inspection rover" hidden>
+<img id="raw" src="./app/Studio/dive/inside/scene/art/filters/original.webp" alt="Cracked concrete under water, before any filter" loading="lazy" hidden>
 <header>
 <a class="brand" href="./" aria-label="Evidence AI, start the full journey"><img src="./seal.svg" width="38" height="38" alt="">EVIDENCE<span>AI</span></a>
 <nav aria-label="Route" id="routes"><a href="./story.html" aria-current="page">Journey</a><a href="./?present=CSE281">DIP</a><a href="./?present=AIE231">NN</a><a href="./?present=AIE241">NLP</a></nav>
@@ -52,6 +52,6 @@
 </main>
 <dialog id="drawer" aria-labelledby="sheetTag"><div class="closebar"><span id="sheetTag">Evidence AI</span><button type="button" id="close" aria-label="Close">×</button></div><div id="paper"></div></dialog>
 <noscript><p id="plain">Enable JavaScript to open the box, or <a href="./REPORT.html">read the report</a>.</p></noscript>
-<script type="module" src="./Studio/dive/inside/arrival.mjs"></script>
+<script type="module" src="./app/Studio/dive/inside/scene/arrival.mjs"></script>
 </body>
 </html>

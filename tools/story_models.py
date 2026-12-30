@@ -14,7 +14,7 @@ import hashlib, importlib.util, json, sys
 import cv2 as cv, numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT/'Studio/dive/inside/art/filters'
+ART = ROOT/'app/Studio/dive/inside/scene/art/filters'
 SEEN = 'merge3'
 sha = lambda b: hashlib.sha256(b).hexdigest()
 read = lambda name: cv.imread(str(ART/f'{name}.webp'))

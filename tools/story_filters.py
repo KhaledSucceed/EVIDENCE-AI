@@ -15,8 +15,8 @@ from pathlib import Path
 import base64, hashlib, importlib.util, json, sys, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'Studio/dive/inside/art/filters'
-spec = importlib.util.spec_from_file_location('course', ROOT/'DIP/main.py')
+OUT = ROOT/'app/Studio/dive/inside/scene/art/filters'
+spec = importlib.util.spec_from_file_location('course', ROOT/'app/DIP/main.py')
 dip = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dip)
 cv, np = dip.cv2, dip.np
@@ -56,9 +56,9 @@ def cut(path):
 
 
 def build():
-    target = json.loads((ROOT/'DIP/target.json').read_bytes())
-    saved = json.loads((ROOT/'DIP/target-images.json').read_bytes())['pictures'][CASE]
-    preset = json.loads((ROOT/'DIP/paired/scores.json').read_bytes())['presets']['blue']
+    target = json.loads((ROOT/'app/DIP/target.json').read_bytes())
+    saved = json.loads((ROOT/'app/DIP/target-images.json').read_bytes())['pictures'][CASE]
+    preset = json.loads((ROOT/'app/DIP/paired/scores.json').read_bytes())['presets']['blue']
     read = lambda b: cv.imdecode(np.frombuffer(base64.b64decode(b), np.uint8), cv.IMREAD_COLOR)
     f = cv.imread(str(OUT/'original.webp'))
 
