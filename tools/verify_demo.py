@@ -58,6 +58,8 @@ def scores(page: Page):
     ]
     require(result["flags"] == flags, "Threshold and exported flags disagree")
     expect(page.locator("#count")).to_have_text(str(len(flags)))
+    expect(page.locator("#compact-count")).to_have_text(f"Run {result['run_id']} · {len(flags)}/64 flagged")
+    expect(page.locator("#run")).to_contain_text(f"Run {result['run_id']} ·")
     return result
 
 
@@ -118,6 +120,90 @@ def original_pixels(page: Page, selector: str):
     return decode_png(png)
 
 
+def check_loading(page: Page, target: str):
+    """Hold real fetches until the first taps, then exercise failure and recovery."""
+    assets, held = [], []
+    page.on("request", lambda req: assets.append(req.url))
+    page.route("**/frozen/split.json", lambda route: held.append(route), times=1)
+    with page.expect_request("**/frozen/split.json"):
+        page.goto(target + "#language", wait_until="domcontentloaded")
+    expect(page.locator("#readback")).to_have_attribute("aria-busy", "true")
+    page.click("#swap")
+    expect(page.locator("#words")).to_have_value("Do not inspect pipe A but inspect pipe B")
+    page.click("#reset-text")
+    page.click("#arabic")
+    expect(page.locator("#words")).to_have_value("حسّن الصورة ومتتبعش الحيطة")
+    held.pop().continue_()
+    expect(page.locator(".action.avoid strong")).to_have_text("تتبع الحيطة")
+    expect(page.locator("#readback")).to_have_attribute("aria-busy", "false")
+
+    page.route("**/record-5064.json", lambda route: held.append(route), times=1)
+    with page.expect_request("**/record-5064.json"):
+        page.click('nav a[href="#navigation"]')
+    for button in ("#cm", "#reset-sensors", "[data-info=nav-details]"):
+        expect(page.locator(button)).to_be_disabled()
+    held.pop().continue_()
+    expect(page.locator("#cm")).to_be_enabled()
+    page.click("#cm")
+    expect(page.locator("#turn")).to_have_text("Sharp right")
+
+    page.route("**/frozen/split.json", lambda route: route.abort(), times=1)
+    page.click('nav a[href="#language"]')
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator("#notice")).to_be_visible()
+    page.fill("#words", "Do not inspect pipe B but inspect pipe A")
+    page.click("#retry")
+    expect(page.locator("#notice")).to_be_hidden()
+    expect(page.locator(".action.avoid strong")).to_have_text("inspect pipe b")
+    expect(page.locator(".action.want strong")).to_have_text("inspect pipe a")
+    page.route("**/browser-inference.mjs", lambda route: route.abort(), times=1)
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator("#notice")).to_be_visible()
+    page.click("#conflict")
+    page.click("#retry")
+    expect(page.locator("#review-text")).to_contain_text("Clarification needed")
+    expect(page.locator("#notice")).to_be_hidden()
+    require(not any(url.endswith((".wasm", ".onnx")) for url in assets), "Unexpected vision download")
+    print("Early input, delayed sensors, retry and lightweight course tabs passed.")
+
+
+def check_tour(page: Page):
+    page.set_viewport_size({"width": 390, "height": 664})
+    page.click("#guide")
+    page.click("#start-tour")
+    expect(page.locator("#previous")).to_be_disabled()
+    expect(page.locator("#compact-count")).to_be_in_viewport()
+    expect(page.locator("#high")).to_be_in_viewport()
+    page.click("#next")
+    expect(page.locator("#tour-step")).to_contain_text("Navigation")
+    expect(page.locator("#cm")).to_be_in_viewport()
+    expect(page.locator("#glance-turn")).to_have_text("Move forward · 72.8%")
+    page.click("#cm")
+    expect(page.locator("#glance-turn")).to_contain_text("Sharp right")
+    expect(page.locator("#glance-label")).to_contain_text("No label")
+    page.click("#next")
+    expect(page.locator("#tour-step")).to_contain_text("Language")
+    page.click("#swap")
+    expect(page.locator(".action.avoid strong")).to_have_text("inspect pipe a")
+    expect(page.locator(".action.avoid strong")).to_be_in_viewport()
+    page.click("#previous")
+    expect(page.locator("#turn")).to_have_text("Sharp right")
+    page.click("#next")
+    expect(page.locator(".action.avoid strong")).to_have_text("inspect pipe a")
+    page.click("#conflict")
+    expect(page.locator("#review-text")).to_contain_text("Clarification needed")
+    page.click("#next")
+    expect(page.locator("#info-title")).to_have_text("One question to take away")
+    page.click("#close")
+    page.click("#guide")
+    page.click("#start-tour")
+    expect(page.locator("#pipe")).to_be_visible()
+    page.click("#exit-tour")
+    expect(page.locator("#guide")).to_be_visible()
+    page.set_viewport_size({"width": 1366, "height": 768})
+    print("Phone walkthrough, back, finish, exit and state preservation passed.")
+
+
 def check(page: Page):
     sessions = {}
     both, single = "atto-both.onnx", "atto.onnx"
@@ -131,6 +217,10 @@ def check(page: Page):
     page.click("#overlay-toggle")
     expect(page.locator("#instant")).to_be_hidden()
     page.click("#overlay-toggle")
+    page.click("#high")
+    high = scores(page)
+    require(high["threshold"] == .90 and len(high["flags"]) < len(first["flags"]), "Unexpected high cutoff")
+    require(high["run_id"] == first["run_id"] and high["scores"] == first["scores"], "Cutoff reran model")
     slider(page, "threshold", 0)
     low = scores(page)
     require(low["flags"] and len(low["flags"]) == 64, "At zero all scores should flag")
@@ -140,8 +230,14 @@ def check(page: Page):
     slider(page, "haze", 20)
     slider(page, "haze", 70)
     mist = scores(page)
+    require(mist["run_id"] > first["run_id"], "Missing new run after changing pixels")
     require(mist["haze_percent"] == 70 and mist["scores"] != first["scores"], "Haze failed to rerun")
     compare(page, mist, both, sessions)
+    page.click("#mist")
+    strong_haze = scores(page)
+    require(strong_haze["haze_percent"] == 80 and strong_haze["run_id"] > mist["run_id"],
+            "Haze shortcut failed to run an edited frame")
+    compare(page, strong_haze, both, sessions)
     page.click("#clear")
     page.click("[data-sample=rover]")
     rover = scores(page)
@@ -187,6 +283,16 @@ def check(page: Page):
     paused = scores(page)
     compare(page, paused, both, sessions)
     require(paused["video_seconds"] is not None, "Expected video time")
+    page.click("#play")
+    expect(page.locator("#vision-status")).to_have_text("Live video inference", timeout=30000)
+    page.click("#high")
+    expect(page.locator("#vision-status")).to_have_text("Frame paused")
+    held = scores(page)
+    page.click("#default")
+    restored = scores(page)
+    require(held["threshold"] == .90 and restored["threshold"] == .68, "Wrong clip threshold")
+    for key in ("video_seconds", "run_id", "scores", "input_sha256"):
+        require(held[key] == restored[key], "Threshold failed to hold the displayed clip frame")
     slider(page, "timeline", 2)
     sought = scores(page)
     require(abs(sought["video_seconds"] - 2) < .05, "Seek did not move to the requested time")
@@ -231,6 +337,7 @@ def check(page: Page):
     page.click("#guide")
     expect(page.locator("#info-title")).to_have_text("Presenter guide")
     page.keyboard.press("Escape")
+    check_tour(page)
     page.click("#method")
     page.click("#credits")
     for details in page.locator("details").all():
@@ -262,6 +369,12 @@ def main():
             page = browser.new_page(viewport={"width": 1366, "height": 768}, accept_downloads=True,
                                     service_workers="block")
             errors, requests = [], []
+            if not args.offline:
+                cold = browser.new_page(service_workers="block")
+                cold.on("pageerror", lambda error: errors.append(str(error)))
+                cold.on("request", lambda req: requests.append((req.method, req.url)))
+                check_loading(cold, target)
+                cold.close()
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("request", lambda req: requests.append((req.method, req.url)))
             # Playwright's WebKit offline switch blocks even file: and blob:

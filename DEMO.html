@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Live lab · EVIDENCE AI</title>
 <link rel="icon" href="seal.svg">
-<link rel="stylesheet" href="app/Studio/demo/demo.css">
+<link rel="stylesheet" href="app/Studio/demo/demo.css?v=2">
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -32,7 +32,7 @@
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 </defs></svg>
 <header>
- <div class="bar wrap">
+ <div class="bar wrap" id="toolbar">
   <a class="brand" href="#pipe" aria-label="EVIDENCE AI live lab"><img src="seal.svg" width="36" height="36" alt="">EVIDENCE <b>AI</b></a>
   <nav aria-label="Choose an experiment">
    <a href="#pipe" aria-current="page"><svg><use href="#i-pipe"/></svg>Pipe scan</a>
@@ -41,13 +41,21 @@
   </nav>
   <div class="end"><button id="guide"><svg><use href="#i-book"/></svg>Guide</button><button class="icon" id="fullscreen" title="Full screen" aria-label="Full screen"><svg><use href="#i-full"/></svg></button></div>
  </div>
+ <div class="wrap" id="tour" role="group" aria-label="Guided walkthrough" hidden>
+  <div aria-live="polite"><p class="eyebrow" id="tour-step"></p><p id="tour-cue"></p></div>
+  <div class="end">
+   <button class="icon" id="previous" aria-label="Previous experiment"><svg><use href="#i-right"/></svg></button>
+   <button class="primary-btn" id="next"><span></span><svg><use href="#i-right"/></svg></button>
+   <button class="icon" id="exit-tour" aria-label="Exit walkthrough" title="Exit walkthrough"><svg><use href="#i-close"/></svg></button>
+  </div>
+ </div>
 </header>
 <main class="wrap">
  <noscript>Enable JavaScript in a recent browser to run the models.</noscript>
  <div id="notice" role="alert" hidden><span></span><button id="retry">Try again</button></div>
  <section id="pipe" aria-labelledby="pipe-title">
   <div class="intro"><div><p class="eyebrow">COMPUTER VISION <span>/</span> RESEARCH</p><h1 id="pipe-title">Where is the <em>pipe?</em></h1></div>
-    <div class="status" id="vision-status" role="status">Starting model…</div></div>
+    <div class="vision-state"><div class="status" id="vision-status" role="status">Starting model…</div><span id="compact-count"></span></div></div>
   <div class="lab">
    <div class="primary">
     <div class="media">
@@ -70,14 +78,14 @@
      <input id="file" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime" hidden>
     </div>
     <div id="video-controls" hidden><input id="timeline" type="range" min="0" max="4" step="0.01" value="0" aria-label="Seek video"><span id="duration"></span></div>
-    <div class="haze line"><label for="haze">Add haze</label><input type="range" id="haze" min="0" max="85" step="1" value="0"><output for="haze" id="fog">0%</output><button class="icon" id="clear" title="Reset haze" aria-label="Reset haze"><svg><use href="#i-reset"/></svg></button></div>
+    <div class="haze line"><label for="haze">Add haze</label><input type="range" id="haze" min="0" max="85" step="1" value="0"><output for="haze" id="fog">0%</output><button class="quiet" id="mist">Try 80%</button><button class="icon" id="clear" title="Reset haze" aria-label="Reset haze"><svg><use href="#i-reset"/></svg></button></div>
    </div>
    <aside class="panel result" aria-label="Pipe model output">
-    <div class="overline"><h2>Model output</h2><span class="duration" id="latency">— ms</span></div>
+    <div class="overline"><h2>Model output</h2><span class="duration"><span id="run"></span><span id="latency">— ms</span></span></div>
     <div class="tally"><span id="count">—</span><small>/ 64</small><span class="unit">tiles flagged</span></div>
     <div class="meter" aria-hidden="true"><i id="fraction"></i></div>
     <div class="threshold"><div class="pair"><label for="threshold">Flag threshold</label><output for="threshold" id="cutoff">0.68</output></div><input id="threshold" type="range" min="0" max="100" value="68" step="1">
-     <div class="ends"><span>0.00</span><button class="quiet" id="default">Reset to 0.68</button><span>1.00</span></div>
+     <div class="ends"><span>0.00</span><button class="quiet" id="default">Reset to 0.68</button><button class="quiet" id="high">Try 0.90</button><span>1.00</span></div>
     </div>
     <div class="legend"><span>Flagged</span><span>Selected</span><button id="inspect" class="quiet" disabled>See input <svg><use href="#i-right"/></svg></button></div>
     <div class="reading">
@@ -96,17 +104,20 @@
    <div class="status" id="nav-status" role="status">Loading weights…</div></div>
   <div class="lab">
    <div class="panel inputs">
-    <div class="overline"><h2>Distance sensors</h2><button class="quiet" id="reset-sensors"><svg><use href="#i-reset"/></svg>Reset</button></div>
-    <p class="sub">Start with the four readings from a real held-out example. Change any value to make a new input.</p>
+    <div class="overline"><h2>Distance sensors</h2><button class="quiet" id="reset-sensors" disabled><svg><use href="#i-reset"/></svg>Reset</button></div>
+    <p class="sub">Start with four recorded distances. Change the front reading and watch the predicted turn.</p>
+    <div class="challenge">
+     <div id="glance" aria-hidden="true"><strong id="glance-turn">Waiting for weights…</strong><span id="glance-label"></span></div>
+     <button class="primary-btn" id="cm" disabled>Move 1 cm closer</button><span id="record-type"></span>
+    </div>
     <div id="sensors"></div>
-    <div class="challenge"><button class="primary-btn" id="cm">Move 1 cm closer</button><span id="record-type"></span></div>
    </div>
    <aside class="panel nav-out">
     <div class="overline"><h2>Predicted turn</h2><span class="duration">4 → 12 → 4</span></div>
     <div class="nav-result"><svg class="move-icon" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><path id="move-dir" d="M40 60V20m-15 15 15-15 15 15"/></svg><strong id="turn" aria-live="polite">—</strong></div>
     <div id="bars"></div>
     <div class="reading"><p id="known-label"></p></div>
-    <button class="quiet details" data-info="nav-details">See the 12 hidden activations <svg><use href="#i-right"/></svg></button>
+    <button class="quiet details" data-info="nav-details" disabled>See the 12 hidden activations <svg><use href="#i-right"/></svg></button>
    </aside>
   </div>
   <div class="note"><span class="bullet"></span><p><b>Ask the room.</b> If the prediction flips, did the robot become correct? We only have a recorded answer for the original input.</p></div>
@@ -116,16 +127,18 @@
     <div class="status" id="lang-status" role="status">Loading tagger…</div></div>
   <div class="lab">
    <div class="panel inputs lang-in">
-    <div class="overline"><h2><label for="words">Operator request</label></h2><span class="duration">EN / عربي</span></div>
+    <div class="overline"><h2><label for="words">Operator request</label></h2><button class="quiet" id="reset-text" aria-label="Reset request"><svg><use href="#i-reset"/></svg>Reset</button></div>
     <textarea id="words" maxlength="200" dir="auto" spellcheck="false" autocomplete="off" rows="3" placeholder="Enter a short inspection request">Inspect pipe A but do not inspect pipe B</textarea>
-    <div class="examples"><button class="primary-btn" id="swap">Move “not”</button><button id="arabic" lang="ar">مصري</button><button id="conflict">Contradiction</button><button class="icon" id="reset-text" title="Reset request" aria-label="Reset request"><svg><use href="#i-reset"/></svg></button></div>
-    <h3 class="mini-title">Predicted roles</h3>
+    <div class="examples"><button class="primary-btn" id="swap">Move “not”</button><button id="arabic" lang="ar">مصري</button><button id="conflict">Contradiction</button></div>
+   </div>
+   <div class="panel roles">
+    <h2 class="mini-title">Predicted roles</h2>
     <div id="tokens" dir="auto"></div>
     <p class="sub" id="token-foot">The tagger reads each word in context.</p>
    </div>
    <aside class="panel lang-out">
     <div class="overline"><h2>Readback</h2><span class="duration">Bigram</span></div>
-    <div id="readback" aria-live="polite"></div>
+    <div id="readback" aria-live="polite" aria-busy="true"></div>
     <div class="reading" id="review-text"></div>
     <p class="sub">A human reviews the interpretation. The robot receives no instructions.</p>
    </aside>
@@ -138,9 +151,10 @@
  <div class="overline"><h2 id="info-title"></h2><button class="icon" id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div><div id="info-body"></div>
 </dialog>
 <template id="presenter">
- <p class="eyebrow">90-SECOND WALKTHROUGH</p>
+ <button id="start-tour" class="primary-btn">Start 90-second walkthrough <svg><use href="#i-right"/></svg></button>
+ <p class="tour-description">Advance at your own pace. Your inputs stay in place.</p>
  <h3>1 · Let the audience choose a tile.</h3>
- <p>“The model sees this frame as an 8 × 8 grid. Which parts look like pipe to you?” Tap a tile to show its actual score. Play the clip, pause and add haze. Then move the threshold and watch the same scores produce different flags.</p>
+ <p>Tap a tile. Press Try 0.90 and watch the flag count change on the same run. Reset to 0.68, try 80% haze and point to the new run number. Clear the haze, play the clip and pause to inspect one frame.</p>
  <p id="field-cue" hidden>For real footage, choose Photos and open frame 160. Use See input to compare the model scores with the annotated pipe. The model trained on that frame. Then try 434 or 449 without claiming accuracy.</p>
  <h3>2 · Try a one-centimetre change.</h3>
  <p>Open Navigation. The network gets the original example wrong. Ask for a prediction, then move the front sensor from 90 to 89 cm. The decision flips. Only the original measurement has a label.</p>
@@ -161,6 +175,6 @@
  <p class="aside">Everything here is for human review. The lab never connects to a device or sends an action.</p>
  <button id="credits" class="quiet">Sources and licenses <svg><use href="#i-right"/></svg></button>
 </template>
-<script type="module" src="app/Studio/demo/demo.mjs"></script>
+<script type="module" src="app/Studio/demo/demo.mjs?v=2"></script>
 </body>
 </html>
