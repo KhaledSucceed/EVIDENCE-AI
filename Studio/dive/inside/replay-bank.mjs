@@ -21,9 +21,9 @@ export async function read(path,hash,signal,progress){
    stopped(signal);
    const controller=new AbortController(),cancel=()=>controller.abort();
    let idle,received=0,bytes,retryable=true;
-   const tick=()=>{
+   const tick=chunk=>{
      clearTimeout(idle);idle=setTimeout(cancel,45000);
-     progress?.(received,attempt)
+     progress?.(received,attempt,chunk)
    };
    signal?.addEventListener('abort',cancel,{once:true});
    try{
@@ -41,7 +41,7 @@ export async function read(path,hash,signal,progress){
        while(true){
          const {done,value}=await reader.read();
          if(done)break;
-         chunks.push(value);received+=value.byteLength;tick()
+         chunks.push(value);received+=value.byteLength;tick(value)
        }
        bytes=await new Blob(chunks).arrayBuffer()
      }

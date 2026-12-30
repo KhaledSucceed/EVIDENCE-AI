@@ -1,13 +1,15 @@
 /* AIE241. All scores come from the frozen, paired Python replay. */
 import {safe,press,lead,foot} from './seminar-tools.mjs';
 
+import {read as loadRecord} from './replay-bank.mjs';
+const hashes={
+  "positions": "008fb9d2087dd1b01676c70262ef1da0db24f84136aa00905d59d7c053434d06",
+  "results": "88da242b15e40f7ab45a17047fdec0e42dbdd9289585b4ed574c815cc420521e"
+};
 export async function loadContrast(record){
   if(!record.contrast){
-    const load=async name=>{
-      const r=await fetch('./NLP/contrast/'+name+'.json',{credentials:'omit',cache:'default',signal:AbortSignal.timeout(45000)});
-      if(!r.ok)throw Error('Missing comparison data. Try refreshing the stored results.');
-      return r.json()
-    };
+    const load=async name=>JSON.parse(new TextDecoder().decode(
+      await loadRecord('NLP/contrast/'+name+'.json',hashes[name])));
     [record.contrast,record.positions]=await Promise.all([load('results'),load('positions')]);
   }
   if(record.contrast?.pairs?.length!==36 || record.contrast?.groups?.scope?.n!==24 ||

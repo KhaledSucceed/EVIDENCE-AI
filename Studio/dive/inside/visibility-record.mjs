@@ -17,11 +17,12 @@ const targetHashes={
  "DIP/target.json": "90ce2deb248e154897117e048bd784f57d8259e8aa086a8b28df891c3292f91c",
  "DIP/target-images.json": "0e80b66378b9a705372089f777d84068a23ed54a2f814c97b5ab9a1ea9f74403"
 };
-async function loadJSON(id,path){
+async function loadJSON(id,path,receive){
  const node=$(id);
  if(node)return JSON.parse(node.textContent);
  const name=path.slice(2),drawing=id==='dip-frames';
- const progress=drawing?bytes=>{
+ const progress=drawing?(bytes,attempt,chunk)=>{
+   receive?.(bytes,chunk);
    const portion=bytes/2876090;
    $('meter').value=.85*portion;
    $('notice').textContent='Loading the calibration target · '+Math.min(100,Math.floor(portion*100))+'%';
@@ -46,15 +47,10 @@ async function openPicture(value,digest,expected,source){
  return {url,img}
 }
 
-export async function gallery(d){
- if(!globalThis.crypto?.subtle)throw Error('Use HTTPS or localhost to verify the recorded bytes.');
- const cards=await loadJSON('dip-frames','./DIP/target-images.json');
- if(cards?.version!==d.format||!cards.pictures)throw Error('Reload to retrieve the matching calibration images.');
- const byID=new Map();
- await Promise.all(d.caseData.map(async r=>{
+async function decodeTarget(r,picture){
    const urls={},values={},entries={...r.png,source:r.source};
    await Promise.all(Object.entries(entries).map(async([key,digest])=>{
-     const {url,img}=await openPicture(cards.pictures[r.id]?.[key],digest,key==='source'?r.native:[320,180],key==='source');
+     const {url,img}=await openPicture(picture?.[key],digest,key==='source'?r.native:[320,180],key==='source');
      urls[key]=url;
      if(!['input','point','both'].includes(key))return;
      // Native size, unscaled. Cross-check the BGR byte order against stages.csv.
@@ -73,10 +69,68 @@ export async function gallery(d){
    for(const k of ['before','after','adjusted','patch']){
      if(String(check[k])!==String(r.trace[k]))throw Error('Pixel readings differ from the project trace.')
    }
-   byID.set(r.id,obj);
-   $('meter').value=.85+.15*byID.size/d.caseData.length
- }));
- return byID
+   return obj
+}
+
+// Each complete record in the public JSON can be checked independently.
+// The index pins every encoded picture, the native pixel arrays and a trace.
+// Show only verified records, keeping the full archive check on the same request.
+export function gallery(index,waitForWater){
+ const cards=new Map(),jobs=new Map();
+ let signalFirst,signalWater;
+ const opening=new Promise(resolve=>{signalFirst=resolve});
+ const water=new Promise(resolve=>{signalWater=resolve});
+ const changes=new EventTarget();
+ function accept(id,picture){
+   if(jobs.has(id))return jobs.get(id);
+   const job=index.then(async d=>{
+     const row=d.caseData.find(r=>r.id===id);
+     if(!row)throw Error('Unknown target.');
+     const valid=await decodeTarget(row,picture);
+     cards.set(id,valid);
+     if(id===12)signalFirst();
+     if([12,2,7].every(n=>cards.has(n)))signalWater();
+     changes.dispatchEvent(new Event('update'))
+   });
+   jobs.set(id,job);return job
+ }
+ // These byte ranges are generated from the existing, unmodified archive.
+ // Verify the raw JSON record before parsing it. No second image download.
+ const offsets=[
+   [12, 55, 539406, "4e19b56a781e87b09ca73c1f949a1e7f3f6643bf819db88a95b67a7f4b0877b9"],
+   [2, 539411, 1140690, "13c74b8bc2f156c372b8a5fa38b56033d2e92600aaaca135cac4c55ebe5bf7c8"],
+   [7, 1140695, 1727218, "8a6d1613f319a0d8e261f131cff39431925cc95d543b9cdef57f30cfc80e36d8"],
+   [0, 1727223, 2274754, "3edb13ce951917372fdc56f34f724f1ab87ed63eddd0e8b80f4c35fb8c499559"],
+   [14, 2274760, 2876087, "67a6935b8dd6c27c324d0246dedf07b3d747aaaec0a1b8290ad83e7ef432540e"]
+ ];
+ let current=0,record,progress=0;
+ function receive(total,chunk){
+   if(!chunk){current=0;record=null;progress=0;return}
+   const start=total-chunk.length;
+   while(current<offsets.length){
+     const [id,left,right,digest]=offsets[current];
+     if(total<=left)return;
+     if(!record)record=new Uint8Array(right-left);
+     const a=Math.max(left,start),b=Math.min(total,right);
+     if(a<b){record.set(chunk.subarray(a-start,b-start),a-left);progress+=b-a}
+     if(total<right)return;
+     const part=record;record=null;current++;
+     if(progress===part.length&&!jobs.has(id)){
+       hash(part).then(actual=>{
+         if(actual===digest)return accept(id,JSON.parse(new TextDecoder().decode(part)))
+       }).catch(()=>{}); // The final, whole-file check below reports any integrity failure.
+     }
+     progress=0
+   }
+ }
+ const complete=Promise.all([index,loadJSON('dip-frames','./DIP/target-images.json',receive)]).then(async ([d,payload])=>{
+   if(payload?.version!==d.format||!payload.pictures)throw Error('Reload to retrieve the matching calibration images.');
+   await Promise.all(d.caseData.map(row=>accept(row.id,payload.pictures[row.id])));
+   $('meter').value=1;
+   if(cards.size!==d.caseData.length)throw Error('Missing target.')
+ });
+ // Fallback for embedded editions and browsers without a streaming response.
+ return {cards,changes,complete,ready:Promise.race([waitForWater?water:opening,complete])}
 }
 
 // Reuse the kernel recorded by pixel_trace(). Read the actual output byte,

@@ -26,38 +26,38 @@
     "./Studio/dive/inside/ground-lines.mjs": "./Studio/dive/inside/ground-lines.mjs?v=61",
     "./Studio/dive/inside/defense-data.mjs": "./Studio/dive/inside/defense-data.mjs?v=61",
     "./Studio/dive/inside/ground-story.mjs": "./Studio/dive/inside/ground-story.mjs?v=51",
-    "./Studio/dive/inside/pipe-cases.mjs?v=59.3": "./Studio/dive/inside/pipe-cases.mjs?v=61",
+    "./Studio/dive/inside/pipe-cases.mjs?v=59.3": "./Studio/dive/inside/pipe-cases.mjs?v=61.1",
     "./Studio/dive/inside/browser-inference.mjs": "./Studio/dive/inside/browser-inference.mjs?v=61",
     "three": "./Studio/vendor/three/build/three.module.js",
     "three/addons/": "./Studio/vendor/three/examples/jsm/",
     "./Studio/dive/inside/review-bank.mjs?v=47": "./Studio/dive/inside/review-bank.mjs?v=47.1",
-    "./Studio/dive/inside/replay-bank.mjs": "./Studio/dive/inside/replay-bank.mjs?v=61",
+    "./Studio/dive/inside/replay-bank.mjs": "./Studio/dive/inside/replay-bank.mjs?v=61.1",
     "./Studio/dive/inside/ground.mjs?v=47": "./Studio/dive/inside/ground.mjs?v=50",
     "./Studio/dive/inside/defend.mjs": "./Studio/dive/inside/defend.mjs?v=61",
     "./Studio/dive/inside/bench.mjs": "./Studio/dive/inside/bench.mjs?v=61",
     "./Studio/dive/inside/browser-inference.mjs?v=60.4": "./Studio/dive/inside/browser-inference.mjs?v=61",
     "./Studio/dive/inside/cinema.mjs?v=59.3": "./Studio/dive/inside/cinema.mjs?v=61",
-    "./Studio/dive/inside/contrast.mjs?v=59.3": "./Studio/dive/inside/contrast.mjs?v=61",
+    "./Studio/dive/inside/contrast.mjs?v=59.3": "./Studio/dive/inside/contrast.mjs?v=61.1",
     "./Studio/dive/inside/defend.mjs?v=60.4": "./Studio/dive/inside/defend.mjs?v=61",
     "./Studio/dive/inside/defense-data.mjs?v=60.4": "./Studio/dive/inside/defense-data.mjs?v=61",
     "./Studio/dive/inside/ground-lines.mjs?v=60.4": "./Studio/dive/inside/ground-lines.mjs?v=61",
     "./Studio/dive/inside/operator.mjs?v=47": "./Studio/dive/inside/operator.mjs?v=61",
-    "./Studio/dive/inside/pipe-cases.mjs?v=60.4": "./Studio/dive/inside/pipe-cases.mjs?v=61",
+    "./Studio/dive/inside/pipe-cases.mjs?v=60.4": "./Studio/dive/inside/pipe-cases.mjs?v=61.1",
     "./Studio/dive/inside/presenter-desk.mjs?v=59": "./Studio/dive/inside/presenter-desk.mjs?v=61",
     "./Studio/dive/inside/readback.mjs?v=60.4": "./Studio/dive/inside/readback.mjs?v=61",
     "./Studio/dive/inside/reading-room.mjs?v=59": "./Studio/dive/inside/reading-room.mjs?v=61",
-    "./Studio/dive/inside/replay-bank.mjs?v=60.4": "./Studio/dive/inside/replay-bank.mjs?v=61",
+    "./Studio/dive/inside/replay-bank.mjs?v=60.4": "./Studio/dive/inside/replay-bank.mjs?v=61.1",
     "./Studio/dive/inside/review.mjs?v=59.3": "./Studio/dive/inside/review.mjs?v=61",
     "./Studio/dive/inside/route.mjs": "./Studio/dive/inside/route.mjs?v=61",
     "./Studio/dive/inside/seminar-tools.mjs": "./Studio/dive/inside/seminar-tools.mjs?v=61",
-    "./Studio/dive/inside/seminar.mjs?v=60.5": "./Studio/dive/inside/seminar.mjs?v=61",
+    "./Studio/dive/inside/seminar.mjs?v=60.5": "./Studio/dive/inside/seminar.mjs?v=61.1",
     "./Studio/dive/inside/talk-optics.mjs": "./Studio/dive/inside/talk-optics.mjs?v=61",
     "./Studio/dive/inside/talk.mjs?v=55": "./Studio/dive/inside/talk.mjs?v=61",
     "./Studio/dive/inside/turning.mjs": "./Studio/dive/inside/turning.mjs?v=61",
     "./Studio/dive/inside/turning.mjs?v=59.3": "./Studio/dive/inside/turning.mjs?v=61",
     "./Studio/dive/inside/vault.mjs": "./Studio/dive/inside/vault.mjs?v=61",
-    "./Studio/dive/inside/visibility-record.mjs?v=59.3": "./Studio/dive/inside/visibility-record.mjs?v=61",
-    "./Studio/dive/inside/visibility.mjs?v=60.5": "./Studio/dive/inside/visibility.mjs?v=61"
+    "./Studio/dive/inside/visibility-record.mjs?v=59.3": "./Studio/dive/inside/visibility-record.mjs?v=61.1",
+    "./Studio/dive/inside/visibility.mjs?v=60.5": "./Studio/dive/inside/visibility.mjs?v=61.1"
   }
 }
 </script>
@@ -65,19 +65,27 @@
 // The dedicated Image discussion uses the recorded visibility experiment.
 // The shared camera, the previous presentation and the PipeFollow lab stay available.
 const routeParams=new URLSearchParams(location.search);
+function warmCourse(name){
+  for(const file of [name+'.mjs?v=61.1','replay-bank.mjs?v=61.1','presenter-desk.mjs?v=61']){
+    const item=document.createElement('link');
+    item.rel='modulepreload';item.href='./Studio/dive/inside/'+file;document.head.append(item)
+  }
+}
 document.documentElement.dataset.course61=routeParams.get('present')||'journey';
 if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
    !routeParams.has('practice')&&!routeParams.has('cue')&&!routeParams.has('stop')&&routeParams.get('lab')!=='pipe'&&routeParams.get('talk')!=='0'){
   document.documentElement.classList.add('visibility');
+  warmCourse('visibility');
   for(const key of ['visibility','pipe-cases']){
     const style=document.createElement('link');style.rel='stylesheet';
-    style.href='./Studio/dive/inside/'+key+'.css?v=61';document.head.append(style)
+    style.href='./Studio/dive/inside/'+key+'.css?v=61.1';document.head.append(style)
   }
 }else if(['AIE241','AIE231'].includes(routeParams.get('present'))&&
          !routeParams.has('lab')&&!routeParams.has('viewStudy')&&routeParams.get('talk')!=='0'&&
          routeParams.get('edition')!=='study'&&!routeParams.has('practice')&&!routeParams.has('cue')&&!routeParams.has('stop')&&
          !routeParams.has('ground')&&!routeParams.has('five')){
   document.documentElement.classList.add('seminar');
+  warmCourse('seminar');
   for(const key of ['frame','seminar','comparison']){
    const style=document.createElement('link');style.rel='stylesheet';
    const version=key==='seminar'?'59.3':'59';

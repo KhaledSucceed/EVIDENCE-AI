@@ -539,3 +539,13 @@ html.visibility {
  #v-strips>div span{font-size:12px}
 }
 html.v-still *,html.v-still *:before,html.v-still *:after{transition:none!important;animation:none!important}
+
+/* The three alternate targets may still be arriving on a cold connection. */
+#visibility .v-cases button[data-wait61]{opacity:1;color:#b9d3d6;padding-inline:.75em}
+#scene.exhibit61 #visibility .v-links #v-run{background:#adf4d4;color:#09241e}
+#scene.exhibit61 #visibility .v-links #v-run:hover{background:white;color:#07241d}
+#visibility button[data-wait61]:disabled{cursor:progress}
+
+@media (max-width:425px) and (orientation:portrait){
+ #scene #visibility #paired59 .archive59{gap:6px}
+}

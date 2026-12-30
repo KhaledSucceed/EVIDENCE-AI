@@ -20,8 +20,13 @@ async function readSession(){
 
 import {stage} from './defense-stage.mjs?v=60.5';
 import {guided} from './guided.mjs?v=60.5';
+async function loadComparison(){
+ const record={};await loadContrast(record);return record
+}
 export async function start(){
- const d=await readSession();
+ const startsWithLanguage=new URLSearchParams(location.search).get('present')==='AIE241'&&!by('ss-record');
+ const [d,comparison]=await Promise.all([readSession(),startsWithLanguage?loadComparison():null]);
+ if(comparison)Object.assign(d,comparison);
  const post=(kind,input)=>browserRun(kind,input,d);
  const query=new URLSearchParams(location.search),offline=!!by('ss-record'),course=by('ss-record')?.dataset.course||query.get('present');
  const solo=query.get('solo')==='1';

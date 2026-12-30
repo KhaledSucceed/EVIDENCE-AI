@@ -71,14 +71,20 @@ import {stage} from './defense-stage.mjs?v=60.5';
 import {guided} from './guided.mjs?v=60.5';
 export async function start(){
  const solo=new URLSearchParams(location.search).get('solo')==='1';
- const d=await readIndex(),cards=await gallery(d);
+ // Begin the existing downloads together. A direct presenter link must
+ // never show another experiment while its source records are arriving.
+ const index=readIndex(),stream=gallery(index,showOptions.get('guided')==='1');
+ const {cards}=stream;
+ let noticeProblem=false;
+ const [d,paired]=await Promise.all([index,readPaired().catch(()=>null),stream.ready]);
+ if(!paired)await stream.complete;
  const desk=speakerDesk({shots:scenes,course:'CSE281',first:0,last,speakingRoute:true,esc,outline:scenes,portable});
  desk.prepare(Object.fromEntries(scenes.map(t=>[t.id,[{slot:t.slot}]])),false);
  const scene=$('scene'),drawer=$('drawer'),paper=$('paper'),track=$('track');
  const environment61=room61('CSE281',scenes.length);
  const ctx={index:-1,main:12,demo:12,failure:0,channel:1,x:160,y:90,mode:'source',zoom:1,focus:[.79,.46],
            cut:48,wide:false,weights:false,playing:false,reduced:playMotion.matches,pointing:false};
- ctx.exhibit=exhibition();ctx.measured=null;ctx.previous=false;
+ ctx.exhibit=exhibition();ctx.measured=paired;ctx.failed=!paired;ctx.previous=false;
  const current=()=>cards.get(ctx.index===5?ctx.failure:ctx.index===4?ctx.demo:ctx.index===6||!ctx.index?12:ctx.main);
  const trace=()=>traceAt(current(),ctx.x,ctx.y);
  let reel=null;
@@ -131,7 +137,14 @@ export async function start(){
    const use=inTrial();
    el.classList.toggle('p59-active',use);pr.hidden=!use;
    el.setAttribute('aria-labelledby',use?'p59-title':'v-title');
-   if(use){mountEvidence(pr,ctx,ctx.index,reveal);say('')}
+   if(use){
+     mountEvidence(pr,ctx,ctx.index,reveal);say('');
+     const replay=pr.querySelector('[data-v="pr:previous"]');
+     if(ctx.index===5&&replay&&!cards.has(ctx.failure)){
+       replay.disabled=true;replay.dataset.wait61=String(ctx.failure);
+       replay.textContent=noticeProblem?'Reload to retry':'Loading replay…'
+     }
+   }
    else{
      pr.replaceChildren();delete scene.dataset.archive61;
      if(ctx.index>=4&&ctx.measured&&!$('v-ops').querySelector('[data-v="pr:again"]'))
@@ -198,6 +211,7 @@ export async function start(){
         motor_output:false},null,2)],{type:'application/json'}));
       link.download='location-'+v.numeric+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);return
    }
+   if(kind==='previous'&&ctx.index===5&&!cards.has(ctx.failure))return;
    if(kind==='previous'||kind==='again'){
      ctx.previous=kind==='previous';ctx.wide=false;settle();render(false);
      (inTrial()?pr.querySelector('button'):$('v-ops').querySelector('button'))?.focus({preventScroll:true});return
@@ -433,14 +447,27 @@ export async function start(){
    return ''
  }
 
+ function waiting(id,kind){
+   const row=d.caseData.find(r=>r.id===id);
+   const text=kind==='water'?label(row).split(' ')[0]:label(row);
+   return button(kind+'-'+id,'<span>'+text+' · '+(noticeProblem?'Retry':'…')+'</span>',
+     'disabled data-wait61="'+id+'" title="'+(noticeProblem?'Reload to retry':'Checking the saved pixels')+'"')
+ }
+ function waterOption(id,kind){
+   const r=cards.get(id);
+   if(!r)return waiting(id,kind);
+   return option(kind+'-'+id,'<img alt="" src="'+r.urls.input+'"><span>'+(kind==='water'?label(r).split(' ')[0]:label(r))+'</span>',current().id===id)
+ }
  function casesBar(ids,kind){
-   return `<div class="v-cases" role="group" aria-label="${kind==='water'?'Simulated water':'Blue level'}">${ids.map(id=>{
-     const r=cards.get(id);
-     return option(kind+'-'+id,`<img alt="" src="${r.urls.input}"><span>${kind==='water'?label(r).split(' ')[0]:label(r)}</span>`,current().id===id)
-   }).join('')}</div>`
+   return '<div class="v-cases" role="group" aria-label="'+(kind==='water'?'Simulated water':'Blue level')+'">'+ids.map(id=>waterOption(id,kind)).join('')+'</div>'
  }
  function render(sweep=false){
-   const i=ctx.index,s=scenes[i],r=current(),t=trace(),act=s.act;
+   const i=ctx.index,s=scenes[i];
+   // The measured location study does not require a synthetic colour replay.
+   if(inTrial()){
+     scope();displayed(true);syncChapter(i,s);return
+   }
+   const r=current(),t=trace(),act=s.act;
    const op=$('v-ops'),bottom=$('v-bottom');
    scope();bottom.replaceChildren();
    $('v-loupe').hidden=i!==3;
@@ -482,6 +509,9 @@ export async function start(){
    $('v-stages').innerHTML=stageBar(i);
    $('v-stages').hidden=!$('v-stages').childElementCount;
    actionBar();showImages(sweep&&!inTrial());displayed(true);
+   syncChapter(i,s)
+ }
+ function syncChapter(i,s){
    $('count').textContent=num(i+1)+' / '+num(scenes.length);
    $('readout').textContent=s.act;
    $('count').setAttribute('aria-label','Choose a chapter · '+(i+1)+' of '+scenes.length);
@@ -493,8 +523,8 @@ export async function start(){
  function scope(){
    el.dataset.cue=String(ctx.index);environment61(ctx.index);
    // Public illustration and local archive share water settings, never pixels or labels.
-   const frame=current();
    if(ctx.index>=1&&ctx.index<=3){
+     const frame=current();
      el.dataset.water61=frame.family;el.dataset.level61=String(frame.severity)
    }else{delete el.dataset.water61;delete el.dataset.level61}
    scene.classList.toggle('v-expanded',ctx.wide);el.classList.toggle('v-wide',ctx.wide);
@@ -627,11 +657,14 @@ export async function start(){
  function choose(){
    sheet('Synthetic target  /  CSE281',`<h2 id="sheetTitle">Try another <em>case.</em></h2>
     <p>Five illustrations outside the 600 scored pairs. We applied the same saved settings to a synthetic calibration target. Each comparison uses the unaltered target as its reference.</p>
-    <div class="v-menu v-picker">${d.cases.map(id=>{
+    <div class="v-menu v-picker">${d.cases.map(picker).join('')}</div>`)
+ }
+ function picker(id){
+   if(!cards.has(id))return waiting(id,'case');
+
        const r=cards.get(id);
        return button('case-'+id,`<img alt="" src="${r.urls.input}"><strong>${label(r)}</strong><small>${measured(r).outcome} · Synthetic · Demo ${id}</small>`,id===ctx.demo?'aria-current="true"':'')
-    }).join('')}</div>`)
- }
+     }
  function more(){
    const r=current();
    sheet('Separate comparisons  /  Demo '+r.id,`<h2 id="sheetTitle">Isolate a <em>step.</em></h2>
@@ -797,6 +830,7 @@ export async function start(){
      b.setAttribute('aria-pressed',ctx.weights)
    }else if(['case','blue','water'].includes(kind)){
      const id=Number(key);
+     if(!cards.has(id))return;
      if(kind==='case'){
        if(ctx.index!==4)go(4,true,false);
        ctx.demo=id
@@ -918,20 +952,30 @@ export async function start(){
    })
  },{passive:true});
  history.scrollRestoration='manual';
- // Fetch in parallel with the opening rather than blocking first paint on the image archive.
- readPaired().then(bundle=>{
-   ctx.measured=bundle;displayed(true);
-   const check=new URL(location.href).searchParams.get('check');
-   if(ctx.measured&&(check==='records'||check==='team'))scores(false,check==='team')
- }).catch(()=>{
-   ctx.failed=true;ctx.measured=null;displayed();
-   say('The location records could not be loaded. Reload to retry.')
+ // A late comparison can enable its own control without replacing the active
+ // slide, a selected pixel, keyboard focus or an examiner's open dialog.
+ stream.changes.addEventListener('update',()=>{
+   for(const el of document.querySelectorAll('[data-wait61]')){
+     const id=Number(el.dataset.wait61);
+     if(!cards.has(id))continue;
+     const name=el.dataset.v;
+     if(name==='pr:previous'){
+       el.disabled=false;el.textContent='Visibility replay';delete el.dataset.wait61
+     }else el.outerHTML=name.startsWith('case-')?picker(id):waterOption(id,name.split('-')[0])
+   }
+ });
+ stream.complete.catch(()=>{
+   noticeProblem=true;
+   for(const b of document.querySelectorAll('[data-wait61]'))b.textContent='Reload to retry';
+   say('Some extra targets could not be verified. Reload to retry.')
  });
  size();switchMotion();go(defaultStop(),true,false);
  playStatus(false);
  if(!$('dip-results59'))liveStage=stage({course:'CSE281',desk,chapters:scenes,pause:()=>pause(),notes,getIndex:()=>ctx.index,go});
  document.addEventListener('pause61',()=>pause());
  $('loading').hidden=true;
+ const check=showOptions.get('check');
+ if(ctx.measured&&(check==='records'||check==='team'))scores(false,check==='team');
  if(reserve&&story){
    // A projector can take time to wake. Wait for the presenter, keeping the same play button.
    const play=$('play');

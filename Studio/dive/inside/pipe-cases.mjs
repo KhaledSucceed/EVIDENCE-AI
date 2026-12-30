@@ -1,35 +1,38 @@
 /* Public edition · numerical case records and labelled synthetic illustrations. */
 import {instrumentHere,registerSurface} from './ruler61.mjs';
+import {read} from './replay-bank.mjs';
+const pairedDigests={
+  "results": "186d7e5c2975ac3a567f9c668df7443bd72f8ff8babe298247fbc004840ae3b2",
+  "fixtures": "69dd8e96a342fefe373c2dfd7620da802056217899f38f54567f03a3463624a9",
+  "team": "62e926d893da43210f49d90e2376d18b3304e648e5d08d7f0470ca9197ea1e3b",
+  "target-storage": "0d58ff5f51ea9a7fb62ef94710f227da61bf2f75f7aa41df3b6c0fde1d4e302c"
+};
 export async function readPaired(){
+  const json=async (file,sha)=>JSON.parse(new TextDecoder().decode(await read(file,sha)));
   const load=async name=>{
     const tag=document.getElementById('dip-'+name+'59');
     if(tag)return JSON.parse(tag.textContent);
-    const r=await fetch('./DIP/paired/'+name+'.json',{cache:'default',credentials:'omit',signal:AbortSignal.timeout(50000)});
-    if(!r.ok)throw Error('Missing numerical cases');
-    return r.json()
+    return json('DIP/paired/'+name+'.json',pairedDigests[name])
   };
-  const [data,gallery,extra]=await Promise.all([load('results'),load('fixtures'),load('team').catch(()=>null)]);
+  // Fetch independent records together. Verify each file before using any value.
+  const [data,gallery,extra,storage,pass,j]=await Promise.all([
+    load('results'),load('fixtures'),load('team').catch(()=>null),
+    json('DIP/target-storage.json',pairedDigests['target-storage']).catch(()=>null),
+    document.getElementById('dip-fixtures59')?null:
+      json('Studio/dive/inside/art/strip-endpoints.json','a5bd92d482842264d523f571ff956acc0ad10bf63449dc152496832056f4fa94').catch(()=>null),
+    json('Studio/dive/inside/art/jpeg-readings.json','53a6e0dbef3227322f55d25df60052432408a14ab09e9757b7e8b85546f64426').catch(()=>null)
+  ]);
   if(data.records?.length!==900||data.visibility.n!==600||data.historical_disagreements==null||
     Object.keys(data.historical_disagreements).length||data.motor_output!==false||gallery.motor_output!==false||
     !gallery.photos?.[410]||!gallery.fixtures?.two||gallery.source!=='186d7e5c2975ac3a567f9c668df7443bd72f8ff8babe298247fbc004840ae3b2')
     throw Error('Unmatched localisation evidence');
   const team=extra?.motor_output===false&&extra.archive===data.archive&&extra.rows?.length===900&&
     extra.revision==='14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c'&&extra.rows[410].id===410&&extra.rows[353].id===353 ? extra : null;
-  try{
-    const response=await fetch('./DIP/target-storage.json',{credentials:'omit',signal:AbortSignal.timeout(45000)});
-    if(response.ok)gallery.synthetic=await response.json()
-  }catch{/* Optional synthetic storage panel. Keep the measured locations available. */}
-  if(!document.getElementById('dip-fixtures59'))try{
-    const {read}=await import('./replay-bank.mjs');
-    const pass=JSON.parse(new TextDecoder().decode(await read('Studio/dive/inside/art/strip-endpoints.json','a5bd92d482842264d523f571ff956acc0ad10bf63449dc152496832056f4fa94',AbortSignal.timeout(45000))));
-    if(pass.motor_output===false&&pass.diagnostic===team?.sources?.['m5_edges_lines.py']){
-      for(const [name,extra] of Object.entries(pass.scenes))gallery.fixtures[name]={...gallery.fixtures[name],...extra}
-    }
-  }catch{/* Keep the three original synthetic controls available. */}
-  try{
-    const {read}=await import('./replay-bank.mjs');
-    const file='Studio/dive/inside/art/jpeg-readings.json';
-    const j=JSON.parse(new TextDecoder().decode(await read(file,'53a6e0dbef3227322f55d25df60052432408a14ab09e9757b7e8b85546f64426',AbortSignal.timeout(45000))));
+  if(storage)gallery.synthetic=storage;
+  if(pass?.motor_output===false&&pass.diagnostic===team?.sources?.['m5_edges_lines.py']){
+    for(const [name,extra] of Object.entries(pass.scenes))gallery.fixtures[name]={...gallery.fixtures[name],...extra}
+  }
+  if(j)try{
     const valid=(k,i,row)=>{
       const trial=gallery.photos[k].archive.trials[i+1];
       return row.bytes===trial.bytes&&Math.abs(row.squared/j.values-trial.mse)<.00001
