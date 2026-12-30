@@ -1,0 +1,93 @@
+:root {
+  --mist: #cae0dc;
+  --mint: #a9f3d9;
+  --gold: #ffd698;
+  --rim: #385a5e;
+}
+header { padding: clamp(2rem,4.2vw,3.8rem) 0 2rem; align-items:center }
+.eyebrow,.anchors small { display:block; text-transform:uppercase; font-size:.77rem; font-weight:650; letter-spacing:.125em; color:var(--mint) }
+header h1 { margin-top:.13em }
+header p { font-size:1.14rem; max-width:47ch; margin-top:.8rem; text-wrap:pretty }
+.choose { flex:1; min-width:min(100%,15rem); max-width:17.8rem }
+.choose select { margin:.4rem 0 .6rem }
+#drill,#practice button {
+  font:600 1rem/1.25 DM,Arial,sans-serif; border:1px solid #6b9a94;
+  border-radius:.55rem; padding:.78rem 1.05rem; cursor:pointer;
+  color:#f0f9f6; background:#173b40; min-height:44px
+}
+#drill,#practice .primary { background:var(--mint); color:#062526; border-color:var(--mint) }
+#drill { width:100% }
+#drill:hover,#practice button:hover { color:#13282a; background:var(--gold) }
+#drill:focus-visible,#practice button:focus-visible { outline:3px solid var(--gold); outline-offset:3px }
+.anchors { display:grid; grid-template-columns:repeat(3,1fr); padding:1.5rem 0; border-block:1px solid var(--rim) }
+.anchors a { color:var(--mist); text-decoration:none; padding:0 1.6rem; border-left:1px solid var(--rim) }
+.anchors a:first-child { padding-left:0; border:0 }
+.anchors a:nth-child(2) small { color:var(--gold) }
+.anchors a:nth-child(3) small { color:#b0d2ff }
+.anchors strong { display:block; font-size:clamp(1.38rem,2.1vw,2rem); font-weight:550; margin:.65rem 0 .18rem; color:#f8fbf1; letter-spacing:-.04em; line-height:1.12 }
+.anchors a:hover strong { text-decoration:underline; text-underline-offset:.2em }
+.guidehelp { margin:1rem 0 }
+.guidehelp summary { font-size:1rem }
+#count { display:block; text-align:right }
+main section { margin-top:1rem }
+main section + section { margin-top:3.5rem }
+main article { grid-template-columns:6rem 8.5rem minmax(0,1fr) auto; padding:1.35rem 0; row-gap:.32rem }
+main article>.study { grid-row:2 }
+main article>.speak60 { grid-row:3 }
+main article>details:first-of-type { grid-row:4 }
+main article>details>summary { font-size:.98rem; padding:.2rem 0 }
+main article>.study>summary { color:var(--mint); font-weight:650 }
+.sheet { padding:1.4rem; margin:.6rem 0; border-radius:.65rem; background:#0d2d32; max-width:46rem }
+.sheet h4 { font-size:clamp(1.25rem,2.1vw,1.65rem); margin:.65rem 0 1rem; color:white; letter-spacing:-.025em; font-weight:550; line-height:1.25 }
+.sheet summary,#practice summary { font-size:1rem; color:var(--mint); padding:.5rem 0 }
+.sheet .cue,.tip p { color:var(--gold); font-weight:550; font-size:1.03rem }
+.sheet .cue { display:block }
+.sheet .script { border-top:1px solid var(--rim) }
+.script + .cue { margin-top:1.7rem }
+.sheet p,#practice p { line-height:1.58; font-size:1.06rem; margin:.6em 0; color:var(--mist); text-wrap:pretty; font-weight:400 }
+.sheet .script p { color:#f7f8f2; font-size:1.12rem; line-height:1.7 }
+.answer .lead-answer,#practice .lead-answer { font-size:1.24rem; color:#f6f7ee; line-height:1.45; font-weight:550 }
+.answer .limit,#practice .limit { padding-left:1rem; border-left:2px solid var(--gold); color:#ffe6ba }
+.answer .arabic,#practice .arabic { font:1.2rem/1.9 'Noto Sans Arabic',Tahoma,Arial,sans-serif; color:#cefaeb; margin:1rem 0 1.25rem }
+.follow { margin-bottom:.6rem }
+#practice {
+  border:1px solid #597c7b; border-radius:1rem; background:#0c2b31; color:#f5f8f1;
+  padding:0; width:min(94vw,43rem); max-width:100%; max-height:92dvh;
+  box-shadow:0 25px 80px #0006; overscroll-behavior:contain
+}
+html:has(#practice[open]) { overflow:hidden }
+#practice::backdrop { background:rgb(1 15 19 / .83) }
+.practice-head { display:flex; align-items:center; justify-content:space-between; color:var(--mist); padding:.7rem 1.4rem }
+#practice progress { display:block; width:100%; height:4px; border:0; accent-color:var(--mint) }
+#practice progress::-webkit-progress-bar { background:var(--rim) }
+#practice progress::-webkit-progress-value { background:var(--mint) }
+#stage { padding:clamp(1.1rem,4vw,2.2rem); overflow-wrap:anywhere }
+#stage .ask { margin:.55rem 0 1rem; font-size:clamp(1.6rem,4.9vw,2.5rem); line-height:1.12; letter-spacing:-.034em; text-wrap:balance; outline:0 }
+#stage .instruction { font-size:.96rem; margin-bottom:1.25rem }
+#stage .actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.66rem; margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--rim) }
+#stage .answer:focus { outline:0 }
+@media(max-width:960px) {
+  main article { grid-template-columns:5.6rem 7rem minmax(0,1fr) auto; column-gap:.65rem }
+  .choose { max-width:none }
+  .choose label { display:block; max-width:none }
+}
+@media(max-width:780px) {
+  header { gap:1.3rem }
+  .choose { flex-basis:100% }
+  .anchors { grid-template-columns:1fr; padding:.5rem 0 }
+  .anchors a,.anchors a:first-child { border:0; padding:.7rem 0; font-size:.95rem }
+  .anchors a+a { border-top:1px solid var(--rim) }
+  .anchors strong { margin:.35rem 0 .18rem }
+  #count { text-align:left }
+  main article { grid-template-columns:minmax(0,1fr) auto; row-gap:.2rem }
+  main article>.study { grid-row:4 }
+  main article>.speak60 { grid-row:5 }
+  main article>details:first-of-type { grid-row:6 }
+  main article>details>summary { padding:.55rem 0 }
+  .sheet { padding:1rem; overflow-wrap:anywhere }
+  .practice-head { padding:.6rem 1rem }
+}
+@media print {
+  #drill,.anchors,.guidehelp,dialog { display:none }
+  .sheet { background:white }
+}
