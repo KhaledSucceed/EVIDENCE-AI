@@ -254,11 +254,21 @@ class Defence(unittest.TestCase):
     def test_talks(self):
         desk=(ROOT/'DEFENSE.html').read_text('utf8')
         self.assertEqual(desk.count('<article id='),18)
-        for k,crew in [('AIE241','Fatma Kevin Nader Islam Khaled'),('CSE281','Sama Abdullah Manar Kevin Khaled Fatma Omar'),('AIE231','Omar Mahmoud Fatma Noor TBD Khaled')]:
-            for member in crew.split():self.assertEqual(desk.count('<article id="'+k+'-'+member+'"'),1)
+        for k,crew in [('AIE241','Islam Kevin Nader Fatma Khaled'),('CSE281','Sama Abdullah Manar Kevin Khaled Omar Fatma'),('AIE231','Fatma Mahmoud Omar Noor TBD Khaled')]:
+            cards=re.findall(r'<article id="'+k+r'-([^"]+)" data-speaker="([^"]+)">(.*?)</article>',desk,re.S)
+            expected=crew.split()
+            self.assertEqual([(name,by) for name,by,_ in cards],[(name,name)for name in expected])
+            for i,(name,by,card) in enumerate(cards):
+                self.assertIn('<h3>'+name+'</h3>',card)
+                self.assertIn('aria-label="Open '+name+' · '+k+'"',card)
+                if i+1<len(cards) and expected[i+1]!='TBD':
+                    self.assertIn('سلّم لِـ <bdi>'+expected[i+1]+'</bdi>',card)
+                self.assertIn('class="lead60"><strong>',card)
+            slug={'AIE241':'corpus','AIE231':'observe','CSE281':'return'}[k]
+            self.assertIn('?present='+k+'#'+slug+'"',cards[expected.index('Fatma')][2])
         self.assertEqual(desk.count('class="launch"'),18)
         turns=re.findall(r'<article id="AIE241-([^"]+)"[^>]*><span class="time">([^<]+)</span>.*?</article>',desk,re.S)
-        crew=['Fatma','Kevin','Nader','Islam','Khaled']
+        crew=['Islam','Kevin','Nader','Fatma','Khaled']
         self.assertEqual(turns,[(name,f'{n}:00–{n+1}:00') for n,name in enumerate(crew)])
         self.assertIn('No vote recorded',desk)
         sess=data('review/seminar.json')

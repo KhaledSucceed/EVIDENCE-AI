@@ -34,7 +34,7 @@ const records={
  ]),
  relief:S('الخط لسه عند ٣١٩ ونص. اللي اتغيّر إن دلوقتي تحته فراغ. ينفع نتحرّك على أساسه؟',
  'One strip → Two strips → Edges → Mask. At 319.5 px, point into the gap. Ask the room what the line alone can establish.',
- 'فاطمة هتختبر المكان نفسه على صورة لها مرجع.','Lab 7 pp. 12–16 · DIP FULL Lec pp. 65–69, 419–431 · Lec10 pp. 17, 28–29','m5_edges_lines.py 8–48 · DIP/main.py 1045–1113',[
+ 'هنختبر المكان نفسه على صورة لها مرجع.','Lab 7 pp. 12–16 · DIP FULL Lec pp. 65–69, 419–431 · Lec10 pp. 17, 28–29','m5_edges_lines.py 8–48 · DIP/main.py 1045–1113',[
  ['What happens if I upload my own image?','Press U. Choose a JPEG or RGB PNG. Inspect M5 edges and the fitted line, then the independent mask. A line, a band or a refusal are all possible. Without a reference we cannot score PSNR, SSIM or position error.'],
  ['Did the synthetic failure explain all 900 misses?','No. Default M5 on the 900 degraded inputs gave no line. There were 886 empty edge maps and 14 with edges but no usable segments. The two-strip probe isolates a different failure when a fit exists.'],
  ['Show me the precise place the gap is created.','Team line 45 collects the accepted endpoints together. Line 48 fits one line to that collection. The separate course check at lines 1064–1065 refuses multiple crossings. It is not a repair to the original fit.']

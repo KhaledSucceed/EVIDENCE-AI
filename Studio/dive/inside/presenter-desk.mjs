@@ -68,7 +68,7 @@ const sections={
    "DIP-06",
    "Segmentation for the rover",
    "M6",
-   "Fatma",
+   "Omar",
    6,
    "m6_segmentation.py#L135-L150"
   ],
@@ -76,7 +76,7 @@ const sections={
    "DIP-07",
    "Frequency and compression",
    "M7",
-   "Omar",
+   "Fatma",
    7,
    "m7_freq_compress.py#L20-L53"
   ]
@@ -86,7 +86,7 @@ const sections={
    "NN-01",
    "Problem, dataset and split",
    "1–3",
-   "Omar"
+   "Fatma"
   ],
   [
    "NN-02",
@@ -98,7 +98,7 @@ const sections={
    "NN-03",
    "Architecture and forward propagation",
    "5",
-   "Fatma"
+   "Omar"
   ],
   [
    "NN-04",
@@ -139,10 +139,10 @@ const sections={
 // historical chapter identifiers available to read previously shared links.
 const five='AIE241-5';
 sections[five]=[
- ['MI-A','Request, words and dataset split','1–3','Fatma'],
+ ['MI-A','Request, words and dataset split','1–3','Islam'],
  ['MI-B','Features and learned weights','4–6','Kevin'],
  ['MI-C','Predictions, training and evaluation','7–9','Nader'],
- ['MI-D','Missed refusals, tagging and evidence','10–12','Islam'],
+ ['MI-D','Missed refusals, tagging and evidence','10–12','Fatma'],
  ['MI-E','Boundaries, live requests and confirmation','13–15','Khaled']
 ];
 sections.AIE241=Array.from({length:6},(_,i)=>['NLP-0'+(i+1)]);
@@ -150,7 +150,17 @@ function migrateNlp(raw){
  const old=validate('AIE241',raw);
  // The second experiment now continues the opening minute. Never shift the
  // four later presenters forward into a different scientific responsibility.
- return validate(five,Object.fromEntries(sections[five].map(([key],i)=>[key,old['NLP-0'+(i===0?1:i+2)]])))
+ const migrated=validate(five,Object.fromEntries(sections[five].map(([key],i)=>[key,old['NLP-0'+(i===0?1:i+2)]])));
+ return currentPreset(five,migrated)
+}
+function currentPreset(code,data){
+ const changes={[five]:[0,3],CSE281:[5,6],AIE231:[0,2]};
+ const order=changes[code];
+ if(!order)return data;
+ const original=sections[code].map(([slot,,,name])=>[slot,name]);
+ const prior=original.map(([,name])=>name),[a,b]=order;
+ [prior[a],prior[b]]=[prior[b],prior[a]];
+ return original.every(([slot],i)=>data[slot]===prior[i])?Object.fromEntries(original):data
 }
 // Shorthand for the optional, name-free run-through. These are headings,
 // never student labels or a second cue order.
@@ -274,18 +284,18 @@ function fromPaste(text,code){
  if(list.length!==sections[code].length)throw Error('Paste '+sections[code].length+' lines in section order. Use a dash for an open part.');
  return validate(code,Object.fromEntries(sections[code].map(([k],i)=>[k,list[i].trim()==='-'?'':list[i]])))
 }
- const space='evidence.stage.v2.'+location.pathname,packet='evidence-ai/stage/1';
+ const previousSpace='evidence.stage.v2.'+location.pathname,space='evidence.stage.v3.'+location.pathname,packet='evidence-ai/stage/1';
  const roster={},codes=Object.keys(sections).filter(c=>c!=='AIE241');
  const defaultsFor=c=>Object.fromEntries(sections[c].map(([s,,,name])=>[s,name||'']));
  const baseCast=()=>Object.fromEntries(codes.map(c=>[c,defaultsFor(c)]));
  const roleFor=slot=>codes.find(c=>Object.hasOwn(roster[c],slot));
  const layout=five;
  let concealed=false,volatile=false;
- function load(o){
+ function load(o,previous=false){
    if(!o||o.format!==packet||!o.profiles||!['AIE241',five].includes(o.layout))throw Error('Check the rehearsal file.');
    const next=baseCast();
    for(const [c,n]of Object.entries(o.profiles)){
-     if(c!=='AIE241')next[c]=validate(c,n)
+     if(c!=='AIE241'){const valid=validate(c,n);next[c]=previous?currentPreset(c,valid):valid}
    }
    if(o.layout==='AIE241'&&o.profiles.AIE241)next[five]=migrateNlp(o.profiles.AIE241);
    Object.assign(roster,next);concealed=o.hidden===true
@@ -295,7 +305,14 @@ function fromPaste(text,code){
    catch{volatile=true}
  }
  Object.assign(roster,baseCast());
- try{const s=sessionStorage.getItem(space);if(s)load(JSON.parse(s))}catch{volatile=true}
+ try{
+   const local=sessionStorage.getItem(space);
+   if(local)load(JSON.parse(local));
+   else{
+     const prior=sessionStorage.getItem(previousSpace);
+     if(prior){load(JSON.parse(prior),true);remember()}
+   }
+ }catch{volatile=true}
  let tracks,selected='',current=-1,manual='',held=null,lastPrint='';
  let badLink=false;
  function receive(){

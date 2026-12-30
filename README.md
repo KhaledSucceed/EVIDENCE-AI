@@ -13,16 +13,26 @@
 
 The public page performs image adjustment, smoothing, sensor inference and language experiments in the browser. The private frame archive, full camera processing, phone pairing and live tile models stay off Pages. **L** opens the lab, **Q** opens oral practice in the short image and NLP talks, **U** opens pixels or the recorded grid, and **Esc** returns to the speaker. Anything exported can contain your own text.
 
+### Speaking order
+
+| Course | Presenters in order | Timing |
+| --- | --- | --- |
+| [NLP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) | Islam · Kevin · Nader · Fatma · Khaled | Five equal minutes for rehearsal |
+| [DIP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&guided=1&reserve=15) | Sama · Abdullah · Manar · Kevin · Khaled · Omar · Fatma | 4:45 room run. The last two speaking positions are provisional. |
+| [NN](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231) | Fatma · Mahmoud · Omar · Noor · TBD · Khaled | Five-minute navigation candidate. The fifth name is unconfirmed. |
+
+These are presentation cues. Keep the course teams, recorded votes and code authorship separate. [Choose a first name](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html) for the timed script, question, course sources and code.
+
 ### NLP · one minute each
 
 [Run the guided presentation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&guided=1) or [choose a speaker](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html#AIE241). These are rehearsal roles. They make no claim about authorship.
 
 | Time | Speaker | Demonstration | Study stops |
 | --- | --- | --- | --- |
-| 0:00–1:00 | [Fatma](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#scope) | Move “not”, then inspect a joined Egyptian negative at 0:27. | 1–3 |
+| 0:00–1:00 | [Islam](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#scope) | Move “not”, then inspect a joined Egyptian negative at 0:27. | 1–3 |
 | 1:00–2:00 | [Kevin](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#context) | Compare the two occurrences of “inspect” and their predicted roles. | 4–6 |
 | 2:00–3:00 | [Nader](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#test) | Explain the split, scoring and failed examples. | 7–9 |
-| 3:00–4:00 | [Islam](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#corpus) | Compare the taggers on published English instructions. | 10–12 |
+| 3:00–4:00 | [Fatma](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#corpus) | Compare the taggers on published English instructions. | 10–12 |
 | 4:00–5:00 | [Khaled](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#evidence) | Ask for a count, then for a finding the record cannot establish. | 13–15 |
 
 The [longer study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&edition=study) covers earlier experiments. Its three stops per person also appear in the combined journey. The five-minute presentation retains six interactive examples. In the first minute the guided player advances from English to Egyptian Arabic automatically. In manual mode use the next arrow. The opening clock keeps running through both examples.
