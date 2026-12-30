@@ -53,15 +53,15 @@ These are presentation cues. Keep the course teams, recorded votes and code auth
 
 The [longer study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&edition=study) covers earlier experiments. Its three stops per person also appear in the combined journey. The five-minute presentation retains six interactive examples. In the first minute the guided player advances from English to Egyptian Arabic automatically. In manual mode use the next arrow. The opening clock keeps running through both examples.
 
-For developers, the frozen session retains the original six experiment records. The active schedule in `languageMinutes()` in [presenter-desk.mjs](../Studio/dive/inside/presenter-desk.mjs) groups them into five equal turns. [guided.mjs](../Studio/dive/inside/guided.mjs) contains the matching demonstration cues.
+For developers, the frozen session retains the original six experiment records. The active schedule in `languageMinutes()` in [presenter-desk.mjs](../app/Studio/dive/inside/scene/presenter-desk.mjs) groups them into five equal turns. [guided.mjs](../app/Studio/dive/inside/scene/guided.mjs) contains the matching demonstration cues.
 
 ### 🎓 Course presentations
 
 | Five-minute presentation | Change one thing | Inspect the evidence |
 | --- | --- | --- |
-| [NLP · AIE241](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) | [Move “not”](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&check=pairs). Which action is forbidden? | [Report](https://khaledsucceed.github.io/EVIDENCE-AI/REPORT.html) · [Executed notebook](../NLP/Readback.ipynb) · [Code](../NLP/main.py) |
-| [Image · CSE281](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) | [Change one strip to two](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#relief). Where does the line land? | [900 measurements](../DIP/paired/README.md) · [Code](../DIP/main.py) |
-| [Neural Networks · AIE231](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231) | [Change 90 cm to 89 cm](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#turn). Which prediction changes? | [Sensor records](../NN/README.md) · [Code](../NN/main.py) |
+| [NLP · AIE241](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) | [Move “not”](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&check=pairs). Which action is forbidden? | [Report](https://khaledsucceed.github.io/EVIDENCE-AI/REPORT.html) · [Executed notebook](../app/NLP/Readback.ipynb) · [Code](../app/NLP/main.py) |
+| [Image · CSE281](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) | [Change one strip to two](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281#relief). Where does the line land? | [900 measurements](../app/DIP/paired/README.md) · [Code](../app/DIP/main.py) |
+| [Neural Networks · AIE231](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231) | [Change 90 cm to 89 cm](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#turn). Which prediction changes? | [Sensor records](../app/NN/README.md) · [Code](../app/NN/main.py) |
 
 [Choose your first name](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html) to see your sections, times, examiner questions, sources and exact code ranges. The header follows the current speaker. Use the arrows, scroll or swipe to advance. **Space** plays or pauses. **M** opens chapters, **T** shows chapter evidence, **E** opens the scientific detail and **P** opens presenter settings. Changes there stay in the tab unless you deliberately share a link. The last two image slots are provisional and one NN name is pending.
 

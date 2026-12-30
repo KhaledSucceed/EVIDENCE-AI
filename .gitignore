@@ -11,9 +11,11 @@ private/
 *.pem
 *.log
 runs/
+hardware/training/rgb/datasets/
+hardware/training/rgb/prepared/
 scratch/
 node_modules/
-DIP/dataset.zip
+app/DIP/dataset.zip
 sample.zip
 review.json
 fitted.json
@@ -23,11 +25,11 @@ fitted.json
 *.jpeg
 *.png
 *.mp4
-!Studio/dive/inside/art/approach.mp4
-!Studio/dive/inside/art/descent.mp4
+!app/Studio/dive/inside/scene/art/approach.mp4
+!app/Studio/dive/inside/scene/art/descent.mp4
 *.mov
 *.pdf
-!NLP/Mission-Intelligence.pdf
+!app/NLP/Mission-Intelligence.pdf
 *Preferences.csv
 *Contributions.csv
 *Allocation.csv

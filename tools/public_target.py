@@ -9,7 +9,7 @@ from argparse import ArgumentParser
 import base64, hashlib, importlib.util, json, sys
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('course', ROOT/'DIP/main.py')
+spec = importlib.util.spec_from_file_location('course', ROOT/'app/DIP/main.py')
 dip = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dip)
 cv, np = dip.cv2, dip.np
@@ -63,7 +63,7 @@ def prepare(team):
             raise ValueError('Use the upstream sources at revision 14ec2a3.')
     sys.path.insert(0,str(team.resolve()))
     from m1_simulator import simulate_water
-    cfg = json.loads((ROOT/'DIP/paired/scores.json').read_bytes())
+    cfg = json.loads((ROOT/'app/DIP/paired/scores.json').read_bytes())
     raw = synthetic()
     reduce = lambda b: cv.resize(b,(320,180),interpolation=cv.INTER_AREA)
     ref = reduce(raw)
@@ -119,7 +119,7 @@ if __name__=='__main__':
         args.out.mkdir(parents=True,exist_ok=False)
     for name,item in [('target',res),('target-images',layers),('target-storage',frequency_and_storage(layers))]:
         buf=(json.dumps(item,separators=(',',':'),allow_nan=False)+'\n').encode()
-        file=(args.out or ROOT/'DIP')/(name+'.json')
+        file=(args.out or ROOT/'app/DIP')/(name+'.json')
         if args.out:
             file.write_bytes(buf)
         elif file.read_bytes()!=buf:

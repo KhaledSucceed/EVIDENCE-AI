@@ -18,17 +18,21 @@ One underwater inspection, three independent course studies, and the measurement
 
 ---
 
-[🎓 Three studies](#-three-studies) · [✨ Try it](#-try-it) · [🚀 Quick start](#-quick-start) · [📁 Project structure](#-project-structure) · [📚 Documentation](#-documentation) · [🔒 Privacy and safety](#-privacy-and-safety) · [📜 Disclosure](#-disclosure)
+[🎓 Three studies](#-three-studies) · [🌊 Underwater research](#-underwater-pipe-research) · [✨ Try it](#-try-it) · [🚀 Quick start](#-quick-start) · [📁 Project structure](#-project-structure) · [📚 Documentation](#-documentation) · [🔒 Privacy and safety](#-privacy-and-safety) · [📜 Disclosure](#-disclosure)
 
 ## 🎓 Three studies
 
 | | Course | Question | Explore |
 | :---: | --- | --- | --- |
-| 💬 | **AIE241** · Natural Language Processing | Which action does the operator forbid? | [Present](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) · [Docs](NLP/README.md) · [Code](NLP/main.py) |
-| 📷 | **CSE281** · Digital Image Processing | Does a clearer picture put the line in the right place? | [Present](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) · [Docs](DIP/README.md) · [Code](DIP/main.py) |
-| 🔗 | **AIE231** · Neural Networks | Can one centimetre change the predicted turn? | [Present](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231) · [Docs](NN/README.md) · [Code](NN/main.py) |
+| 💬 | **AIE241** · Natural Language Processing | Which action does the operator forbid? | [Present](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241) · [Docs](app/NLP/README.md) · [Code](app/NLP/main.py) |
+| 📷 | **CSE281** · Digital Image Processing | Does a clearer picture put the line in the right place? | [Present](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281) · [Docs](app/DIP/README.md) · [Code](app/DIP/main.py) |
+| 🔗 | **AIE231** · Neural Networks | Can one centimetre change the predicted turn? | [Present](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231) · [Docs](app/NN/README.md) · [Code](app/NN/main.py) |
 
 The three experiments use independent data. The navigation topic remains a candidate.
+
+## 🌊 Underwater pipe research
+
+A separate study compares ways to find pipes in underwater images. It is not one of the three courses, and the website does not run its models. The [Raspberry Pi timings](app/Bridge/README.md) for models named `atto` and `atto-both` are recorded separately. Read the [results and limits](docs/Underwater-plan.md), see the [evaluation script](hardware/training/rgb/blocks_eval.py) or [run a saved model](hardware/training/rgb/models/README.md).
 
 ## ✨ Try it
 
@@ -58,15 +62,12 @@ EVIDENCE-AI
 ├── index.html     🌐 Interactive journey
 ├── DEFENSE.html   🎤 Find your part
 ├── REPORT.html    📄 NLP technical report
-├── NLP/           💬 Language study
-├── DIP/           📷 Image study
-├── NN/            🔗 Navigation study
-├── Bridge/        🍓 Raspberry Pi timings
+├── app/           🧩 Course programs (NLP, DIP, NN), Bridge and Studio
 ├── materials/     📦 CP61 slides, handbook and offline pack
 ├── review/        🧾 Recorded data for the website
-├── Studio/        🎬 Website modules, styles, fonts and Three.js
+├── hardware/      🌊 Underwater pipe research
 ├── tools/         🔧 Export and parity tools
-├── docs/          📚 Guides
+├── docs/          📚 Guides and the research record
 ├── DATA.md        🌍 Data and source register
 └── check.py       ✅ Repository check, with test_feedback.py and verify57.py
 ```
@@ -79,7 +80,8 @@ EVIDENCE-AI
 | 🏗️ [Architecture](docs/ARCHITECTURE.md) | See how the website is organised |
 | ✅ [Verification](docs/VERIFICATION.md) | Reproduce the recorded results |
 | 📚 [Data register](DATA.md) | Check sources, sample sizes and licences |
-| 🍓 [Raspberry Pi timings](Bridge/README.md) | Read the engineering measurements |
+| 🍓 [Raspberry Pi timings](app/Bridge/README.md) | Read the engineering measurements |
+| 🌊 [Underwater research](docs/Underwater-plan.md) | Read the pipe detection results and limits |
 | 🕰️ [Earlier studies](docs/EARLIER-STUDIES.md) | Explore CP47, CP50, CP51 and the Transformer |
 | 🤝 [Contributing](docs/CONTRIBUTING.md) | Propose a change |
 
@@ -91,4 +93,4 @@ EVIDENCE-AI
 
 ## 📜 Disclosure
 
-OpenAI Codex assisted with design, authored examples, implementation, evaluation, documentation and visual presentation. The [current report](https://khaledsucceed.github.io/EVIDENCE-AI/REPORT.html#part-12) describes the assistance. Each presenter must check the evidence and accurately identify their own work. No grade, academic acceptance, enrolment or physical autonomy is claimed.
+OpenAI Codex assisted with design, authored examples, implementation, evaluation, documentation and visual presentation. The [current report](https://khaledsucceed.github.io/EVIDENCE-AI/REPORT.html#part-12) describes the assistance. Claude assisted with the underwater research and the folder layout. Each presenter must check the evidence and accurately identify their own work. No grade, academic acceptance, enrolment or physical autonomy is claimed.

@@ -15,14 +15,14 @@ python -m pip install -r requirements.txt
 python -B check.py --run
 python -B -m unittest -v test_feedback
 python -B verify57.py --replay
-python -B NLP/tests/contrast.py
-python -B NLP/tests/positions.py
+python -B app/NLP/tests/contrast.py
+python -B app/NLP/tests/positions.py
 python -B tools/verify_browser.py
-python -B Bridge/verify.py
+python -B app/Bridge/verify.py
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local directory](http://127.0.0.1:8000/DEFENSE.html). The checks verify the stored checkpoints, all 36 scored sentence pairs, 48 traces for the position comparison and 380 saved training epochs. The browser comparison checks 1,095 sensor responses, 368 command readings and 188 question readings against Python. These are verification calls, not sample sizes. To repeat the image studies with authorized data, use [the separate instructions](../DIP/paired/README.md#reproduce). No fitting uses held-out cases.
+Open [the local directory](http://127.0.0.1:8000/DEFENSE.html). The checks verify the stored checkpoints, all 36 scored sentence pairs, 48 traces for the position comparison and 380 saved training epochs. The browser comparison checks 1,095 sensor responses, 368 command readings and 188 question readings against Python. These are verification calls, not sample sizes. To repeat the image studies with authorized data, use [the separate instructions](../app/DIP/paired/README.md#reproduce). No fitting uses held-out cases.
 
 ## 📋 What each check covers
 
@@ -33,7 +33,7 @@ Open [the local directory](http://127.0.0.1:8000/DEFENSE.html). The checks verif
 | `python -B -m unittest -v test_feedback` | Per-item counts, talk timings, page assets and the CP61 downloads |
 | `python -B verify57.py --replay` | Independent replays, including the saved training epochs |
 | `python -B tools/verify_browser.py` | Browser calculations against Python |
-| `python -B Bridge/verify.py` | The Raspberry Pi timing table |
+| `python -B app/Bridge/verify.py` | The Raspberry Pi timing table |
 
 ## 🚨 Use the pinned versions
 

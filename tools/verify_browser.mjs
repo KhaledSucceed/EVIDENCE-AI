@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import * as readline from 'node:readline/promises';
-import {command,question,sensorReference} from '../Studio/dive/inside/browser-inference.mjs';
+import {command,question,sensorReference} from '../app/Studio/dive/inside/scene/browser-inference.mjs';
 
 const json=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const book=json('review/questions59.json'),seed=json('review/seminar.json').nn.readings[0];
-const models=['plain','split'].map(x=>json('NLP/readback/frozen/'+x+'.json'));
+const models=['plain','split'].map(x=>json('app/NLP/readback/frozen/'+x+'.json'));
 const scores={sensor:0,command:0,question:0};
 let max=0,failed=0;
 function same(a,b,path=''){

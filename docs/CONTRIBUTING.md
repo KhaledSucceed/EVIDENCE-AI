@@ -9,7 +9,7 @@
 ## 🌿 Work together on GitHub
 
 1. Open the [browser editor](https://github.dev/KhaledSucceed/EVIDENCE-AI). Create a branch, make the edit and choose **Commit & Push**. Open a pull request and review the changed files together.
-2. Use [the launch page](../index.html), [presentation text](../Studio/dive/inside/reading-room.mjs), [route](../Studio/dive/inside/route.mjs) and [controls](../Studio/dive/inside/review.mjs) for presentation changes. Run Python checks in a Python environment. Review the affected files against `SHA256SUMS` before updating the matching entries. A changed scientific input requires a new evidence check.
+2. Use [the launch page](../index.html), [presentation text](../app/Studio/dive/inside/story/reading-room.mjs), [route](../app/Studio/dive/inside/core/route.mjs) and [controls](../app/Studio/dive/inside/review.mjs) for presentation changes. Run Python checks in a Python environment. Review the affected files against `SHA256SUMS` before updating the matching entries. A changed scientific input requires a new evidence check.
 3. Once changes reach **main**, GitHub Pages builds the published version. Check [deployment status](https://github.com/KhaledSucceed/EVIDENCE-AI/actions) before refreshing the live site. A saved browser edit needs a push. ZIPs stay at the downloaded version. Update a clean local clone with `git pull --ff-only`.
 
 Keep original photographs, course documents, personal information and private rehearsal files out of public commits.
