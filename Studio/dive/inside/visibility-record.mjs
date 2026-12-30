@@ -11,14 +11,23 @@ export const stages={input:'Input',point:'Adjusted',both:'Enhanced',ref:'Referen
 export const label=r=>title(r.family)+' '+r.severity;
 const recordRoot='https://github.com/KhaledSucceed/EVIDENCE-AI/blob/';
 const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+import {read as verified} from './replay-bank.mjs';
+const targetHashes={
+ "DIP/paired/scores.json": "cc13ccbad7c932e373e29a754b144e55b7e6609ef1d8738fe1f5249249799e12",
+ "DIP/target.json": "90ce2deb248e154897117e048bd784f57d8259e8aa086a8b28df891c3292f91c",
+ "DIP/target-images.json": "0e80b66378b9a705372089f777d84068a23ed54a2f814c97b5ab9a1ea9f74403"
+};
 async function loadJSON(id,path){
  const node=$(id);
  if(node)return JSON.parse(node.textContent);
- const response=await fetch(path,{cache:'no-store',credentials:'omit',mode:'same-origin',redirect:'error',signal:AbortSignal.timeout(15000)});
- if(!response.ok)throw Error('The local record could not be opened.');
- return response.json()
+ const name=path.slice(2),drawing=id==='dip-frames';
+ const progress=drawing?bytes=>{
+   const portion=bytes/2876090;
+   $('meter').value=.85*portion;
+   $('notice').textContent='Loading the calibration target · '+Math.min(100,Math.floor(portion*100))+'%';
+ }:null;
+ return JSON.parse(new TextDecoder().decode(await verified(name,targetHashes[name],undefined,progress)))
 }
-
 export async function readIndex(){
  const [scores,chart]=await Promise.all([loadJSON('dip-data','./DIP/paired/scores.json'),loadJSON('dip-chart','./DIP/target.json')]);
  const d={...scores,...chart};
@@ -65,7 +74,7 @@ export async function gallery(d){
      if(String(check[k])!==String(r.trace[k]))throw Error('Pixel readings differ from the project trace.')
    }
    byID.set(r.id,obj);
-   $('meter').value=byID.size/d.caseData.length
+   $('meter').value=.85+.15*byID.size/d.caseData.length
  }));
  return byID
 }

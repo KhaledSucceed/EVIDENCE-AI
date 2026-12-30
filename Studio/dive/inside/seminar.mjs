@@ -1,3 +1,6 @@
+import {read as verified61} from './replay-bank.mjs';
+import {room61} from './reel61.mjs';
+import {bindField,explicit,offerEdit,showEdit} from './scope61.mjs';
 /* The five-minute cuts share the main page, routes, presenter controls and proof drawer.
    Only supplied experiments, results and live local calculations enter the stage. */
 import {speakerDesk} from './presenter-desk.mjs?v=59';
@@ -12,11 +15,11 @@ import {loadContrast,contrastOpening,contrastSheet} from './contrast.mjs?v=59.3'
 async function readSession(){
  const embed=by('ss-record');
  if(embed)return JSON.parse(embed.textContent);
- const r=await fetch('./review/seminar.json',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)});
- if(!r.ok)throw Error('The recorded experiments are missing. Reload the page or use the repository link.');
- return r.json()
+ return JSON.parse(new TextDecoder().decode(await verified61('review/seminar.json','cdd018bd2798f2ab0a617b9e155bc1c72e16735d34cbd2020f3533988f95ad0f')));
 }
 
+import {stage} from './defense-stage.mjs?v=60.5';
+import {guided} from './guided.mjs?v=60.5';
 export async function start(){
  const d=await readSession();
  const post=(kind,input)=>browserRun(kind,input,d);
@@ -35,7 +38,7 @@ export async function start(){
    provenance:'Authored example',morph:true,tagger:'context',retrieval:d.qa?.choice,busy:false,
    guess:-1,axis:0,hid:6,out:0,param:0,iter:language?0:d.nn.selected.epoch-1,sensor:d.nn?.readings[0],sample:0,
    frame:null,photo:false,liveunit:0,livehead:0,confirmed:false,brief:null,answers:[],offline,reduced:media.matches};
- let panel=null,timer=0,running=false,request=0,sheetKey='',finished=false,remaining=0,deadline=0,progressTimer=0;
+ let stageUI=null,panel=null,timer=0,running=false,request=0,sheetKey='',finished=false,remaining=0,deadline=0,progressTimer=0;
  const scene=by('scene'),drawer=by('drawer'),paper=by('paper'),track=by('track');
  document.title=language?'Read it back · AIE241':'The wrong turn · AIE231';
  document.documentElement.classList.toggle('ss-quiet',s.reduced);
@@ -47,6 +50,7 @@ export async function start(){
  const notes=document.createElement('button');notes.id='ss-notes';notes.type='button';notes.title='Scientific record and handoff (T)';notes.textContent='Notes';notes.setAttribute('aria-haspopup','dialog');desk.button.before(notes);
  by('story').outerHTML=`<section id="ss-view" aria-label="${course} discussion"><div id="ss-slide"></div></section>`;
  const region=by('ss-view'),slide=by('ss-slide');
+ const environment61=room61(course,lessons.length);
  track.setAttribute('aria-hidden','true');track.innerHTML=lessons.map(()=>'<div></div>').join('');
  by('proof').title='Open code, sources and the examiner question (E)';
  const announce=msg=>{by('caption').textContent=msg};
@@ -64,6 +68,53 @@ export async function start(){
    if(s.photo)url.searchParams.set('view','frame');else url.searchParams.delete('view');
    try{history.replaceState(null,'',url.href)}catch{}
  }
+ // Guided examples only change while the user has explicitly opened the rehearsal link.
+ function demonstrate(i,step){
+   const {review,record,...values}=step;
+   const from=slide.querySelector('[data-lift]')?.getBoundingClientRect();
+   Object.assign(s,values);
+   if(record!=null)s.corpus=d.corpus[record];
+   if(step.sample!=null)s.sensor=d.nn.readings[step.sample];
+   if(review){
+     if(panel){panel.dispose();panel=null}
+     s.confirmed=false;s.typed=null;s.error='';s.provenance='Recorded example';
+     if(review==='grid'){
+       panel=framePanel(slide,{offline,replay:d.review,initial:null,
+         onChange:frame=>{s.frame=frame},
+         back:()=>{stop();paint()},
+         ask:()=>{stop();s.mode='question';run(d.questions.empty.counts[0].text,'Example question')}});
+       region.scrollTop=0;return
+     }
+     if(review==='request'){
+       Object.assign(s,{current:d.commands[4],mode:'command',morph:true,tagger:'context',frame:null,retrieval:'counts',answers:[],brief:null})
+     }else{
+       const method=review==='tfidf'?'tfidf':'counts',id=review==='withhold'||review==='why'?2:0;
+       s.mode='question';s.frame=d.review;s.retrieval=method;
+       s.current=d.questions.atto[method][id]
+     }
+   }
+   paint();
+   const work=slide.querySelector('.ss-work'),mark=slide.querySelector('[data-lift]');
+   if(review==='rank'||review==='tfidf'||review==='why'){
+     const c=s.current,won=c.ranking[0];
+     work.innerHTML=`<div class="rankTake60">
+       <small>${c.method==='counts'?'Counts':'TF-IDF'} · cosine similarity · three highest of twelve</small>
+       <p>${safe(c.text)}</p>
+       ${c.ranking.map((r,j)=>`<div class="oneRank60"><span>${safe(r.field)}</span><div><i style="width:${r.score*100}%"></i></div><strong>${fmt(r.score,4)}</strong></div>`).join('')}
+       <small>Shared with the top passage · ${won.words.map(safe).join(' · ')||'none'}</small>
+       <div class="rankAnswer60 ${c.key?'':'held60'}"><b>${c.key?'Verified value':'Answer withheld'}</b>${safe(c.answer||c.reason)}</div>
+       <button type="button" data-do="returnlab">Open this question ↗</button>
+       </div>`;
+     if(!s.reduced)for(const bar of work.querySelectorAll('.oneRank60 i'))bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:460,easing:'cubic-bezier(.2,.65,.25,1)'})
+   }
+   if(!s.reduced){
+      if(mark&&from){
+        const now=mark.getBoundingClientRect();
+        mark.animate([{transform:'translate('+(from.x-now.x)+'px,'+(from.y-now.y)+'px)'},{transform:'none'}],{duration:550,easing:'cubic-bezier(.2,.78,.22,1)'})
+      }else if(work)work.animate([{opacity:.68,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})
+   }
+ }
+ const story=guided({course,chapters:lessons,apply:demonstrate,halt:()=>stop(),reduced:()=>s.reduced});
  function updateClock(){
    const left=running?Math.max(0,Math.ceil((deadline-performance.now())/1000)):0;
    by('readout').textContent=(running?left+'s · ':'')+(s.photo?'Recorded evidence':lessons[s.index].stage);
@@ -81,7 +132,7 @@ export async function start(){
  function stop(resume=true){
    if(running)remaining=resume?Math.max(1,deadline-performance.now()):0;
    if(!resume){remaining=0;finished=false}
-   running=false;clearTimeout(timer);clearInterval(progressTimer);
+   running=false;clearTimeout(timer);clearInterval(progressTimer);story?.pause();
    if(s.index>=0)updateClock()
  }
  function play(advance=false){
@@ -91,13 +142,14 @@ export async function start(){
    finished=false;
    running=true;
    const time=remaining||lessons[s.index].seconds*1000;
-   deadline=performance.now()+time;remaining=0;updateClock();
-   progressTimer=setInterval(updateClock,400);
+   deadline=(advance?deadline:performance.now())+time;remaining=0;updateClock();
+   const tick=()=>{updateClock();story?.visit(s.index,lessons[s.index].seconds*1000-(deadline-performance.now()))};
+   tick();progressTimer=setInterval(tick,400);
    timer=setTimeout(()=>{
      stop(false);
      if(!solo&&s.index<last){go(s.index+1);play(true)}
      else{finished=true;updateClock();announce('Time up. Repeat or advance when ready.')}
-   },time)
+   },Math.max(0,deadline-performance.now()))
  }
  function paint(changed=false){
    desk.sync(s.index,s.index,null);
@@ -109,12 +161,18 @@ export async function start(){
    document.querySelector('#tape span').style.width=(i+1)/lessons.length*100+'%';
    updateClock();
    region.classList.toggle('ss-photo',s.photo);
-   region.dataset.index=String(i);
+   region.dataset.index=String(i);environment61(i);
    region.dataset.course=course;
    if(s.photo)return;
    const display=language&&i===0&&s.firstPair?contrastOpening(d,s):language?buildLanguage(d,s,i):buildNetwork(d,s,i);
    if(language&&i===0&&!s.firstPair)display.controls+=press('single','One action ↩');
    if(language&&i===3)display.controls+=press('contrast','Compare 36 pairs');
+   if(language&&!offline&&i===2)display.controls+=press('listen','Inside attention ↗');
+   if(language&&!offline&&i===last&&['127.0.0.1','localhost'].includes(location.hostname)&&!document.documentElement.hasAttribute('data-static60'))display.controls+=press('claim','Test a claim ↗');
+   if(language&&!offline&&i===last&&s.current){
+      if(s.mode==='command')display.controls+=press('listen','Inside attention ↗');
+      else display.controls+=press('retrieve','Trace similarity ↗')
+   }
    if(!language&&i===0)display.controls+=press('briefing','Project in 60 seconds');
    region.classList.toggle('c59-start',language&&i===0&&s.firstPair);
    const old=slide.contains(document.activeElement)?document.activeElement:null;
@@ -126,6 +184,17 @@ export async function start(){
      <p class="ss-intro">${safe(display.intro||row.copy)}</p>
      <div class="ss-buttons">${display.controls}</div>
     </div><div class="ss-work" aria-label="Interactive evidence" role="group">${display.content}</div>`;
+   if(language&&i===last&&s.mode==='command'&&!offline&&s.current&&!s.busy){
+     const holder=region.querySelector('.ss-result'),c=s.current;
+     if(holder){
+       if(c.status==='clarify')offerEdit(holder,c.text,next=>run(next,'Typed input',c.text));
+       showEdit(holder,s.previousText)
+     }
+   }
+   if(language&&i===last&&s.mode==='question'&&!s.busy&&s.fieldHold?.seq===request){
+     const holder=region.querySelector('.ss-result'),hold=s.fieldHold;
+     if(holder)bindField(holder,{key:hold.key,text:hold.text,reveal:hold.accept,decline:()=>{s.fieldHold=null;s.error='Withheld by reviewer. No answer added to the log.';paint()}})
+   }
    if(changed){
      region.scrollTop=0;
      if(!s.reduced){
@@ -237,11 +306,12 @@ export async function start(){
      p.textContent=s.brief.request.text;h.after(p);
    }
  }
- async function run(text,provenance){
+ async function run(text,provenance,prior=null){
+   s.previousText=prior;
    announce('');
    const ask=s.mode==='question',seq=++request;
    if(!ask){s.brief=null;s.answers=[]}
-   s.error='';s.busy=true;s.typed=text;s.current=null;s.confirmed=false;s.liveunit=s.livehead=0;
+   s.fieldHold=null;s.error='';s.busy=true;s.typed=text;s.current=null;s.confirmed=false;s.liveunit=s.livehead=0;
    s.provenance=provenance;paint();
    try{
      let result;
@@ -258,11 +328,18 @@ export async function start(){
        result=await post(s.mode,ask?{text,receipt:!!s.frame,method:s.retrieval}:{text,morph:s.morph,method:s.tagger});
      }
      if(seq===request){
-       s.current=result;
+       const accept=()=>{
+        if(seq!==request)return;
+       s.fieldHold=null;s.current=result;
        if(ask&&s.frame){
          const entry={question:result,origin:sourceLabel57(d,s),context:s.frame.digest};
          s.answers=[...s.answers.filter(a=>a.question.text!==result.text||a.question.method!==result.method),entry].slice(-4)
        }
+        if(!s.busy)paint()
+       };
+       if(ask&&provenance==='Typed input'&&result.answer&&!explicit(result.key,text)){
+         s.fieldHold={seq,key:result.key,text,accept}
+       }else accept()
      }
    }catch(e){
      if(seq===request){s.error=e.message;if(e.status===410){s.frame=null;s.answers=[]}}
@@ -308,7 +385,18 @@ export async function start(){
    stop();
    const [kind,val]=op.split('-'),t=Number(val);
    if(kind==='go'){close();go(t);return}
+   if(kind==='returnlab'){paint();slide.querySelector('#ss-input textarea')?.focus({preventScroll:true});return}
    if(language){
+     if(kind==='claim'&&stageUI){stageUI.open('photo',{claim:true});return}
+     if(kind==='listen'&&stageUI){
+       const current=s.index===2?d.commands[3]:s.current;
+       if(current?.kind==='command')stageUI.open(kind,{command:current,unit:s.index===2?s.unit:s.liveunit,head:s.index===2?s.head:s.livehead});
+       return
+     }
+     if(kind==='retrieve'&&stageUI){
+       if(s.current?.kind==='question')stageUI.open(kind,{question:s.current,receipt:!!s.frame});
+       return
+     }
      if(kind==='shiftword'){
        const old=slide.querySelector('[data-lift]')?.getBoundingClientRect();
        s.pairSide=1-s.pairSide;paint();
@@ -367,7 +455,7 @@ export async function start(){
    if(kind==='corpusmethod'){s.corpusMethod=val;paint();return}
    if(kind==='mode'){useMode(val);return}
    if(kind==='retrieval'){s.retrieval=val;refill();return}
-    if(kind==='save'){if(s.current)downloadTrace({...s.current,display_source:sourceLabel57(d,s),reviewed_in_browser:s.confirmed,photo_digest:s.frame?.digest||null,delivery:offline?'recorded':'browser'},'inspection-'+s.current.kind);return}
+    if(kind==='save'){if(s.current)downloadTrace({...s.current,original_before_edit:s.previousText||null,display_source:sourceLabel57(d,s),reviewed_in_browser:s.confirmed,photo_digest:s.frame?.digest||null,delivery:offline?'recorded':'browser'},'inspection-'+s.current.kind);return}
    if(kind==='confirm'&&s.current?.kind==='command'&&!s.current.questions.length){
      s.confirmed=true;s.answers=[];
      s.brief={request:s.current,origin:sourceLabel57(d,s),provenance:s.provenance};
@@ -377,7 +465,9 @@ export async function start(){
    if(kind==='askframe'){close();useMode('question');return}
    if(kind==='resetbrief'){close();handle('reset');return}
    if(kind==='askcase'||kind==='askcrack'){example(kind==='askcrack'?2:6);return}
+   if(kind==='scalar'&&Number.isInteger(t)&&t>=0&&t<112&&!language){change(t,'param');return}
    if(kind==='best'){change(d.nn.selected.epoch-1,'iter');return}
+   if(kind==='angle61'){s.angle61=s.angle61<0?.38:-.38;paint();return}
    if(kind==='sensor'){s.sample=t;s.sensor=d.nn.readings[t];paint();return}
    if(kind==='savenn'){downloadTrace(sheetKey==='probabilities'?d.nn.readings[0]:s.sensor,'navigation-trace');return}
    if(kind==='bestattention'){change(d.validation.split.epoch-1,'attention','curve');return}
@@ -387,6 +477,12 @@ export async function start(){
    show(kind)
  }
  function click(e){
+   if(!language&&s.index===2&&!s.photo){
+     const el=e.target.closest('[data-node61],[data-wire61],[data-port61]');
+     if(el){stop();for(const [key,m]of [['node61','hid'],['wire61','axis'],['port61','out']]){
+       if(el.dataset[key]!=null)s[m]=Number(el.dataset[key])
+     }paint();return}
+   }
    const b=e.target.closest('[data-do]');if(b&&!b.disabled){e.preventDefault();handle(b.dataset.do)}
  }
  slide.addEventListener('click',click);
@@ -405,7 +501,7 @@ export async function start(){
      if(!current||!next)return;
      for(let n=0;n<here.children.length;n++){
        const old=here.children[n],replacement=temp.children[n];
-       if(old!==current&&replacement)old.innerHTML=replacement.innerHTML
+       if(old!==current&&replacement)old.replaceWith(replacement.cloneNode(true))
      }
      [...current.querySelectorAll('button')].forEach((b,i)=>b.disabled=next.querySelectorAll('button')[i].disabled);
      return
@@ -432,7 +528,7 @@ export async function start(){
    if(el.dataset.lab==='example'&&el.value!==''){example(Number(el.value));return}
    if(el.dataset.lab==='tagger'){s.tagger=el.value;refill();return}
    if(el.dataset.lab==='morph'){s.morph=el.checked;refill();return}
-   if(el.dataset.net){s[el.dataset.net==='hidden'?'hid':'out']=Number(el.value);paint()}
+   if(el.dataset.net){s[el.dataset.net==='hidden'?'hid':el.dataset.net==='input'?'axis':'out']=Number(el.value);paint()}
  });
  slide.addEventListener('submit',e=>{
    if(e.target.id!=='ss-input')return;
@@ -465,7 +561,7 @@ export async function start(){
  }
  by('back').onclick=()=>shift(-1);by('next').onclick=()=>shift(1);
  document.addEventListener('keydown',e=>{
-   if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||drawer.open)return;
+   if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||drawer.open||by('theatre60')?.open)return;
    if(e.key==='Escape'&&s.photo){go(last);return}
    if(e.target.matches('#ss-input textarea')&&e.key==='Enter'&&!e.isComposing){
      e.preventDefault();by('ss-input').requestSubmit();return
@@ -509,8 +605,11 @@ export async function start(){
  media.addEventListener('change',e=>{s.reduced=e.matches;document.documentElement.classList.toggle('ss-quiet',s.reduced)});
  if('scrollRestoration'in history)history.scrollRestoration='manual';
  go(cue());
+ if(!offline)stageUI=stage({course,desk,chapters:lessons,pause:()=>stop(),notes,getIndex:()=>s.index,go});
  if(language&&query.get('view')==='frame')openPhoto();
  if(query.get('check')==='pairs'&&language)show('contrast');
  if(query.get('check')==='brief'&&!language)show('briefing');
- by('loading').hidden=true;document.fonts.ready.then(align)
+ document.addEventListener('pause61',()=>stop());
+ by('loading').hidden=true;document.fonts.ready.then(align);
+ story?.play(()=>play())
 }

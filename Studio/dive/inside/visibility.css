@@ -28,7 +28,7 @@ html.visibility {
 .visibility #proof{border-color:#d4f8e94d}
 .visibility #flight button{font-family:DM,Arial,sans-serif;color:var(--paper);font-size:22px;background:none}
 .visibility #flight #play{font-size:15px}
-.visibility #flight #next:not(:disabled),.visibility #play[aria-label^="Pause"]{background:var(--aqua);border-color:var(--aqua);color:#0b221e}
+.visibility #flight #next:not(:disabled),.visibility #flight #play[aria-label^="Pause"]{background:var(--aqua);border-color:var(--aqua);color:#0b221e}
 .visibility #flight button:enabled:hover{border-color:white;color:white;background:#1b423c}
 .visibility #scene #flight button:focus-visible,.visibility #scene a:focus-visible,.visibility #scene button:focus-visible{outline-offset:3px;outline:2px solid var(--gold)}
 .visibility #rescue{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center}

@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-static60>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061115"><meta name="referrer" content="no-referrer">
 <meta name="description" content="Follow an inspection robot through a photograph, a wrong turn and an instruction that changes with two words. Explore measured evidence for three independent course projects.">
 <meta name="evidence-edition" content="CP59">
-<meta name="presentation-edition" content="CP59">
-<title>Evidence AI · The blind turn</title>
+<meta name="presentation-edition" content="CP61">
+<title>Evidence AI · Can we trust the view?</title>
 <link rel="icon" href="./seal.svg" type="image/svg+xml">
 <link rel="preload" href="./Studio/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,34 +15,63 @@
 <link href="./Studio/dive/inside/ground.css" rel="stylesheet">
 <link href="./Studio/dive/inside/field.css?v=51" rel="stylesheet">
 <script type="importmap">
-{"imports":{
-  "./Studio/dive/inside/readback.mjs":"./Studio/dive/inside/readback.mjs?v=59.3",
-  "./Studio/dive/inside/workrooms.mjs":"./Studio/dive/inside/workrooms.mjs?v=52",
-  "./Studio/dive/inside/reading-room.mjs?v=47":"./Studio/dive/inside/reading-room.mjs?v=59",
-  "./Studio/dive/inside/field.mjs?v=50":"./Studio/dive/inside/field.mjs?v=51",
-  "./Studio/dive/inside/field-view.mjs?v=50":"./Studio/dive/inside/field-view.mjs?v=51",
-  "./Studio/dive/inside/field-optics.mjs?v=50":"./Studio/dive/inside/field-optics.mjs?v=51",
-  "./Studio/dive/inside/ground-lines.mjs":"./Studio/dive/inside/ground-lines.mjs?v=51",
-  "./Studio/dive/inside/defense-data.mjs":"./Studio/dive/inside/defense-data.mjs?v=51",
-  "./Studio/dive/inside/ground-story.mjs":"./Studio/dive/inside/ground-story.mjs?v=51",
-  "three":"./Studio/vendor/three/build/three.module.js",
-  "three/addons/":"./Studio/vendor/three/examples/jsm/",
-  "./Studio/dive/inside/review-bank.mjs?v=47":"./Studio/dive/inside/review-bank.mjs?v=47.1",
-  "./Studio/dive/inside/replay-bank.mjs":"./Studio/dive/inside/replay-bank.mjs?v=51",
-  "./Studio/dive/inside/ground.mjs?v=47":"./Studio/dive/inside/ground.mjs?v=50",
-  "./Studio/dive/inside/defend.mjs":"./Studio/dive/inside/defend.mjs?v=47.1"
-}}
+{
+  "imports": {
+    "./Studio/dive/inside/readback.mjs": "./Studio/dive/inside/readback.mjs?v=61",
+    "./Studio/dive/inside/workrooms.mjs": "./Studio/dive/inside/workrooms.mjs?v=52",
+    "./Studio/dive/inside/reading-room.mjs?v=47": "./Studio/dive/inside/reading-room.mjs?v=61",
+    "./Studio/dive/inside/field.mjs?v=50": "./Studio/dive/inside/field.mjs?v=51",
+    "./Studio/dive/inside/field-view.mjs?v=50": "./Studio/dive/inside/field-view.mjs?v=51",
+    "./Studio/dive/inside/field-optics.mjs?v=50": "./Studio/dive/inside/field-optics.mjs?v=51",
+    "./Studio/dive/inside/ground-lines.mjs": "./Studio/dive/inside/ground-lines.mjs?v=61",
+    "./Studio/dive/inside/defense-data.mjs": "./Studio/dive/inside/defense-data.mjs?v=61",
+    "./Studio/dive/inside/ground-story.mjs": "./Studio/dive/inside/ground-story.mjs?v=51",
+    "./Studio/dive/inside/pipe-cases.mjs?v=59.3": "./Studio/dive/inside/pipe-cases.mjs?v=61",
+    "./Studio/dive/inside/browser-inference.mjs": "./Studio/dive/inside/browser-inference.mjs?v=61",
+    "three": "./Studio/vendor/three/build/three.module.js",
+    "three/addons/": "./Studio/vendor/three/examples/jsm/",
+    "./Studio/dive/inside/review-bank.mjs?v=47": "./Studio/dive/inside/review-bank.mjs?v=47.1",
+    "./Studio/dive/inside/replay-bank.mjs": "./Studio/dive/inside/replay-bank.mjs?v=61",
+    "./Studio/dive/inside/ground.mjs?v=47": "./Studio/dive/inside/ground.mjs?v=50",
+    "./Studio/dive/inside/defend.mjs": "./Studio/dive/inside/defend.mjs?v=61",
+    "./Studio/dive/inside/bench.mjs": "./Studio/dive/inside/bench.mjs?v=61",
+    "./Studio/dive/inside/browser-inference.mjs?v=60.4": "./Studio/dive/inside/browser-inference.mjs?v=61",
+    "./Studio/dive/inside/cinema.mjs?v=59.3": "./Studio/dive/inside/cinema.mjs?v=61",
+    "./Studio/dive/inside/contrast.mjs?v=59.3": "./Studio/dive/inside/contrast.mjs?v=61",
+    "./Studio/dive/inside/defend.mjs?v=60.4": "./Studio/dive/inside/defend.mjs?v=61",
+    "./Studio/dive/inside/defense-data.mjs?v=60.4": "./Studio/dive/inside/defense-data.mjs?v=61",
+    "./Studio/dive/inside/ground-lines.mjs?v=60.4": "./Studio/dive/inside/ground-lines.mjs?v=61",
+    "./Studio/dive/inside/operator.mjs?v=47": "./Studio/dive/inside/operator.mjs?v=61",
+    "./Studio/dive/inside/pipe-cases.mjs?v=60.4": "./Studio/dive/inside/pipe-cases.mjs?v=61",
+    "./Studio/dive/inside/presenter-desk.mjs?v=59": "./Studio/dive/inside/presenter-desk.mjs?v=61",
+    "./Studio/dive/inside/readback.mjs?v=60.4": "./Studio/dive/inside/readback.mjs?v=61",
+    "./Studio/dive/inside/reading-room.mjs?v=59": "./Studio/dive/inside/reading-room.mjs?v=61",
+    "./Studio/dive/inside/replay-bank.mjs?v=60.4": "./Studio/dive/inside/replay-bank.mjs?v=61",
+    "./Studio/dive/inside/review.mjs?v=59.3": "./Studio/dive/inside/review.mjs?v=61",
+    "./Studio/dive/inside/route.mjs": "./Studio/dive/inside/route.mjs?v=61",
+    "./Studio/dive/inside/seminar-tools.mjs": "./Studio/dive/inside/seminar-tools.mjs?v=61",
+    "./Studio/dive/inside/seminar.mjs?v=60.5": "./Studio/dive/inside/seminar.mjs?v=61",
+    "./Studio/dive/inside/talk-optics.mjs": "./Studio/dive/inside/talk-optics.mjs?v=61",
+    "./Studio/dive/inside/talk.mjs?v=55": "./Studio/dive/inside/talk.mjs?v=61",
+    "./Studio/dive/inside/turning.mjs": "./Studio/dive/inside/turning.mjs?v=61",
+    "./Studio/dive/inside/turning.mjs?v=59.3": "./Studio/dive/inside/turning.mjs?v=61",
+    "./Studio/dive/inside/vault.mjs": "./Studio/dive/inside/vault.mjs?v=61",
+    "./Studio/dive/inside/visibility-record.mjs?v=59.3": "./Studio/dive/inside/visibility-record.mjs?v=61",
+    "./Studio/dive/inside/visibility.mjs?v=60.5": "./Studio/dive/inside/visibility.mjs?v=61"
+  }
+}
 </script>
 <script>
 // The dedicated Image discussion uses the recorded visibility experiment.
 // The shared camera, the previous presentation and the PipeFollow lab stay available.
 const routeParams=new URLSearchParams(location.search);
+document.documentElement.dataset.course61=routeParams.get('present')||'journey';
 if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
    !routeParams.has('practice')&&!routeParams.has('cue')&&!routeParams.has('stop')&&routeParams.get('lab')!=='pipe'&&routeParams.get('talk')!=='0'){
   document.documentElement.classList.add('visibility');
   for(const key of ['visibility','pipe-cases']){
     const style=document.createElement('link');style.rel='stylesheet';
-    style.href='./Studio/dive/inside/'+key+'.css?v=59';document.head.append(style)
+    style.href='./Studio/dive/inside/'+key+'.css?v=61';document.head.append(style)
   }
 }else if(['AIE241','AIE231'].includes(routeParams.get('present'))&&
          !routeParams.has('lab')&&!routeParams.has('viewStudy')&&routeParams.get('talk')!=='0'&&
@@ -55,12 +84,17 @@ if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
    style.href='./Studio/dive/inside/'+key+'.css?v='+version;document.head.append(style)
   }
 }else{
-  for(const file of ['dive/inside/review.mjs?v=59.3','dive/inside/cinema.mjs?v=59.3','vendor/three/build/three.module.js']){
+  for(const file of ['dive/inside/review.mjs?v=61','dive/inside/cinema.mjs?v=61','vendor/three/build/three.module.js']){
     const item=document.createElement('link');
     item.rel='modulepreload';item.href='./Studio/'+file;document.head.append(item)
   }
 }
 </script>
+<link rel="stylesheet" href="./Studio/dive/inside/field-test.css">
+<link rel="stylesheet" href="./Studio/dive/inside/direction61.css">
+<link rel="stylesheet" href="./Studio/dive/inside/workshop61.css">
+<link rel="stylesheet" href="./Studio/dive/inside/pages61.css">
+<script type="module" src="./Studio/dive/inside/lab-entry.mjs"></script>
 </head>
 <body>
 <div id="track"></div>
@@ -74,7 +108,7 @@ if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
 </header>
 <section aria-labelledby="title" id="story">
 <div class="legend"><p id="chapter">A field investigation</p><button type="button" id="fieldStart" aria-haspopup="dialog" aria-keyshortcuts="B" hidden>Explore</button><button id="testMe" type="button" aria-haspopup="dialog" aria-keyshortcuts="T" title="Rehearse this part (T)" hidden>Test me</button></div>
-<h1 id="title" aria-live="polite">Before it<br><em>moves.</em></h1>
+<h1 id="title" aria-live="polite">Can we trust<br><em>the view?</em></h1>
 <p id="storyline">A photograph, four distances and one instruction. Would you let this inspection robot turn?</p>
 <div id="value"></div>
 <div id="outcome" hidden></div>
@@ -93,7 +127,7 @@ if(routeParams.get('present')==='CSE281'&&routeParams.get('edition')!=='pipe'&&
 <dialog id="drawer" aria-labelledby="sheetTitle"><div class="closebar"><span id="sheetTag">Evidence AI</span><button type="button" id="close" aria-label="Close">×</button></div><div id="paper"></div></dialog>
 <aside id="loading" aria-label="Opening the review">
 <img src="./seal.svg" alt="" width="63" height="63">
-<h2>Before it <em>moves.</em></h2>
+<h2>Can we trust <em>the view?</em></h2>
 <progress id="meter" value="0" max="1"></progress>
 <p role="status" id="notice">Opening the inspection bench…</p>
 <a hidden id="read-instead" style="color:#a7f0dd" href="?graphics=read">Continue with measurements only →</a>
@@ -117,9 +151,22 @@ if(compact){
  document.querySelector('#loading h2').textContent=routeParams.get('present')==='AIE241'?'Read it back.':'A one-centimetre turn.';
  document.querySelector('#notice').textContent='Opening the recorded experiments…';
 }
-(dip?import('./Studio/dive/inside/visibility.mjs?v=59.3'):compact?import('./Studio/dive/inside/seminar.mjs?v=59.3'):import('./Studio/dive/inside/review.mjs?v=59.3')).then(m=>m.start()).catch(e=>{
+(dip?import('./Studio/dive/inside/visibility.mjs?v=60.5'):compact?import('./Studio/dive/inside/seminar.mjs?v=60.5'):import('./Studio/dive/inside/review.mjs?v=61')).then(m=>m.start()).then(()=>{
+ if(routeParams.has('_retry60')){
+   const clean=new URL(location.href);clean.searchParams.delete('_retry60');
+   history.replaceState(history.state,'',clean.href)
+ }
+}).catch(e=>{
+ // A failed module graph is cached for the life of the current document.
+ // Retry exactly once, before the user has entered a photo or typed a request.
+ const msg=String(e?.message||'');
+ if(!routeParams.has('_retry60')&&/failed to fetch|dynamically imported module|timed out|NetworkError|loading module/i.test(msg)){
+   const retry=new URL(location.href);retry.searchParams.set('_retry60','1');
+   document.querySelector('#notice').textContent='The first load was interrupted. Trying once more…';
+   setTimeout(()=>location.replace(retry.href),450);return
+ }
  console.error(e);
- document.querySelector('#notice').textContent='Unable to open this edition. '+e.message;
+ document.querySelector('#notice').textContent='Unable to open this edition. Reload this page, or choose the reading view to continue.';
  document.querySelector('#loading').hidden=false;
  document.querySelector('#rescue').hidden=false;
 });

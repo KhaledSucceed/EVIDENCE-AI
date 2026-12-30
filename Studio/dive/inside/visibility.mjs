@@ -1,3 +1,4 @@
+import {room61} from './reel61.mjs';
 /* One CSE281 photograph, seven speakers. The story holds the same image plane
    across all seven cues. We move the camera or wipe between archived pixels.
    We never synthesise a transition frame as an experimental output. */
@@ -6,6 +7,10 @@ import {$,esc,fmt,num,label,stages,channels,readIndex,gallery,traceAt,evidence,p
 
 import {readPaired,mountEvidence,exhibition,pairedSheet} from './pipe-cases.mjs?v=59.3';
 
+// The discussion has a strict ceiling. Leave time for the handover on request.
+const showOptions=new URLSearchParams(location.search);
+const reserve=showOptions.get('reserve')==='15'&&showOptions.get('guided')==='1'&&!['solo','try','view','check'].some(x=>showOptions.has(x));
+const durations=reserve?[32,38,43,43,50,38,41]:[35,40,45,45,50,40,45];
 const scenes=[
  {id:'exposure',name:'Simulation and noise',short:'Simulation',act:'The problem',
   question:'What would you look for a second time?',
@@ -28,7 +33,7 @@ const scenes=[
  {id:'return',name:'Frequency and compression',short:'Compression',act:'Compression',
   question:'What does compression preserve?',
   answer:'Decode each JPEG and compare it to the same corrected pixels before compression. These scores measure storage loss. We tested localisation before compression.'}
-].map((s,i)=>({...s,i,seconds:[35,40,45,45,50,40,45][i],slot:'DIP-'+num(i+1)}));
+].map((s,i)=>({...s,i,seconds:durations[i],slot:'DIP-'+num(i+1)}));
 const last=scenes.length-1;
 const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
 const portable=!!$('dip-frames');
@@ -62,12 +67,15 @@ function changeAddress(i){
  url.searchParams.delete('part');
  try{history.replaceState(null,'',url.href)}catch{/* Some local file viewers do not allow address edits. */}
 }
+import {stage} from './defense-stage.mjs?v=60.5';
+import {guided} from './guided.mjs?v=60.5';
 export async function start(){
  const solo=new URLSearchParams(location.search).get('solo')==='1';
  const d=await readIndex(),cards=await gallery(d);
  const desk=speakerDesk({shots:scenes,course:'CSE281',first:0,last,speakingRoute:true,esc,outline:scenes,portable});
  desk.prepare(Object.fromEntries(scenes.map(t=>[t.id,[{slot:t.slot}]])),false);
  const scene=$('scene'),drawer=$('drawer'),paper=$('paper'),track=$('track');
+ const environment61=room61('CSE281',scenes.length);
  const ctx={index:-1,main:12,demo:12,failure:0,channel:1,x:160,y:90,mode:'source',zoom:1,focus:[.79,.46],
            cut:48,wide:false,weights:false,playing:false,reduced:playMotion.matches,pointing:false};
  ctx.exhibit=exhibition();ctx.measured=null;ctx.previous=false;
@@ -125,7 +133,7 @@ export async function start(){
    el.setAttribute('aria-labelledby',use?'p59-title':'v-title');
    if(use){mountEvidence(pr,ctx,ctx.index,reveal);say('')}
    else{
-     pr.replaceChildren();
+     pr.replaceChildren();delete scene.dataset.archive61;
      if(ctx.index>=4&&ctx.measured&&!$('v-ops').querySelector('[data-v="pr:again"]'))
         $('v-ops').insertAdjacentHTML('beforeend',button('pr:again','Back to '+scenes[ctx.index].short,'class="v-inline"'));
      if(ctx.index>=4&&ctx.failed&&!$('v-evidence-error'))
@@ -151,8 +159,10 @@ export async function start(){
    ctx.previous=false;exit();
    if(ctx.index!==5)go(5);else displayed()
  }
+ let liveStage=null;
  function actTrial(op){
    const [,kind,val]=op.split(':'),v=ctx.exhibit;
+   if(kind==='trace410'){liveStage?.open('case410');return}
    if(kind==='team'&&ctx.measured.team){
      v.teamId=ctx.index===5&&v.case===353?353:410;
      scores(false,true);return
@@ -192,12 +202,22 @@ export async function start(){
      ctx.previous=kind==='previous';ctx.wide=false;settle();render(false);
      (inTrial()?pr.querySelector('button'):$('v-ops').querySelector('button'))?.focus({preventScroll:true});return
    }
+   if(kind==='surface')v.surface=({raw:'mask',mask:'axis',axis:'raw'})[v.surface];
+   if(kind==='pixels')v.pixels=!v.pixels;
+   if(kind==='magnify61')v.magnify61=!v.magnify61;
    if(kind==='marks')v.markers=!v.markers;
    if(kind==='raw'||kind==='split'||kind==='after'){
       if(!['image','mask','edges'].includes(v.mode))v.mode='image';
       v.cut=kind==='raw'?100:kind==='after'?0:50
    }
    if(['fixture','layer','mode','row'].includes(kind))v[kind]=val;
+   if(kind==='fixture'){v.probe=null;v.predict=false}
+   if(kind==='layer'||kind==='predict')v.planes=false;
+   if(kind==='planes')v.planes=!v.planes;
+   if(kind==='predict'){
+     if(v.probe!==null&&!v.predict){v.probe=null}
+     v.predict=!v.predict
+   }
    if(kind==='q')v.quality=Number(val);
    if(kind==='zoom')v.enlarge=!v.enlarge;
    if(kind==='scale')v.scale=v.scale==='full'?'detail':'full';
@@ -205,6 +225,7 @@ export async function start(){
    displayed()
  }
  pr.addEventListener('input',e=>{
+   if(e.target.id==='testColumn60')return;
    if(e.target.dataset.exhibit==='wipe'){
      pause();ctx.exhibit.cut=e.target.valueAsNumber;
      const mat=e.target.closest('.p59-mat');
@@ -424,15 +445,15 @@ export async function start(){
    scope();bottom.replaceChildren();
    $('v-loupe').hidden=i!==3;
    if(i===0){
-     heading('CSE281  /  Underwater visibility','Can you see<br>the <em>pipe?</em>','Find the bands on a synthetic pipe in simulated water. Then test a harder question on the recorded data. Does a clearer view give us a better position?');
+     heading('CSE281  /  Underwater visibility','Would you<br>follow this <em>line?</em>','The rover needs the pipe’s position. What if a clearer picture puts the line in the wrong place?');
      op.innerHTML=button('begin','Follow the pipe '+icon('input'),'class="v-primary"')+button('detail','Look closer','class="v-plain"');
    }else if(i===1){
-     heading(act,'One scene.<br><em>Three casts.</em>','Switch the simulated water. The same pixel changes colour. Each known condition gets its own settings.');
+     heading(act,'One scene.<br><em>Three casts.</em>','Hold one pixel still. Change the water around it. How much of its colour comes from the water?');
      op.innerHTML=casesBar([2,7,12],'water')+
        `<div class="v-values">${channels.map((a,j)=>'<span>'+a+' <b>'+t.before[j]+'</b></span>').join('')}</div>`+
        note('Synthetic target · Three inputs at level 0.6');
    }else if(i===2||i===3){
-     if(i===2)heading('01  /  Point operations','Start with<br><em>one pixel.</em>','To correct the colour cast, scale and shift each channel separately. We chose these settings on other images.');
+     if(i===2)heading('01  /  Point operations','Start with<br><em>one pixel.</em>','Scale and shift each channel separately. We chose the settings on other images. What happens to the grain?');
      else heading('02  /  Spatial smoothing','Bring in the<br><em>neighbours.</em>',t.filter==='Gaussian'?'To soften grain, a Gaussian filter gives the centre more weight. Fine texture can soften too.':'To soften grain, a Mean filter gives all nine positions equal weight. Fine texture can soften too.');
      op.innerHTML=channelBar()+'<div id="v-equation"></div>'+
        (i===3?button('weights',ctx.weights?'Show pixel values':'Show filter weights','class="v-inline" aria-pressed="'+ctx.weights+'"'):'')+
@@ -470,7 +491,12 @@ export async function start(){
    $('tape').firstElementChild.style.transform='none';
  }
  function scope(){
-   el.dataset.cue=String(ctx.index);
+   el.dataset.cue=String(ctx.index);environment61(ctx.index);
+   // Public illustration and local archive share water settings, never pixels or labels.
+   const frame=current();
+   if(ctx.index>=1&&ctx.index<=3){
+     el.dataset.water61=frame.family;el.dataset.level61=String(frame.severity)
+   }else{delete el.dataset.water61;delete el.dataset.level61}
    scene.classList.toggle('v-expanded',ctx.wide);el.classList.toggle('v-wide',ctx.wide);
    copy.inert=ctx.wide;
    $('v-mini').hidden=!ctx.wide;
@@ -676,20 +702,47 @@ export async function start(){
    anim.timer=setTimeout(()=>{if(reel===anim&&!anim.waiting)previewStep()},3800)
  }
  let deadline=0,timeLeft=0,clock=0,finished=false;
+ const story=guided({course:'CSE281',chapters:scenes,halt:()=>pause(),reduced:()=>ctx.reduced,
+   apply(i,step){
+     if(i===0&&step.zoom){zoom(step.zoom);return}
+     if(i===1){
+       ctx.demo=ctx.main=step.water;ctx.mode='input';ctx.cut=48;
+       ctx.zoom=1;ctx.focus=[.79,.46];ctx.pointing=false;render(true);return
+     }
+     if(i===2){
+       ctx.channel=step.channel;setActive('v-ops','channel-'+step.channel);showMath();return
+     }
+     if(i===3){
+       ctx.weights=step.weights;showMath();
+       const button=el.querySelector('[data-v=weights]');
+       if(button){button.textContent=ctx.weights?'Show pixel values':'Show filter weights';button.setAttribute('aria-pressed',ctx.weights)}
+       return
+     }
+     if(i>=4){
+       Object.assign(ctx.exhibit,step);
+       if(inTrial()){
+         displayed();
+         if(!ctx.reduced)pr.querySelector('.p59-right')?.animate([{opacity:.66,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})
+       }
+     }
+   }
+ });
  function pause(complete=false){
+   story?.pause();
    clearTimeout(timer);clearInterval(clock);cancelAnimationFrame(request);revision++;endStages();
    if(ctx.playing){
       timeLeft=complete?0:Math.max(1,deadline-performance.now());
       $('readout').textContent=scenes[ctx.index].act;playStatus(false)
    }
  }
- function animatePlay(){
+ function animatePlay(advance=false){
    const mark=++revision,i=ctx.index,ms=timeLeft||scenes[i].seconds*1000;
    const start=performance.now();
-   deadline=start+ms;timeLeft=0;
+   deadline=(advance?deadline:start)+ms;timeLeft=0;
    const tick=()=>{
      const label=Math.max(0,Math.ceil((deadline-performance.now())/1000))+'s';
-     $('play').textContent=label;$('readout').textContent=label+' · '+scenes[i].act
+     $('play').textContent=label;$('readout').textContent=label+' · '+scenes[i].act;
+     story?.visit(i,scenes[i].seconds*1000-(deadline-performance.now()))
    };
    clearInterval(clock);tick();clock=setInterval(tick,400);
    if(!ctx.reduced&&split()){
@@ -704,8 +757,8 @@ export async function start(){
    timer=setTimeout(()=>{
      if(mark!==revision)return;
      if(solo||i===last){finished=true;pause(true);say('Time up. Repeat or advance when ready.');return}
-     go(i+1);animatePlay()
-   },ms)
+     go(i+1);animatePlay(true)
+   },Math.max(0,deadline-performance.now()))
  }
  function togglePlay(){
    endStages();
@@ -813,7 +866,7 @@ export async function start(){
  const release=e=>{if(e.pointerId===drag?.id){drag=null;win.classList.remove('v-dragging')}};
  for(const name of ['pointerup','pointercancel','lostpointercapture'])win.addEventListener(name,release);
  document.addEventListener('keydown',e=>{
-   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||drawer.open)return;
+   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||drawer.open||$('theatre60')?.open)return;
    if(e.target.closest('#paired59 select,#paired59 input'))return;
    if(e.key.toLowerCase()==='c'&&ctx.measured){e.preventDefault();scores();return}
    if(inTrial()&&['z','f'].includes(e.key.toLowerCase())){
@@ -876,5 +929,15 @@ export async function start(){
  });
  size();switchMotion();go(defaultStop(),true,false);
  playStatus(false);
+ if(!$('dip-results59'))liveStage=stage({course:'CSE281',desk,chapters:scenes,pause:()=>pause(),notes,getIndex:()=>ctx.index,go});
+ document.addEventListener('pause61',()=>pause());
  $('loading').hidden=true;
+ if(reserve&&story){
+   // A projector can take time to wake. Wait for the presenter, keeping the same play button.
+   const play=$('play');
+   play.title='Start the 4:45 presentation (Space) · 15 seconds held in reserve';
+   play.setAttribute('aria-label',play.title);
+   $('readout').textContent='Ready · 4:45';
+   story.ready();
+ }else story?.play(togglePlay);
 }

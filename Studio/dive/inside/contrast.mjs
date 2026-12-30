@@ -4,7 +4,7 @@ import {safe,press,lead,foot} from './seminar-tools.mjs';
 export async function loadContrast(record){
   if(!record.contrast){
     const load=async name=>{
-      const r=await fetch('./NLP/contrast/'+name+'.json',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(16000)});
+      const r=await fetch('./NLP/contrast/'+name+'.json',{credentials:'omit',cache:'default',signal:AbortSignal.timeout(45000)});
       if(!r.ok)throw Error('Missing comparison data. Try refreshing the stored results.');
       return r.json()
     };
@@ -26,23 +26,26 @@ const titleFor=k=>({original_counts:'Original counts',original_encoder:'Original
 export function contrastOpening(d,s){
   const {groups}=d.contrast,scope=groups.scope.models.paired_encoder;
   const c=d.contrast.pairs[0],r=c.sides[s.pairSide],other=c.sides[1-s.pairSide];
+  const sentences=r.text.match(/^(.+?\.)\s+(.+)$/);
+  const pairLine=sentences?sentences.slice(1).map((part,index)=>
+    `<span class="phrase61" data-scope="${index===s.pairSide}"><small>${index?'Request':'Report'}</small><span>${word(part)}</span></span>`).join(' '):word(r.text);
   const chart=(m,caption)=>{
     const x=r.raw[m],z=other.raw[m],p=x.p[4];
-    return `<div class="c59-reading"><div>${caption}<b>${label(x.label)}</b></div>
+    return `<div class="c59-reading" data-fit61="${x.label===r.expected}"><div>${caption}<b>${label(x.label)} <span class="match61">${r.expected===x.label?'· Match':'· Miss'}</span></b></div>
       <div class="c59-band"><i style="width:${100*p}%"></i><i class="c59-ghost" style="left:${100*z.p[4]}%"></i></div>
       <strong>${pc(p)}</strong></div>`
   };
   return {title:'What does<br><em>“not” stop?</em>',
-    intro:'Move one word from the description to the request. Would you still restore the photo?',
+    intro:'Would you restore this photo?',
     controls:press('shiftword','Move “not” ⇄',null,'class="ss-main"')+
-       press('contrast','Test 36 pairs')+press('twoparts','Try two actions →'),
-    content:`<div class="c59-main">${lead('Authored pair S01 · '+(s.pairSide?'B':'A')+' of two · Same word counts')}
-      <p class="c59-sentence" aria-live="polite">${word(r.text)}</p>
+       press('contrast','Test 36 pairs')+press('twoparts','Two actions →'),
+    content:`<div class="c59-main">${lead('S01 · Authored '+(s.pairSide?'B':'A')+' · Same word counts')}
+      <p class="c59-sentence" aria-live="polite">${pairLine}</p>
       <div class="c59-intent">Intended reading <b>${label(r.expected)}</b><span>${s.pairSide?'The command is prohibited.':'The description is negative.'}</span></div>
       <div class="c59-labels"><span>Models trained with pairs</span><span>P(reject)</span></div>
       ${chart('paired_counts','Word counts')}${chart('paired_encoder','Transformer')}
-      <p class="scope-result">Paired Transformer · <strong>${scope.pairs}/${groups.scope.n_pairs} complete scope pairs</strong> · ${scope.correct}/${groups.scope.n} sentences before review</p>
-      ${foot('The tick marks the other sentence. Review withholds both.')}
+      <p class="scope-result">Paired Transformer · <strong>${scope.pairs}/${groups.scope.n_pairs} complete scope pairs</strong> · ${scope.correct}/${groups.scope.n} individual readings</p>
+      ${foot('Tick = other score. Review withholds both.')}
     </div>`}
 }
 

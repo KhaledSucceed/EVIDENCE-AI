@@ -1,9 +1,10 @@
-import {safe,fmt,pct,press,choices,lead,foot,badge,shortLabel,spark,previousNext} from './seminar-tools.mjs';
+import {sonar61,path61} from './sounding61.mjs';
+import {safe,fmt,pct,press,choices,lead,foot,badge,shortLabel,spark,previousNext,parameter} from './seminar-tools.mjs';
 const fmtP=p=>p>0&&p<.0001?'<0.01%':pct(p,2);
 function bars57(r){
  return `<div class="ss-bars">${r.classes.map((t,j)=>`<div class="${t===r.predicted?'ss-win':''}"><span>${shortLabel(t)}</span><i><b style="width:${r.probabilities[j]*100}%"></b></i><strong>${safe(fmtP(r.probabilities[j]))}</strong></div>`).join('')}</div>`
 }
-function lens57(r,s,interactive){
+export function lens57(r,s,interactive){
  const j=s.hid,k=s.out,a=r.hidden_activation;
  const x0=79,x1=312,x2=516,row=q=>40+q*64,node=q=>12+q*22.5;
  const wire=(x,y,X,Y,w,active)=>{
@@ -25,26 +26,37 @@ function lens57(r,s,interactive){
  });
  return `<svg class="ss-network" viewBox="0 0 610 274" role="img" aria-label="Four readings feed twelve ReLU units and four outputs. ${interactive?'Highlighted paths to unit '+(j+1):'Select a direction to reveal the label.'}">${paths}${points}</svg>`
 }
-function direction57(r){
- return `<div class="ss-range" role="img" aria-label="Front, left, right and back ultrasound readings in metres">
-  <svg viewBox="-190 -112 380 224" aria-hidden="true"><defs><radialGradient id="ss-echo"><stop stop-color="#7ef9d2" stop-opacity=".36"/><stop offset="1" stop-color="#3fa191" stop-opacity=".04"/></radialGradient></defs>
-  ${r.raw.map((x,i)=>{
-   const dist=19+31*x;
-   return `<g transform="rotate(${[0,-90,90,180][i]})">
-   <path d="M0 0 L${-dist*.42} -${dist} Q0 -${1.17*dist} ${dist*.42} -${dist}Z" fill="url(#ss-echo)"/>
-   <line x1="0" y1="-16" x2="0" y2="-${dist}" stroke="#9bd3c3" stroke-dasharray="3 3"/>
-   <path d="M${-dist*.42} -${dist} Q0 -${1.17*dist} ${dist*.42} -${dist}" fill="none" stroke="#a5f4d8" stroke-width="1.4"/>
-   </g>`
-  }).join('')}
-  <path d="M0 -14L10 11L0 7L-10 11Z" fill="#ffe0a9"/>
-  ${r.raw.map((v,i)=>`<text x="${[0,-121,122,0][i]}" y="${[-75,4,4,102][i]}" text-anchor="middle" fill="#e3fff4" font-size="13">${r.axis_order[i]} · ${fmt(v)} m</text>`).join('')}
-  </svg></div>`
+// Every cell corresponds to one saved scalar from the same 64-row update.
+function parameterName(n,p){
+ const axis=n.readings[0].axis_order,classes=n.classes;
+ if(p<48)return axis[Math.floor(p/12)]+' → H'+(p%12+1);
+ if(p<60)return 'H'+(p-47)+' bias';
+ if(p<108)return 'H'+(Math.floor((p-60)/4)+1)+' → '+shortLabel(classes[(p-60)%4]);
+ return shortLabel(classes[p-108])+' bias'
+}
+function changeMap(n,p){
+ const u=n.update,delta=u.weights.map((x,i)=>x-u.previous_weights[i]);
+ const largest=Math.max(...delta.map(Math.abs))||1;
+ function cell(k){
+   const v=delta[k],shade=Math.abs(v)/largest;
+   const title=parameter(k)+' · '+parameterName(n,k)+' · Δ '+fmt(v,7);
+   return `<button data-do="scalar-${k}" type="button" title="${title}" aria-label="${title}" tabindex="-1" aria-pressed="${p===k}"
+     style="--intensity:${v===0?.09:.26+.74*shade};--tone:${v>0?'#8aebd4':v<0?'#ffbe83':'#d4dbd9'}"></button>`
+ }
+ const cells=(m,start)=>Array.from({length:m},(_,i)=>cell(start+i)).join('');
+ return `<div class="change61"><div class="map61" role="group" aria-label="Parameter changes. Mint for increase, amber for decrease. Use the slider below for all 112 values.">
+   <div class="param61"><span>Inputs → Hidden</span><div>${cells(48,0)}</div></div>
+   <div class="param61 bias61"><span>b₁</span><div>${cells(12,48)}</div></div>
+   <div class="param61 trans61"><span>Hidden → Output</span><div>${Array.from({length:48},(_,k)=>cell(60+(k%12)*4+Math.floor(k/12))).join('')}</div></div>
+   <div class="param61 last61"><span>b₂</span><div>${cells(4,108)}</div></div>
+  </div>
+  <div class="tag61"><b>${parameter(p)} · ${parameterName(n,p)}</b><span>${delta[p]>0?'Increase':delta[p]<0?'Decrease':'No change'} ${fmt(Math.abs(delta[p]),7)}</span></div></div>`
 }
 export function buildNetwork(d,s,i){
  const data=d.nn,base=data.readings[0],a=s.axis,j=s.hid,k=s.out;
  if(i===0){
-   return {title:'Four readings.<br><em>One turn.</em>',controls:press('data','Where is the data?'),
-      content:lead('UCI · row 5064 · ultrasound · test')+direction57(base)+
+   return {title:'Four readings.<br><em>Which turn?</em>',intro:'A robot follows a wall. Can four distances tell us which direction was logged? Make a prediction before we open the network.',controls:press('data','Where is the data?'),
+      content:lead('UCI · held-out row 5064 · ultrasound · schematic')+sonar61(base)+
        choices(data.classes.map((k,i)=>[i,shortLabel(k)]),'guess',s.guess,'Guess the observed direction')+
        foot(s.guess<0?'Which direction was recorded? Choose one to find out.':`Your choice · ${shortLabel(data.classes[s.guess])}. Recorded · <b>${shortLabel(base.actual)}</b>. The four values above are the full input.`)}
  }
@@ -56,20 +68,21 @@ export function buildNetwork(d,s,i){
     <div class="ss-values">${base.normalized.map((v,t)=>`<span class="${t===a?'ss-want':''}">${base.axis_order[t]}<b>${fmt(v,4)}</b></span>`).join('')}</div>`+foot('These four normalised readings, in this order, enter the first weighted sum. Printed numbers are rounded.')}
  }
  if(i===2){
-   return {title:'A path<br><em>through 12.</em>',controls:press('math','Inspect the weights',null,'class="ss-main"')+press('probabilities','All classes'),
-     content:lead('Recorded input (m) · 12 ReLU units · Softmax')+
-      lens57(base,s,true)+`<div class="ss-choose">
+   return {title:'A path<br><em>through 12.</em>',intro:'Select a hidden unit. Four inputs and a bias determine its activation. How much does it contribute to the next layer?',controls:press('math','Inspect the weights',null,'class="ss-main"')+press('probabilities','All classes')+press('angle61','Turn the view',s.angle61<0),
+     content:lead('Normalised inputs · 12 ReLU units · Softmax')+
+      path61(base,s)+`<div class="ss-choose choose61">
+       <label>Input <select data-net="input">${base.axis_order.map((x,n)=>`<option value="${n}" ${a===n?'selected':''}>${safe(x)}</option>`).join('')}</select></label>
        <label>Hidden unit <select data-net="hidden">${base.activations.map((x,n)=>`<option value="${n}" ${j===n?'selected':''}>${n+1} · ${fmt(x)}</option>`).join('')}</select></label>
        <label>Output <select data-net="output">${base.classes.map((x,n)=>`<option value="${n}" ${k===n?'selected':''}>${shortLabel(x)}</option>`).join('')}</select></label>
-      </div>`+foot(`Unit ${j+1} · ReLU(${fmt(base.hidden_preactivation[j])}) = ${fmt(base.activations[j])}. Mint weights are positive, amber negative. Inputs enter after normalisation.`)}
+      </div>`+foot(`<b>H${j+1}</b> · ${base.axis_order[a]} weight ${fmt(base.W1[a][j])} · Bias ${fmt(base.b1[j])} · ReLU(${fmt(base.hidden_preactivation[j])}) = <b>${fmt(base.activations[j])}</b>.<br>Into ${shortLabel(base.classes[k])} · ${fmt(base.activations[j])} × ${fmt(base.W2[j][k])} ≈ <b>${fmt(base.activations[j]*base.W2[j][k])}</b>. Mint + / amber −.`)}
  }
  if(i===3){
    const u=data.update,p=s.param,v=u.previous_velocity[p]*data.momentum+u.gradient[p],label=u.before.actual;
-   return {title:'Follow<br><em>one update.</em>',controls:press('grad','Where did it come from?'),
-     content:lead('Training · epoch 1 · batch 2 · 64 rows')+
+   return {title:'Follow<br><em>one update.</em>',intro:'Go back to training. The same batch updates all 112 parameters. Pick a cell and follow its gradient.',controls:press('grad','Where did it come from?'),
+     content:lead('Training · Epoch '+u.epoch+' · Batch '+u.batch+' · '+u.examples+' rows')+changeMap(data,p)+
       `<div class="ss-weights"><span>${fmt(u.previous_weights[p],6)}</span><i>→</i><span>${fmt(u.weights[p],6)}</span></div>
       <div class="ss-values"><span>Previous velocity<b>${fmt(u.previous_velocity[p],5)}</b></span><span>Batch gradient<b>${fmt(u.gradient[p],5)}</b></span><span>Velocity<b>${fmt(v,5)}</b></span></div>`+
-      foot('Parameter '+(p+1)+' of 112. New value = previous value − 0.02 × velocity.')+previousNext('param','parameter',p,111)+
+      foot('Parameter '+(p+1)+' of 112 · New value = old value − '+u.lr+' × velocity.')+previousNext('param','parameter',p,111)+
       foot('Training row '+u.before.index+' · '+shortLabel(data.classes[label])+' probability '+pct(u.before.probabilities[label],3)+' → '+pct(u.after.probabilities[label],3)+'.')}
  }
  if(i===4){
@@ -81,7 +94,7 @@ export function buildNetwork(d,s,i){
     foot('At epoch 98 the selected model reached its lowest validation loss. On the frozen test partition, it classified 1,071 of 1,092 rows correctly.')}
  }
  const r=s.sensor||base;
- return {title:'One<br><em>centimetre.</em>',controls:press('fresh','Enter distances',null,'class="ss-main"')+press('sensortrace','See numbers'),
+ return {title:'One<br><em>centimetre.</em>',intro:'Back to the first turn. Compare 90 cm with 89 cm, then ask which prediction we can check against an actual label.',controls:press('fresh','Enter distances',null,'class="ss-main"')+press('sensortrace','See numbers'),
    content:lead(r.actual?'Held-out UCI row '+r.record_index:'Hypothetical · no recorded label')+
     choices([[0,'0.900 m'],[1,'0.890 m'],[2,'Correct example']],'sensor',s.sample,'Select test input')+
     `<div class="ss-sensor">${r.raw.map((v,n)=>`<span>${r.axis_order[n]} <b>${fmt(v)}</b></span>`).join('')}</div>`+
@@ -120,7 +133,8 @@ export function networkSheet(k,d,s){
    return `<h2 id="sheetTitle">Into <em>the gradient.</em></h2>
     <p>${location}. The network minimises the negative log of the observed class probability. During training, subtract one from that class’s Softmax output. For the remaining classes use the probability unchanged. That gives the derivative at the logits.</p>
     <p>Propagate through the output weights. Zero the gradient for hidden units whose preactivation was not positive. Multiply by the inputs for weight gradients. Bias derivatives use the corresponding unit gradient. Average across the batch.</p>
-    <p>Velocity = 0.9 × ${fmt(u.previous_velocity[p],7)} + (${fmt(u.gradient[p],7)}) = ${fmt(vel,7)}.</p>
+    <p>${parameter(p)} · ${parameterName(n,p)}. Display indices start at one. Mint cells increased, amber cells decreased. Brighter cells moved more in this batch. The output matrix is displayed with one output per row.</p>
+    <p>Velocity = ${n.momentum} × ${fmt(u.previous_velocity[p],7)} + (${fmt(u.gradient[p],7)}) = ${fmt(vel,7)}.</p>
     <p>Updated parameter = ${fmt(u.previous_weights[p],7)} − 0.02 × (${fmt(vel,7)}) = ${fmt(u.weights[p],7)}.</p>
     <p>Row ${u.before.index} alone · loss ${fmt(-Math.log(u.before.probabilities[u.before.actual]),6)} → ${fmt(-Math.log(u.after.probabilities[u.after.actual]),6)}. The update came from all 64 rows. This recorded run used L2 = 0.</p>
     <p class="meta">N.N. Full Lec..pdf pp. 1160–1162, 1334–1482, 1574–1576. NN/main.py train. review/history.json update.</p>`

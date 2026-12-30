@@ -410,7 +410,7 @@ function fromPaste(text,code){
    }
    if(selected!==next){selected=next;paint()}
  }
- function set(s){if(seats[current]?.includes(s)){selected=manual=s;manualAt=lastPosition;held=null;paint()}}
+ function set(s,anchor=lastPosition){if(seats[current]?.includes(s)){selected=manual=s;manualAt=anchor;held=null;paint()}}
  function hand(){const alt=seats[current]?.find(s=>s!==selected);if(alt)set(alt)}
  // Seven speaking parts use six image scenes. A discrete step at a shared
  // scene must reach the second person before the camera leaves the scene.

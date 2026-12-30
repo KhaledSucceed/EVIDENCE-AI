@@ -9,10 +9,11 @@ import {eye} from '../vehicle.mjs';
 import {evidence,returnAt} from './recap.mjs';
 import {fixed,plus,names} from './route.mjs';
 import {inLens} from './recheck.mjs';
+import {comparator} from './closing-optic61.mjs';
 
 function glass(holder){
  const u=uniforms({beforeRGB:new T.Vector3(),afterRGB:new T.Vector3(),view:0,alpha:0,progress:0,hue:new T.Color(),tick:0,divide:.5,key:1,
-   second:0,restriction:0});
+   second:0,restriction:0,registered:null});
  // Slightly curved, bevelled interface. The public version paints the two measured swatches directly.
  const shape=new T.CircleGeometry(1,156);
  const m=new T.ShaderMaterial({transparent:true,uniforms:u,toneMapped:false,fog:false,depthWrite:false,
@@ -26,6 +27,7 @@ function glass(holder){
    fragmentShader:`uniform vec3 beforeRGB,afterRGB;
      uniform float alpha,view,progress,tick,divide,key;uniform vec3 hue;varying vec2 V;
      uniform float second,restriction;
+     uniform sampler2D registered;
      const float tau=6.28318530718;
      float band(float x,float dx){return 1.-smoothstep(dx,dx+max(.002,fwidth(x)*.85),abs(x));}
      void main(){
@@ -47,6 +49,10 @@ function glass(holder){
           C=mix(C,sampleRGB,plate);
           C+=plate*band(x-divide,.0025)*vec3(.89,.99,.96);
           C+=hue*(band(r-.841,.005)+ticks)*.85;
+       }else if(view==5.){
+          vec3 bars=texture2D(registered,V/1.62+.5).rgb;
+          C=mix(C,bars,1.-smoothstep(.803,.811,r));
+          C+=hue*(ring*.5+ticks*.76);
        }else if(view==2.){
           float captured=1.-step(progress,turn);
           float trace=band(r-.762,.041);
@@ -93,7 +99,8 @@ function glass(holder){
        gl_FragColor=vec4(C,fade*alpha*shade);
      }`});
  const disk=geo(holder,shape,m);disk.renderOrder=13;
- return (mode,alpha,f,share,hue,t,s,div,reading)=>{
+ return (mode,alpha,f,share,hue,t,s,div,reading,plate)=>{
+   if(plate)u.registered.value=plate.map;
     if(mode===1){
       const {before,after}=f.trace;
       u.beforeRGB.value.set(before[2]/255,before[1]/255,before[0]/255);
@@ -107,7 +114,7 @@ function glass(holder){
 }
 export function operator(parent){
  const rig=group(parent),overlay=new T.Scene(),holder=group(overlay);
- const pane=glass(holder),guide=dial(holder,aqua,120),pin=halos(rig,12,true),wire=fibres(rig,12,25,true);
+ const opticalPair=comparator(),pane=glass(holder),guide=dial(holder,aqua,120),pin=halos(rig,12,true),wire=fibres(rig,12,25,true);
  const mount=v(...eye);mount.z+=.044;
  const pt=v(),power=v(),z=v();
  // Separate the experimental score display from the chassis during the pullback.
@@ -129,7 +136,8 @@ export function operator(parent){
    rig.visible=p>22.77;
    if(!rig.visible){appearance=0;stamp='';zoom=0;return}
    const {f,r,s:message,a,outcome,pic,start,end,next,confidence,answer,winner,withheld}=evidence(ctx);
-   const review=p>=23.52,which=review?o.review:outcome==='image'?0:outcome==='advisory'?1:-1;
+   const ending=ctx.afterword;
+   const review=p>=23.52,which=review?o.review:ending?2:outcome==='image'?0:outcome==='advisory'?1:-1;
    const reading=review&&o.recheck?inLens(ctx):null;
    const item=reading??[f,r,message][which];
    const goal=reading?1:0;
@@ -141,11 +149,16 @@ export function operator(parent){
    const show=ease(0,1,appearance);
    const lift=review?ease(23.51,23.98,p):0;
    const gate=review?ease(23.53,23.82,p):(1-ease(23.18,23.51,p));
-   const available=review?!!item:!!a||withheld;
+   const available=!!ending||(review?!!item:!!a||withheld);
    const alpha=available?gate*show:0;
    if(alpha<.002){rig.visible=false;return}
    let style=0,progress=0,hue=aqua,caption='',value='',tip='';
-   if(reading?.kind==='turn'){
+   if(ending&&!reading){
+     style=ending.pair?5:ending.held?3:ending.ratio!=null?2:0;
+     progress=ending.ratio??0;
+     hue=ending.held?ink.red:ending.ratio!=null?copper:aqua;
+     ({caption,value,tip}=ending)
+   }else if(reading?.kind==='turn'){
      style=4;hue=copper;progress=reading.outer;
      caption=reading.step?fixed(reading.active.raw[0]*100,2)+' cm':names[o.recheck.classIndex];
      value=names[reading.winner];tip=reading.answer?'Recorded input':'Edited input'
@@ -192,13 +205,21 @@ export function operator(parent){
      pt.lerp(target,focus);
      radius=mix(radius,2*depth.z*-1*rpx/(camera.projectionMatrix.elements[5]*h),focus);
    }
+   if(style===5&&compact&&ctx.height>710){
+     // Use the headroom above the optical mount on a portrait display.
+     // Leave the rover's silhouette and the navigation bar clear.
+     pt.addScaledVector(v(0,1,0).applyQuaternion(camera.quaternion),.25*radius*lift);
+     radius*=1+.24*lift
+   }
    holder.position.copy(pt);
    holder.quaternion.copy(camera.quaternion);
    holder.rotateY((-.138+.062*Math.sin(t*.51)+.25*(1-show))*(1-focus));
    holder.rotateX(.066*(1-focus));
    holder.scale.setScalar(radius);
    guide(z,1.052,alpha*.79,0,0,t*.063,hue);
-   pane(style,alpha,f,progress,hue,t,s,reading?.divide??.5,reading);
+   const plate=style===5?opticalPair(ending.pair):null;
+   ctx.resultPlate=plate?.view??null;
+   pane(style,alpha,f,progress,hue,t,s,reading?.divide??.5,reading,plate);
    if(reading)ctx.returnLens={kind:reading.kind,outer:reading.outer,inner:reading.inner,
      probe:reading.kind==='pair'?[f.trace.x,f.trace.y]:undefined,wipe:reading.divide,
      front:reading.active?.raw[0],row:reading.id??reading.original?.record_index??f?.id,
@@ -218,11 +239,14 @@ export function operator(parent){
      wire.draw(t,alpha,t*.3*s.path,false,s.light);pin.show(alpha)
    }else{wire.show(0);pin.show(0)}
    if(alpha>.72){
-     const tap=reading?{kind:'review',value:(which+1)%3}:which>=0?{kind:'jump',value:returnAt[which]}:{};
+     const cycle=reading||(review&&ending);
+     const tap=cycle?{kind:'review',value:(which+1)%3}:which>=0?{kind:'jump',value:returnAt[which]}:{};
      const gold=which===1||style===3||!item;
-     if(reading)pick(holder,z,.93,'review',(which+1)%3,'Compare the next study');
+     if(cycle)pick(holder,z,.93,'review',(which+1)%3,'Compare the next study');
      else if(which>=0)pick(holder,z,.83,'jump',returnAt[which],'Revisit '+(which===0?'image':which===1?'prediction':'request'));
-     if(style===1){
+     if(style===5){
+       // The two strips carry their own labels. Keep the comparison unobstructed.
+     }else if(style===1){
        mark(holder,v(0,.694,.15),'image-name',tip,'',{priority:9,small:true,...tap});
        mark(holder,v(0,-.68,.15),'operator',value,'',{priority:9,...tap})
      }else{

@@ -1,9 +1,13 @@
+import {plates61} from './plates61.mjs';
+import {loom61} from './loom61.mjs';
 // One optical bench on the existing camera. The geometry is in display units.
 // Only measured rows are drawn for photographs. A strip is a synthetic fixture.
 import {T,v,group,TAU,ink,aqua,copper,white,halos,lenses,fibres,dial} from './optical.mjs';
 export function makeInstrument(parent){
+ const reader=loom61(parent);
  const pivot=group(parent),g=group(pivot),dots=lenses(g,142),tails=fibres(g,186,20),fog=halos(g,70);
  const dialA=dial(g),dialB=dial(g,copper,72),zero=v();
+ const plates=plates61(g);
  const x=col=>4.1*(col/639-.5);
  const colRGB=rgb=>rgb.map(x=>Math.max(.025,x/255));
  const colours=[ink.red,[.29,.92,.49],ink.blue];
@@ -13,6 +17,9 @@ export function makeInstrument(parent){
    if(lit)fog.halo(a,rad*7,colour,.55);
  }
  return (ctx,z)=>{
+   const text=z.kind==='readback';
+   reader(ctx,text?z:null);pivot.visible=!text;
+   if(text)return;
    const {camera,frustum,focus,t,settings:s,p,compact,mark,pick}=ctx;
    pivot.position.copy(focus);pivot.quaternion.copy(camera.quaternion);
    pivot.scale.setScalar(frustum*(compact?.9:.464)/5);
@@ -23,6 +30,9 @@ export function makeInstrument(parent){
    dots.start();tails.start();fog.start();
    dialA(v(0,0,-.32),1.86,.275,.04,.04,t*.012);
    dialB(v(0,0,-.36),1.69,.18,-.07,.04,-t*.019);
+   if(plates(ctx,z,{label,bar,point,colours,colRGB})){
+     dots.draw(t,1,s.light);tails.draw(t,1,t*.25*s.path+p*.91,false,s.light);fog.show(1);return
+   }
    if(z.kind==='water'){
      // One ring per water type, one lens per level.
      for(let a=0;a<3;a++){

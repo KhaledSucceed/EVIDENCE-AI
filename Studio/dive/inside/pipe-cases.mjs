@@ -1,9 +1,10 @@
 /* Public edition · numerical case records and labelled synthetic illustrations. */
+import {instrumentHere,registerSurface} from './ruler61.mjs';
 export async function readPaired(){
   const load=async name=>{
     const tag=document.getElementById('dip-'+name+'59');
     if(tag)return JSON.parse(tag.textContent);
-    const r=await fetch('./DIP/paired/'+name+'.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(50000)});
+    const r=await fetch('./DIP/paired/'+name+'.json',{cache:'default',credentials:'omit',signal:AbortSignal.timeout(50000)});
     if(!r.ok)throw Error('Missing numerical cases');
     return r.json()
   };
@@ -15,9 +16,28 @@ export async function readPaired(){
   const team=extra?.motor_output===false&&extra.archive===data.archive&&extra.rows?.length===900&&
     extra.revision==='14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c'&&extra.rows[410].id===410&&extra.rows[353].id===353 ? extra : null;
   try{
-    const response=await fetch('./DIP/target-storage.json',{credentials:'omit',signal:AbortSignal.timeout(14000)});
+    const response=await fetch('./DIP/target-storage.json',{credentials:'omit',signal:AbortSignal.timeout(45000)});
     if(response.ok)gallery.synthetic=await response.json()
   }catch{/* Optional synthetic storage panel. Keep the measured locations available. */}
+  if(!document.getElementById('dip-fixtures59'))try{
+    const {read}=await import('./replay-bank.mjs');
+    const pass=JSON.parse(new TextDecoder().decode(await read('Studio/dive/inside/art/strip-endpoints.json','a5bd92d482842264d523f571ff956acc0ad10bf63449dc152496832056f4fa94',AbortSignal.timeout(45000))));
+    if(pass.motor_output===false&&pass.diagnostic===team?.sources?.['m5_edges_lines.py']){
+      for(const [name,extra] of Object.entries(pass.scenes))gallery.fixtures[name]={...gallery.fixtures[name],...extra}
+    }
+  }catch{/* Keep the three original synthetic controls available. */}
+  try{
+    const {read}=await import('./replay-bank.mjs');
+    const file='Studio/dive/inside/art/jpeg-readings.json';
+    const j=JSON.parse(new TextDecoder().decode(await read(file,'53a6e0dbef3227322f55d25df60052432408a14ab09e9757b7e8b85546f64426',AbortSignal.timeout(45000))));
+    const valid=(k,i,row)=>{
+      const trial=gallery.photos[k].archive.trials[i+1];
+      return row.bytes===trial.bytes&&Math.abs(row.squared/j.values-trial.mse)<.00001
+       &&row.bars.length===9&&row.bars.every(Number.isSafeInteger)&&row.bars.reduce((a,b)=>a+b,0)===j.values
+    };
+    if(j.motor_output===false&&j.source===gallery.source&&j.values===640*360*3&&
+       [410,353].every(k=>j.trials[k].length===3&&j.trials[k].every((v,i)=>valid(k,i,v))))gallery.residuals=j
+  }catch{/* The original file-size comparison is independent of the six histograms. */}
   return {data,gallery,team}
 }
 const fmt=(x,n=1)=>x==null?'Held':Number(x).toFixed(n);
@@ -41,28 +61,78 @@ const selectCase=(m,s,label)=>`<select aria-label="Recorded image case" data-exh
   .map(k=>`<option value="${k}" ${+k===s.case?'selected':''}>${k} · ${+k===s.case?label:cases[k]}</option>`).join('')}</select>`;
 const aside=(start,h,body,content)=>`<div class="p59-left"><p class="p59-chapter">${start}</p><h1 id="p59-title" aria-live="polite">${h.replace('<br>',' <br>')}</h1><p class="p59-question">${body}</p>${content}</div>`;
 const tabs=(text,buttons)=>`<div role="group" class="p59-tabs" aria-label="${text}">${buttons}</div>`;
+function connectProbe(root,s,record,quiet){
+ const slider=root.querySelector('#testColumn60'),target=slider.parentElement;
+ const out=root.querySelector('#probeResult60'),pin=target.querySelector('.probe60');
+ const x=record.fitted,initial=out.textContent;
+ if(s.planes){
+   const list=[['image','Input'],['edges','M5 edges'],['mask','Separate mask']];
+   target.classList.add('deck60');
+   target.innerHTML=`<div class="deckSteps60">${list.map(([key,name],i)=>btn('layer:'+key,'<img alt=""><b>'+name+'</b>',null,'style="--d:'+(i-1)+'"')).join('')}</div>`;
+   for(const [j,p]of [...target.querySelectorAll('img')].entries())p.src=record[list[j][0]];
+   if(!quiet)for(const el of target.querySelectorAll('button'))el.animate([{transform:'translate(0,0) rotateY(0deg)',opacity:.2},{}],{duration:720,easing:'cubic-bezier(.21,.75,.15,1)'});
+   return
+ }
+ const mark=v=>{
+   const col=Math.round(v);
+   s.probe=col;
+   const test=bands=>bands.some(([a,b])=>col>=a&&col<=b);
+   const inside=test(record.input_runs),masked=test(record.answer.rows[0].spans);
+   const delta=x==null?'No line returned.':fmt(Math.abs(x-col))+' px from the M5 fit.';
+   const facts=`Column ${col} · ${inside?'on a strip':'outside the strips'} · mask ${masked?255:0}.`;
+   out.textContent=facts+' '+(s.predict?'Reveal the fit to compare.':delta);
+   slider.value=col;slider.setAttribute('aria-valuetext',facts);
+   pin.style.left=((col+.5)/640*100)+'%';pin.hidden=false;
+   pin.querySelector('b').textContent=String(col);
+   pin.classList.toggle('west60',col<70);pin.classList.toggle('east60',col>570)
+ };
+ const fromEvent=e=>{
+    const box=target.getBoundingClientRect();
+    mark(Math.max(0,Math.min(639,Math.floor(640*(e.clientX-box.x)/box.width))))
+ };
+ slider.oninput=()=>mark(slider.valueAsNumber);
+ slider.onpointerdown=e=>{if(e.isPrimary){e.preventDefault();slider.focus({preventScroll:true});slider.setPointerCapture(e.pointerId);fromEvent(e)}};
+ slider.onpointermove=e=>{if(slider.hasPointerCapture(e.pointerId))fromEvent(e)};
+ slider.onkeydown=e=>{
+   if(e.key==='Escape'){pin.hidden=true;out.textContent=initial;s.probe=null;slider.value=320;slider.removeAttribute('aria-valuetext');slider.blur()}
+ };
+ if(s.probe!=null)mark(s.probe);
+ if(!quiet){
+  const path=target.querySelector('.p59-fit');
+  const ends=target.querySelectorAll('.ends60');
+  ends.forEach((p,i)=>p.animate([{opacity:0},{opacity:1}],{delay:85*i,duration:350,fill:'backwards'}));
+  path?.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:540,delay:ends.length?460:0,fill:'backwards',easing:'cubic-bezier(.21,.7,.16,1)'});
+  target.querySelectorAll('.edge60').forEach((p,i)=>p.animate([{opacity:0},{opacity:1}],{delay:i*85,duration:460,fill:'backwards'}))
+ }
+}
 function region(s,m){
  const item=m.gallery.fixtures[s.fixture],r=item.answer,grid=s.layer==='mask',x=item.fitted;
- const coords=grid?r.rows[0].spans:item.input_runs;
+ const coords=grid?r.rows[0].spans:item.input_runs,edges=s.layer==='edges',peek=s.predict;
+ const half=s.fixture==='left'||s.fixture==='right';
+ const points=edges&&!peek&&item.accepted?item.accepted.map(([a,y,b,z])=>`<g class="ends60">
+  <path d="M${a+.5} ${y}L${b+.5} ${z}" stroke="#91ffe2" stroke-width="2.4"/>
+  <circle cx="${a+.5}" cy="${y}" r="7" fill="#8affd9"/><circle cx="${b+.5}" cy="${z}" r="7" fill="#8affd9"/></g>`).join(''):'';
  const overlayBoxes=coords.map(([a,b])=>`<rect x="${a}" y="0" height="360" width="${b-a+1}" fill="none" stroke="#7bf7c8" stroke-width="1.5"/>`).join('');
- const lane=x==null?'':`<path class="p59-fit" d="M${x} 0V360"/><circle cx="${x}" cy="180" r="5" class="p59-dot"/>
+ const lane=peek||x==null?'':`<path class="p59-fit" d="M${x} 0V360"/><circle cx="${x}" cy="180" r="5" class="p59-dot"/>
     <g transform="translate(${x},94)"><rect x="-52" y="-15" width="104" height="29" fill="#071714" rx="4"/><text y="5" text-anchor="middle" fill="#ffdfa0" font-size="17" font-family="DM,Arial">x ${fmt(x)}</text></g>`;
- const word=s.fixture==='two'?'Two strips.<br><em>One wrong fit.</em>':s.fixture==='blank'?'No strip.<br><em>No position.</em>':'One strip.<br><em>One reading.</em>';
- const question=s.fixture==='two'?'The fit pools points on both sides. Their shared centre lies in the gap. Is there a strip under the line?':
-   s.fixture==='blank'?'With no contrasting object, both paths return no location.':'The recorded fit and the measured band are almost centred together. Switch to two strips and watch the line stay put.';
- const text=s.fixture==='two'?'Two complete crossings. The course measurement withholds a position.':
+ const word=s.planes?'One input.<br><em>Two checks.</em>':peek?'Where would<br> <em>you look?</em>':half?(s.fixture==='left'?'Left strip.':'Right strip.')+'<br><em>One fit.</em>':s.fixture==='two'?'Two strips.<br><em>One wrong fit.</em>':s.fixture==='blank'?'No strip.<br><em>No position.</em>':'One strip.<br><em>One reading.</em>';
+ const question=s.planes?'Edges support the team fit. The course mask starts independently from the grey image. Select a layer to examine it.':peek?'Choose a column on the image. Is your mark inside a strip? Reveal where the single line fit lands.':half?'Keep one of the two strips. Compare the two edges with the line fitted from all four endpoints.':edges&&item.accepted?.length?'The team fit takes '+(item.accepted.length*2)+' endpoints from '+item.accepted.length+' accepted segments. '+(s.fixture==='two'?'Keep one side. Does the line move?':'Does the line cross a strip?'):s.fixture==='two'?'The fit pools points on both sides. Their shared centre lies in the gap. Is there a strip under the line?':
+   s.fixture==='blank'?'With no contrasting object, both paths return no location.':'If a line runs down the centre, is there a pipe beneath it? Add a second strip. Watch where the fitted line lands.';
+ const text=s.planes?(item.threshold==null?'No valid split on this constant image.':'Bright detail threshold '+fmt(item.threshold,4)+' · '+r.foreground.toLocaleString('en-US')+' pixels in the mask.'):peek?'Select a position before revealing the fit.':s.fixture==='two'?'Two complete crossings. The course measurement withholds a position.':
    x==null?'No fit and no complete crossing.':'The course measurement returns x = '+fmt(r.x)+' px.';
  return {
    side:aside('M5  /  Edges and lines',word,question,
-     tabs('Synthetic geometry',opts([['center','One strip'],['two','Two strips'],['blank','Empty']],s.fixture,'fixture'))+
-     `<p class="p59-result">${text}</p>`),
+     tabs('Synthetic geometry',opts([['center','One strip'],['two','Two strips'],...(m.gallery.fixtures.left&&m.gallery.fixtures.right?[['left','Left'],['right','Right']]:[]),['blank','Empty']],s.fixture,'fixture'))+
+     `<p class="p59-result" id="probeResult60" role="status">${text}</p>`),
    images:{example:item[s.layer]},
-   visual:`<div class="p59-mat">${image('example','Controlled '+s.fixture+' fixture at 640 by 360')+
-      svg(overlayBoxes+lane,'Amber is the recorded M5 fit. Outlines mark the visible spans.')+
-      topLine('Synthetic · 640 × 360',grid?'Course mask':s.layer==='edges'?'Canny edges':'Input')}</div>
-      <p class="p59-legend" role="status">${grid?'Mask':'Strip'} spans · ${coords.length?coords.map(a=>a.join('–')).join(' and ')+' px':'none'} <span>${x==null?'No fit':'M5 fit · '+fmt(x)}</span></p>
-      ${tabs('Compare image layers',opts([['image','Input'],['edges','Edges'],['mask','Mask']],s.layer,'layer'))}`,
-   footer:'Synthetic probe only. The team’s default M5 found no line on the 900 recorded inputs. Offline segmentation is separate.'
+   visual:`<div class="p59-mat p60-inspect">${image('example','Controlled '+s.fixture+' fixture at 640 by 360')+
+      svg((edges?item.edge_columns.map(c=>`<path class="edge60" d="M${c+.5} 0V360"/>`).join(''):overlayBoxes)+points+lane,peek?'Select an image column.':edges?'Mint lines highlight the measured edge columns.':'Amber is the recorded M5 fit. Outlines mark the visible spans.')+
+      topLine('Synthetic · 640 × 360',grid?'Course mask':edges?'Canny edges':'Input')}
+      <span class="probe60" hidden><b></b></span>
+      <input id="testColumn60" type="range" aria-label="Inspect a column of the synthetic input" min="0" max="639" step="1" value="${s.probe??320}"></div>
+      <p class="p59-legend" role="status">${edges?'Edges · '+(item.edge_columns.join(', ')||'none'):(grid?'Mask':'Strip')+' spans · '+(coords.length?coords.map(a=>a.join('–')).join(' and ')+' px':'none')} <span>${peek?'Fit hidden':x==null?'No fit':'M5 fit · '+fmt(x)}</span></p>
+      ${tabs('Compare image layers',opts([['image','Input'],['edges','Edges'],['mask','Mask']],s.layer,'layer')+btn('predict',peek?'Reveal fit':'Predict',peek)+btn('planes',s.planes?'Exit layers':'Layers ↗',!!s.planes))}`,
+   footer:'Default M5 gave 886 empty edge maps and 14 with no accepted line. M6 measures the position separately.'
  }
 }
 // Real horizontal positions on rows 180 and 359. The axis is schematic.
@@ -127,22 +197,58 @@ function comparison(s,m){
   side:aside('M6  /  Localisation',title,intro,selectCase(m,s,label)+delta(r,a,b)),
   images:{},
   visual:`<div class="p59-mat">${ruler(r,a,b,desc(k),s.row,s.scale==='full',first)}</div>
-   <p class="p59-legend">${scope}<span>${r.water} · ${r.level}</span></p>
+   <div class="p59-legend"><span class="detail61">${scope}</span>${instrumentHere()?btn('surface',s.surface==='raw'?'Regions':s.surface==='mask'?'Axis':'Photos',null,'title="Cycle between photos, region masks and the coordinate chart"'):'<span>'+r.water+' · '+r.level+'</span>'}</div>
    <label class="p59-method"><select data-exhibit="method" aria-label="Processing stage">${['corrected','point','spatial','median','unsharp','filtered','retry'].filter(x=>r[x]).map(v=>`<option value="${v}" ${k===v?'selected':''}>${desc(v)}</option>`).join('')}</select>${opts([['bottom','Bottom'],['middle','Middle']],s.row,'row')}${btn('scale',s.scale==='full'?'Detail':'Full axis')}</label>`,
-  footer:'Recorded positions · 640 × 360. The green span is the reference. A dot is a returned measurement.'}
+  footer:instrumentHere()&&s.surface!=='axis'?'Two crops at the same scale. Green marks the target interval. Amber points to the measured centre.':'Recorded · 640 × 360. Green marks the reference. Points show readings.'}
+}
+// All 640 × 360 × 3 channel values enter the histogram. Sorting by error
+// deliberately discards position. There is no representation of the source photo.
+const lossLabels=['≤−4','−3','−2','−1','0','+1','+2','+3','≥+4'];
+const lossMessage=(n,count,total)=>{
+  const label=n===4?'unchanged':'at '+lossLabels[n];
+  return `${count.toLocaleString('en-US')} ${label} · ${(100*count/total).toFixed(2)}%`
+};
+function differences(id,selection,book){
+ const v=book?.trials?.[id]?.[selection-1];
+ if(!v)return '';
+ const count=book.values;
+ const bars=v.bars.map((n,k)=>{
+   const msg=lossMessage(k,n,count);
+   return `<button type="button" data-delta61="${k}" style="--fraction:${200*n/count}%" aria-pressed="${k===4}" aria-label="${msg}"><i></i><span>${lossLabels[k]}</span></button>`
+ }).join('');
+ return `<div class="changes61"><div class="p59-legend"><span>Decoded − corrected</span><output>${lossMessage(4,v.bars[4],count)}</output></div>
+   <div role="group" aria-label="Change in each of 691,200 channel values. Pick a column. The same height means the same count across qualities.">${bars}</div></div>`
+}
+function useDistribution(root){
+ const plot=root.querySelector('.changes61');
+ if(!plot)return;
+ const buttons=[...plot.querySelectorAll('button')];
+ const choose=button=>{
+   for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+   plot.querySelector('output').textContent=button.getAttribute('aria-label')
+ };
+ for(const b of buttons){
+   b.onclick=()=>choose(b);
+   b.onfocus=()=>choose(b);
+   b.onpointerenter=e=>{if(e.pointerType==='mouse')choose(b)};
+   b.onkeydown=e=>{
+     const step={ArrowRight:1,ArrowLeft:-1}[e.key];
+     if(step){e.preventDefault();e.stopPropagation();buttons[(+b.dataset.delta61+9+step)%9].focus({preventScroll:true})}
+   }
+ }
 }
 function compression(s,m){
  const id=s.archiveId,arc=m.gallery.photos[id].archive.trials,j=arc[s.quality],max=arc[3].bytes;
  const rows=arc.slice(1).map((q,i)=>`<button class="bar59" data-v="pr:q:${i+1}" aria-pressed="${s.quality===i+1}">
    <span>${q.method}</span><span class="amount59"><i style="width:${100*q.bytes/max}%"></i></span><b>${q.bytes.toLocaleString('en-US')} B</b></button>`).join('');
  return {side:aside('M7  /  Frequency and compression','What survives<br><em>the file?</em>',
-   'After locating the pipe, compress and decode the corrected frame. Compare it with the same pixels before compression.',
+   'We measured the position first. Now save the corrected frame as JPEG. After decoding, how many colour values stay the same?',
    tabs('JPEG quality',opts([[1,'Q30'],[2,'Q60'],[3,'Q90']],s.quality,'q'))+
    `<div class="values59"><div>PSNR <strong>${fmt(j.psnr,2)} dB</strong></div><div>SSIM <strong>${fmt(j.ssim,4)}</strong></div></div>`),
    images:{},
-   visual:`<div class="archive59"><div class="p59-legend">Case ${id} · JPEG bytes <span>640 × 360</span></div>${rows}
-    <div class="p59-legend" aria-live="polite">${j.method} · ${fmt(j.ratio)} to 1<span>691,200 B before encoding</span></div></div>`+
-    tabs('Stored trials',btn('another',id===410?'Case 353':'Case 410')+btn('results','Frequency & JPEG')),
+   visual:`<div class="archive59"><div class="p59-legend">Case ${id} · JPEG bytes <span>640 × 360 × 3</span></div>${rows}
+    <div class="p59-legend" aria-live="polite">${j.method} · ${fmt(j.ratio)} to 1<span>691,200 B before encoding</span></div>${differences(id,s.quality,m.gallery.residuals)}</div>`+
+    tabs('Stored trials',btn('another',id===410?'Case 353':'Case 410')+btn('results','Frequency & JPEG')+(instrumentHere()?btn('pixels',s.pixels?'File sizes':'Compare pixels',s.pixels)+(s.pixels?btn('magnify61',s.magnify61?'Full':'6×',s.magnify61):''):'')),
    footer:'A smaller file cannot improve an earlier location. In 14 cases both similarity scores rose while a previously correct position was lost.'}
 }
 
@@ -152,8 +258,28 @@ export function mountEvidence(root,ctx,index,reveal){
   const focus=old&&[old.dataset.v,old.dataset.exhibit],top=root.scrollTop;
   const o=index===4?region(s,m):index===5?comparison(s,m):compression(s,m);
   root.innerHTML=o.side+`<figure class="p59-right">${o.visual}</figure>
-    <div class="p59-foot"><span>${o.footer}</span><div>${btn('results',index===5?'Compare cases':index===6?'Final comparison':'Results & code')+btn('previous',index===4?'Visibility replay':index===5?'Quality trade-off':'Return to target')}</div></div>`;
+    <div class="p59-foot"><span>${o.footer}</span><div>${index===5&&s.case===410&&!document.getElementById('dip-results59')?btn('trace410','Replay 410 ↗',null,'title="Find the first miss (V)"'):''}${btn('results',index===5?'Compare cases':index===6?'Final comparison':'Results & code')+btn('previous',index===4?'Visibility replay':index===5?'Quality trade-off':'Return to target')}</div></div>`;
   for(const img of root.querySelectorAll('img[data-src-key]'))img.src=o.images[img.dataset.srcKey];
+  const here=instrumentHere(),scene=document.getElementById('scene');
+  if(here){
+    scene.dataset.archive61=index===5?s.case:index===6?s.archiveId:410;
+    if(index===4){
+       const btn=document.createElement('button');
+       btn.type='button';btn.dataset.lab61='edges';btn.dataset.archive61='410';btn.textContent='Real frame ↗';
+       btn.title='Check the team edge map on case 410';
+       root.querySelector('.p59-foot>div').prepend(btn);
+    }
+    if(index===5&&s.surface!=='axis'){
+      const {r,k,a,b,first}=stagePair(s,m);
+      registerSurface(root,{r,stage:k,a,b,first,next:desc(k),row:s.row,full:s.scale==='full',mask:s.surface==='mask'})
+    }
+    if(index===6&&s.pixels){
+      const r=m.data.records[s.archiveId],trial=m.gallery.photos[s.archiveId].archive.trials[s.quality];
+      registerSurface(root,{r,trial,stage:'Q'+s.quality*30,zoom:s.magnify61})
+    }
+  }
+  if(index===6)useDistribution(root);
+  if(index===4)connectProbe(root,s,m.gallery.fixtures[s.fixture],ctx.reduced);
   if(root.querySelector('[data-exhibit="wipe"]')){
     const caps=root.querySelectorAll('.p59-label span');
     caps[0].hidden=s.cut<16;caps[1].hidden=s.cut>84;
@@ -165,7 +291,7 @@ export function mountEvidence(root,ctx,index,reveal){
 }
 
 export function exhibition(){
- return {layer:'image',fixture:'two',case:410,method:'corrected',mode:'image',cut:50,zoom:false,markers:true,
+ return {surface:'raw',pixels:false,magnify61:true,layer:'image',fixture:'center',probe:null,predict:false,case:410,method:'corrected',mode:'image',cut:50,zoom:false,markers:true,
    row:'bottom',archiveId:410,enlarge:true,quality:2,numeric:410,view:'visibility',teamId:410,teamMasks:true,teamView:false}
 }
 // CP59 drawer. All 900 numeric records are independent of the illustrative gallery.
@@ -248,6 +374,8 @@ export function pairedSheet(ctx){
     <p>The diagnostic fits one line to accepted edge endpoints from both strips together. Each side contributes points. No check in the fit requires its centre to touch foreground. The symmetric test returned x = 319.5 on both the single strip and the gap. That value is a measurement on this fixture, not a general formula.</p>
     <p>The input strips span 156–204 and 436–484 px. The separately thresholded bands span 137–223 and 417–503 px. Each touches both measured rows. The course check sees two complete crossings and withholds a position. A blank image also gives no position, for a different reason.</p>${btn('example','Return to the strips')}`:
    ctx.index===6?`<h3>What the file keeps</h3><p>JPEG represents blocks using frequency coefficients. Quantization can discard detail. We compress after the measurement, then decode and compare against the corrected frame. A file-size reduction cannot earn a better location score here.</p>
+     ${gallery.residuals?`<p>Each column counts changes in individual colour values, pooled across all three channels. Zero means unchanged. The end columns include larger changes. Signed differences keep the direction. For the MSE we square before folding the tails.</p>
+     <p>Case ${s.archiveId}, Q${30*s.quality}. Sum of squared differences ${gallery.residuals.trials[s.archiveId][s.quality-1].squared.toLocaleString('en-US')} ÷ 691,200 = ${fmt(gallery.photos[s.archiveId].archive.trials[s.quality].mse,5)}. The original here is the corrected image immediately before encoding.</p>`:''}
      <div class="p59-gridtable"><table><thead><tr><th>Method</th><th>Bytes</th><th>Size ratio</th><th>PSNR</th><th>SSIM</th></tr></thead><tbody>${gallery.photos[s.archiveId].archive.trials.map(q=>`<tr><td>${q.method}</td><td>${q.bytes.toLocaleString('en-US')}</td><td>${fmt(q.ratio,2)}</td><td>${q.exact?'Exact':fmt(q.psnr,2)}</td><td>${q.exact?'Exact':fmt(q.ssim,3)}</td></tr>`).join('')}</tbody></table></div>
      <p>Case ${s.archiveId}. Raw bytes divided by encoded bytes. RLE can grow because each run stores a value and its length.</p>${spectra(s,ctx.measured)}`:ctx.index===5&& !ctx.previous?aligned(s,ctx.measured):'';
  return `<div class="p59-sheet"><h2 id="sheetTitle">The image and<br><em>the location.</em></h2>

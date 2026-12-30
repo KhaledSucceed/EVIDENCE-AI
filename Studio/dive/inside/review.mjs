@@ -1,8 +1,11 @@
 // Public, read-only entry for the common 35-stop camera. No network transport to Python.
-import {shots,course,firstView as first,finalView as last,itinerary,clamp,defaults,escape as esc} from './route.mjs';
+import {shots,course,firstView as first,finalView as last,itinerary,readableStop,clamp,defaults,escape as esc} from './route.mjs';
+import {descent} from './tide61.mjs';
+import {workshop} from './workshop61.mjs';
 import {loadBank} from './review-bank.mjs?v=47';
 import {read,directory,evidencePage} from './reading-room.mjs?v=47';
 import {studies,begin,finish,changeLook,inLens} from './recheck.mjs';
+import './code-window.mjs?v=60';
 import {attachDefense} from './defend.mjs';
 import {address} from './topology.mjs';
 import {chosen} from './request.mjs';
@@ -55,14 +58,32 @@ export async function start(){
  let previous=performance.now(),committed=0,elapsed=0,cinema=null,dead=false,pending=0;
  let currentHash=location.hash,landing=null,addressed=null;
  const readingOnly=new URLSearchParams(location.search).get('graphics')==='read';
+ const surface=!course&&!readingOnly?descent({scene,lens,pref:prefs}):null;
+ surface?.(p,motion);
  const cinemaImport=readingOnly?Promise.resolve(null):import('./cinema.mjs?v=59.3').then(lib=>({lib}),error=>({error}));
- const talkImport=speakingRoute?import('./talk.mjs?v=55').then(async lib=>({...await lib.loadTalk(course),paper:lib.talkPaper})).catch(()=>null):null;
+ const talkImport=speakingRoute?(async()=>{
+   try{
+     const lib=await import('./talk.mjs?v=55');
+     for(let attempt=0;attempt<2;attempt++){
+       try{return {...await lib.loadTalk(course),paper:lib.talkPaper}}
+       catch(e){
+        if(attempt||!/(fetch|timed? out|aborted|network|interrupted)/i.test(String(e?.message)))throw e;
+        await new Promise(ready=>setTimeout(ready,360))
+       }
+     }
+   }catch(e){console.warn('Recorded discussion unavailable.',e);return null}
+ })():null;
  const ctx=await loadBank(status),{o,api,bank}=ctx;
  const talk=await talkImport;
+ // Open the return on the pipe that began the investigation.
+ const resetSelection=()=>{
+   if(talk&&!course&&params.get('baseline')!=='1')o.review=0
+ };
  if(speakingRoute&&!talk)tip='Discussion data unavailable · showing the earlier study. Reload to retry.';
  let credited='';
  let lesson=null,returnTo=null;
  const params=new URLSearchParams(location.search);
+ resetSelection();
  const initialStudy=studies.indexOf(params.get('compare'));
  if(!course&&initialStudy>=0&&(!location.hash||i===34)){
    i=p=34;begin(o,initialStudy)
@@ -80,6 +101,12 @@ export async function start(){
  // and one animation clock. Only the selected text crosses the view boundary.
  const groundButton=$('transformer'),enabled=!course||course==='AIE241';
  let ground=null,opening=false;
+ const bay=workshop({cinema:()=>cinema,motion:()=>motion,settings,exit(){previous=performance.now();dirty=true;frame=null}});
+ function openRover(view=0){
+   if(field?.active||ground?.active||document.querySelector('dialog[open]'))return;
+   playback(false);cancelStop();
+   bay.open(view)
+ }
  let field=null,entering=false;
  const fieldButton=$('fieldStart');
  const fieldKind=()=>i>=2&&i<=7?'pipe':i>=18&&i<=32?'language':null;
@@ -87,7 +114,7 @@ export async function start(){
    const kind=fieldKind();
    fieldButton.hidden=!kind;
    if(!kind)return;
-    const title=kind==='pipe'?(proof?.data?.kind==='strips'?'Case 3':stage.slot==='DIP-07'&&proof?.talk?'900 trials':'PipeFollow'):'Classifier';
+    const title=kind==='pipe'?(proof?.data?.kind==='strips'?'Case 3':stage.slot==='DIP-07'&&proof?.talk?'900 trials':'PipeFollow'):proof.currentStudy?'Earlier study':'Classifier';
    if(fieldButton.textContent!==title)fieldButton.textContent=title;
    fieldButton.title=(kind==='pipe'?'Inspect the pipe and compare 900 measurements':'Try a new sentence on the saved classifiers')+' · B';
  }
@@ -152,7 +179,7 @@ export async function start(){
  nav[['', 'CSE281','AIE231','AIE241'].indexOf(course||'')].setAttribute('aria-current','page');
  if('scrollRestoration'in history)history.scrollRestoration='manual';
  function layout(){
-   courseTrack=itinerary(settings,talk&&(!course||course==='CSE281')?{exposure:{span:2.2},relief:{span:2.2}}:{});
+   courseTrack=itinerary(settings,talk&&(!course||course==='CSE281')?{begin:{span:1.78},exposure:{span:2.2},relief:{span:2.2}}:{});
    $('track').style.height=Math.ceil(courseTrack.end+innerHeight)+'px';
    window.scrollTo(0,courseTrack.offset(p));
    dirty=true;frame=null
@@ -189,11 +216,12 @@ export async function start(){
    $('play').setAttribute('aria-label',playing?'Pause guided journey':'Play guided journey');
    dirty=true
  }
+ let coast=0,touching=false,nativeScroll=false,heading=0,originY=0;
  let arriving=null;
  function switchStop(next){
     if(next!==34&&o.recheck)finish(o);
     i=next;stage.sync(i,p,null);
-    if(arriving?.i===i){stage.set(arriving.slot);arriving=null}
+    if(arriving?.i===i){stage.set(arriving.slot,i);arriving=null}
     if(i===17&&o.index!==5064){ctx.setRow(5064)}
     if(i===18&&!['0','negated'].includes(o.mKey))ctx.choose('0');
     if(i===22)o.mModel=1;
@@ -212,8 +240,11 @@ export async function start(){
  function refresh(keep=false){
     const t=shots[i];proof=read(ctx,i);
     credited=stage.slot;
-    if(talk)proof=talk.adapt(proof,credited);
+    if(talk)proof=talk.adapt(proof,credited,ctx);
+    drawCtx.afterword=proof.afterword;
     drawCtx.instrument=proof.instrument;
+    if(['water','colour','cross'].includes(proof.data?.kind))scene.dataset.archive61=proof.data.id;
+    else delete scene.dataset.archive61;
     syncStudy();
     const comparing=!!proof.bands;
     scene.classList.toggle('comparing',comparing);
@@ -222,7 +253,9 @@ export async function start(){
     scene.dataset.i=i;scene.dataset.side=t.side;
     const heading=esc(one)+' <br><em>'+esc(two)+'</em>';
     if($('title').innerHTML!==heading)$('title').innerHTML=heading;
-    $('chapter').textContent=i>=18&&i<=32?'Baseline / '+proof.chapter.split('/').at(-1).trim():proof.chapter;
+    scene.classList.toggle('readback61',!!proof.currentStudy);
+    scene.classList.toggle('optics61',!!proof.talk&&i<=7);
+    $('chapter').textContent=i>=18&&i<=32&&!proof.currentStudy?'Baseline / '+proof.chapter.split('/').at(-1).trim():proof.chapter;
     $('storyline').textContent=proof.copy;
     if(comparing)$('value').innerHTML=proof.bands;
     else $('value').textContent=proof.value;
@@ -249,7 +282,7 @@ export async function start(){
     $('count').textContent=proof.number;$('readout').textContent=course||'Inspection robot';
     $('caption').textContent=tip||(comparing?'Select the lens to change study · No motor output':proof.caption);
     $('back').disabled=i===first&&!stage.within(-1);$('next').disabled=i===last&&!stage.within(1);
-    if((i===18||i===32||i===34)&&!comparing&&!$('interaction').querySelector('.readback-link')){
+    if(!proof.currentStudy&&(i===18||i===32||i===34)&&!comparing&&!$('interaction').querySelector('.readback-link')){
        const a=document.createElement('a');a.className='readback-link';
        a.href='?present=AIE241'+(i===18?'':'#evidence');
        a.textContent=i===18?'Token roles ↗':'Live lab ↗';$('interaction').appendChild(a)
@@ -261,17 +294,21 @@ export async function start(){
     frame=null;dirty=true
  }
  function seek(j,immediate=false,slot=''){
-   landing=null;playback(false);stage.reset();j=clamp(j,first,last);
+   cancelStop();landing=null;playback(false);j=clamp(j,first,last);
+   // A discrete step departs with the person who just spoke. Resetting the desk
+   // before the camera leaves a shared view briefly credits the previous person.
+   if(!immediate&&motion&&j!==i&&stage.shared)stage.set(stage.slot,i);
+   else stage.reset();
    arriving=slot?{i:j,slot}:null;
    if(!motion||immediate||Math.abs(p-j)>1.85){
      p=j;scrollTo(0,courseTrack.offset(p));switchStop(j);addressBar();return
    }
-   fly={from:p,to:j,at:performance.now(),duration:(605+195*Math.abs(p-j))/settings.speed};dirty=true
+   fly={step:true,from:p,to:j,at:performance.now(),duration:((surface&&Math.min(p,j)<.52?1610:650)+195*Math.abs(p-j))/settings.speed};dirty=true
  }
  function advance(n){
    const part=stage.within(n);
    if(part&&!fly){playback(false);stage.set(part);dirty=true;return}
-   const next=(fly?fly.to:i)+n;
+   const next=(fly?Math.round(fly.to):i)+n;
    seek(next,false,stage.arrival(next,n))
  }
  function readingPanel(){
@@ -307,7 +344,9 @@ export async function start(){
      if(next==='menu'){
        stage.annotate(paper);
        const b=document.createElement('button');b.id='castMenu';b.textContent='Edit names · P';b.onclick=()=>paperView('cast');
-       paper.querySelector('h2').after(b)
+       const rover=document.createElement('button');rover.id='rigMenu';rover.textContent='Explore the rover · R';
+       rover.onclick=()=>{sheet.close();openRover()};
+       paper.querySelector('h2').after(b,rover)
      }
    }
    if(next==='evidence'&&proof.topic&&!proof.talk){
@@ -330,7 +369,8 @@ export async function start(){
    link.href=u;link.download='Evidence-'+shots[i].id+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(u),2500)
  }
  function run(k){
-   if(/^talk[0-2]$/.test(k)&&proof.talk){playback(false);proof.choose(Number(k.at(-1)));refresh();return}
+   if(k==='rover'){openRover();return}
+   if(/^talk[0-2]$/.test(k)&&proof.choose){playback(false);proof.choose(Number(k.at(-1)));refresh();return}
    if(k==='compare'&&!course){
      if(sheet.open)sheet.close();
      if(i!==34)seek(34,true);
@@ -344,10 +384,10 @@ export async function start(){
    if(k==='proof'){openProof();return}
    if(k==='motion'){motion=!motion;openMenu();return}
    if(k==='reset'){
-     ctx.reset();talk?.reset();Object.assign(settings,defaults());layout();switchStop(i);sheet.close();return
+     ctx.reset();talk?.reset();resetSelection();Object.assign(settings,defaults());layout();switchStop(i);sheet.close();return
    }
    if(k==='next'){advance(1);return}
-   if(k==='restart'){ctx.reset();seek(first,true);return}
+   if(k==='restart'){ctx.reset();talk?.reset();resetSelection();seek(first,true);return}
    if(k==='gate'){seek(32);return}
    if(k==='miss'){seek(27);return}
    playback(false);
@@ -364,6 +404,8 @@ export async function start(){
    refresh()
  }
  function change(k,v,keep=false){
+   if(k==='rover'){openRover();return}
+   if(k==='query61'&&proof.selectQuery){playback(false);proof.selectQuery(+v);refresh();return}
    if(k==='talk'&&proof.talk){run('talk'+v);return}
    if(typeof k!=='string')return;
    playback(false);
@@ -445,8 +487,8 @@ export async function start(){
       // The second speaker at each shared stop gets time at the settled lens.
       // Progress remains continuous and reversible at the camera cut.
       const local=p-i;
-      const linger=proof.talk&&(i===2||i===6)&&local>0;
-      const eyeAt=linger?i+.5*ease(clamp((local-.34)/.16)):p;
+      const linger=!fly?.step&&proof.talk&&(i===2||i===6)&&local>0;
+      const eyeAt=!motion?i:linger?i+.5*ease(clamp((local-.34)/.16)):p;
       const fraction=Math.abs(i-eyeAt),transit=motion&&!!cinema?ease(clamp((fraction-.152)/.334)):0;
       const alpha=1-transit*.95;
       $('story').style.opacity=alpha;$('shade').style.opacity=1-transit*.78;
@@ -464,6 +506,7 @@ export async function start(){
            markers(tags,alpha,frame)
         }catch(err){console.error(err);fallback(err)}
       }
+      surface?.(eyeAt,motion,cinema?.view.window61);
       dirty=false
     }
  }
@@ -472,7 +515,7 @@ export async function start(){
     if(!playing){playAt=i>=last?first:i;p=playAt;scrollTo(0,courseTrack.offset(p))}
     playback(!playing)
  }
- function animate(t){if(field?.active)field.frame(t);else if(ground?.active)ground.frame(t);else move(t);requestAnimationFrame(animate)}
+ function animate(t){if(bay.active){bay.draw(t);requestAnimationFrame(animate);return}if(document.documentElement.classList.contains('testing61')){requestAnimationFrame(animate);return}if(field?.active)field.frame(t);else if(ground?.active)ground.frame(t);else move(t);requestAnimationFrame(animate)}
  switchStop(i);
  const result=await cinemaImport;
  if(readingOnly)fallback('Selected reading view');
@@ -480,9 +523,10 @@ export async function start(){
     if(result.error)throw result.error;
     cinema=result.lib.makeCinema(lens,fallback);
     await cinema.ready;
-    await cinema.prepare({...drawCtx,p},(m,q)=>status(m,.26+.74*q));
+    await cinema.prepare({...drawCtx,p,primer:talk?.primer},(m,q)=>status(m,.26+.74*q));
  }catch(err){fallback(err)}
  lens.addEventListener('webglcontextlost',ev=>{ev.preventDefault();fallback('Graphics context lost')});
+ document.addEventListener('pause61',()=>playback(false));
  $('loading').hidden=true;
  $('back').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);$('play').onclick=toggle;
  $('list').onclick=$('count').onclick=openMenu;$('proof').onclick=openProof;
@@ -526,12 +570,41 @@ export async function start(){
     else if(key==='p')paperView('cast');
     else if(key==='h')pass();
     else if(key==='m')openMenu();
+    else if(key==='r')openRover();
     else if(key==='escape'&&o.recheck)run('exitLens');
     else if(key==='escape')playback(false);
     else return;
     e.preventDefault()
  });
- const interrupt=()=>{landing=null;arriving=null;if(!sheet.open&&(playing||fly))playback(false)};
+ // Let the OS finish a wheel or touch gesture first. Rest at a legible
+ // camera pose, including a separate plateau for each shared handoff.
+ document.addEventListener('registered61',()=>{dirty=true});
+ function cancelStop(){clearTimeout(coast);nativeScroll=false;heading=0}
+ function settle(){
+   if(!nativeScroll||touching||fly||playing||document.hidden||document.querySelector('dialog[open]')||ground?.active||field?.active)return;
+   const q=courseTrack.position(scrollY),change=scrollY-originY;
+   const direction=Math.abs(change)>2?Math.sign(change):heading;
+   const to=clamp(readableStop(q,direction,!!talk),first,last);
+   cancelStop();
+   if(Math.abs(to-q)<.0002)return;
+   if(!motion){p=to;scrollTo(0,courseTrack.offset(p));dirty=true;return}
+   const span=Math.abs(p-to),opening=surface&&Math.min(p,to)<.6;
+   fly={from:p,to,at:performance.now(),duration:(235+(opening?920:545)*span)/settings.speed};dirty=true
+ }
+ function afterRelease(){
+   clearTimeout(coast);if(nativeScroll&&!touching)coast=setTimeout(settle,225)
+ }
+ const interrupt=e=>{
+   if(sheet.open||document.querySelector('dialog[open]')||ground?.active||field?.active||e?.ctrlKey)return;
+   landing=null;arriving=null;if(playing||fly)playback(false);
+   if(e?.type==='wheel'&&e.deltaY){if(!nativeScroll)originY=scrollY;heading=Math.sign(e.deltaY);nativeScroll=true;afterRelease()}
+ };
+ addEventListener('touchstart',()=>{touching=true;cancelStop();originY=scrollY},{passive:true});
+ addEventListener('touchmove',e=>{if(!e.target.closest('dialog'))nativeScroll=true},{passive:true});
+ for(const k of ['touchend','touchcancel'])addEventListener(k,()=>{touching=false;afterRelease()},{passive:true});
+ addEventListener('scroll',afterRelease,{passive:true});
+ document.addEventListener('pause61',cancelStop);
+ addEventListener('keydown',cancelStop,{capture:true});
  addEventListener('wheel',interrupt,{passive:true});addEventListener('touchstart',e=>{if(!e.target.closest('#play'))interrupt()},{passive:true});
  addEventListener('hashchange',acceptAddress);
  for(const event of ['pointerdown','keydown'])addEventListener(event,()=>{landing=null},{capture:true,passive:true});
@@ -551,10 +624,12 @@ export async function start(){
  });
  // Read-only inspection for the presenter and acceptance tests.
  Object.defineProperty(window,'reviewState',{get:()=>({
-   edition:'CP59',presentationEdition:'CP59',baseEdition:'CP47',field:field?.inspect()??null,compare:o.recheck?studies[o.review]:null,lens:o.recheck?cinema?.view.returnLens??null:null,
-   review:ground?.inspect()??null,
-   id:shots[i].id,i,p,course,first,last,playing,motion,markerCount:[...$('markers').children].filter(x=>!x.hidden).length,
-   graphics:cinema?{at:cinema.view.at,camera:cinema.view.camera?.slice(),calls:cinema.view.calls,triangles:cinema.view.triangles,renderer:cinema.view.renderer,
+   edition:'CP61',presentationEdition:'CP61',baseEdition:'CP47',activeInstrument:proof?.data?.kind,labFocus:proof?.data?.choice,field:field?.inspect()??null,compare:o.recheck?studies[o.review]:null,lens:o.recheck?cinema?.view.returnLens??null:null,
+   reviewer:bay.inspect(),review:ground?.inspect()??null,
+   closing:proof?.afterword?{question:proof.data.question.text,index:proof.data.distances.record_index??null,
+      raw:proof.data.distances.actual?null:[...proof.data.distances.raw]}:null,
+   id:shots[i].id,i,p,course,first,last,playing,motion,travel:fly?{to:fly.to,ms:fly.duration}:null,markerCount:[...$('markers').children].filter(x=>!x.hidden).length,
+   graphics:cinema?{epilogue:i===34&&proof?.afterword?.pair&&!o.recheck?cinema.view.resultPlate:null,plate:cinema.view.registered61,at:cinema.view.at,camera:cinema.view.camera?.slice(),calls:cinema.view.calls,triangles:cinema.view.triangles,renderer:cinema.view.renderer,
       picks:cinema.picks.map(({kind,value,x,y})=>({kind,value,x,y}))}:null,
    input:o.index,case:bank.frame.id,request:o.mKey,epoch:o.epoch,settings:{...settings},motor_output:false
  })});
@@ -569,4 +644,5 @@ export async function start(){
  if(['language','pipe'].includes(labKind))openField(labKind,params.get('view'));
  else if(enabled&&params.get('ground')==='1')openReview();
  else if(params.get('practice')==='1'&&proof.topic)testMe();
+ else if(params.get('rover')==='1'&&!params.has('try'))openRover();
 }

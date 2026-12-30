@@ -23,6 +23,8 @@ fitted.json
 *.jpeg
 *.png
 *.mp4
+!Studio/dive/inside/art/approach.mp4
+!Studio/dive/inside/art/descent.mp4
 *.mov
 *.pdf
 !NLP/Mission-Intelligence.pdf

@@ -11,7 +11,7 @@ const pick=(o,key,fallback)=>Object.hasOwn(o,key)?o[key]:fallback;
 const cache=new Map();
 async function readAsset(name,raw=false){
  if(!cache.has(name))cache.set(name,(async()=>{
-   const r=await fetch('./'+name,{credentials:'omit',mode:'same-origin',signal:AbortSignal.timeout(25000)});
+   const r=await fetch('./'+name,{credentials:'omit',mode:'same-origin',signal:AbortSignal.timeout(45000)});
    if(!r.ok)throw Error('Could not load the saved model. Check the connection and retry.');
    return raw?r.text():r.json()
  })().catch(err=>{cache.delete(name);throw err}));
@@ -68,7 +68,7 @@ function predictRoles(model,words,context){
  return {tags,steps}
 }
 // This encoder uses the unscaled query-key product implemented by rb_encoder.
-function attention(m,words){
+function attention(m,words,observe=null){
  const w=m.weights,token_ids=words.map(x=>pick(m.ids,x,0));
  const x=token_ids.map((id,i)=>sum(w['word.weight'][id],w['position.weight'][Math.min(i,m.cap)]));
  const project=(rows,key)=>rows.map(row=>w[key+'.weight'].map((k,i)=>dot(row,k)+(w[key+'.bias']?.[i]??0)));
@@ -77,11 +77,14 @@ function attention(m,words){
   return Array.from({length:m.heads},(_,h)=>rows.map(r=>r.slice(h*width,(h+1)*width)))
  };
  const q=split('query'),k=split('key'),v=split('value');
- const matrix=q.map((head,h)=>head.map(row=>softmax(k[h].map(col=>dot(row,col)))));
+ const logits=q.map((head,h)=>head.map(row=>k[h].map(col=>dot(row,col))));
+ const matrix=logits.map(head=>head.map(softmax));
  const joined=words.map((_,i)=>matrix.flatMap((head,h)=>v[h][0].map((_,j)=>
    head[i].reduce((t,p,r)=>t+p*v[h][r][j],0))));
  const z=project(joined,'project'),hidden=project(z,'first').map(r=>r.map(relu));
- const probabilities=project(hidden,'last').map(softmax);
+ const last=project(hidden,'last'),probabilities=last.map(softmax);
+ if(observe)observe({token_ids,words,q,k,v,logits,matrix,joined,z,hidden,last,probabilities,labels:m.labels,
+   word:token_ids.map(id=>w['word.weight'][id]),position:words.map((_,i)=>w['position.weight'][Math.min(i,m.cap)]),x});
  return {tags:probabilities.map(p=>m.labels[p.indexOf(Math.max(...p))]),token_ids,labels:m.labels,probabilities,attention:matrix}
 }
 function attachRoles(pass,surface,parts){
@@ -142,13 +145,14 @@ function normalize(x){
  const magnitude=Math.sqrt(dot(x,x));
  return magnitude?x.map(n=>n/magnitude):x
 }
-function retrieve(index,words,method){
+function retrieve(index,words,method,observe=null){
  const m=index.matrices[method];
  if(!['counts','tfidf'].includes(method))throw Error('Select counts or tfidf.');
  const bow=Array(Object.keys(m.vocab).length).fill(0);
  for(const w of words.join(' ').match(/[\p{L}\p{N}_]+/gu)||[])if(Object.hasOwn(m.vocab,w))bow[m.vocab[w]]++;
  const x=m.idf?normalize(bow.map((n,i)=>n*m.idf[i])):bow;
  const unit=normalize(x),terms=[...new Set(words)].sort();
+ if(observe)observe({fields:index.fields,terms,bow,unit,x,m,rows:m.rows.map(normalize)});
  return index.fields.map((field,i)=>({field,score:dot(unit,normalize(m.rows[i])),
    words:terms.filter(t=>Object.hasOwn(m.vocab,t)&&m.rows[i][m.vocab[t]]>0)}))
   .sort((a,b)=>b.score-a.score||(a.field<b.field?-1:a.field>b.field?1:0))
@@ -222,6 +226,31 @@ export async function browserRun(kind,input,session){
  }
  if(kind==='question')return question(lookup,input.text,input.method,!!input.receipt);
  throw Error('Choose a request, a question, a recorded command or a distance reading.')
+}
+// The visual inspector observes the same pass, leaving the scientific return value unchanged.
+export async function inspectHeads(words,morph=true){
+ if(!Array.isArray(words)||!words.length||words.length>64)throw Error('Select a short recorded or live request.');
+ const model=await readAsset('NLP/readback/frozen/'+(morph?'split':'plain')+'.json');
+ let trace;
+ const out=attention(model.encoder,words,t=>{trace=t});
+ return {...trace,tags:out.tags,motor_output:false}
+}
+export async function inspectQuestion(text,method,receipt){
+ const data=await readAsset('review/questions59.json');
+ const result=question(data,text,method,receipt);
+ let trace;
+ const all=retrieve(data,result.words,method,t=>{trace=t});
+ const terms=[...new Set([...trace.terms,...Object.keys(trace.m.vocab).filter(w=>trace.bow[trace.m.vocab[w]]>0)])].map(word=>{
+   const col=Object.hasOwn(trace.m.vocab,word)?trace.m.vocab[word]:-1;
+   return {word,col,count:col<0?0:trace.bow[col],query:col<0?0:trace.unit[col]}
+ });
+ const fields=all.map(f=>{
+   const idx=trace.fields.indexOf(f.field);
+   return {...f,terms:terms.map(t=>{
+     const weight=t.col<0?0:trace.rows[idx][t.col];return {...t,weight,part:t.query*weight}
+   })}
+ });
+ return {result,fields,terms,motor_output:false}
 }
 export function downloadTrace(value,name){
  const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));

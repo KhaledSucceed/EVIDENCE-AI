@@ -7,7 +7,7 @@ export function sourceLabel57(d,s){
  const origin=s.provenance||'Operator input';
  return match?(origin==='Typed input'?'Typed · matches ':'')+match:origin
 }
-const tag=t=>({want:'Requested',avoid:'Forbidden',other:'Other',negator:'Negative cue',action:'Action',target:'Target',condition:'Condition',argument:'Argument'})[t]||t;
+export const tag=t=>({want:'Requested',avoid:'Forbidden',other:'Other',negator:'Negative cue',action:'Action',target:'Target',condition:'Condition',argument:'Argument'})[t]||t;
 const chip=(w,t)=>`<bdi class="ss-${t}" dir="auto">${safe(w)}</bdi>`;
 export function actions57(list){
  if(!list.length)return foot('No complete action to read back. Ask for an explicit verb and target.');
@@ -16,27 +16,27 @@ export function actions57(list){
  ${a.condition?'<span>Requested condition · <bdi dir="auto">'+safe(a.condition)+'</bdi></span>':''}
  </div>`).join('')}</div>`
 }
-export function tokens57(words,tags,index=-1,role='unit',other=null){
+export function tokens57(words,tags,index=-1,role='unit',other=null,source=null){
  return `<div class="ss-tokens" dir="${/[\u0600-\u06ff]/.test(words[0])?'rtl':'ltr'}">${words.map((w,i)=>{
    const different=other&&other[i]!==tags[i];
    const inner=`<bdi dir="auto">${safe(w)}</bdi><small>${tag(tags[i])}</small>${other?'<small class="'+(different?'ss-avoid':'ss-ref')+'">'+tag(other[i])+'</small>':''}`;
-   return index===-1?`<span class="ss-${tags[i]}">${inner}</span>`:press(role+'-'+i,inner,i===index,`class="ss-${tags[i]}" aria-label="Token ${i+1} · ${safe(w)} · ${tag(tags[i])}"`)
+   return index===-1?`<span class="ss-${tags[i]}"${source==='fused'&&i>=2&&i<=5?' data-fragment61':''}>${inner}</span>`:press(role+'-'+i,inner,i===index,`class="ss-${tags[i]}" ${source==='history'&&i===index-1?'data-history61 ':''}aria-label="Token ${i+1} · ${safe(w)} · ${tag(tags[i])}"`)
  }).join('')}</div>`
 }
 export function trace57(c,method,i,h=0,live=false){
  const r=c.passes[method],words=c.units;
  i=Math.min(words.length-1,Math.max(0,i));
- const tokens=tokens57(words,r.tags,i,live?'liveunit':'unit');
+ const tokens=tokens57(words,r.tags,i,live?'liveunit':'unit',null,method==='context'&&i>0?'history':null);
  if(method!=='attention'){
    const s=r.steps[i];
    const history=method==='word'?'Word only':s.previous?'Previous tag · '+tag(s.previous):'Start of sentence';
    return tokens+`<div class="ss-route"><div>${safe(history)}<strong dir="auto">${safe(s.token)}</strong></div><i>→</i>
    <div>Used here<strong>${safe(s.via)}</strong></div><i>→</i><div>Prediction<strong class="ss-${s.label}">${tag(s.label)}</strong></div></div>`+
-   foot(method==='word'?'The same observed word receives the same lookup, wherever it occurs.':s.via==='bigram'?'A learned entry matched this token and the preceding predicted tag.':s.via==='unigram'?'No Bigram entry was used here. The Unigram fallback supplied the displayed role.':'No learned entry matched. The Default tagger supplies the fallback role.')
+   foot(method==='word'?'The same observed word receives the same lookup, wherever it occurs.':s.via==='bigram'?'A learned entry matched this token and the preceding predicted tag.':s.via==='unigram'?'The Bigram did not match here. The Unigram fallback supplied the role from this word alone.':'No learned entry matched. The Default tagger supplies the fallback role.')
  }
  const att=r.attention[h][i],prob=r.probabilities[i];
  return tokens+`<div class="ss-head">${choices([[0,'Head 1'],[1,'Head 2']],live?'livehead':'head',h,'Attention head')}<span>${safe(words[i])} · ID ${r.token_ids[i]} · row sum ${fmt(att.reduce((a,b)=>a+b,0),4)}</span></div>
- <div class="ss-heat">${att.map((v,j)=>`<span style="--a:${Math.min(.85,.05+v*.78)}"><bdi dir="auto">${safe(words[j])}</bdi><b>${fmt(v,3)}</b></span>`).join('')}</div>`+
+ <div class="ss-heat">${att.map((v,j)=>`<span style="--a:${Math.min(.85,.05+v*.78)};--magnitude61:${(v*100).toFixed(5)}%"><bdi dir="auto">${safe(words[j])}</bdi><b>${fmt(v,3)}</b></span>`).join('')}</div>`+
  foot(`Predicted ${tag(r.tags[i])} · ${pct(Math.max(...prob))} after the output layer. The row above shows attention over tokens.`)+
  `<details class="ss-classprob"><summary>Output probabilities for <bdi dir="auto">${safe(words[i])}</bdi></summary>
  <div>${prob.map((p,j)=>`<label class="ss-${r.labels[j]}"><span>${tag(r.labels[j])}</span><meter min="0" max="1" value="${p}"></meter><b>${p>0&&p<.0001?'&lt;0.01%':pct(p)}</b></label>`).join('')}</div>
@@ -44,7 +44,7 @@ export function trace57(c,method,i,h=0,live=false){
 }
 function dataBars(run,selected='context'){
  return `<div class="ss-tally"><div><span>Test method</span><span>Exact</span><span>Span F1</span></div>${methodList.map(([k,name])=>{
-   const s=run[k].overall;return `<div class="${k===selected?'ss-picked':''}"><span>${name}</span><span>${s.exact}/${s.n}</span><span>${fmt(s.f1,3)}</span></div>`
+   const s=run[k].overall;return `<div class="${k===selected?'ss-picked':''}" style="--correct:${100*s.exact/s.n}%"><span>${name}</span><span>${s.exact}/${s.n}</span><span>${fmt(s.f1,3)}</span></div>`
  }).join('')}</div>`
 }
 export function buildLanguage(d,s,i){
@@ -65,22 +65,22 @@ export function buildLanguage(d,s,i){
    return {title:'Inside<br><em>one word.</em>',controls:choices([[0,'Whole words'],[1,'Split forms']],'parts',s.parts,'Representation')+
      press('cue',s.cue?'Return to the verb':'Try an unseen cue'),
      content:lead('Controlled Egyptian Arabic · '+(s.cue?'test error I0873':'meeting example'))+
-      `<div class="ss-ar" lang="ar" dir="rtl">${safe(c.text)}</div>`+
-      tokens57(c.units,c.passes.context.tags)+
-      (s.cue?foot('The prediction is wrong. The cue بلاش was unseen. Review requests clarification while the measured error remains.'):
-       foot(s.parts?'A fixed list separates the conjunction, negative cue, verb and ending. The tagger predicts the roles.':'Look at the role assigned to the joined verb. Its target survives, but the prohibition is lost.'))+
+      `<div class="ss-ar" lang="ar" dir="rtl">${s.cue?safe(c.text):safe(c.text).replace('ومتتبعش','<span class="ss-tokenpair61">ومتتبعش</span>')}</div>`+
+      tokens57(c.units,c.passes.context.tags,-1,'unit',null,s.parts&&!s.cue?'fused':null)+
+      (s.cue?foot('The cue بلاش was unseen. The predicted role was wrong. Review asks for clarification, and the error still counts.'):
+       foot(s.parts?'A fixed list splits the marked word into four units. The learned tagger assigns their roles.':'Look at the role assigned to the joined verb. Its target survives, but the prohibition is lost.'))+
       `<div class="ss-line">${badge(slices.arz.exact+'/48','Egyptian exact')}${badge(joined.exact+'/18','joined negatives')}</div>`
    }
  }
  if(i===2){
    const c=d.commands[3];
-   return {title:'One verb.<br><em>Twice.</em>',controls:press('inspect',s.unit===0?'Select second inspect':'Select first inspect',null,'class="ss-main"')+press('curve','Training history'),
+   return {title:'One verb.<br><em>Twice.</em>',intro:'The operator wants pipe A inspected and rules out pipe B. Select each “inspect”. Which tagger actually chose its role?',controls:press('inspect',s.unit===0?'Select second inspect':'Select first inspect',null,'class="ss-main"')+press('curve','Training history'),
     content:lead('Inspect pipe A but do not inspect pipe B')+choices(methodList,'method',s.method,'Role tagger')+
     trace57(c,s.method,s.unit,s.head)}
  }
  if(i===3){
    const f=d.failures[s.fail],r=d.studies.split.context.overall;
-   return {title:'When the<br><em>reading fails.</em>',
+   return {title:'When the<br><em>reading fails.</em>',intro:'A sentence passes only if every scored span has the right role and boundaries. One reversed prohibition is enough to fail.',
     controls:press('miss','Next error · '+(s.fail+1)+' / '+d.failures.length,null,'class="ss-main"')+press('cases','All six errors'),
     content:lead('Held-out requests · 36 English + 48 Egyptian')+dataBars(d.studies.split)+
       `<div class="ss-miss"><small>${safe(f.id)} · ${f.wrong_polarity?'Reversed prohibition':'Missing or incorrect span'}</small>
@@ -89,14 +89,14 @@ export function buildLanguage(d,s,i){
  }
  if(i===4){
    const c=s.corpus,f=c.passes[s.corpusMethod],r=d.studies.huric[s.corpusMethod].overall;
-   return {title:'Outside<br><em>our examples.</em>',
+   return {title:'Outside<br><em>our examples.</em>',intro:'HuRIC labels actions and arguments in English. Does the same method win on this separate task?',
     controls:press('corpus',c.index===43?'Show a mistake':'See the two actions',null,'class="ss-main"')+press('archive','HuRIC study'),
     content:lead(`HuRIC 2.1 · ${safe(c.path)}`)+`<div class="ss-quote">“${safe(c.text)}”</div>`+
      choices(methodList,'corpusmethod',s.corpusMethod,'HuRIC tagger')+
      tokens57(c.words,f.predicted,-1,'unit',c.gold)+foot('Top role is predicted. The lower row comes from the annotated XML. '+(f.exact?'All spans agree.':'Inspect the mismatch in amber.'))+
      `<div class="ss-line">${badge(r.exact+'/'+r.n,'full records')}${badge(fmt(r.f1),'span F1')}</div>`}
  }
- return {title:'A request. <br><em>A finding?</em>',controls:press('frame','Inspect tile scores →',null,'class="ss-main"')+(s.brief||s.frame?press('record','Review log'):'')+press('qastudy','QA study'),content:lab57(d,s)}
+ return {title:'A request. <br><em>A finding?</em>',intro:'The operator asks about cracks. What can the image actually tell us?',controls:press('frame','Inspect tile scores →',null,'class="ss-main"')+(s.brief||s.frame?press('record','Review log'):'')+press('qastudy','QA study'),content:lab57(d,s)}
 }
 // The frozen QA records refer to a host that could accept a photograph.
 // The public lab can only attach the recorded grid. Keep the raw trace intact.

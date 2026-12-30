@@ -1,9 +1,10 @@
+import {study61,readback61} from './language61.mjs';
 // Speaker cues for the existing course camera. Numbers are retrieved by the
 // same verified readers used by PipeFollow and Try text. No roster is needed.
 import {escape as esc} from './route.mjs';
 import {recoveryStudy,colourStudy,compareRGB,pairedStudy,evaluatePair} from './field-data.mjs?v=51';
 import {makeInstrument} from './talk-optics.mjs';
-const project='https://github.com/KhaledSucceed/EVIDENCE-AI/blob/3c3c2d154f319316aa8db831c0d58c35cf8f5f3b/';
+const project='https://github.com/KhaledSucceed/EVIDENCE-AI/blob/49d91b842e0a8cb518433be46a367ee115376895/';
 const source='https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/';
 const py=(path,range)=>[path+' · '+range.replace('-L','–'),project+path+'#L'+range];
 const original=(path,range)=>[path+' · '+range.replace('-L','–'),source+path+'#L'+range];
@@ -35,10 +36,10 @@ function imageStep(s,n,j,i){
  if(n===1){
     const items=rows.slice(0,15).map(row=>({water:row.water,level:row.level,rgb:colour.water.records[row.id].rgb}));
     const id=3+5*j,f=items[id];
-    return make('One photo.*Fifteen tests.','Can a rover still locate the pipe when the water changes? Each lens shows a measured mean colour. Change the simulated water and follow the same source at level 0.8.',
+    return make('One photo.*Fifteen tests.','Can a rover still locate the pipe when the water changes? Each dot is a measured mean colour. Select a water type to view the same source at level 0.8.',
       r.sources+' sources × 3 types × 5 levels = '+rows.length+' variants',['Blue','Green','Cloudy'],
       {kind:'water',id,items},[original('m1_simulator.py','19-L35'),['Water measurements',project+'DIP/water-study.json']],
-      [['Source','First test photo · 15 simulated variants'],['Selected type',f.water],['Level',f.level],['Mean RGB',f.rgb.map(x=>x.toFixed(2)).join(' · ')],['Added noise','Gaussian · simulator input'],['Split','Keep the variants of each photograph together.']])
+      [['Source','First source · 15 variants · quality development group'],['Selected type',f.water],['Level',f.level],['Mean RGB',f.rgb.map(x=>x.toFixed(2)).join(' · ')],['Added noise','Gaussian · simulator input'],['Split','Keep the variants of each photograph together.']])
  }
  if(n===2){
     const id=[3,5][j],row=rows[id],z=colour.water.records[id];
@@ -120,43 +121,84 @@ function languageStep(source,j,i){
 export async function loadTalk(course){
  // The full camera uses the same inputs, instrument builders and case selection as each course.
  if(!course){
-   const [image,language]=await Promise.all(['CSE281','AIE241'].map(loadTalk));
-   return {adapt(base,slot){
+   const closing=new URLSearchParams(location.search).get('baseline')==='1'?null:
+     import('./afterword61.mjs').then(m=>m.conclusion61()).catch(()=>null);
+   const [image,language,finale]=await Promise.all([loadTalk('CSE281'),loadTalk('AIE241'),closing]);
+   return {primer:language.primer,adapt(base,slot,context){
        if(base.i>=2&&base.i<=7)return {...image.adapt(base,slot),number:base.number};
        if(base.i>=18&&base.i<=32)return language.adapt(base,slot);
+       if(base.i>=33&&!base.bands&&language.last){
+         if(finale)return finale(base,context,...language.last());
+         return {...base,chapter:'Earlier study · current image record unavailable',
+           copy:'The paired record did not load. The earlier study below uses different inputs. Retry to close with the current question.'}
+       }
+       if(base.bands&&language.last)return {...base,chapter:'Earlier study  /  '+base.chapter};
        return base
    },reset(){image.reset();language.reset()}}
  }
  const dip=course==='CSE281';
  let inputs;
+ const earlier=new URLSearchParams(location.search).get('baseline')==='1';
  if(dip){
    const [study,colour]=await Promise.all([recoveryStudy(),colourStudy()]);
    inputs={study,colour}
- }else inputs=await pairedStudy('mission');
+ }else inputs=earlier?await pairedStudy('mission'):await study61();
  const options=new Map();
  function adapt(base,slot){
-   if(!dip&&![24,31].includes(base.i))return base;
+   if(!dip&&earlier&&![24,31].includes(base.i))return base;
    if(dip&&!slot.startsWith('DIP-'))return base;
    const part=dip?Number(slot.slice(-2)):0,key=dip?slot:base.i;
-   const j=options.get(key)??0;
-   const item=dip?imageStep(inputs,part,j,base.i):languageStep(inputs,j,base.i);
-   const controls=item.choices.map((x,k)=>'<button data-do="talk'+k+'" aria-pressed="'+(k===j)+'">'+esc(x)+'</button>').join('');
+   const j=options.get(key)??(!dip&&!earlier&&[22,23,25,26,29].includes(base.i)?1:0);
+   const item=dip?imageStep(inputs,part,j,base.i):earlier?languageStep(inputs,j,base.i):readback61(inputs,j,base.i,options.get('query'));
+   let controls=item.choices.map((x,k)=>'<button data-do="talk'+k+'" aria-pressed="'+(k===j)+'">'+esc(x)+'</button>').join('');
    if(dip){
      if([5,6].includes(part))item.rows.push(['Team pipeline','In process_image, M5 shows the edges. M6 uses detect_pipe_ml to return the position and mask. Our 900 variants test a separate two-row measurement.']);
      if(!item.links.some(([,url])=>url.includes('/main.py#L41-L50')))item.links.push(original('main.py','20-L58'));
      if(part===6)item.links.push(original('m6_segmentation.py','50-L56'));
      if(part===7)item.links.push(original('m8_steering.py','10-L23'))
    }
+   if(item.currentStudy){
+      if(item.data.form==='attention'){
+       const {tokens,query}=item.data;
+       controls+='<select aria-label="Query word in the attention head" data-key="query61">'+tokens.map((x,k)=>'<option value="'+k+'"'+(k===query?' selected':'')+'>Query '+(k+1)+' · '+esc(x)+'</option>').join('')+'</select>';
+      }
+      if(base.i===32||base.i===30)controls+='<button data-lab61="inspect">Test a claim ↗</button>';
+     if(base.i===27)controls+='<button data-lab61="diagnostic">Test probes ↗</button>';
+     return {...base,...item,controls,number:base.number,evidence:'review/seminar.json',notes:[],talk:true,
+       topic:{title:item.title.replace('*',' '),course:'NLP'},data:{...item.data,motor_output:false},
+       instrument:{build:makeInstrument,data:item.data},
+       selectQuery(k){
+         if(item.data.form!=='attention'||!Number.isInteger(k)||!item.data.tokens[k])return;
+         options.set('query',k);if(j===2)options.set(key,0)
+       },
+       choose(k){
+         if(!item.choices[k])return;
+         if(item.data.form==='attention'&&k===2)options.set('query',0);
+         options.set(key,k)
+       }}
+   }
    const {kind}=item.data;
    const synthetic=['edge','patch','strips','block'].includes(kind);
    const evidence=dip?(synthetic?'DIP/README.md':(part<=2?'DIP/water-study.json':'DIP/pipe-recovery.json')):'NLP/negation/evaluation.json';
-   const provenance=dip?(synthetic?'Synthetic course example':'SubPipe · simulated water · held-out sources'):'Authored English · inspection · '+(j===2?'challenge':'practice');
-   const caption=dip?(part===7?'Separate compression example · no motor output':synthetic?'Synthetic demonstration · outside the 900 variants':'60 photographs · 900 variants · measurements only'):'Raw class scores · separate review · no motor output';
+   const provenance=dip?(synthetic?'Synthetic course example':'SubPipe · simulated water · quality development group · separate locator replay'):'Authored English · inspection · '+(j===2?'challenge':'practice');
+   if(dip&&!synthetic&&!document.documentElement.hasAttribute('data-static60')&&location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
+      controls+='<button data-lab61="field" data-archive61="'+item.data.id+'">Inspect '+item.data.id+' ↗</button>';
+    }
+    const caption=dip?(part===7?'Separate compression example · no motor output':synthetic?'Synthetic demonstration · outside the 900 variants':part<=2?'Simulated water · source 1 of 60':'Selected region · bottom error must be under 25 px'):'Raw class scores · separate review · no motor output';
    return {...base,...item,controls,number:dip?'M'+part+' / 07':base.number,evidence,caption,provenance,notes:[],talk:true,
        topic:{title:item.title.replace('*',' '),course:dip?'DIP':'NLP'},data:{...item.data,motor_output:false},
        instrument:{build:makeInstrument,data:item.data},choose(k){if(item.choices[k])options.set(key,k)}}
  }
- return {adapt,reset(){options.clear()}}
+ // Compile the same materials used in the talk. No additional inference,
+ // network traffic, saved selection changes or artificial observations.
+ const primer=dip||earlier?null:{
+   build:makeInstrument,
+   at(i){return {build:makeInstrument,data:readback61(inputs,0,i).data}}
+ };
+ return {adapt,primer,reset(){options.clear()},last:dip||earlier?null:()=>{
+    const at=options.get(32)??0;
+    return [inputs.questions.atto.counts[[2,0,1][at]],inputs.review.tile]
+ }}
 }
 export function talkPaper(f,practice){
  const [question,answer]=f.qa;

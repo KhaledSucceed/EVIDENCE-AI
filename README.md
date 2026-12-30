@@ -1,8 +1,19 @@
-# EVIDENCE AI · Before it moves
+# EVIDENCE AI · Can we trust the view?
 
 **[Find your part →](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html)** · [35-stop journey](https://khaledsucceed.github.io/EVIDENCE-AI/) · [Data register](DATA.md) · [Raspberry Pi timings](Bridge/README.md) · [Edit on GitHub](https://github.dev/KhaledSucceed/EVIDENCE-AI)
 
-## CP59 · Three questions before the robot moves
+## CP61 · One inspection, three independent studies
+
+**Start here.** [Find your name and practise a chapter](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html). For the timed image discussion, open [Present 4:45](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&guided=1&reserve=15) and start with Space. This cut reserves 15 seconds for handovers. The times in the ordinary rehearsal add up to five minutes.
+
+- [Try a picture](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&try=photo#relief). Choose an opaque JPEG or PNG. The web lab works on decoded pixels in this tab, with a maximum long side of 1,280 px. Inspect a neighbourhood, change colour channel or try a stored preset. An unpaired input has no reference grade. [Case 410](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&try=case410#exceptions) has an actual measured reference.
+- [Ask about the flags](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&try=claim#evidence). Try **Count**, **Cracks** and **Request**. Inspect the matched field. The score grid belongs to one archived training-source still, independent of the paired position cases and any chosen photo. [Inspect 36 diagnostic probes](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&try=diagnostic&case=32#evidence) separately from the frozen evaluation.
+- [Replay the recorded training](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231&try=learn#adjust). Compare a weight update with a held-out inference. Edited readings have no observed label.
+- [Run the six-step review](https://khaledsucceed.github.io/EVIDENCE-AI/?try=mission). Compare 410 with 353. Review separate observations, then confirm or decline a simulated note. The 3D vehicle and seabed are illustrations. Motor output is disabled throughout.
+
+The public page performs image adjustment, smoothing, sensor inference and language experiments in the browser. The private frame archive, full camera processing, phone pairing and live tile models stay off Pages. **L** opens the lab, **Q** opens oral practice in the short image and NLP talks, **U** opens pixels or the recorded grid, and **Esc** returns to the speaker. Anything exported can contain your own text.
+
+### Course presentations
 
 | Five-minute presentation | Change one thing | Inspect the evidence |
 | --- | --- | --- |
@@ -25,7 +36,7 @@
 
 The three course experiments use independent data. The navigation topic remains a candidate. Speaking cues do not document individual contributions or professor approval. This site performs the new input calculations in the browser. It cannot capture a camera frame, send instructions or operate motors. No personal photographs, original underwater frames, course PDFs or rehearsal scripts are included.
 
-## Reproduce CP59
+## Reproduce the CP61 public edition and its preserved CP59 results
 
 Use Python 3.11 in a fresh environment, from the repository root. Only the browser parity check needs Node.js. On Linux hosts where OpenCV returns 31.999998 for the constant-block DCT, use `export OPENCV_IPP=avx2` before the checks on an AVX2-capable CPU. Run the server from a clean copy with no personal files.
 
