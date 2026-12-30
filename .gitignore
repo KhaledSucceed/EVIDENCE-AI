@@ -27,6 +27,7 @@ fitted.json
 *.mp4
 !app/Studio/dive/inside/scene/art/approach.mp4
 !app/Studio/dive/inside/scene/art/descent.mp4
+!app/Studio/demo/descent-540p.mp4
 *.mov
 *.pdf
 !app/NLP/Mission-Intelligence.pdf

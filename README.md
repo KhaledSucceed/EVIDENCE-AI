@@ -32,10 +32,11 @@ The three experiments use independent data. The navigation topic remains a candi
 
 ## 🌊 Underwater pipe research
 
-A separate study compares ways to find pipes in underwater images. It is not one of the three courses, and the website does not run its models. The [Raspberry Pi timings](app/Bridge/README.md) for models named `atto` and `atto-both` are recorded separately. Read the [results and limits](docs/Underwater-plan.md), see the [evaluation script](hardware/training/rgb/blocks_eval.py) or [run a saved model](hardware/training/rgb/models/README.md).
+A separate study compares ways to find pipes in underwater images. The three course presentations use their own evidence. The [live demo](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html) runs the saved pipe models on a still image or video and shows all 64 scores. The [Raspberry Pi timings](app/Bridge/README.md) for models named `atto` and `atto-both` are recorded separately. Read the [results and limits](docs/Underwater-plan.md), see the [evaluation script](hardware/training/rgb/blocks_eval.py) or [run a saved model](hardware/training/rgb/models/README.md).
 
 ## ✨ Try it
 
+- 🔬 **[Open the live demo](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html).** Try a [pipe scan](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html#pipe), [sensor reading](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html#navigation) or [command](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html#language). See the [90-second guide and offline export](docs/LIVE-DEMO.md).
 - 📦 **[Open the CP61 materials](https://khaledsucceed.github.io/EVIDENCE-AI/materials/CP61/).** Slides, course decks, the speaker handbook and an [offline pack](materials/CP61/EVIDENCE-AI-CP61.zip).
 - 🎤 **[Practise the discussion](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html).** Choose your name, answer aloud, then reveal the evidence.
 - 📷 **[Try a picture](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&try=photo#relief).** Change a colour channel or apply a stored preset. The work happens in your browser tab.
