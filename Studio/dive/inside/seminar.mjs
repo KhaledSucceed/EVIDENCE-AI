@@ -3,7 +3,7 @@ import {room61} from './reel61.mjs';
 import {bindField,explicit,offerEdit,showEdit} from './scope61.mjs';
 /* The five-minute cuts share the main page, routes, presenter controls and proof drawer.
    Only supplied experiments, results and live local calculations enter the stage. */
-import {speakerDesk} from './presenter-desk.mjs?v=59';
+import {speakerDesk,languageMinutes} from './presenter-desk.mjs?v=59';
 import {browserRun,downloadTrace} from './browser-inference.mjs';
 import {framePanel} from './tile-review.mjs?v=59.3';
 import {by,safe,fmt,press,two} from './seminar-tools.mjs';
@@ -32,7 +32,12 @@ export async function start(){
  const solo=query.get('solo')==='1';
  const valid=course==='AIE241'?d.studies?.split.context.overall.n===84&&d.review?.motor_output===false:d.nn?.selected.epoch===98;
  if(d.version!==57||d.sheets?.[course]?.length!==6||!valid)throw Error('Check this edition’s data.');
- const language=course==='AIE241',lessons=d.sheets[course],last=lessons.length-1,program=d.code[course];
+ const language=course==='AIE241',lessons=language?languageMinutes(d.sheets[course]):d.sheets[course];
+ const last=lessons.length-1,program=d.code[course];
+ const turns=lessons.filter((q,i)=>i===0||q.slot!==lessons[i-1].slot);
+ const sameSpeaker=(a,b)=>lessons[a]&&lessons[a].slot===lessons[b]?.slot;
+ const following=i=>sameSpeaker(i,i+1)?lessons[i+1].seconds:0;
+ const fullTurn=i=>lessons[i].turnSeconds||lessons[i].seconds;
  if(language)await loadContrast(d);
  const desk=speakerDesk({shots:lessons,course,first:0,last,speakingRoute:true,esc:safe,outline:lessons,portable:offline});
  desk.prepare(Object.fromEntries(lessons.map(q=>[q.id,[{slot:q.slot}]])),false);
@@ -63,7 +68,7 @@ export async function start(){
    const slug=location.hash.slice(1).split('~')[0];
    const slot=new URL(location.href).searchParams.get('part');
    if(language&&['frame','lab'].includes(new URL(location.href).searchParams.get('view')))return last;
-   const found=lessons.findIndex(row=>row.id===slug||row.slot===slot);
+   const found=lessons.findIndex(row=>row.id===slug||row.slot===slot||(slot&&row.sourceSlot===slot));
    return found<0?0:found
  }
  function address(){
@@ -121,7 +126,8 @@ export async function start(){
  }
  const story=guided({course,chapters:lessons,apply:demonstrate,halt:()=>stop(),reduced:()=>s.reduced});
  function updateClock(){
-   const left=running?Math.max(0,Math.ceil((deadline-performance.now())/1000)):0;
+   const tail=following(s.index);
+   const left=running?Math.max(0,Math.ceil((deadline-performance.now())/1000))+tail:0;
    by('readout').textContent=(running?left+'s · ':'')+(s.photo?'Recorded evidence':lessons[s.index].stage);
    by('play').setAttribute('aria-label',running?'Pause timed talk':'Play timed talk');
    by('play').title=running?'Pause (Space)':'Play the five-minute talk (Space)';
@@ -129,9 +135,9 @@ export async function start(){
    control.textContent=running?left+'s':finished?'↻':'▶︎';
    if(solo&&!s.photo){
      const action=running?'Pause':remaining?'Resume':finished?'Repeat':'Time';
-     control.title=action+' this chapter · '+lessons[s.index].seconds+'s (Space)';
+     control.title=action+' this speaker · '+fullTurn(s.index)+'s (Space)';
      control.setAttribute('aria-label',control.title);
-     if(!running)by('readout').textContent=finished?'Time up · repeat or advance':'Solo · '+Math.ceil(remaining/1000||lessons[s.index].seconds)+'s'
+     if(!running)by('readout').textContent=finished?'Time up · repeat or advance':'Solo · '+(Math.ceil(remaining/1000||lessons[s.index].seconds)+tail)+'s'
    }
  }
  function stop(resume=true){
@@ -143,7 +149,7 @@ export async function start(){
  function play(advance=false){
    if(s.photo)return;
    if(running){stop();return}
-   if(!solo&&!advance&&finished)go(0);
+   if(!advance&&finished)go(solo?(lessons[s.index].turnStart??s.index):0);
    finished=false;
    running=true;
    const time=remaining||lessons[s.index].seconds*1000;
@@ -152,7 +158,7 @@ export async function start(){
    tick();progressTimer=setInterval(tick,400);
    timer=setTimeout(()=>{
      stop(false);
-     if(!solo&&s.index<last){go(s.index+1);play(true)}
+     if(s.index<last&&(!solo||sameSpeaker(s.index,s.index+1))){go(s.index+1);play(true)}
      else{finished=true;updateClock();announce('Time up. Repeat or advance when ready.')}
    },Math.max(0,deadline-performance.now()))
  }
@@ -161,9 +167,12 @@ export async function start(){
    const row=lessons[s.index],i=s.index;
    by('back').disabled=i===0&&!s.photo;by('next').disabled=i===last;
    by('play').disabled=s.photo;
-   by('count').textContent=two(i+1)+' / '+two(lessons.length);
-   by('count').setAttribute('aria-label','Choose a chapter · '+(i+1)+' of '+lessons.length);
-   document.querySelector('#tape span').style.width=(i+1)/lessons.length*100+'%';
+   const turn=row.turn??i;
+   by('count').textContent=two(turn+1)+' / '+two(turns.length);
+   by('count').setAttribute('aria-label','Choose a speaker · '+(turn+1)+' of '+turns.length);
+   // There are two experiments within the first minute. Preserve that visible change.
+   const portion=language?lessons.slice(0,i+1).reduce((n,x)=>n+x.seconds,0)/300:(i+1)/lessons.length;
+   document.querySelector('#tape span').style.width=portion*100+'%';
    updateClock();
    region.classList.toggle('ss-photo',s.photo);
    region.dataset.index=String(i);environment61(i);
@@ -184,7 +193,7 @@ export async function start(){
    const attribute=old?['do','range','lab','net'].find(v=>v in old.dataset):null;
    const previous=region.scrollTop;
    slide.innerHTML=`<div class="ss-copy">
-     <p class="ss-kicker">${course} <span>·</span> ${safe(row.stage)}</p>
+     <p class="ss-kicker">${course} <span>·</span> ${safe(row.stage)}${language&&turn===0?' · '+(i+1)+'/2':''}</p>
      <h1 id="ss-title" aria-live="polite">${display.title.replace(/ *<br>/g,' <br>')}</h1>
      <p class="ss-intro">${safe(display.intro||row.copy)}</p>
      <div class="ss-buttons">${display.controls}</div>
@@ -257,13 +266,14 @@ export async function start(){
    if(k==='menu'){
      const study='?present='+course+'&edition=study';
      sheet(course+'  /  '+(language?'Inspection language':'Navigation candidate'),`<h2 id="sheetTitle">Choose a <em>chapter.</em></h2>
-      <p class="meta">Five minutes for the core. The names are rehearsal cues. Each speaker should be able to defend the full pipeline.</p>
-      <div class="ss-contents">${lessons.map(row=>`<button type="button" data-do="go-${row.i}" ${row.i===s.index?'aria-current="step"':''}><span>${two(row.i+1)}</span><strong>${safe(desk.lookup(row.slot)||row.short)}</strong><bdi>${safe(row.name)}</bdi><span>${row.seconds}s</span></button>`).join('')}</div>
+      <p class="meta">${language?'Five speakers · one minute each. The first minute includes two examples.':'Five minutes for the core.'} Each speaker should be able to defend the full pipeline.</p>
+      <div class="ss-contents">${turns.map((row,n)=>`<button type="button" data-do="go-${row.i}" ${sameSpeaker(row.i,s.index)?'aria-current="step"':''}><span>${two(n+1)}</span><strong>${safe(desk.lookup(row.slot)||row.short)}</strong><bdi>${safe(language&&n===0?'Negation in English and Egyptian Arabic':row.name)}</bdi><span>${fullTurn(row.i)}s</span></button>`).join('')}</div>
+      ${language?'<div class="tools">'+press('go-1','0:27 · Egyptian example')+'</div>':''}
       <div class="tools">
        ${language?press('contrast','Compare 36 pairs'):press('briefing','Project brief')}${press('notes','Notes · T')}${press('speaker','Presenters · P')}${press('proof','Code · E')}${press('quiet',s.reduced?'Enable motion':'Reduce motion')}${press('reset','Reset this chapter')}</div>
       ${language?'<div class="tools">'+press('lab','Request lab')+press('frame','Inspect tile scores')+'</div>':''}
       ${offline?'<p>Offline replay. New inputs require studio.py.</p>':`<p><a href="${study}">Earlier ${language?15:10}-stop study ↗</a> · <a href="./">35-stop journey ↗</a> · <a href="./DEFENSE.html">All presenters ↗</a>${language?' · <a href="./REPORT.html">Technical report ↗</a>':''}</p>`}
-      <p class="meta">Use arrow keys, scroll or swipe. ${solo?'Space times only this chapter.':'Space starts the timed run.'} Esc returns to the scene. The five-minute duration is a rehearsal target.</p>`,k);
+      <p class="meta">Use arrow keys, scroll or swipe. ${solo?'Space times one speaker.':'Space starts the timed run.'} Esc returns to the scene. The five-minute duration is a rehearsal target.</p>`,k);
      return
    }
    if(k==='speaker'){sheet('Presenters  /  '+course,host=>desk.editor(host,i=>{close();go(i)}),k);return}
@@ -273,7 +283,7 @@ export async function start(){
        <p>${safe(q.copy)}</p><h3>Experimental record</h3><p>${safe(q.data)}</p>
        <details><summary>${safe(q.ask)}</summary><p>${safe(q.answer)}</p></details>
        <p class="meta">${safe(d.citations[course])} · pp. ${safe(q.pages)}</p>
-       ${next?'<h3>Next · '+safe(desk.lookup(next.slot)||next.short)+'</h3><p>'+safe(next.name)+'</p>':''}
+       ${next?'<h3>'+(next.slot===q.slot?'Continue · same speaker':'Next · '+safe(desk.lookup(next.slot)||next.short))+'</h3><p>'+safe(next.name)+'</p>':''}
        ${press('proof','Find it in the code')} · <a href="./DEFENSE.html">All presenters ↗</a>`,k);
      return
    }

@@ -18,22 +18,22 @@ const beats={
    [20,'Compare Q90',{quality:3}],[29,'Return to Q60',{quality:2,pixels:false}],[37,'Test position separately']]
  ],
  AIE241:[
-  [[0,'Which action is wanted?',{firstPair:true,pairSide:0}],[10,'Move only “not”',{pairSide:1}],
-   [20,'Same words, different scope',{pairSide:0}],[30,'Did both readings work?',{pairSide:1}]],
-  [[0,'Read the joined verb',{cue:false,parts:0}],[10,'Split the written form',{parts:1}],
-   [21,'Which action is forbidden?'],[29,'Try a missed cue',{cue:true}],[39,'Return to the split verb',{cue:false}]],
+  [[0,'Which action is wanted?',{firstPair:true,pairSide:0}],[7,'Move only “not”',{pairSide:1}],
+   [14,'Same words, different scope',{pairSide:0}],[21,'Did both readings work?',{pairSide:1}]],
+  [[0,'Read the joined verb',{cue:false,parts:0}],[7,'Split the written form',{parts:1}],
+   [14,'Which action is forbidden?'],[21,'Try a missed cue',{cue:true}],[28,'Return to the split verb',{cue:false}]],
   [[0,'Inspect A · requested',{method:'context',unit:0}],[10,'Inspect B · forbidden',{unit:6}],
-   [20,'Does one word suffice?',{method:'word',unit:0}],[31,'Compare the second verb',{method:'attention',unit:6,head:0}],
-   [43,'Restore the context',{method:'context',unit:6}],[50,'Test the whole sequence']],
-  [[0,'Read the test denominator',{fail:3}],[12,'Find the reversal'],[23,'Inspect an English error',{fail:0}],
-   [34,'Inspect another missed span',{fail:4}],[43,'What did we get wrong?',{fail:3}]],
-  [[0,'A separate English test',{corpusMethod:'context',record:0}],[10,'Compare Unigram',{corpusMethod:'word'}],
-   [19,'Try the other example',{record:1}],[28,'Compare the same action',{corpusMethod:'context'}],
-   [37,'Let the test result stand',{corpusMethod:'word',record:0}]],
-  [[0,'Is a request a finding?',{review:'request'}],[10,'Read the measured grid',{review:'grid'}],
-   [22,'How many met the threshold?',{review:'count'}],[34,'Why this field?',{review:'rank'}],
-   [43,'Same field with TF-IDF',{review:'tfidf'}],[49,'Which pipes had cracks?',{review:'withhold'}],
-   [58,'No matching record',{review:'why'}],[62,'A request needs evidence']]
+   [21,'Does one word suffice?',{method:'word',unit:0}],[32,'Compare the second verb',{method:'attention',unit:6,head:0}],
+   [45,'Restore the context',{method:'context',unit:6}],[54,'Test the whole sequence']],
+  [[0,'Read the test denominator',{fail:3}],[12,'Find the reversal'],[24,'Inspect an English error',{fail:0}],
+   [37,'Inspect another missed span',{fail:4}],[50,'What did we get wrong?',{fail:3}]],
+  [[0,'A separate English test',{corpusMethod:'context',record:0}],[12,'Compare Unigram',{corpusMethod:'word'}],
+   [24,'Try the other example',{record:1}],[36,'Compare the same action',{corpusMethod:'context'}],
+   [49,'Let the test result stand',{corpusMethod:'word',record:0}]],
+  [[0,'Is a request a finding?',{review:'request'}],[8,'Read the measured grid',{review:'grid'}],
+   [18,'How many met the threshold?',{review:'count'}],[28,'Why this field?',{review:'rank'}],
+   [37,'Same field with TF-IDF',{review:'tfidf'}],[44,'Which pipes had cracks?',{review:'withhold'}],
+   [52,'No matching record',{review:'why'}],[57,'A request needs evidence']]
  ],
  AIE231:[
   [[0,'Four distances · one moment'],[11,'Guess the recorded turn'],[23,'Keep the row number'],[34,'How do the units compare?']],
@@ -101,7 +101,8 @@ export function guided({course,chapters,apply,halt,reduced}){
     detail.textContent=course+' · Guided '+(ix+1)+' / '+list.length;
     if(!reduced())label.animate([{opacity:.4,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});
   }
-  const extra=solo?0:chapters.slice(i+1).reduce((n,x)=>n+x.seconds,0);
+  const extra=solo?(chapters[i+1]?.slot===chapters[i].slot?chapters[i+1]?.seconds||0:0)
+                  :chapters.slice(i+1).reduce((n,x)=>n+x.seconds,0);
   const left=Math.max(0,chapters[i].seconds-Math.floor(now))+extra;
   bar.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')
  }

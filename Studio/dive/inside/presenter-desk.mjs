@@ -3,6 +3,21 @@ const $=id=>document.getElementById(id);
 const upstream='https://github.com/smsosa1000/Underwater-pipe-tracking/blob/14ec2a38fd2aa0ab5ef948c9c8b6b0ab165d1b9c/';
 // Use the same cue sheet and single-course file format as the desktop studio.
 // The active list stays in this tab. Sharing it is a separate, explicit action.
+// Presentation timing is separate from the frozen scientific session.
+// Both opening scenes, their program links and their individual tests survive.
+export function languageMinutes(experiments){
+ const schedule=[
+   ['scope','MI-A',27],['pieces','MI-A',33],
+   ['context','MI-B',60],['test','MI-C',60],
+   ['corpus','MI-D',60],['evidence','MI-E',60]
+ ];
+ return experiments.map((entry,i)=>{
+   const [id,slot,seconds]=schedule[i];
+   if(id!==entry.id)throw Error('The NLP scene order has changed.');
+   const turn=Math.max(0,i-1);
+   return {...entry,sourceSlot:entry.slot,turn,slot,seconds,turnSeconds:60,turnStart:i===1?0:i}
+ })
+}
 export function speakerDesk({shots,course,first,last,speakingRoute,esc,outline=null,portable=false}){
  // A first name is a speaking cue, never an authorship or enrolment record.
  // The seven image modules share six camera stops. Two positions have a handoff.
@@ -104,44 +119,6 @@ const sections={
    "Khaled"
   ]
  ],
- "AIE241": [
-  [
-   "NLP-01",
-   "The request, the words and the split",
-   "1–3",
-   "Fatma"
-  ],
-  [
-   "NLP-02",
-   "From words to feature values",
-   "4–5",
-   "Abdullah"
-  ],
-  [
-   "NLP-03",
-   "Learned weights and Transformer attention",
-   "6–7",
-   "Kevin"
-  ],
-  [
-   "NLP-04",
-   "Training, validation and the six errors",
-   "8–10",
-   "Nader"
-  ],
-  [
-   "NLP-05",
-   "HuRIC tagging and evidence questions",
-   "11–12",
-   "Islam"
-  ],
-  [
-   "NLP-06",
-   "Negation, live requests and human review",
-   "13–15",
-   "Khaled"
-  ]
- ],
  "Host": [
   [
    "Prologue",
@@ -158,16 +135,23 @@ const sections={
  ]
 };
 
-// Alternate delivery only. Original NLP evidence, line links and cue numbers
-// stay fixed. Never infer a speaking order from the registered names.
+// Five people share the short talk and the 15-stop study. Keep the six
+// historical chapter identifiers available to read previously shared links.
 const five='AIE241-5';
 sections[five]=[
- ['MI-A','Request, words and dataset split','1–3'],
- ['MI-B','Features and learned weights','4–6'],
- ['MI-C','Predictions, training and evaluation','7–9'],
- ['MI-D','Missed refusals, tagging and evidence','10–12'],
- ['MI-E','Boundaries, live requests and confirmation','13–15']
+ ['MI-A','Request, words and dataset split','1–3','Fatma'],
+ ['MI-B','Features and learned weights','4–6','Kevin'],
+ ['MI-C','Predictions, training and evaluation','7–9','Nader'],
+ ['MI-D','Missed refusals, tagging and evidence','10–12','Islam'],
+ ['MI-E','Boundaries, live requests and confirmation','13–15','Khaled']
 ];
+sections.AIE241=Array.from({length:6},(_,i)=>['NLP-0'+(i+1)]);
+function migrateNlp(raw){
+ const old=validate('AIE241',raw);
+ // The second experiment now continues the opening minute. Never shift the
+ // four later presenters forward into a different scientific responsibility.
+ return validate(five,Object.fromEntries(sections[five].map(([key],i)=>[key,old['NLP-0'+(i===0?1:i+2)]])))
+}
 // Shorthand for the optional, name-free run-through. These are headings,
 // never student labels or a second cue order.
 const topics={
@@ -183,7 +167,15 @@ const topics={
 };
 // A dedicated CSE281 talk has one stop per speaker. Keep its titles separate
 // from the upstream pipe modules while using the same roster and editor.
-if(outline){
+if(outline&&course==='AIE241'){
+ for(const [i,section]of sections[five].entries()){
+   const frames=outline.filter(row=>row.slot===section[0]);
+   if(frames.reduce((n,x)=>n+x.seconds,0)!==60)throw Error('Check the one-minute sections.');
+   section[1]=frames.map(x=>x.short).join(' + ');
+   section[2]=i+':00–'+(i+1)+':00';
+   topics[section[0]]=frames[0].short
+ }
+}else if(outline){
  for(const [i,section] of sections[course].entries()){
    if(section[0]!==outline[i]?.slot)throw Error('Check this course’s speaking order.');
    section[1]=outline[i].name;
@@ -191,10 +183,10 @@ if(outline){
    topics[section[0]]=outline[i].short;
  }
 }
-function readingFor(q,alternate){
- if(!alternate||q?.guide!=='NLP')return q;
+function readingFor(q){
+ if(q?.guide!=='NLP')return q;
  const id=Math.floor((q.cue-1)/3);
- return {...q,slot:sections[five][id][0],seconds:144}
+ return {...q,slot:sections[five][id][0]}
 }
 // The only transferable presenter data is an explicit, single-course list.
 // Preferences, reviewer names, project results and student IDs stay outside it.
@@ -256,6 +248,8 @@ function fromFile(text,code){
  if(raw.startsWith('{')){
    let pack;
    try{pack=JSON.parse(raw)}catch{throw Error('The presenter JSON is incomplete.')}
+   if(code===five&&pack.course==='AIE241'&&pack.format===format&&Object.keys(pack).length===3)
+     return migrateNlp(pack.names);
    if(Object.keys(pack).length!==3||pack.format!==format||pack.course!==code)
      throw Error('Choose a Presenters file exported for '+code+'.');
    return validate(code,pack.names)
@@ -271,7 +265,7 @@ function fromFile(text,code){
    if(!key||r.length!==head.length||Object.hasOwn(names,key))throw Error('Check for incomplete or repeated sections.');
    names[key]=r[presenter]
  }
- const checked=validate(code,names);
+ const checked=code===five&&Object.hasOwn(names,'NLP-01')?migrateNlp(names):validate(code,names);
  if(!Object.values(checked).some(Boolean))throw Error('No presenters entered in this allocation yet. Your draft is unchanged.');
  return checked
 }
@@ -281,18 +275,20 @@ function fromPaste(text,code){
  return validate(code,Object.fromEntries(sections[code].map(([k],i)=>[k,list[i].trim()==='-'?'':list[i]])))
 }
  const space='evidence.stage.v2.'+location.pathname,packet='evidence-ai/stage/1';
- const roster={},codes=Object.keys(sections);
- const placeholders=c=>Object.fromEntries(sections[c].map(([s])=>[s,'']));
- const empty=()=>Object.fromEntries(codes.map(c=>[c,placeholders(c)]));
+ const roster={},codes=Object.keys(sections).filter(c=>c!=='AIE241');
  const defaultsFor=c=>Object.fromEntries(sections[c].map(([s,,,name])=>[s,name||'']));
  const baseCast=()=>Object.fromEntries(codes.map(c=>[c,defaultsFor(c)]));
  const roleFor=slot=>codes.find(c=>Object.hasOwn(roster[c],slot));
- let layout='AIE241',concealed=false,volatile=false;
+ const layout=five;
+ let concealed=false,volatile=false;
  function load(o){
    if(!o||o.format!==packet||!o.profiles||!['AIE241',five].includes(o.layout))throw Error('Check the rehearsal file.');
-   const next=empty();
-   for(const [c,n] of Object.entries(o.profiles))next[c]=validate(c,n);
-   Object.assign(roster,next);layout=o.layout;concealed=o.hidden===true
+   const next=baseCast();
+   for(const [c,n]of Object.entries(o.profiles)){
+     if(c!=='AIE241')next[c]=validate(c,n)
+   }
+   if(o.layout==='AIE241'&&o.profiles.AIE241)next[five]=migrateNlp(o.profiles.AIE241);
+   Object.assign(roster,next);concealed=o.hidden===true
  }
  function remember(){
    try{sessionStorage.setItem(space,JSON.stringify({format:packet,profiles:roster,layout,hidden:concealed}))}
@@ -306,8 +302,8 @@ function fromPaste(text,code){
    try{
      const invite=readTeamLink(course,sections,validate);
      if(!invite)return;
-     roster[invite.code]=invite.names;
-     if(course==='AIE241')layout=invite.code;
+     if(invite.code==='AIE241')roster[five]=migrateNlp(invite.names);
+     else roster[invite.code]=invite.names;
      concealed=false;badLink=false;remember();
    }catch{
      // Do not silently credit people left in the tab by a previous talk.
@@ -349,11 +345,32 @@ function fromPaste(text,code){
  const side=$('list').parentElement;
  side.insertBefore(btn,$('list'));side.insertBefore(swap,$('list'));
  let seats={},lessons={};
+ const readbackStops=[
+   'What does “not” stop?','What did we ask for?','Whose words?',
+   'Inside one verb','Did splitting help?','Same verb, two roles',
+   'Where does it look?','Stop before the test','A whole reading',
+   'One role goes missing','Beyond our wording','The winner changes',
+   'A request or a finding?','Which field answers?','What can we sign?'
+ ];
+ const readbackParts=[
+   ['Negation, requests and data sources','Negation'],
+   ['Egyptian word forms and context','Word forms'],
+   ['Attention, validation and evaluation','Evaluation'],
+   ['Missed roles and the English study','Errors & HuRIC'],
+   ['Questions, evidence and review','Evidence']
+ ];
+ const previousParts=sections[five].map(([key,title])=>[title,topics[key]]);
+ let readbackMenu=false;
  function prepare(source,currentEdition=discussion){
+   readbackMenu=!outline&&currentEdition&&new URLSearchParams(location.search).get('baseline')!=='1';
+   if(!outline)sections[five].forEach((section,n)=>{
+     const [heading,short]=(readbackMenu?readbackParts:previousParts)[n];
+     section[1]=heading;topics[section[0]]=short;
+   });
    discussion=currentEdition;
    tracks=source;seats={};lessons={};
    for(const t of shots){
-     const items=(source[t.id]||[{slot:t.i<2?'Prologue':'Review'}]).map(q=>readingFor(q,layout===five));
+     const items=(source[t.id]||[{slot:t.i<2?'Prologue':'Review'}]).map(q=>readingFor(q));
      seats[t.i]=[...new Set(items.map(q=>q.slot))];
      // Segmentation finishes at relief. The last chapter belongs only to compression.
      if(!outline&&discussion&&t.i===7)seats[t.i]=['DIP-07'];
@@ -448,7 +465,7 @@ function fromPaste(text,code){
      return b
    }
    // Names and topics come before navigation settings on a short projector screen.
-   const namedRoute=discussion&&(course==='CSE281'||course==='AIE241')||course==='AIE231';
+   const namedRoute=course==='AIE241'||discussion&&course==='CSE281'||course==='AIE231';
    if(namedRoute){
       node.querySelector('#sheetTitle').innerHTML='Speaking <em>order.</em>';
       grid.after(node.querySelector('.tools'),node.querySelector('.meta'))
@@ -487,8 +504,9 @@ function fromPaste(text,code){
       grid.before(turns,more);more.append(toggle,grid);
    }
    for(const row of grid.querySelectorAll('[data-jump]')){
-     const index=Number(row.dataset.jump),slots=seats[index],title=discussion?titles[index]:null;
-     if(course==='AIE241'&&discussion){
+     const index=Number(row.dataset.jump),slots=seats[index];
+     const title=(readbackMenu&&readbackStops[index-18])||(discussion?titles[index]:null);
+     if(course==='AIE241'){
        const b=cell(index,slots[0],title||shots[index].name,String(index-first+1).padStart(2,'0'));
        row.replaceWith(b);continue
      }
@@ -503,8 +521,8 @@ function fromPaste(text,code){
    }
  }
  function editor(host,jump,courseCode=roleFor(selected)){
-   const chosen=courseCode,roles=sections[chosen],all=course?(course==='AIE241'&&!outline?[course,five]:[course]):codes;
-   const label=c=>c===five?'NLP · 5':c==='AIE241'?'NLP · 6':c==='AIE231'?'NN · 6':c==='CSE281'?'DIP · 7':'Host';
+   const chosen=courseCode,roles=sections[chosen],all=course?[course==='AIE241'?five:course]:codes;
+   const label=c=>c===five?'NLP · 5':c==='AIE231'?'NN · 6':c==='CSE281'?'DIP · 7':'Host';
    host.innerHTML='<h2 id="sheetTitle">Who speaks <em>next?</em></h2>'+
      (outline?'<p class="meta">Speaking order for '+esc(course)+'. These are rehearsal cues. Edit them here for this tab. They do not establish authorship.</p>':'<p class="meta">Rehearsal order only. Leave open parts blank. Press H at a shared stop to pass the floor.</p>')+
      '<div class="tools" id="casts">'+all.map(c=>'<button data-team="'+c+'" '+(c===chosen?'aria-current="true"':'')+'>'+label(c)+'</button>').join('')+'</div>'+
@@ -556,7 +574,6 @@ function fromPaste(text,code){
      try{
        roster[chosen]=values();
        if(badLink){concealed=false;badLink=false}
-       if(chosen.startsWith('AIE241'))layout=chosen;
        prepare(tracks);remember();paint();links();edited=false;fill(roster[chosen]);
        feedback('Applied '+label(chosen)+'. '+note());
        $('drawer').close()
@@ -581,12 +598,12 @@ function fromPaste(text,code){
    function links(){
      const list=$('jumpCast');list.replaceChildren();
      for(const [s,title]of roles){
-       const t=shots.find(t=>t.i>=first&&t.i<=last&&(tracks[t.id]||[{slot:t.i<2?'Prologue':'Review'}]).some(q=>readingFor(q,chosen===five).slot===s));
+       const t=shots.find(t=>t.i>=first&&t.i<=last&&(tracks[t.id]||[{slot:t.i<2?'Prologue':'Review'}]).some(q=>readingFor(q).slot===s));
        if(!t)continue;
        const b=document.createElement('button');b.dataset.go=s;b.textContent=byline(s);
        const desc=document.createElement('small');desc.textContent=title;b.append(desc);
        b.onclick=()=>{
-         if(edited||chosen.startsWith('AIE241')&&chosen!==layout){warn(Error('Apply this list before jumping.'));return}
+         if(edited){warn(Error('Apply this list before jumping.'));return}
          jump(t.i,s)
        };list.append(b)
      }
@@ -594,8 +611,8 @@ function fromPaste(text,code){
    links()
  }
  function note(q){
-   const item=readingFor(q,layout===five);
+   const item=readingFor(q);
    return {...q,slot:byline(item.slot)+' · Cue '+item.cue+' · L'+item.line}
  }
- return {lookup,prepare,sync,hand,hold,set,editor,annotate,note,within,arrival,receive,button:btn,swap,reset(){held=null;manual=''},get shared(){return !!seats[current]?.[1]},get reading(){return byline(selected)},get slot(){return selected},get alternate(){return layout===five}}
+ return {lookup,prepare,sync,hand,hold,set,editor,annotate,note,within,arrival,receive,button:btn,swap,reset(){held=null;manual=''},get shared(){return !!seats[current]?.[1]},get reading(){return byline(selected)},get slot(){return selected},get alternate(){return true}}
 }

@@ -221,12 +221,45 @@ class Defence(unittest.TestCase):
                     self.assertTrue(asset.as_posix() in published, f'{name} requests an unpublished file')
                     self.assertTrue((ROOT / asset).is_file())
 
+    def test_equal_language_turns(self):
+        inside=ROOT/'Studio/dive/inside'
+        source=(inside/'presenter-desk.mjs').read_text('utf8')
+        schedule=re.findall(r"\['([a-z]+)','(MI-[A-E])',(\d+)\]",source)
+        guide=(inside/'guided.mjs').read_text('utf8').split(' AIE241:[',1)[1].split(' AIE231:[',1)[0]
+        cues=re.findall(r"\[(\d+),'([^']+)'",guide)
+        self.assertEqual([k for k,_,_ in schedule],[r['id']for r in data('review/seminar.json')['sheets']['AIE241']])
+        self.assertEqual([s for _,s,_ in schedule],['MI-A','MI-A','MI-B','MI-C','MI-D','MI-E'])
+        self.assertEqual(len(cues),33)
+        blocks=re.findall(r'<article id="AIE241-.*?</article>',(ROOT/'DEFENSE.html').read_text('utf8'),re.S)
+        self.assertEqual(len(blocks),5)
+        cursor=0
+        for index,letter in enumerate('ABCDE'):
+            elapsed=0
+            marks=[]
+            for frame,key,duration in schedule:
+                if key!='MI-'+letter:continue
+                self.assertEqual(cues[cursor][0],'0')
+                while True:
+                    stamp,title=cues[cursor]
+                    self.assertLess(int(stamp),int(duration))
+                    marks.append(elapsed+int(stamp))
+                    cursor+=1
+                    if cursor==len(cues) or cues[cursor][0]=='0': break
+                elapsed+=int(duration)
+            self.assertEqual(elapsed,60)
+            self.assertEqual(sorted(set(marks)),marks)
+            self.assertEqual(re.findall(r'<time>(.*?)</time>',blocks[index]),[f'0:{n:02}' for n in marks])
+        self.assertEqual(cursor,len(cues))
+
     def test_talks(self):
         desk=(ROOT/'DEFENSE.html').read_text('utf8')
-        self.assertEqual(desk.count('<article id='),19)
-        for k,crew in [('AIE241','Fatma Abdullah Kevin Nader Islam Khaled'),('CSE281','Sama Abdullah Manar Kevin Khaled Fatma Omar'),('AIE231','Omar Mahmoud Fatma Noor TBD Khaled')]:
+        self.assertEqual(desk.count('<article id='),18)
+        for k,crew in [('AIE241','Fatma Kevin Nader Islam Khaled'),('CSE281','Sama Abdullah Manar Kevin Khaled Fatma Omar'),('AIE231','Omar Mahmoud Fatma Noor TBD Khaled')]:
             for member in crew.split():self.assertEqual(desk.count('<article id="'+k+'-'+member+'"'),1)
-        self.assertEqual(desk.count('class="launch"'),19)
+        self.assertEqual(desk.count('class="launch"'),18)
+        turns=re.findall(r'<article id="AIE241-([^"]+)"[^>]*><span class="time">([^<]+)</span>.*?</article>',desk,re.S)
+        crew=['Fatma','Kevin','Nader','Islam','Khaled']
+        self.assertEqual(turns,[(name,f'{n}:00–{n+1}:00') for n,name in enumerate(crew)])
         self.assertIn('No vote recorded',desk)
         sess=data('review/seminar.json')
         for key,group in sess['sheets'].items():

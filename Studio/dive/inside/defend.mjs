@@ -22,7 +22,7 @@ async function chapters(){
  const res=await fetch('./DEFENSE.html',{signal:AbortSignal.timeout(45000),credentials:'omit'});
  if(!res.ok)throw Error();
  const dom=new DOMParser().parseFromString(await res.text(),'text/html'),index={};
- for(const [course,k,count] of [['CSE281','DIP',7],['AIE231','NN',6],['AIE241','NLP',6]]){
+ for(const [course,k,count] of [['CSE281','DIP',7],['AIE231','NN',6],['AIE241','NLP',5]]){
    const parts=dom.querySelectorAll('article[id^="'+course+'-"]');
    if(parts.length!==count)throw Error();
    parts.forEach((card,i)=>{
@@ -30,7 +30,15 @@ async function chapters(){
      const time=card.querySelector('.time').textContent,topic=card.querySelector('h3+p').textContent;
      const link=card.querySelector('a.launch').getAttribute('href');
      if(!link.startsWith('./?present='+course+'#')||!/^\d:\d\d–\d:\d\d$/.test(time))throw Error();
-     index[k+'-0'+(i+1)]={time,topic,link,question:q.textContent,answer:a.textContent,citation:card.querySelector('details small').textContent}
+     const key=k==='NLP'?['MI-A','MI-B','MI-C','MI-D','MI-E'][i]:k+'-0'+(i+1);
+     index[key]={time,topic,link,question:q.textContent,answer:a.textContent,citation:card.querySelector('details small').textContent};
+     const example=card.querySelector('.openingExample');
+     if(example){
+       const heading=example.parentElement,second=heading.nextElementSibling;
+       index.pieces={time,topic:'Egyptian word forms',link:example.getAttribute('href'),
+         question:second.textContent,answer:second.nextElementSibling.textContent,
+         citation:second.nextElementSibling.nextElementSibling.textContent}
+     }
    })
  }
  guideIndex=index;return index
@@ -63,15 +71,15 @@ export async function attachDefense(speakers,el,id,topic,signal){
       '<section class="oralExercise" aria-live="polite"></section>'+
       '<p class="oralScope">Saved examples · separate from any changes you made on stage. The Evidence view keeps your current selection.</p>'+
       caseIds.map((key,i)=>worked(defense.facts[key],i?other:'From the course record')).join('')+'</div>';
-    const alternate=kind==='NLP'&&speakers.alternate;
+    const turn=kind==='NLP'&&speakers.alternate?current:null;
     function show(slot){
       const a=defense.slots[slot];
       if(!members.includes(slot)||a.kind!==kind)return;
-      el.querySelector('summary span').textContent=alternate?'Standard six-part guide':presenter(slot);
+      el.querySelector('summary span').textContent=presenter(turn||slot);
       el.querySelectorAll('[data-role-case]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.roleCase===slot)));
-      const part=guide?.[slot];
+      const part=guide?.[turn==='MI-A'&&id==='parse'?'pieces':turn||slot];
       const core=part?
-        '<p class="oralCap">'+esc(a.course)+' · '+esc(alternate?'Standard six-part guide':presenter(slot))+
+        '<p class="oralCap">'+esc(a.course)+' · '+esc(presenter(turn||slot))+
         ' · Five-minute rehearsal · '+esc(part.time)+'</p><h4>'+esc(part.topic)+'</h4>'+
         '<p class="oralPrompt">'+esc(part.question)+'</p>'+
         '<details class="oralAnswer" data-core61><summary>Answer and course source</summary>'+

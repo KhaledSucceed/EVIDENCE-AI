@@ -13,6 +13,22 @@
 
 The public page performs image adjustment, smoothing, sensor inference and language experiments in the browser. The private frame archive, full camera processing, phone pairing and live tile models stay off Pages. **L** opens the lab, **Q** opens oral practice in the short image and NLP talks, **U** opens pixels or the recorded grid, and **Esc** returns to the speaker. Anything exported can contain your own text.
 
+### NLP · one minute each
+
+[Run the guided presentation](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&guided=1) or [choose a speaker](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html#AIE241). These are rehearsal roles. They make no claim about authorship.
+
+| Time | Speaker | Demonstration | Study stops |
+| --- | --- | --- | --- |
+| 0:00–1:00 | [Fatma](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#scope) | Move “not”, then inspect a joined Egyptian negative at 0:27. | 1–3 |
+| 1:00–2:00 | [Kevin](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#context) | Compare the two occurrences of “inspect” and their predicted roles. | 4–6 |
+| 2:00–3:00 | [Nader](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#test) | Explain the split, scoring and failed examples. | 7–9 |
+| 3:00–4:00 | [Islam](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#corpus) | Compare the taggers on published English instructions. | 10–12 |
+| 4:00–5:00 | [Khaled](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&solo=1#evidence) | Ask for a count, then for a finding the record cannot establish. | 13–15 |
+
+The [longer study](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&edition=study) covers earlier experiments. Its three stops per person also appear in the combined journey. The five-minute presentation retains six interactive examples. In the first minute the guided player advances from English to Egyptian Arabic automatically. In manual mode use the next arrow. The opening clock keeps running through both examples.
+
+For developers, the frozen session retains the original six experiment records. The active schedule in `languageMinutes()` in [presenter-desk.mjs](Studio/dive/inside/presenter-desk.mjs) groups them into five equal turns. [guided.mjs](Studio/dive/inside/guided.mjs) contains the matching demonstration cues.
+
 ### Course presentations
 
 | Five-minute presentation | Change one thing | Inspect the evidence |
@@ -23,7 +39,7 @@ The public page performs image adjustment, smoothing, sensor inference and langu
 
 [Choose your first name](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html) to see your sections, times, examiner questions, sources and exact code ranges. The header follows the current speaker. Use the arrows, scroll or swipe to advance. **Space** plays or pauses. **M** opens chapters, **T** shows chapter evidence, **E** opens the scientific detail and **P** opens presenter settings. Changes there stay in the tab unless you deliberately share a link. The last two image slots are provisional and one NN name is pending.
 
-**Time one section.** In the presenter guide choose **Rehearse** beside any chapter, then press Play or Space. The countdown stops on that chapter. Open **T** for the question before revealing its answer. Use **Open chapter** to continue through the remaining speakers. [Khaled](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html?speaker=Khaled) · [Kevin](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html?speaker=Kevin) · [Measurements without WebGL](https://khaledsucceed.github.io/EVIDENCE-AI/?graphics=read)
+**Time one section.** In the presenter guide choose **Rehearse** beside any chapter, then press Play or Space. The countdown stops at the end of that speaker’s turn. Open **T** for the question before revealing its answer. Use **Open chapter** to continue through the remaining speakers. [Khaled](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html?speaker=Khaled) · [Kevin](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html?speaker=Kevin) · [Measurements without WebGL](https://khaledsucceed.github.io/EVIDENCE-AI/?graphics=read)
 
 **Keep the indices separate.** The request lab answers PSNR and SSIM questions from the earlier 320 × 180 study (0–599). The localisation panel uses a 640 × 360 index (0–899). For case 3 in that panel, compare Median + unsharp with Retry on holds. The first pass withheld, the retry passed. Across the 523 holds only 285 retries passed both checks.
 
@@ -90,7 +106,7 @@ The model and the manual review rules have separate outputs. A hold has a cost. 
 
 **[Practice DIP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=CSE281&practice=1#exposure)** · **[Practice NN](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231&practice=1#turn)** · **[Practice NLP](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE241&practice=1#refusal)**
 
-At any of the 31 course stops, choose **Test me** or press **T**. Attempt the question, reveal the calculation, then open **Inspect the evidence → Show the code**. The player checks the exact course program against its SHA-256 before showing the numbered excerpt. The 19 sections are rehearsal choices. Displayed first names are speaking cues.
+At any of the 31 course stops, choose **Test me** or press **T**. Attempt the question, reveal the calculation, then open **Inspect the evidence → Show the code**. The player checks the exact course program against its SHA-256 before showing the numbered excerpt. The 18 speaking sections are rehearsal choices. Displayed first names are speaking cues.
 
 ## Explore the Transformer
 

@@ -7,8 +7,9 @@ export function rehearsalClock({chapters,getIndex,desk,pause}){
  holder.id='timing60';proof.before(holder);holder.append(proof);
  holder.insertAdjacentHTML('afterbegin',`<span id="pass60" aria-live="polite"></span><button type="button" id="pace60" aria-keyshortcuts="B"></button><button type="button" id="resetPace60" hidden title="Reset rehearsal clock" aria-label="Reset rehearsal clock">↺</button>`);
  const button=holder.querySelector('#pace60'),reset=holder.querySelector('#resetPace60'),hint=holder.querySelector('#pass60');
- const budget=()=>1000*(solo?chapters[getIndex()].seconds:chapters.reduce((t,x)=>t+x.seconds,0));
- let left=budget(),deadline=0,interval=0,lastNotice='',initial=getIndex();
+ const current=()=>chapters[getIndex()];
+ const budget=()=>1000*(solo?(current().turnSeconds||current().seconds):chapters.reduce((t,x)=>t+x.seconds,0));
+ let left=budget(),deadline=0,interval=0,lastNotice='',initial=current().slot;
  function indicate(text){
    if(text!==lastNotice){hint.textContent=text;lastNotice=text}
  }
@@ -28,8 +29,8 @@ export function rehearsalClock({chapters,getIndex,desk,pause}){
    let end=0,n=0;
    for(;n<chapters.length;n++){end+=chapters[n].seconds;if(used<end)break}
    const row=chapters[n],next=chapters[n+1];
-   if(row&&n!==getIndex())indicate('Due · '+(desk.lookup(row.slot)||row.short));
-   else if(next&&end-used<9)indicate('Next · '+(desk.lookup(next.slot)||next.short));
+   if(row&&row.slot!==current().slot)indicate('Due · '+(desk.lookup(row.slot)||row.short));
+   else if(next&&row?.slot!==next.slot&&end-used<9)indicate('Next · '+(desk.lookup(next.slot)||next.short));
    else indicate('')
  }
  function stop(){clearInterval(interval);interval=0}
@@ -48,6 +49,6 @@ export function rehearsalClock({chapters,getIndex,desk,pause}){
      e.target.closest('textarea,select,input,[contenteditable=true]'))return;
   if(e.key.toLowerCase()==='b'){e.preventDefault();toggle()}
  });
- if(solo)new MutationObserver(()=>{if(initial!==getIndex()){initial=getIndex();restore()}}).observe(document.getElementById('count'),{childList:true});
+ if(solo)new MutationObserver(()=>{if(initial!==current().slot){initial=current().slot;restore()}}).observe(document.getElementById('count'),{childList:true});
  paint()
 }

@@ -104,13 +104,13 @@ const by=id=>document.getElementById(id);
 export function mount({body,course,nip,close,chapters,index,speaker,desk,go,jump}){
  const seats=chapters.map((q,i)=>{
    const row=records[q.id],first=chapters.slice(0,i).reduce((a,b)=>a+b.seconds,0);
-   return {...row,label:desk.lookup(q.slot)||q.short,chapter:q.short,first,time:q.seconds,
+   return {...row,slot:q.slot,label:desk.lookup(q.slot)||q.short,chapter:q.short,first,time:q.seconds,
      all:[[q.ask||q.question,q.answer],...row.questions]}
  });
  let step=0,selected=index,flipped=false,timer=0,until=0,left=900,elapsed=0;
  const seen=new Set();
  const take=()=>seats[selected];
- body.innerHTML=`<nav id="lineup60" aria-label="Presentation sections">${seats.map((s,i)=>`<button type="button" data-seat="${i}"><span>${clock(s.first)}</span>${safe(s.label)}</button>`).join('')}</nav>
+ body.innerHTML=`<nav id="lineup60" aria-label="Presentation sections">${seats.map((s,i)=>`<button type="button" data-seat="${i}"><span>${clock(s.first)}</span>${safe(s.label)}${nip&&s.slot==='MI-A'?' · '+(i+1)+'/2':''}</button>`).join('')}</nav>
  <div class="talk60">
    <section id="cues60"></section>
    <section id="questionBank60">
@@ -154,7 +154,7 @@ export function mount({body,course,nip,close,chapters,index,speaker,desk,go,jump
    for(const el of body.querySelectorAll('[data-seat]'))el.setAttribute('aria-pressed',String(Number(el.dataset.seat)===selected));
    cue.innerHTML=`<p class="label60">${safe(s.label)} · ${clock(s.first)}–${clock(s.first+s.time)} / 05:00</p>
     <h3>${safe(s.chapter)}</h3><p class="arabic60" lang="ar-EG" dir="rtl">${safe(s.line)}</p><p class="read60">${safe(s.show)}</p>
-    <div class="handoff60"><span>${next?'Pass to '+safe(next.label):'Close the talk'}</span>
+    <div class="handoff60"><span>${!next?'Close the talk':next.slot===s.slot?'Continue · Egyptian example':'Pass to '+safe(next.label)}</span>
      <p lang="ar-EG" dir="rtl">${safe(s.pass)}</p></div><button type="button" id="return60">Go to this section →</button>`;
    by('return60').onclick=()=>{const dest=selected;close();go(dest)}
   }
