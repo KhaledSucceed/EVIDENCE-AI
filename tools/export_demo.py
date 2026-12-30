@@ -40,7 +40,7 @@ ASSETS = (
     MODELS / "atto-both.onnx",
     SCENE / "art/seam.webp",
     SCENE / "art/rover.webp",
-    SCENE / "art/descent.mp4",
+    DEMO / "descent-540p.mp4",
     SCENE / "browser-inference.mjs",
     ROOT / "app/NN/Attribution.txt",
     ROOT / "app/NN/record-5064.json",

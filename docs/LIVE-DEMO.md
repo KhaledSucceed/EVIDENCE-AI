@@ -2,7 +2,7 @@
 
 **Invite a prediction before touching the controls.** Ask where the pipe is, which way the robot would turn, or which inspection the operator forbids. Change one input and let the audience explain the result.
 
-[Open the live demo](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html) on a phone or laptop. Pipe scan downloads about 28 MB of weights and runtime files on first use. **Play clip** loads an additional 8 MB. [Navigation](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html#navigation) and [Language](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html#language) open independently without downloading the vision model.
+[Open the live demo](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html) on a phone or laptop. Pipe scan downloads about 28 MB of weights and runtime files on first use. **Play clip** loads about 1 MB more. [Navigation](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html#navigation) and [Language](https://khaledsucceed.github.io/EVIDENCE-AI/DEMO.html#language) open independently without downloading the vision model.
 
 The browser runs saved models on your device. Only fixed site assets are requested. Your selected images, video, text and measurements stay on your device. The lab has no camera stream, robot connection or motor commands. The three experiments have independent inputs. The course journey, the recorded evidence and the private station remain separate.
 
@@ -48,7 +48,7 @@ The short ending is “The model proposes a reading. A person checks the evidenc
 
 ## Media and licences
 
-The two supplied stills and the short clip are project illustrations. The public checkout includes no original underwater dataset frames. For a **private classroom export**, the optional sample picker accepts only three unmodified JPEGs and one comparison mask from the [pinned Lpipe release](https://huggingface.co/datasets/EduardoLawson1/Lpipe/tree/e099d1ac29efe35e63459b8131b068c3903717fd/dutos) by EduardoLawson1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Place img_160.jpg, img_434.jpg, img_449.jpg and mask_160.png in a separate folder. The exporter checks all four hashes. Keep this folder and any generated bundle outside Git.
+The two supplied stills and the short clip are project illustrations. The demo uses a [960 × 540 copy](../app/Studio/demo/descent-540p.mp4) of the [original descent clip](../app/Studio/dive/inside/scene/art/descent.mp4) to reduce download and decoding costs on phones. Both versions run for four seconds at 24 frames per second. Resizing and compression can change individual scores. The public checkout includes no original underwater dataset frames. For a **private classroom export**, the optional sample picker accepts only three unmodified JPEGs and one comparison mask from the [pinned Lpipe release](https://huggingface.co/datasets/EduardoLawson1/Lpipe/tree/e099d1ac29efe35e63459b8131b068c3903717fd/dutos) by EduardoLawson1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Place img_160.jpg, img_434.jpg, img_449.jpg and mask_160.png in a separate folder. The exporter checks all four hashes. Keep this folder and any generated bundle outside Git.
 
 ~~~sh
 python -B tools/export_demo.py ../EVIDENCE-AI-Classroom.html --lpipe ../Lpipe-examples

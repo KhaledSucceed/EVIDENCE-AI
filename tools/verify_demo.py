@@ -13,6 +13,7 @@ import hashlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import re
 import threading
 
 import cv2 as cv
@@ -169,11 +170,19 @@ def check(page: Page):
             page.click("#inspect")
             expect(page.locator(".reference img")).to_have_count(1 if i == 0 else 0)
             page.click("#close")
+    # Reproduce pressing Play on a short phone after scrolling down to the controls.
+    page.set_viewport_size({"width": 390, "height": 664})
+    page.locator("#play").evaluate("button => button.scrollIntoView({block:'start'})")
+    expect(page.locator("#stage")).not_to_be_in_viewport()
     page.click("#play")
     expect(page.locator("#vision-status")).to_have_text("Live video inference", timeout=30000)
-    start = page.locator("#clock").inner_text()
-    expect(page.locator("#clock")).not_to_have_text(start, timeout=15000)
+    expect(page.locator("#stage video")).to_have_count(1)
+    expect(page.locator("#stage")).to_be_in_viewport(ratio=.95)
+    # Wait for a scored frame at least one second into the four-second clip.
+    expect(page.locator("#clock")).to_have_text(re.compile(r"^[1-4]\.\d{2} s$"), timeout=15000)
+    expect(page.locator("#notice")).to_be_hidden()
     page.click("#play")
+    page.set_viewport_size({"width": 1366, "height": 768})
     paused = scores(page)
     compare(page, paused, both, sessions)
     require(paused["video_seconds"] is not None, "Expected video time")
@@ -181,6 +190,15 @@ def check(page: Page):
     sought = scores(page)
     require(abs(sought["video_seconds"] - 2) < .05, "Seek did not move to the requested time")
     compare(page, sought, both, sessions)
+    page.set_input_files("#file", ROOT / "app/Studio/demo/descent-540p.mp4")
+    expect(page.locator("#scene-label")).to_have_text("Local video", timeout=30000)
+    expect(page.locator("#stage video")).to_have_count(1)
+    local_clip = scores(page)
+    require(local_clip["source"] == "local video" and local_clip["video_seconds"] == 0, "Wrong local clip")
+    compare(page, local_clip, both, sessions)
+    page.click("[data-sample=pipe]")
+    expect(page.locator("#stage video")).to_have_count(0)
+    require(scores(page)["input_sha256"] == first["input_sha256"], "Video leaked into the still image")
     page.click('nav a[href="#navigation"]')
     expect(page.locator("#turn")).to_have_text("Move forward")
     expect(page.locator("#bars .high output")).to_have_text("72.8%")

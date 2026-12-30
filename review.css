@@ -113,6 +113,9 @@ dialog{padding:0 6vw 62px}#paper{font-size:15px}#paper .routegrid{grid-template-
 :root{--bottom:58px}#routes{display:none}#scene #story{bottom:calc(env(safe-area-inset-bottom) + var(--bottom) + 13px)}
 #title,#scene #story #title{font-size:min(10vw,5.6vh)}#storyline{font-size:14px}#value{margin-top:7px;font-size:12px}#interaction{margin-top:9px}#interaction :is(button,select){padding:7px 12px}
 }
+@media(max-width:700px) and (min-height:560px) and (max-height:724px) and (orientation:portrait){
+ html[data-course61="journey"] #routes{display:flex}
+}
 @media(max-height:480px) and (orientation:landscape){
 :root{--bottom:49px;--rim:3.9vw}#routes{display:none}header{top:1px}
 #scene #story{top:49%;bottom:auto;width:41%;left:var(--rim);transform:translateY(-50%)}

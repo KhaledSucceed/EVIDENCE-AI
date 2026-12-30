@@ -477,10 +477,17 @@ function rerun() {
 }
 function run() {
   if (!ready || !active || pending || loading || seekPending || !(dirty || playing)) return;
-  if (playing && (player.readyState < 2 || player.seeking)) {
-    requestAnimationFrame(run);
+  // A browser may report playback while the decoder is stuck. Never keep
+  // running inference on the same timestamp and calling that live video.
+  if (playing && (player.readyState < 2 || player.seeking || (!dirty && player.currentTime === active.time))) {
+    active.waitingSince ??= performance.now();
+    if (performance.now() - active.waitingSince > 4000) {
+      pause();
+      problem('pipe','Video stalled. Press Play to retry or choose another file.',play,'Play');
+    } else requestAnimationFrame(run);
     return;
   }
+  active.waitingSince = null;
   try {
     const raw = playing ? capture(player, spare) : active.raw;
     const time = playing ? player.currentTime : active.time;
@@ -502,6 +509,7 @@ function pause() {
   if (player) player.pause();
   if (!playing) return;
   playing = false;
+  active.waitingSince = null;
   if (last) {
     revision++; // Drop the outstanding video job. The audience keeps the displayed frame.
     status('vision-status','Frame paused','is-ready');
@@ -514,6 +522,10 @@ async function play() {
   try {
     playing = true;
     playLabel();
+    clearProblem('pipe');
+    // On short screens the controls can remain visible below an offscreen
+    // decoder. WebKit can resolve play() without advancing that video.
+    frame.scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'});
     await video.play();
     if (video !== player || !playing) return;
     status('vision-status','Sampling video…');
@@ -527,10 +539,11 @@ async function play() {
 function release(source) {
   if (!source) return;
   if (source.video) {
-    source.video.onseeked = source.video.onerror = null;
+    source.video.onseeked = source.video.onerror = source.video.onpause = null;
     source.video.pause();
     source.video.removeAttribute('src');
     source.video.load();
+    source.video.remove();
   }
   if (source.localURL) URL.revokeObjectURL(source.localURL);
 }
@@ -573,13 +586,20 @@ async function choose(kind, file = null) {
       media.playsInline = media.muted = media.loop = true;
       media.preload = 'auto';
     }
-    const path = isVideo ? art+'descent.mp4' : thumbPaths[kind] || fieldPath(kind);
+    const path = isVideo ? 'app/Studio/demo/descent-540p.mp4' : thumbPaths[kind] || fieldPath(kind);
     // A small local server may not implement byte ranges. A complete clip
     // keeps the seek bar accurate on that server and in the offline export.
     if (kind === 'clip' && !embedded.size && !urls.has(path)) {
       const content = await bytes(path);
       if (epoch !== mediaEpoch) return release(next);
       urls.set(path,URL.createObjectURL(new Blob([content],{type:'video/mp4'})));
+    }
+    if (isVideo) {
+      // WebKit needs a rendered video before playback starts. Place the decoder
+      // behind the opaque canvas so only a scored frame reaches the audience.
+      media.setAttribute('aria-hidden','true');
+      media.tabIndex = -1;
+      frame.before(media);
     }
     await decode(media, next.localURL || urls.get(path) || asset(path));
     if (epoch !== mediaEpoch) return release(next);
@@ -619,6 +639,9 @@ async function choose(kind, file = null) {
   for (const button of all('[data-sample]')) button.setAttribute('aria-pressed',String(button.dataset.sample === kind));
   $('open').setAttribute('aria-pressed',String(!!file));
   if (player) {
+    player.onpause = () => {
+      if (player === next.video && player.paused && playing) pause();
+    };
     $('timeline').max = player.duration;
     $('timeline').value = 0;
     fill($('timeline'));

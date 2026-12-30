@@ -56,7 +56,7 @@ nav svg{width:18px;height:18px}
 .media,.panel{border-radius:19px;border:1px solid var(--rule);background:linear-gradient(125deg,#102a32 0%,#0c2027 76%)}
 .media{overflow:hidden;box-shadow:0 12px 45px -27px #000a}
 #stage{position:relative;isolation:isolate;aspect-ratio:16/9;display:grid;place-items:center;background:#050f13;cursor:crosshair;outline-offset:-3px}
-#stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage video,#stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #overlay{z-index:1}
 #splash{position:relative;z-index:2;padding:8px 16px;border-radius:11px;background:#06171cd9;max-width:95%;color:var(--soft);font-size:.88rem;text-align:center}
 .frame-bar{padding:4px 17px 4px 19px;gap:12px;background:#0b2027;border-top:1px solid var(--rule)}
