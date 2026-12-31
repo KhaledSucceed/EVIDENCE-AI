@@ -35,6 +35,8 @@ const specs=(...keys)=>{
 };
 /* Accuracy, next to what it is compared with. rows: name, this one, the other one. */
 const right=(heads,rows)=>`<table class="specs"><thead><tr><td></td>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([name,a,b])=>`<tr><th scope="row">${name}</th><td>${a}%</td><td>${b}%</td></tr>`).join('')}</tbody></table>`;
+/* Our tagger next to the transformer pair from the language chip slide. rows: name, ours, theirs. */
+const versus=(other,rows)=>`<table class="specs"><thead><tr><td></td><th scope="col">Our tagger</th><th scope="col">${other}</th></tr></thead><tbody>${rows.map(([name,a,b])=>`<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>`;
 const TESTS={existing:'Existing test',new:'New wording',published:'Published test',turns:'“Not” in directions'};
 const tested=key=>right([FACTS[key].name,'Current'],Object.entries(FACTS[key].tests).map(([k,both])=>[TESTS[k],...both.map(([n,of])=>Math.round(n/of*100))]));
 /* What each word came out as, and how sure the model was. */
@@ -127,12 +129,12 @@ const stops=[
   controls:next(15,'Now a request')+'<button type="button" data-sheet="evidence">What are we seeing? ↗</button><button type="button" data-replay>Run it again ↺</button>'},
  {chapter:'NLP · One Arabic request',title:'Inside <br><em>one word.</em>',name:'Inside one word',
   line:'The request says: “Improve the image, and don’t follow the wall.” In Egyptian Arabic, that “don’t” hides inside one word.',
-  more:bench('Requests with a hidden “not” <i>read fully right, of 18</i>',['Word left whole',0,'0'],['Word split first',1,'18'])+'<p class="sum">Across all 48 Egyptian test requests, it read 45 fully right.</p>',
+  more:bench('Requests with a hidden “not” <i>read fully right, of 18</i>',['Word left whole',0,'0'],['Word split first',1,'18'])+versus('MARBERTv2',[['All Egyptian tests','45 of 48','48 of 48']])+'<p class="sum">Our small tagger reads this slide. MARBERTv2 gives the same roles.</p>',
   controls:next(16,'Now two actions')+'<button type="button" data-sheet="evidence">How does it read this? ↗</button><button type="button" data-replay>Read it again ↺</button>'},
  {chapter:'NLP · Two actions',title:'Two actions, <br><em>one sentence.</em>',name:'Two actions, one sentence',
-  line:'One pipe to inspect, one to leave alone. Reading each word alone, it forbids both. Our tagger also looks at the role before each word, and gets both right.',
-  more:bench('Requests with a “do” and a “don’t” <i>read fully right, of 65</i>',['Attention model',3/65,'3'],['Each word alone',20/65,'20'],['Our tagger',1,'65'])+'<p class="sum">Across all 84 test requests, our tagger read 78 fully right. With unfamiliar wording, it read only 5 of 36.</p>',
-  controls:next(17,'See all the data')+'<button type="button" data-sheet="evidence">How did we test it? ↗</button><button type="button" data-replay>Read it again ↺</button>'},
+  line:'Read alone, each “inspect” looks forbidden. Our tagger also checks the role before it.',
+  more:bench('Requests with a “do” and a “don’t” <i>read fully right, of 65</i>',['Attention model',3/65,'3'],['Each word alone',20/65,'20'],['Our tagger',1,'65'])+versus('Transformers',[['All test requests','78 of 84','84 of 84'],['Unfamiliar wording','5 of 36','26 of 36']])+'<p class="sum">The public demo keeps our tagger: the transformers take 286 MB, and MARBERTv2 has no licence to share.</p>',
+  controls:next(17,'The data')+'<button type="button" data-sheet="evidence">How did we test it? ↗</button><button type="button" data-replay>Read it again ↺</button>'},
  {chapter:'Project · Datasets',title:'The data <br><em>behind it.</em>',name:'The datasets',
   line:`${SETS} datasets. Ten are public, seven we wrote ourselves, and one is the team’s own photo archive.`,
   more:`<ul class="sums">${GROUPS.map(g=>`<li><b>${total(g).toLocaleString('en-GB')}</b> ${g.unit} ${g.name==='NLP'?'for NLP':g.name==='Sensors'?'from sensors':'for '+g.name.toLowerCase()}</li>`).join('')}</ul>`,
@@ -303,9 +305,12 @@ function evidence(){
  <h3>How it works</h3>
  <p>“Inspect” appears twice and means something different each time. The tagger looks at a word together with the role it gave the word before. After “not”, “inspect” becomes forbidden. If it never saw that combination in training, it falls back to the word alone. A written rule then joins each action to its target.</p>
  <h3>The results</h3>
- <table><thead><tr><th scope="col">Requests read fully right</th><th scope="col">Small attention model</th><th scope="col">Each word alone</th><th scope="col">Our tagger</th></tr></thead><tbody>
- <tr><td>With a “do” and a “don’t”</td><td>3 of 65</td><td>20 of 65</td><td>65 of 65</td></tr><tr><td>English part of those</td><td>2 of 26</td><td>0 of 26</td><td>26 of 26</td></tr><tr><td>Egyptian Arabic part</td><td>1 of 39</td><td>20 of 39</td><td>39 of 39</td></tr><tr><td>All test requests</td><td>9 of 84</td><td>29 of 84</td><td>78 of 84</td></tr></tbody></table>
- <p>A request counts only when every action, target and condition is right. We counted the 65 from the saved test results after the test was run. The attention model is a small one trained from scratch, not one of the three transformers two slides back.</p>
+ <table><thead><tr><th scope="col">Requests read fully right</th><th scope="col">Small attention model</th><th scope="col">Each word alone</th><th scope="col">Our tagger</th><th scope="col">Transformers</th></tr></thead><tbody>
+ <tr><td>With a “do” and a “don’t”</td><td>3 of 65</td><td>20 of 65</td><td>65 of 65</td><td>65 of 65</td></tr><tr><td>English part of those</td><td>2 of 26</td><td>0 of 26</td><td>26 of 26</td><td>26 of 26</td></tr><tr><td>Egyptian Arabic part</td><td>1 of 39</td><td>20 of 39</td><td>39 of 39</td><td>39 of 39</td></tr><tr><td>All test requests</td><td>9 of 84</td><td>29 of 84</td><td>78 of 84</td><td>84 of 84</td></tr></tbody></table>
+ <p>A request counts only when every action, target and condition is right. We counted the 65 from the saved test results after the test was run. The attention model is a small one trained from scratch, not one of the three transformers on the language chip slide.</p>
+ <h3>Why not use the transformers?</h3>
+ <p>“Transformers” means MARBERTv2 for Arabic and e5-small for English. They got the same result on the existing test in all three training runs. On the 36 requests with unfamiliar wording they read 26, 24 and 28, so 26 on average, and our tagger read 5. We chose this pair after seeing these tests.</p>
+ <p>The public demo still runs our tagger. The pair takes 286 MB even when compressed, and MARBERTv2 lists no licence, so we cannot share its weights. We have not measured the pair on a Raspberry Pi. Our tagger is also small enough to explain step by step, as on this slide.</p>
  <h3>What it does not show</h3>
  <p>The project wrote these test requests, and they share words and some phrases with the training ones. On 36 new requests with unfamiliar wording, the tagger read only 5 fully right. That is why a person must confirm what it understood.</p><p><a href="./app/NLP/README.md">Read the language notes</a></p>`);
  else if(want===14)open('What is real here',inside('e5','<p>Every role is right, but e5-small is much less sure than MARBERTv2, which was over 99% sure of every word. We kept the training run that did best on our validation requests, and that was its second pass through the data. The request is typed in small letters because our own code does that first.</p>'));
@@ -321,6 +326,8 @@ function evidence(){
  <h3>Why we split words</h3>
  <table><thead><tr><th scope="col">Requests read fully right</th><th scope="col">Word left whole</th><th scope="col">Word split first</th></tr></thead><tbody>
  <tr><td>With a hidden “not”</td><td>0 of 18</td><td>18 of 18</td></tr><tr><td>All Egyptian Arabic</td><td>26 of 48</td><td>45 of 48</td></tr></tbody></table>
+ <h3>Next to MARBERTv2</h3>
+ <p>With the same splitting, MARBERTv2 read all 18 and all 48 in each of its three training runs. For the request on this slide it gave the same roles as our tagger.</p>
  <h3>What it does not show</h3>
  <p>The project wrote these test requests, so they are not real operator speech. A joined word that is not on our list stays whole, and the tagger then asks a person to confirm it. This is the current tagger, not the new pair of models from the last slide. No request moves the rover.</p><p><a href="./app/NLP/README.md">Read the language notes</a></p>`);
  else if(want===12)open('What is real here',`<h2>Three real models on <em>a drawn chip.</em></h2>
