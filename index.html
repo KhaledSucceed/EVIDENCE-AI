@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <script>
-// The plain address opens the new story. Links with a course, a stop or ?edition=full stay here.
-if(!location.search&&!location.hash)location.replace('./story.html');
+// The plain address opens the new story. The earlier homepage added #begin to its own address, so
+// old tabs and bookmarks have it. Links with a course, another stop or ?edition=full stay here.
+if(!location.search&&['','#begin'].includes(location.hash))location.replace('./story.html');
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061115"><meta name="referrer" content="no-referrer">
