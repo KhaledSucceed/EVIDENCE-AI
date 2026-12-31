@@ -228,7 +228,7 @@ export function read(state,i){
  const base={i,title,copy,value,controls,caption,rows,data,evidence,provenance,topic:src,notes:b.lessons[t.id]??[],number,chapter:reference?courses.code+'   /   '+(i===31?'Saved requests':t.name):i===0?'01   /   The inspection':courses.alias+'  /  '+t.name};
  return i===34&&o.recheck?compare(state,base):base
 }
-const menuLinks='<div class="tools"><a href="./">Full journey</a><a href="?present=CSE281">DIP</a><a href="?present=AIE231">NN</a><a href="?present=AIE241">NLP</a><a href="?present=AIE241#evidence">Live lab</a></div>';
+const menuLinks='<div class="tools"><a href="./?edition=full">Full journey</a><a href="?present=CSE281">DIP</a><a href="?present=AIE231">NN</a><a href="?present=AIE241">NLP</a><a href="?present=AIE241#evidence">Live lab</a></div>';
 export function evidencePage(f){
  const t=f.topic,source=t?.course+'/main.py',shot=shots[f.i];
  let h='<h2 id="sheetTitle">'+esc(f.i===31?'Two saved requests':t?.title||'The inspection record')+'</h2><div class="eyebrow">'+esc(f.provenance)+'</div>';

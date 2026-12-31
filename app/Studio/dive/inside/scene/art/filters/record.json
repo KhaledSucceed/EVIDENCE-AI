@@ -1,0 +1,97 @@
+{
+ "source": "crack0240, Underwater_crack, Shuai Teng, doi 10.17632/g962rbm77b.1, CC BY 4.0. Rows 100 to 387, enlarged to 640 x 360.",
+ "role": "Demonstration. Outside every scored course experiment.",
+ "preset": "blue",
+ "zoom": [
+  245,
+  140,
+  80,
+  45
+ ],
+ "gain": [
+  1.2,
+  1.2,
+  1.5
+ ],
+ "offset": [
+  -40,
+  -20,
+  -10
+ ],
+ "order": "gain and offset are B, G, R. Pixels are R, G, B.",
+ "examples": {
+  "colour": {
+   "x": 250,
+   "y": 165,
+   "before": [
+    128,
+    112,
+    97
+   ],
+   "after": [
+    182,
+    114,
+    76
+   ]
+  },
+  "median": {
+   "x": 319,
+   "y": 164,
+   "window": [
+    [
+     57,
+     58,
+     58
+    ],
+    [
+     58,
+     60,
+     56
+    ],
+    [
+     56,
+     57,
+     56
+    ]
+   ],
+   "order": [
+    56,
+    56,
+    56,
+    57,
+    57,
+    58,
+    58,
+    58,
+    60
+   ],
+   "after": 57
+  },
+  "sharpen": {
+   "x": 313,
+   "y": 155,
+   "before": 104,
+   "blurred": 97,
+   "after": 108
+  },
+  "edges": {
+   "x": 315,
+   "y": 155,
+   "gx": -52,
+   "gy": -78,
+   "sum": 130,
+   "low": 49,
+   "high": 98
+  }
+ },
+ "pixels": {
+  "original": "d6faaa66854bf1b2b3cff76a3ec110d5715bfeb014c6651838b202e5c4cc7ae9",
+  "colour": "b89bb277fbf17911146a6bab87a4fb42b2dc71e2d63db0bc263ae296106b1806",
+  "median": "91d65efb0aec82aa85b36feb2f60d7e082494e47a839f3c8f76f5709a9e0bfcc",
+  "sharpen": "6d5da141663eba879873ece54151830941fb0355fc52a02b5c6f7033eab99188",
+  "edges": "213f483189eb00df0964b6a82d3e64156b79c2ee10ce17e0f6733c9fe202bc09",
+  "merge2": "db50d95b4e60cbe61048fe3168fbab2aed8fafd80f7dbf2450d4248047e54651",
+  "merge3": "dd013fc9f87a16be09dd9c53e685cba3cad7ca1409d5bac0351d2f8645be73a6",
+  "merge4": "9dcb38b287e86dbdaa3f664d6e3db52049a5d2a476c6ccd53569abf486a1f47a"
+ }
+}
