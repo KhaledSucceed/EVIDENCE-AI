@@ -8,7 +8,7 @@ const ART='./app/Studio/dive/inside/scene/art/',PICS=ART+'filters/';
 const next=(to,words)=>`<button type="button" class="primary" data-go="${to}">${words} →</button>`;
 /* A magnified square of the real picture: before and after, with one pixel marked.
    The numbers below come from art/filters/record.json. */
-const ZOOM=[245,140,80,45],PHOTO='Real underwater photo',CREDIT='S. Teng · CC BY 4.0';
+const ZOOM=[245,140,80,45];
 function pixels(name,[x,y],before,after){
  const mark=`left:${(x-ZOOM[0])/ZOOM[2]*100}%;top:${(y-ZOOM[1])/ZOOM[3]*100}%`;
  const cell=(file,label,n)=>`<figure><div class="zoom" style="background-image:url(${PICS+file}.webp)"><i style="${mark}"></i></div><figcaption>${label} <b>${n}</b></figcaption></figure>`;
@@ -27,64 +27,64 @@ const scores=()=>{
 };
 const stops=[
  {chapter:'The box',title:'We wanted to think <br>a little bit <br><em>outside the box.</em>',name:'The box',
-  place:'Floating box',controls:next(1,'Open the box')},
+  controls:next(1,'Open the box')},
  {chapter:'The robot',title:'Meet <em>Evidence-AI.</em>',name:'Meet Evidence-AI',
-  line:'An inspection robot concept.',place:'Concept rover',controls:next(2,'What is it?')},
+  line:'An inspection robot concept.',controls:next(2,'What is it?')},
  {chapter:'The idea',title:'What’s <br><em>Evidence-AI?</em>',name:'What’s Evidence-AI?',
   line:'A student project with one question: when should you believe a machine? We imagined an underwater inspection robot, then ran three separate experiments.',
   more:'<ul class="senses"><li><b>See</b>underwater pictures</li><li><b>Move</b>distance sensors</li><li><b>Listen</b>typed instructions</li></ul>',
-  place:'Concept rover',controls:next(3,'How it sees')},
+  controls:next(3,'How it sees')},
  {chapter:'DIP · Digital image processing',title:'First, it has <br><em>to see.</em>',name:'First, it has to see',
   line:'Water changes colours and blurs detail. These are four of the filters we tested.',
-  place:PHOTO,credit:CREDIT,controls:next(4,'Start with colour')},
+  controls:next(4,'Start with colour')},
  {chapter:'DIP · Filter 1 of 4',title:'<em>Colour.</em>',name:'Colour',
   method:['Linear point operation','red × 1.5 − 10, green × 1.2 − 20, blue × 1.2 − 40'],
   rule:'<i>g</i> = <i>P</i> · <i>f</i> + <i>L</i>',
   line:'Brightness and contrast, set for each colour.',
   more:pixels('colour',[250,165],'red 128','red 182')+'<p class="sum">128 × 1.5 − 10 = 182</p>',
-  place:PHOTO,credit:CREDIT,controls:next(5,'Next: median')},
+  controls:next(5,'Next: median')},
  {chapter:'DIP · Filter 2 of 4',title:'<em>Median.</em>',name:'Median',
   method:['Median filter','3 × 3 window'],
   rule:'<i>g</i> = middle of the sorted 3 × 3',
   line:'Sort nine neighbours and keep the fifth.',
   more:pixels('median',[319,164],'60','57')+'<p class="sum">56 56 56 57 <b>57</b> 58 58 58 60</p>',
-  place:PHOTO,credit:CREDIT,controls:next(6,'Next: sharpen')},
+  controls:next(6,'Next: sharpen')},
  {chapter:'DIP · Filter 3 of 4',title:'<em>Sharpen.</em>',name:'Sharpen',
   method:['Unsharp masking','5 × 5 Gaussian blur, k = 0.5'],
   rule:'<i>g</i> = <i>f</i> + <i>k</i> (<i>f</i> − <i class="bar">f</i>)',
   line:'Find what blurring removes, then add some of it back.',
   more:pixels('sharpen',[313,155],'104','108')+'<p class="sum">104 + 0.5 × (104 − 97) = 107.5, stored as 108</p>',
-  place:PHOTO,credit:CREDIT,controls:next(7,'Next: edges')},
+  controls:next(7,'Next: edges')},
  {chapter:'DIP · Filter 4 of 4',title:'<em>Edges.</em>',name:'Edges',
   method:['Canny edge detector','5 × 5 Gaussian blur (σ = 1.4), thresholds 49 and 98'],
   rule:'<i>G</i> = √(<i>G<sub>x</sub></i>² + <i>G<sub>y</sub></i>²) <small>≈ |<i>G<sub>x</sub></i>| + |<i>G<sub>y</sub></i>|, used here</small>',
   line:'Smooth, measure the change, thin the lines. Keep strong edges and any weak ones joined to them.',
   more:pixels('edges',[315,155],'','')+'<p class="sum">|−52| + |−78| = 130, above 98, so it is a strong edge</p>',
-  place:PHOTO,credit:CREDIT,controls:next(8,'Put them together')},
+  controls:next(8,'Put them together')},
  {chapter:'DIP · All four filters',title:'All <em>together.</em>',name:'All together',
   line:'Point operation, median, then unsharp masking, with Canny edges drawn on top.',
   more:'<p class="ask">Does a nicer picture give a better answer? <b>Not always.</b></p>',
-  place:'Combined for this demonstration',credit:'Photo: '+CREDIT,controls:next(9,'Can a model find the crack?')+'<button type="button" data-sheet="evidence">See the results ↗</button>'},
+  controls:next(9,'Can a model find the crack?')+'<button type="button" data-sheet="evidence">See the results ↗</button>'},
  {chapter:'NN · Two ConvNeXt-Atto models',title:'Find it, then <br><em>trace it.</em>',name:'Two models look',
   line:'Model 1 scores 64 tiles for pipe. Model 2 labels every pixel: crack or not.',
   more:masks()+'<p class="ask">On this photo, they overlap by <b>80%</b>.</p><p class="sum">No pipe here, so Model 1’s 3 marked tiles are mistakes.</p>',
-  place:'Real model results',credit:'Photo: '+CREDIT,controls:next(10,'Look inside')+'<button type="button" data-sheet="evidence">How well does it work? ↗</button><button type="button" data-replay>Scan again ↺</button>'},
+  controls:next(10,'Look inside')+'<button type="button" data-sheet="evidence">How well does it work? ↗</button><button type="button" data-replay>Scan again ↺</button>'},
  {chapter:'NN · Inside the pipe model',title:'Nobody drew <br><em>these filters.</em>',name:'Inside the network',
   line:'The network learned them from labelled photos. Stage by stage the squares get bigger, until the pipe stands out from the sand.',
   more:'<p class="ask">Here it marked <b>16 of 18</b> pipe tiles, and one empty tile by mistake.</p><p class="sum">It trained on this same footage, so this is not a test.</p>'+bench('In a fair test <i>average precision, out of 1</i>',['Previous neural net',.265,'0.26'],['ConvNeXt-Atto ✓',.598,'0.60']),
-  place:'Real pipe photo and layer values',credit:'SubPipe, OceanScan-MST · CC BY 4.0',controls:next(11,'Now the words')+'<button type="button" data-sheet="evidence">What are we seeing? ↗</button><button type="button" data-replay>Fly again ↺</button>'},
+  controls:next(11,'Now the words')+'<button type="button" data-sheet="evidence">What are we seeing? ↗</button><button type="button" data-replay>Fly again ↺</button>'},
  {chapter:'NLP · Three transformers',title:'Now it has <em>to listen.</em>',name:'The language chip',
   line:'We trained three transformers and tried them in pairs.',
   more:scores()+'<p class="sum">We picked MARBERTv2 for Arabic with e5-small for English. The current tagger still runs the demo.</p>',
-  place:'Each plate is one layer, each cell one attention head',credit:'Chip is drawn, model sizes are real',controls:next(12,'Give it a request')+'<button type="button" data-sheet="evidence">How did we test them? ↗</button><button type="button" data-replay>Go in again ↺</button>'},
+  controls:next(12,'Give it a request')+'<button type="button" data-sheet="evidence">How did we test them? ↗</button><button type="button" data-replay>Go in again ↺</button>'},
  {chapter:'NLP · One Arabic request',title:'Inside <br><em>one word.</em>',name:'Inside one word',
   line:'The request says: “Improve the image, and don’t follow the wall.” In Egyptian Arabic, that “don’t” hides inside one word.',
   more:bench('Requests with a hidden “not” <i>read fully right, of 18</i>',['Word left whole',0,'0'],['Word split first',1,'18'])+'<p class="sum">Across all 48 Egyptian test requests, it read 45 fully right.</p>',
-  place:'Parts and roles are our tagger’s real output',credit:'Hologram is drawn',controls:next(13,'Now two actions')+'<button type="button" data-sheet="evidence">How does it read this? ↗</button><button type="button" data-replay>Read it again ↺</button>'},
+  controls:next(13,'Now two actions')+'<button type="button" data-sheet="evidence">How does it read this? ↗</button><button type="button" data-replay>Read it again ↺</button>'},
  {chapter:'NLP · Two actions',title:'Two actions, <br><em>one sentence.</em>',name:'Two actions, one sentence',
   line:'One pipe to inspect, one to leave alone. Reading each word alone, it forbids both. Our tagger also looks at the role before each word, and gets both right.',
   more:bench('Requests with a “do” and a “don’t” <i>read fully right, of 65</i>',['Attention model',3/65,'3'],['Each word alone',20/65,'20'],['Our tagger',1,'65'])+'<p class="sum">Across all 84 test requests, our tagger read 78 fully right. With unfamiliar wording, it read only 5 of 36.</p>',
-  place:'Parts and roles are our tagger’s real output',credit:'Hologram and pipes are drawn',controls:'<button type="button" class="primary" data-sheet="evidence">How did we test it? ↗</button><button type="button" data-replay>Read it again ↺</button>'}
+  controls:'<button type="button" class="primary" data-sheet="evidence">How did we test it? ↗</button><button type="button" data-replay>Read it again ↺</button>'}
 ];
 const LAST=stops.length-1,FILTERS=['colour','median','sharpen','edges','merge4','crack','inside'];
 const DWELL=[1.5,2.5,8,5,7,7,7,8,7,9,12,11,12,0];          // seconds to read each stop while Play runs
@@ -110,7 +110,6 @@ function write(i){
   by('interaction').innerHTML=s.controls;
   if(focused)by('interaction').firstElementChild.focus({preventScroll:true})
  }
- by('place').innerHTML=`${s.place}<br><strong>${s.credit||'3D illustration'}</strong>`;
  if(reading)still(i)
 }
 function still(i){
