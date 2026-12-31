@@ -1,7 +1,8 @@
-/* Sixteen stops on one continuous shot. The shot is a function of t alone, so Next
+/* Nineteen stops on one continuous shot. The shot is a function of t alone, so Next
    plays it, Back runs the same frames in reverse, and ?at=1.2 holds a frame. */
 import {GROUPS,total} from './arrival-sets.mjs';
 import STATS from './arrival-stats.mjs';
+import FACTS from './arrival-models.mjs';
 const by=id=>document.getElementById(id);
 const body=document.body,scene=by('scene'),canvas=by('lens'),drawer=by('drawer');
 const query=new URLSearchParams(location.search);
@@ -27,6 +28,36 @@ const scores=()=>{
  const top=[1,2,3,4].map(k=>Math.max(...SETUPS.map(r=>r[k])));
  return `<table class="scores"><thead><tr>${['Setup','Existing test','New wording','Published English','“Not” in directions','8-bit size'].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${SETUPS.map((r,i)=>`<tr${i===5?' class="won"':''}><th scope="row">${r[0].replace(' + ','<br>+ ')}</th>${r.slice(1).map((x,k)=>`<td>${k>3?x.replace(' ','&nbsp;'):x===top[k]?`<b>${x}%</b>`:x+'%'}</td>`).join('')}</tr>`).join('')}</tbody></table>`
 };
+/* The size of one model, or of two side by side. The 8-bit sizes are from the table above. */
+const specs=(...keys)=>{
+ const size={marbert:SETUPS[3][5],e5:SETUPS[1][5]},n=x=>x.toLocaleString('en-GB'),cells=(name,of)=>`<tr><th scope="row">${name}</th>${keys.map(k=>`<td>${of(FACTS[k],k)}</td>`).join('')}</tr>`;
+ return `<table class="specs">${keys.length>1?`<thead><tr><td></td>${keys.map(k=>`<th scope="col">${FACTS[k].name}</th>`).join('')}</tr></thead>`:''}<tbody>${cells('Layers',m=>m.layers)+cells('Attention heads',m=>m.heads)+cells('Numbers per word',m=>n(m.wide))+cells('Feed-forward width',m=>n(m.forward))+cells('Word pieces it knows',m=>n(m.words))+cells('8-bit size',(m,k)=>size[k])}</tbody></table>`
+};
+/* Accuracy, next to what it is compared with. rows: name, this one, the other one. */
+const right=(heads,rows)=>`<table class="specs"><thead><tr><td></td>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([name,a,b])=>`<tr><th scope="row">${name}</th><td>${a}%</td><td>${b}%</td></tr>`).join('')}</tbody></table>`;
+const TESTS={existing:'Existing test',new:'New wording',published:'Published test',turns:'“Not” in directions'};
+const tested=key=>right([FACTS[key].name,'Current'],Object.entries(FACTS[key].tests).map(([k,both])=>[TESTS[k],...both.map(([n,of])=>Math.round(n/of*100))]));
+/* What each word came out as, and how sure the model was. */
+const NAMES={want:'Want',avoid:'Avoid',target:'Target',negator:'Not',other:'Other',condition:'If'};
+const outcome=key=>`<table><thead><tr><th scope="col">Word piece</th><th scope="col">Role</th><th scope="col">How sure</th></tr></thead><tbody>${FACTS[key].pieces.map(([w,r,p])=>`<tr><td${key==='marbert'?' lang="ar" dir="rtl"':''}>${w}</td><td>${NAMES[r]}</td><td>${(Math.max(...p)*100).toFixed(1)}%</td></tr>`).join('')}</tbody></table>`;
+const inside=(key,start)=>`<h2>A real model in <em>a drawn diagram.</em></h2>
+ <p><b>Real:</b> the sizes, the word pieces and the roles. We ran our trained ${FACTS[key].name} on this request and saved what it returned. The brightness of the six small squares in “Our layer” is its real score for each role.</p>
+ <p><b>Drawn:</b> the light, the colours and the patterns inside the other squares. The lines in “Self-attention” only mean that every word looks at every other word. They do not show how strongly.</p>
+ <h3>What it returned</h3>${outcome(key)}
+ ${start}
+ <h3>From top to bottom</h3>
+ <p><b>Word pieces.</b> The model cuts the request into pieces it knows. Two extra pieces mark the start and the end. We left those out of the drawing.</p>
+ <p><b>Numbers.</b> Each piece becomes ${FACTS[key].wide} numbers that say what it is and where it sits.</p>
+ <p><b>Twelve layers.</b> In self-attention, each word collects information from all the words. In the feed-forward step, each word is worked on by itself. After each step the result is added to what went in, then normalised.</p>
+ <p><b>Our layer.</b> The last step turns each word’s numbers into six scores: want, avoid, target, not, if and other. The highest score wins.</p>
+ <h3>What we trained</h3>
+ <p>We did not build this model from nothing. We started from the published ${FACTS[key].name}, added the last layer, and trained it together with the twelve layers on our own requests. The table of word pieces stayed as it was.</p>
+ <h3>How accurate it is</h3>
+ <p>The numbers on the slide are only for the language this model reads. They add up three training runs, and a request counts only when every word’s role is right. For “not” in directions, both sentences of a pair must be right.</p>
+ <table><thead><tr><th scope="col">Test</th><th scope="col">Requests</th><th scope="col">${FACTS[key].name}, three runs</th><th scope="col">Current</th></tr></thead><tbody>${Object.entries(FACTS[key].tests).map(([k,[a,b]])=>`<tr><td>${TESTS[k]}</td><td>${b[1]}</td><td>${a.join(' of ')}</td><td>${b.join(' of ')}</td></tr>`).join('')}</tbody></table>
+ <p>The tests are small. We had seen the existing test before, and Claude wrote the requests with new wording.${key==='e5'?' The published test is HuRIC. The model was trained on HuRIC’s own training part for it.':''} In the last row, “Current” is our simple word-count model. The current tagger still runs the demo.</p>
+ <h3>How big it is</h3>${specs('marbert','e5')}
+ <p><a href="./app/NLP/pretrained/README.md">Read the full comparison</a></p>`;
 const SETS=GROUPS.reduce((n,g)=>n+g.sets.length,0);
 /* The development numbers, as tools/story_stats.py counted them. */
 const figures=()=>`<dl class="figures">${[[STATS.commits,'commits'],[STATS.pushes,'pushes'],[STATS.pulls,'pull requests'],[STATS.merged,'merged'],[STATS.branches,'branches']].map(([n,what])=>`<div><dt>${what}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
@@ -77,32 +108,44 @@ const stops=[
  {chapter:'NN · Inside the pipe model',title:'Nobody drew <br><em>these filters.</em>',name:'Inside the network',
   line:'The network learned them from labelled photos. Stage by stage the squares get bigger, until the pipe stands out from the sand.',
   more:'<p class="ask">Here it marked <b>16 of 18</b> pipe tiles, and one empty tile by mistake.</p><p class="sum">It trained on this same footage, so this is not a test.</p>'+bench('In a fair test <i>average precision, out of 1</i>',['Previous neural net',.265,'0.26'],['ConvNeXt-Atto ✓',.598,'0.60']),
-  controls:next(11,'Now the words')+'<button type="button" data-sheet="evidence">What are we seeing? ↗</button><button type="button" data-replay>Fly again ↺</button>'},
+  controls:next(11,'See the whole network')+'<button type="button" data-sheet="evidence">What are we seeing? ↗</button><button type="button" data-replay>Fly again ↺</button>'},
+ {chapter:'NN · ConvNeXt-Atto',title:'Inside <br><em>ConvNeXt-Atto.</em>',name:'Inside ConvNeXt-Atto',
+  line:'Both our picture models use this design. In places like the ones they learned from, one found 84% of the pipe and the other found 91% of the crack.',
+  more:right(['Similar places','New places'],[['Pipe tiles found',84,12],['Empty tiles marked',5,1],['Crack found',91,52],['Crack overlap',77,39]])+'<p class="sum">All on photos they did not train on. In new places, both miss much more.</p>',
+  controls:next(12,'Now the words')+'<button type="button" data-sheet="evidence">What are we seeing? ↗</button><button type="button" data-replay>Run it again ↺</button>'},
  {chapter:'NLP · Three transformers',title:'Now it has <em>to listen.</em>',name:'The language chip',
   line:'We trained three transformers and tried them in pairs.',
   more:scores()+'<p class="sum">We picked MARBERTv2 for Arabic with e5-small for English. The current tagger still runs the demo.</p>',
-  controls:next(12,'Give it a request')+'<button type="button" data-sheet="evidence">How did we test them? ↗</button><button type="button" data-replay>Go in again ↺</button>'},
+  controls:next(13,'Look inside them')+'<button type="button" data-sheet="evidence">How did we test them? ↗</button><button type="button" data-replay>Go in again ↺</button>'},
+ {chapter:'NLP · MARBERTv2',title:'Inside <br><em>MARBERTv2.</em>',name:'Inside MARBERTv2',
+  line:'It read all 48 Arabic test requests fully right, and 80% of the ones with unfamiliar wording. This one says: “Improve the image, and don’t follow the wall.”',
+  more:tested('marbert')+'<p class="sum">Arabic requests read fully right, averaged over three training runs.</p>',
+  controls:next(14,'Now the English one')+'<button type="button" data-sheet="evidence">What are we seeing? ↗</button><button type="button" data-replay>Run it again ↺</button>'},
+ {chapter:'NLP · e5-small',title:'Inside <br><em>e5-small.</em>',name:'Inside e5-small',
+  line:'It read all 36 English test requests fully right, and 65% of the ones with unfamiliar wording. The design is the same, but half as wide.',
+  more:tested('e5')+'<p class="sum">English requests read fully right, averaged over three training runs.</p>',
+  controls:next(15,'Now a request')+'<button type="button" data-sheet="evidence">What are we seeing? ↗</button><button type="button" data-replay>Run it again ↺</button>'},
  {chapter:'NLP · One Arabic request',title:'Inside <br><em>one word.</em>',name:'Inside one word',
   line:'The request says: “Improve the image, and don’t follow the wall.” In Egyptian Arabic, that “don’t” hides inside one word.',
   more:bench('Requests with a hidden “not” <i>read fully right, of 18</i>',['Word left whole',0,'0'],['Word split first',1,'18'])+'<p class="sum">Across all 48 Egyptian test requests, it read 45 fully right.</p>',
-  controls:next(13,'Now two actions')+'<button type="button" data-sheet="evidence">How does it read this? ↗</button><button type="button" data-replay>Read it again ↺</button>'},
+  controls:next(16,'Now two actions')+'<button type="button" data-sheet="evidence">How does it read this? ↗</button><button type="button" data-replay>Read it again ↺</button>'},
  {chapter:'NLP · Two actions',title:'Two actions, <br><em>one sentence.</em>',name:'Two actions, one sentence',
   line:'One pipe to inspect, one to leave alone. Reading each word alone, it forbids both. Our tagger also looks at the role before each word, and gets both right.',
   more:bench('Requests with a “do” and a “don’t” <i>read fully right, of 65</i>',['Attention model',3/65,'3'],['Each word alone',20/65,'20'],['Our tagger',1,'65'])+'<p class="sum">Across all 84 test requests, our tagger read 78 fully right. With unfamiliar wording, it read only 5 of 36.</p>',
-  controls:next(14,'See all the data')+'<button type="button" data-sheet="evidence">How did we test it? ↗</button><button type="button" data-replay>Read it again ↺</button>'},
+  controls:next(17,'See all the data')+'<button type="button" data-sheet="evidence">How did we test it? ↗</button><button type="button" data-replay>Read it again ↺</button>'},
  {chapter:'Project · Datasets',title:'The data <br><em>behind it.</em>',name:'The datasets',
   line:`${SETS} datasets. Ten are public, seven we wrote ourselves, and one is the team’s own photo archive.`,
   more:`<ul class="sums">${GROUPS.map(g=>`<li><b>${total(g).toLocaleString('en-GB')}</b> ${g.unit} ${g.name==='NLP'?'for NLP':g.name==='Sensors'?'from sensors':'for '+g.name.toLowerCase()}</li>`).join('')}</ul>`,
-  controls:next(15,'How it was built')+'<button type="button" data-sheet="evidence">Sources and splits ↗</button><button type="button" data-replay>Show again ↺</button>'},
+  controls:next(18,'How it was built')+'<button type="button" data-sheet="evidence">Sources and splits ↗</button><button type="button" data-replay>Show again ↺</button>'},
  {chapter:'Project · Development',title:'How it <br><em>was built.</em>',name:'Development in numbers',
   line:'Our GitHub repository in numbers. Each block is one commit, and gold marks a merged pull request.',
   more:figures(),
   controls:'<button type="button" class="primary" data-sheet="evidence">How did we count? ↗</button><button type="button" data-replay>Build it again ↺</button>'}
 ];
 const LAST=stops.length-1,FILTERS=['colour','median','sharpen','edges','merge4','crack','inside'];
-const DWELL=[1.5,2.5,8,5,7,7,7,8,7,9,12,11,12,14,0];          // seconds to read each stop while Play runs
+const DWELL=[1.5,2.5,8,5,7,7,7,8,7,9,12,12,14,12,11,12,14,0];          // seconds to read each stop while Play runs
 /* The sections: first slide, address, name. The first four each have a tab. */
-const PARTS=[[0,'','Journey'],[3,'#dip','Digital image processing'],[9,'#nn','Neural networks'],[11,'#nlp','Natural language processing'],[14,'#project','Project']],
+const PARTS=[[0,'','Journey'],[3,'#dip','Digital image processing'],[9,'#nn','Neural networks'],[12,'#nlp','Natural language processing'],[17,'#project','Project']],
  SIZE=PARTS.map(([start],i)=>(PARTS[i+1]?.[0]??stops.length)-start),TABS=[...by('routes').querySelectorAll('a')].slice(0,4);
 const asked=()=>PARTS.find(([,hash])=>hash===location.hash)?.[0]??0;
 const two=n=>String(n).padStart(2,'0');
@@ -127,8 +170,8 @@ function write(i){
 }
 function still(i){
  const pic=by('still'),raw=by('raw'),k=i>10?-1:i-4;
- pic.src=i===15?ART+'build.webp':i===14?ART+'data.webp':i===13?ART+'pair.webp':i===12?ART+'words.webp':i===11?ART+'chip.webp':i<3?ART+'rover.webp':PICS+(k<0?'original':FILTERS[k])+'.webp';
- pic.alt=i===15?'A staircase of blocks climbs around the rover, one block for each commit, with gold blocks where a pull request was merged':i===14?'Three glass sheets list the datasets for image processing, NLP and sensors':i===13?'The rover throws a hologram of the request. Its first half lights pipe A, which has a tick. Its second half lights pipe B, which has a red X':i===12?'The rover throws a hologram of an Arabic request. Seven parts each have a role, and a red X covers the part that means not':i===11?'A glowing chip with three stacks of glass plates, one stack for each language model':i<3?'Six-wheeled concept inspection rover':i===9?'The crack as Model 2 marked it':i===10?'One map from each of the four stages. The squares get bigger and the pipe gets clearer':'Cracked concrete under water'+(k<0?', before any filter':', after: '+stops[i].name);
+ pic.src=i===18?ART+'build.webp':i===17?ART+'data.webp':i===16?ART+'pair.webp':i===15?ART+'words.webp':i===14?ART+'e5.webp':i===13?ART+'marbert.webp':i===12?ART+'chip.webp':i===11?ART+'net.webp':i<3?ART+'rover.webp':PICS+(k<0?'original':FILTERS[k])+'.webp';
+ pic.alt=i===18?'A staircase of blocks climbs around the rover, one block for each commit, with gold blocks where a pull request was merged':i===17?'Three glass sheets list the datasets for image processing, NLP and sensors':i===16?'The rover throws a hologram of the request. Its first half lights pipe A, which has a tick. Its second half lights pipe B, which has a red X':i===15?'The rover throws a hologram of an Arabic request. Seven parts each have a role, and a red X covers the part that means not':i===13||i===14?'A diagram of '+FACTS[i===13?'marbert':'e5'].name+' in glass squares: word pieces at the top, then numbers, twelve layers and our own layer, and one role for each word at the bottom':i===12?'A glowing chip with three stacks of glass plates, one stack for each language model':i===11?'A diagram of ConvNeXt-Atto in glass squares: an underwater photo goes through four stages, then our layer scores 64 tiles and the pipe tiles turn gold':i<3?'Six-wheeled concept inspection rover':i===9?'The crack as Model 2 marked it':i===10?'One map from each of the four stages. The squares get bigger and the pipe gets clearer':'Cracked concrete under water'+(k<0?', before any filter':', after: '+stops[i].name);
  raw.src=PICS+(i===10?'pipe':i===9?'merge3':'original')+'.webp';raw.alt=i===10?'A pipe on the sand under water':'Cracked concrete under water, '+(i===9?'filtered':'before any filter');
  pic.hidden=!i;raw.hidden=k<0
 }
@@ -242,18 +285,18 @@ function evidence(){
  if(want<3)open('What is real here',`<h2>This part is <em>drawn.</em></h2>
  <p>The box, the water and the rover are a 3D illustration. The rover is a concept, and it has not been tested underwater.</p>
  <p>The measurements come later, from three separate course experiments.</p><p><a href="./REPORT.html">Read the report</a></p>`);
- else if(want===15)open('What is real here',`<h2>Counted from <em>GitHub.</em></h2>
+ else if(want===18)open('What is real here',`<h2>Counted from <em>GitHub.</em></h2>
  <p>The staircase holds all ${STATS.commits} commits, oldest at the bottom. The ${STATS.merged} gold blocks are where a pull request was merged. We counted before these two project slides were merged, so the numbers have grown since.</p>
  <h3>What each number means</h3>
  <p><b>Pushes</b> are the push entries in GitHub’s activity log, on every branch. A merge or a new branch has its own entry and is not counted as a push. <b>Commits</b> are those on the main branch, with merge commits included.</p>
  <p>Work from before the public repository was created is not in these numbers.</p>
  <p><a href="https://github.com/KhaledSucceed/EVIDENCE-AI/pulls?q=is%3Apr">See the pull requests</a></p>`);
- else if(want===14)open('What is real here',`<h2>${SETS} datasets, <em>three subjects.</em></h2>
+ else if(want===17)open('What is real here',`<h2>${SETS} datasets, <em>three subjects.</em></h2>
  <p>The numbers say how much of each dataset we used, which can be less than what was published.</p>
  ${GROUPS.map(g=>`<h3>${g.name}</h3><table><thead><tr><th scope="col">Dataset</th><th scope="col">Used</th><th scope="col">How it was split</th><th scope="col">Source</th></tr></thead><tbody>${g.sets.map(([name,n,each,,split,from,link,terms])=>`<tr><td><b>${name}</b></td><td>${n.toLocaleString('en-GB')} ${each}</td><td>${split}</td><td>${link?`<a href="${link}">${from}</a>`:from}${terms?`<br>${terms}`:''}</td></tr>`).join('')}</tbody></table>`).join('')}
  <p>The project’s own language examples were written with help from AI tools, so they are not real operator speech. The two ConvNeXt-Atto models and the three language models also started from weights that other people had trained on much larger data.</p>
  <p><a href="./DATA.md">Read the data register</a></p>`);
- else if(want===13)open('What is real here',`<h2>One to do, <em>one to leave.</em></h2>
+ else if(want===16)open('What is real here',`<h2>One to do, <em>one to leave.</em></h2>
  <p>The rover, the hologram, the pipes, the tick and the X are drawn. The parts and their roles are what our current tagger returned for “Inspect pipe A but do not inspect pipe B”. This exact sentence is not one of the test requests. Nothing was sent to a rover.</p>
  <table><thead><tr><th scope="col">Word</th><th scope="col">Each word alone</th><th scope="col">Our tagger</th></tr></thead><tbody>
  <tr><td>Inspect</td><td>Forbidden (wrong)</td><td>Requested</td></tr><tr><td>pipe A</td><td>Target</td><td>Target</td></tr><tr><td>but do</td><td>Other</td><td>Other</td></tr><tr><td>not</td><td>Negative cue</td><td>Negative cue</td></tr><tr><td>inspect</td><td>Forbidden</td><td>Forbidden</td></tr><tr><td>pipe B</td><td>Target</td><td>Target</td></tr></tbody></table>
@@ -265,7 +308,9 @@ function evidence(){
  <p>A request counts only when every action, target and condition is right. We counted the 65 from the saved test results after the test was run. The attention model is a small one trained from scratch, not one of the three transformers two slides back.</p>
  <h3>What it does not show</h3>
  <p>The project wrote these test requests, and they share words and some phrases with the training ones. On 36 new requests with unfamiliar wording, the tagger read only 5 fully right. That is why a person must confirm what it understood.</p><p><a href="./app/NLP/README.md">Read the language notes</a></p>`);
- else if(want===12)open('What is real here',`<h2>One word, <em>four parts.</em></h2>
+ else if(want===14)open('What is real here',inside('e5','<p>Every role is right, but e5-small is much less sure than MARBERTv2, which was over 99% sure of every word. We kept the training run that did best on our validation requests, and that was its second pass through the data. The request is typed in small letters because our own code does that first.</p>'));
+ else if(want===13)open('What is real here',inside('marbert','<p>Every role is right. Our own rules split the joined word <span lang="ar" dir="rtl">ومتتبعش</span> into four parts before the model sees it.</p>'));
+ else if(want===15)open('What is real here',`<h2>One word, <em>four parts.</em></h2>
  <p>The rover and the hologram are drawn. The parts and their roles are what our current tagger returned for this sentence. This exact sentence is not one of the test requests, but its long word does appear in some of them.</p>
  <table><thead><tr><th scope="col">Part</th><th scope="col">In English</th><th scope="col">Role</th></tr></thead><tbody>
  <tr><td lang="ar">حسن</td><td>improve</td><td>Requested</td></tr><tr><td lang="ar">الصورة</td><td>the image</td><td>Target</td></tr><tr><td lang="ar">و</td><td>and</td><td>Other</td></tr><tr><td lang="ar">ما</td><td>not</td><td>Negative cue</td></tr><tr><td lang="ar">تتبع</td><td>follow</td><td>Forbidden</td></tr><tr><td lang="ar">ش</td><td>second half of “not”</td><td>Other</td></tr><tr><td lang="ar">الحيطة</td><td>the wall</td><td>Target</td></tr></tbody></table>
@@ -278,7 +323,7 @@ function evidence(){
  <tr><td>With a hidden “not”</td><td>0 of 18</td><td>18 of 18</td></tr><tr><td>All Egyptian Arabic</td><td>26 of 48</td><td>45 of 48</td></tr></tbody></table>
  <h3>What it does not show</h3>
  <p>The project wrote these test requests, so they are not real operator speech. A joined word that is not on our list stays whole, and the tagger then asks a person to confirm it. This is the current tagger, not the new pair of models from the last slide. No request moves the rover.</p><p><a href="./app/NLP/README.md">Read the language notes</a></p>`);
- else if(want===11)open('What is real here',`<h2>Three real models on <em>a drawn chip.</em></h2>
+ else if(want===12)open('What is real here',`<h2>Three real models on <em>a drawn chip.</em></h2>
  <p>The rover, the doors, the chip and its colours are drawn. The models are real. Each has 12 layers and 12 attention heads. MARBERTv2 and XLM-R are 768 wide, and e5-small is 384 wide.</p>
  <h3>What we picked</h3>
  <p><b>MARBERTv2 for Arabic with e5-small for English.</b> It had the best or joint-best score on three of the four tests. MARBERTv2 with XLM-R did better on new wording, but it takes 447 MB instead of 286 MB.</p>
@@ -293,6 +338,28 @@ function evidence(){
  <p>None of these models runs on a rover, and none is safe without written checks and a person confirming. We have not timed them on a Raspberry Pi.</p>
  <h3>Where the models come from</h3>
  <p>We did not build them from nothing. We started from <a href="https://huggingface.co/UBC-NLP/MARBERTv2">MARBERTv2</a>, <a href="https://huggingface.co/FacebookAI/xlm-roberta-base">XLM-R base</a> and <a href="https://huggingface.co/intfloat/multilingual-e5-small">multilingual e5-small</a>, then trained them on our requests, and on HuRIC for the published test. MARBERTv2 lists no licence, so its weights are not shared here.</p><p><a href="./app/NLP/pretrained/README.md">Read the full comparison</a></p>`);
+ else if(want===11)open('What is real here',`<h2>A real model in <em>a drawn diagram.</em></h2>
+ <p><b>Real:</b> the photo, the sizes, the map shown in each stage, the 64 scores and the tiles marked in gold. They come from our saved pipe model reading this photo.</p>
+ <p><b>Drawn:</b> the light, the colours and the patterns inside the opened block.</p>
+ <h3>From input to output</h3>
+ <p><b>Input.</b> The photo is squeezed to 256 × 256 pixels, then cut into squares of 4 × 4 pixels. That leaves 64 × 64 squares.</p>
+ <table><thead><tr><th scope="col">Stage</th><th scope="col">Blocks</th><th scope="col">Squares</th><th scope="col">Maps</th></tr></thead><tbody>
+ <tr><td>1</td><td>2</td><td>64 × 64</td><td>40</td></tr><tr><td>2</td><td>2</td><td>32 × 32</td><td>80</td></tr><tr><td>3</td><td>6</td><td>16 × 16</td><td>160</td></tr><tr><td>4</td><td>2</td><td>8 × 8</td><td>320</td></tr></tbody></table>
+ <p><b>One block.</b> A 7 × 7 filter looks at each square and its neighbours, one map at a time. The result is normalised. Then the block mixes the maps: it widens to four times as many, applies a curve called GELU, and narrows back. Last, it adds what came in.</p>
+ <p><b>Between stages.</b> Every 2 × 2 squares become one, and the number of maps doubles.</p>
+ <p><b>Our layer.</b> It turns the 320 maps into one score for each of the 64 tiles. A tile turns gold at 0.68 or more.</p>
+ <h3>How accurate they are</h3>
+ <table><thead><tr><th scope="col">Test</th><th scope="col">Similar places</th><th scope="col">New places</th></tr></thead><tbody>
+ <tr><td>Pipe tiles found</td><td>84%</td><td>12%</td></tr><tr><td>Empty tiles marked by mistake</td><td>5%</td><td>under 1%</td></tr>
+ <tr><td>Crack area found</td><td>91%</td><td>52%</td></tr><tr><td>Marked area that is crack</td><td>83%</td><td>60%</td></tr><tr><td>Overlap with people’s marks</td><td>77%</td><td>39%</td></tr></tbody></table>
+ <p><b>Pipe, similar places:</b> the same recipe with part of this footage held back. On held-back parts of our other pipe footage, it found 59% and wrongly marked 8%. <b>New places:</b> an earlier version that had never seen this pipe. The saved model has seen both sets, so its own accuracy is not measured.</p>
+ <p><b>Crack, similar places:</b> 156 photos of concrete under water, from the same collection it learned from. <b>New places:</b> 36 small photos of cracked pipes on land.</p>
+ <h3>The model that traces cracks</h3>
+ <p>It uses the same four stages, but not this last layer. It joins the maps from all four stages with the fine detail of the photo, and labels every pixel as crack or not. The diagram does not show that part. It has 3.59 million learned numbers, and the pipe model has 3.37 million.</p>
+ <h3>What we trained</h3>
+ <p>We did not build this design. We started from the published <a href="https://huggingface.co/timm/convnext_atto.d2_in1k">ConvNeXt-Atto</a>, which had learned from everyday photos, added our own last layers, and trained everything together on our photos.</p>
+ <p>This is one photo, not a test. Others from the same footage were used in training.</p>
+ <h3>The photo</h3><p>SubPipe by OceanScan-MST, <a href="https://doi.org/10.5281/zenodo.12666132">Zenodo</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We made it smaller.</p>`);
  else if(want===10)open('What is real here',`<h2>Real values from <em>inside the model.</em></h2>
  <p>This is our own pipe model, a ConvNeXt-Atto, reading one real underwater photo. Every square you flew past is a value the network worked out. The colours are ours: dark is low, gold is high.</p>
  <table><thead><tr><th scope="col">Stage</th><th scope="col">Squares</th><th scope="col">Maps it makes</th></tr></thead><tbody>

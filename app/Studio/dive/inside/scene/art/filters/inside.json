@@ -173,6 +173,21 @@
  "pipe_tiles": 18,
  "mistakes": 1,
  "empty_tiles": 41,
+ "network": {
+  "blocks": [
+   2,
+   2,
+   6,
+   2
+  ],
+  "filter": 7,
+  "widens": 4,
+  "cut": 4,
+  "learned_numbers": {
+   "pipe": 3374841,
+   "crack": 3586953
+  }
+ },
  "stages": [
   {
    "side": 64,

@@ -6,8 +6,9 @@ import * as T from 'three';
 import {v,mix,ease,group,geo,paint} from '../../shapes.mjs';
 
 const ART=new URL('./art/filters/',import.meta.url);
-const HIGH=2.52,WIDE=HIGH*16/9,TURN=.2,GAP=2.65,KEPT=4;
-const SIDES=[[64,40],[32,80],[16,160],[8,320]];
+export const HIGH=2.52,WIDE=HIGH*16/9,TURN=.2;
+const GAP=2.65,KEPT=4;
+export const SIDES=[[64,40],[32,80],[16,160],[8,320]];
 export const DEEP=19;                          // how far in the camera goes
 /* a: when the slide starts. How far the camera has gone, and how squarely it looks ahead.
    It speeds up, holds one speed so each stage gets its second, then slows down. */
@@ -125,12 +126,12 @@ export function makeInside(scene,renderer,{at,from}){
    fetch(new URL('inside.json',ART)).then(r=>{if(!r.ok)throw Error('no inside.json');return r.json()})]);
   a.minFilter=a.magFilter=T.NearestFilter;a.generateMipmaps=false;
   b.colorSpace=T.SRGBColorSpace;b.anisotropy=8;
-  const grid=new Uint8Array(said.scores.flat().flatMap(p=>[p>=said.threshold?255:0,0,0,255]));
+  const grid=new Uint8Array(said.scores.flat().flatMap(p=>[p>=said.threshold?255:0,Math.round(p*255),0,255]));
   if(grid.length!==256)throw Error('inside.json is incomplete');
   const flags=new T.DataTexture(grid,8,8);flags.needsUpdate=true;
   renderer.initTexture(a);renderer.initTexture(b);
   maps.value=a;photo.value=b;tiles.value=flags;ready=true;
   return b
  }
- return {draw,load,wake(){ready=true},rest(){ready=false}}
+ return {draw,load,given:{maps,photo,tiles},wake(){ready=true},rest(){ready=false}}
 }

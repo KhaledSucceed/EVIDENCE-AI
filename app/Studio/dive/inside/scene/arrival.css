@@ -55,16 +55,19 @@ body{overflow:hidden}
 .bench{width:min(100%,440px);border-collapse:collapse;margin:12px 0 0;font:500 15px/1.35 DM,sans-serif;color:#dbe8e2}.bench caption{text-align:left;color:#f1ead5;font-size:16px;padding-bottom:3px}.bench caption i{font-style:normal;font-size:14px;color:#a9c4bc}
 .bench :is(th,td){padding:2px 0;font-weight:500;text-align:left}.bench th{width:158px}.bench td:last-child{width:44px;text-align:right;font-variant-numeric:tabular-nums}.bench td i{display:block;height:9px;border-radius:3px;background:#7f9c97}.bench .won td i{background:var(--gold)}.bench .won td:last-child{color:var(--gold);font-weight:700}
 .scores{width:min(43vw,860px);border-collapse:collapse;margin:14px 0 0;font:500 clamp(12.5px,1vw,18px)/1.25 DM,sans-serif;color:#dbe8e2;font-variant-numeric:tabular-nums}.scores :is(th,td){padding:.36em 0 .36em .7em;text-align:right;font-weight:500;border-bottom:1px solid #baede226}.scores th:first-child{text-align:left;padding-left:.5em}
-.scores tbody th{white-space:nowrap}#scene[data-stop="11"] #title{font-size:min(4.3vw,8vh,84px);white-space:nowrap}#scene[data-stop="11"] #story{width:min(43vw,860px)}
+.scores tbody th{white-space:nowrap}#scene[data-stop="12"] #title{font-size:min(4.3vw,8vh,84px);white-space:nowrap}#scene[data-stop="12"] #story{width:min(43vw,860px)}
 .scores thead th{font-size:.86em;color:#a9c4bc;vertical-align:bottom}.scores td:last-child{white-space:nowrap;color:#a9c4bc}.scores b{color:#fff;font-weight:700}.scores .won :is(th,td){background:#ffd9a01f;color:var(--gold);font-weight:700}.scores .won b{color:var(--gold)}
 #paper table{border-collapse:collapse;margin:14px 0}#paper :is(th,td){text-align:left;padding:7px 34px 7px 0;border-bottom:1px solid #baede233}#paper td+td{font-variant-numeric:tabular-nums}
 .reading [data-replay]{display:none}@media(prefers-reduced-motion:reduce){[data-replay]{display:none}}
 /* Small desktop screens: keep the table and its three buttons above the progress line. */
 @media(min-width:701px) and (max-width:1200px) and (min-aspect-ratio:1/1){
- #scene[data-stop="11"] .scores{font-size:12px;margin-top:8px}#scene[data-stop="11"] .scores :is(th,td){padding:.3em 0 .3em .4em}#scene[data-stop="11"] .scores tbody th{white-space:nowrap}
- #scene[data-stop="11"] #interaction{gap:7px;margin-top:10px}#scene[data-stop="11"] #interaction button{padding:9px 12px;font-size:13px;min-height:40px}
+ #scene[data-stop="12"] .scores{font-size:12px;margin-top:8px}#scene[data-stop="12"] .scores :is(th,td){padding:.3em 0 .3em .4em}#scene[data-stop="12"] .scores tbody th{white-space:nowrap}
+ #scene[data-stop="12"] #interaction{gap:7px;margin-top:10px}#scene[data-stop="12"] #interaction button{padding:9px 12px;font-size:13px;min-height:40px}
 }
 /* The two project slides. */
-#scene:is([data-stop="14"],[data-stop="15"]) #story{width:min(36vw,720px)}
+#scene:is([data-stop="17"],[data-stop="18"]) #story{width:min(36vw,720px)}
 .sums{list-style:none;margin:16px 0 0;padding:0;font:500 clamp(15px,1.25vw,24px)/1.3 DM,sans-serif;color:#dbe8e2}.sums li{padding:.42em 0;border-bottom:1px solid #baede226}.sums b{display:inline-block;min-width:3.4em;font-size:1.3em;color:var(--gold);font-variant-numeric:tabular-nums}
 .figures{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px;margin:18px 0 0}.figures div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:1px solid #baede240;padding-top:8px}.figures dd{margin:0;font:700 clamp(30px,3vw,58px)/1 DM,sans-serif;color:#fff;font-variant-numeric:tabular-nums}.figures div:nth-child(4) dd{color:var(--gold)}.figures dt{font:500 clamp(13px,1vw,19px)/1.25 DM,sans-serif;color:#cfe0d9;margin-top:5px}
+/* Inside the two language models. */
+#scene:is([data-stop="11"],[data-stop="13"],[data-stop="14"]) #story{width:min(38vw,760px)}
+.specs{width:min(100%,max(460px,32vw));border-collapse:collapse;margin:14px 0 0;font:500 clamp(14px,1.12vw,21px)/1.3 DM,sans-serif;color:#dbe8e2;font-variant-numeric:tabular-nums}.specs :is(th,td){padding:.34em 0;font-weight:500;text-align:left;border-bottom:1px solid #baede226}.specs :is(td,thead th){text-align:right;padding-left:.8em}.specs tbody td:nth-child(2){color:var(--gold);font-weight:700}.specs thead th{font-size:.88em;color:#a9c4bc}.specs thead th:nth-child(2){color:var(--gold)}

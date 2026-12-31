@@ -68,6 +68,10 @@ def run(folder):
                 cell = ((maps[i]-lo)/(hi-lo)).clip(0, 1)*255
                 atlas[s*CELL:(s+1)*CELL, k*CELL:(k+1)*CELL] = cv.resize(cell.round().astype(np.uint8), (CELL, CELL), interpolation=cv.INTER_NEAREST)
             stages.append(dict(side=side, maps=n, kept=best.tolist(), follows_pipe=follow[best].astype(float).round(3).tolist(), median_of_all=round(float(np.median(follow)), 3)))
+    count = lambda path: sum(v.numel() for v in torch.load(folder/path, weights_only=True).values())
+    network = dict(blocks=[len(s.blocks) for s in body.stages], filter=body.stages[0].blocks[0].conv_dw.weight.shape[-1],
+                   widens=body.stages[0].blocks[0].mlp.fc1.out_channels//body.stages[0].blocks[0].mlp.fc1.in_channels,
+                   cut=body.stem[0].kernel_size[0], learned_numbers=dict(pipe=count('runs/final/atto-both.pt'), crack=count('runs/crack/atto-crack-2.pt')))
     t = card['threshold']
     old = np.load(folder/'runs/final/subpipemini-scores.npz')
     first = json.loads((folder/'runs/final/atto.json').read_text())
@@ -79,7 +83,7 @@ def run(folder):
         scores=scores.astype(float).round(4).tolist(), people=truth.tolist(), people_key='1 pipe, 0 empty, -1 only partly pipe, not counted',
         marked=int((scores >= t).sum()), caught=int(((scores >= t) & (truth == 1)).sum()), pipe_tiles=int((truth == 1).sum()),
         mistakes=int(((scores >= t) & (truth == 0)).sum()), empty_tiles=int((truth == 0).sum()),
-        stages=stages, training_frames=card['training_frames'], recipe_on_held_back_footage=card['held_out_at_threshold'], note=card['accuracy_note'],
+        network=network, stages=stages, training_frames=card['training_frames'], recipe_on_held_back_footage=card['held_out_at_threshold'], note=card['accuracy_note'],
         slide_10_version=dict(weights_sha256=first['sha256']['atto.pt'], frames=len(y), pipe_tiles_caught=round(float((p & (y == 1)).sum()/(y == 1).sum()), 4),
                               empty_tiles_marked=round(float((p & (y == 0)).sum()/(y == 0).sum()), 4)),
         source='SubPipe by OceanScan-MST, doi 10.5281/zenodo.12666132, CC BY 4.0')

@@ -13,8 +13,9 @@ export const MODELS=[
 ];
 const LAYERS=12,HEADS=[4,3];   // the same in all three
 export const PARK=v(.7,-4.15,-14.2),FACING=-.5;   // where the rover waits, and which way it looks
-const ROOF=.9,DOOR=[.56,.46,-.35],SHAFT=.95,DOWN=3.6,LIFT=.056,UNIT=.46/768;
-const HUE=`vec3 hue(float h){return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}
+const ROOF=.9,DOOR=[.56,.46,-.35],SHAFT=.95,DOWN=3.6;
+export const LIFT=.056,UNIT=.46/768;
+export const HUE=`vec3 hue(float h){return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}
  vec3 neon(float h){vec3 c=hue(fract(h));return pow(mix(vec3(.5),c,.86),vec3(1.7));}`;
 const PASS='varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 
@@ -73,8 +74,9 @@ function tracks(){
  map.colorSpace=T.NoColorSpace;map.generateMipmaps=true;map.minFilter=T.LinearMipmapLinearFilter;return map
 }
 
-/* at: when the slide starts. leave: when the camera goes back up the shaft. */
-export function makeChip(scene,body,{at,leave}){
+/* at: when the slide starts. rest: when it is complete. leave: when the camera goes
+   back up the shaft, after the two diagrams. */
+export function makeChip(scene,body,{at,rest,leave}){
  const well=openRoof(body),clock={value:0},on={value:0};
  // The doors ride on the rover. Everything below the roof stays put, in the world.
  const doors=[-1,1].map(s=>{
@@ -183,8 +185,8 @@ export function makeChip(scene,body,{at,leave}){
  const quat=new T.Quaternion(),back=new T.Quaternion().setFromAxisAngle(v(0,1,0),-FACING),local=v(),aim=v();
 
  /* The way out is the way in, run backwards and faster. Then the doors close. */
- const REST=leave-at,ROOFTOP=4.3;
- const when=t=>t<=leave?t-at:REST-(REST-ROOFTOP)*ease(leave,leave+2.7,t)-1.05*ease(leave+3,leave+3.9,t);
+ const REST=rest-at,ROOFTOP=4.3;
+ const when=t=>t<=leave?Math.min(t-at,REST):REST-(REST-ROOFTOP)*ease(leave,leave+2.7,t)-1.05*ease(leave+3,leave+3.9,t);
  /* Where the camera is and what it looks at, once the slide has started. */
  function camera(t,cam,ratio,sway){
   if(t-at<=1.5)return 0;
@@ -197,7 +199,9 @@ export function makeChip(scene,body,{at,leave}){
    // The room looks the same way as the world, not the way the rover is parked.
    within:local.y<hole.y-.05}
  }
- function draw(t,time,cam){
+ // While a diagram is open the chip goes quiet, and that model's tower is part of the diagram.
+ const quiet=t=>ease(rest+.1,rest+1.1,t)*(1-ease(leave+.3,leave+1.2,t));
+ function draw(t,time,cam,taken=-1){
   const s=when(t);root.visible=s>0;doors.forEach(d=>{d.hinge.visible=s>0});
   if(s<=0){well.cut.value=0;return}
   clock.value=time;
@@ -211,16 +215,17 @@ export function makeChip(scene,body,{at,leave}){
   room.visible=below;room.rotation.y=-FACING;
   if(!below)return;
   quat.copy(back).multiply(cam.quaternion);
+  const hush=quiet(t);
   towers.forEach(({m,plates,plate,w,k})=>{
    const rise=ease(6.9+.22*k,8.9+.22*k,s);
-   plates.forEach((p,i)=>{p.position.y=.012+i*LIFT*rise;p.material.uniforms.seen.value=ease(6.4+.22*k+.07*i,7+.22*k+.07*i,s)});
+   plates.forEach((p,i)=>{p.position.y=.012+i*LIFT*rise;p.visible=k!==taken;p.material.uniforms.seen.value=ease(6.4+.22*k+.07*i,7+.22*k+.07*i,s)*(1-.85*hush)});
    const tall=.1+(LAYERS-1)*LIFT*rise,front=m.at[1]>0;
    plate.position.set(m.at[0],front?.1:tall+.17,m.at[1]+(front?.62:0));
    plate.scale.setScalar(front?.82:.95);
    plate.quaternion.copy(cam.quaternion);
-   plate.material.opacity=ease(8.2+.16*k,8.8+.16*k,s)
+   plate.material.opacity=ease(8.2+.16*k,8.8+.16*k,s)*(1-hush)
   });
-  band.material.uniforms.seen.value=ease(8,9,s);pick.material.opacity=ease(8.6,9.3,s)
+  band.material.uniforms.seen.value=ease(8,9,s)*(1-hush);pick.material.opacity=ease(8.6,9.3,s)*(1-hush)
  }
- return {draw,camera,when,hole,room}
+ return {draw,camera,when,hole,room,floor:hole.clone().add(v(0,-DOWN,0))}
 }

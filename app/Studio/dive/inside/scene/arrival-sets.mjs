@@ -1,4 +1,4 @@
-/* Every dataset the project used, for the hologram on slide 15 and its Evidence sheet.
+/* Every dataset the project used, for the hologram on slide 18 and its Evidence sheet.
    The size is what we used, which can be less than what was published.
    name, size, unit, what it was for, how it was split, where it comes from, link, terms */
 export const GROUPS=[
