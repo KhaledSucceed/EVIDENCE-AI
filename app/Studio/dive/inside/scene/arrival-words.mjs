@@ -15,7 +15,7 @@ const PARTS=[['حسن','Requested',MINT,0,1.02],['الصورة','Target',BLUE,1,
 const half=[2.05,.98],NOT=3,WIDE=3.9,TALL=.62,GAP=.045,ROW=-.5,SAY=.52;
 const ARABIC='"Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif';
 export const PASS='varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
-const HOLO=`float beam(vec2 q,float clock,float n){return .86+.14*sin(q.y*n-clock*5.)+.05*sin(clock*23.);}`;
+export const HOLO=`float beam(vec2 q,float clock,float n){return .86+.14*sin(q.y*n-clock*5.)+.05*sin(clock*23.);}`;
 export const SPAN={out:2.7,fire:4.2,fall:5.1,read:6.1,each:.6,cross:10.75,end:12};
 
 /* The pieces both holograms are made of. */

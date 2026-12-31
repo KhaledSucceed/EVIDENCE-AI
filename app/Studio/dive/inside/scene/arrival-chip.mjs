@@ -201,7 +201,7 @@ export function makeChip(scene,body,{at,leave}){
   const s=when(t);root.visible=s>0;doors.forEach(d=>{d.hinge.visible=s>0});
   if(s<=0){well.cut.value=0;return}
   clock.value=time;
-  const open=ease(3.3,4.7,s),below=cam.position.y<hole.y-.02,depth=hole.y-cam.position.y;
+  const open=ease(3.3,4.7,s),below=open>.001&&cam.position.y<hole.y-.02,depth=hole.y-cam.position.y;
   doors.forEach(d=>{d.hinge.rotation.z=-d.s*open*1.95});
   body.updateWorldMatrix(true,false);well.toBody.value.copy(body.matrixWorld).invert();well.cut.value=open>.001?1:0;
   on.value=ease(3.3,4.5,s);

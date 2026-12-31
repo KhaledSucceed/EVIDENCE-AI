@@ -22,7 +22,7 @@ Saved records, function indexes and speaking cues use the short names `DIP/`, `N
 ```text
 EVIDENCE-AI
 ├── index.html              Opens the story, or the full journey and course presentations
-├── story.html              The 14-slide story behind the four tabs
+├── story.html              The 16-slide story behind the four tabs
 ├── DEFENSE.html            Find your part and rehearse it
 ├── REPORT.html             NLP technical report
 ├── app/
@@ -50,7 +50,7 @@ These files are in `app/Studio/dive/inside/`. Start with the one that matches yo
 | --- | --- | --- |
 | 🧭 Route and data | Stops, data loading, hash checks and in-browser inference | [route.mjs](../app/Studio/dive/inside/core/route.mjs) · [replay-bank.mjs](../app/Studio/dive/inside/scene/replay-bank.mjs) · [browser-inference.mjs](../app/Studio/dive/inside/scene/browser-inference.mjs) |
 | 🎥 3D scene | Camera, renderer and optics | [cinema.mjs](../app/Studio/dive/inside/scene/cinema.mjs) · [optical.mjs](../app/Studio/dive/inside/scene/optical.mjs) |
-| 📦 Story | The 14 slides | [arrival.mjs](../app/Studio/dive/inside/scene/arrival.mjs) · [arrival-scene.mjs](../app/Studio/dive/inside/scene/arrival-scene.mjs) |
+| 📦 Story | The 16 slides | [arrival.mjs](../app/Studio/dive/inside/scene/arrival.mjs) · [arrival-scene.mjs](../app/Studio/dive/inside/scene/arrival-scene.mjs) |
 | 🚙 Journey | The 35-stop review | [review.mjs](../app/Studio/dive/inside/review.mjs) · [reading-room.mjs](../app/Studio/dive/inside/story/reading-room.mjs) |
 | 🎤 Presenting | Course talks, speaker times and question practice | [seminar.mjs](../app/Studio/dive/inside/scene/seminar.mjs) · [presenter-desk.mjs](../app/Studio/dive/inside/scene/presenter-desk.mjs) · [practice.js](../app/Studio/dive/inside/scene/practice.js) |
 | 🧪 Labs | Hands-on labs and the Transformer player | [lab-entry.mjs](../app/Studio/dive/inside/scene/lab-entry.mjs) · [ground.mjs](../app/Studio/dive/inside/scene/ground.mjs) |

@@ -1,5 +1,7 @@
-/* Fourteen stops on one continuous shot. The shot is a function of t alone, so Next
+/* Sixteen stops on one continuous shot. The shot is a function of t alone, so Next
    plays it, Back runs the same frames in reverse, and ?at=1.2 holds a frame. */
+import {GROUPS,total} from './arrival-sets.mjs';
+import STATS from './arrival-stats.mjs';
 const by=id=>document.getElementById(id);
 const body=document.body,scene=by('scene'),canvas=by('lens'),drawer=by('drawer');
 const query=new URLSearchParams(location.search);
@@ -25,6 +27,9 @@ const scores=()=>{
  const top=[1,2,3,4].map(k=>Math.max(...SETUPS.map(r=>r[k])));
  return `<table class="scores"><thead><tr>${['Setup','Existing test','New wording','Published English','“Not” in directions','8-bit size'].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${SETUPS.map((r,i)=>`<tr${i===5?' class="won"':''}><th scope="row">${r[0].replace(' + ','<br>+ ')}</th>${r.slice(1).map((x,k)=>`<td>${k>3?x.replace(' ','&nbsp;'):x===top[k]?`<b>${x}%</b>`:x+'%'}</td>`).join('')}</tr>`).join('')}</tbody></table>`
 };
+const SETS=GROUPS.reduce((n,g)=>n+g.sets.length,0);
+/* The development numbers, as tools/story_stats.py counted them. */
+const figures=()=>`<dl class="figures">${[[STATS.commits,'commits'],[STATS.pushes,'pushes'],[STATS.pulls,'pull requests'],[STATS.merged,'merged'],[STATS.branches,'branches']].map(([n,what])=>`<div><dt>${what}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
 const stops=[
  {chapter:'The box',title:'We wanted to think <br>a little bit <br><em>outside the box.</em>',name:'The box',
   controls:next(1,'Open the box')},
@@ -84,13 +89,21 @@ const stops=[
  {chapter:'NLP · Two actions',title:'Two actions, <br><em>one sentence.</em>',name:'Two actions, one sentence',
   line:'One pipe to inspect, one to leave alone. Reading each word alone, it forbids both. Our tagger also looks at the role before each word, and gets both right.',
   more:bench('Requests with a “do” and a “don’t” <i>read fully right, of 65</i>',['Attention model',3/65,'3'],['Each word alone',20/65,'20'],['Our tagger',1,'65'])+'<p class="sum">Across all 84 test requests, our tagger read 78 fully right. With unfamiliar wording, it read only 5 of 36.</p>',
-  controls:'<button type="button" class="primary" data-sheet="evidence">How did we test it? ↗</button><button type="button" data-replay>Read it again ↺</button>'}
+  controls:next(14,'See all the data')+'<button type="button" data-sheet="evidence">How did we test it? ↗</button><button type="button" data-replay>Read it again ↺</button>'},
+ {chapter:'Project · Datasets',title:'The data <br><em>behind it.</em>',name:'The datasets',
+  line:`${SETS} datasets. Ten are public, seven we wrote ourselves, and one is the team’s own photo archive.`,
+  more:`<ul class="sums">${GROUPS.map(g=>`<li><b>${total(g).toLocaleString('en-GB')}</b> ${g.unit} ${g.name==='NLP'?'for NLP':g.name==='Sensors'?'from sensors':'for '+g.name.toLowerCase()}</li>`).join('')}</ul>`,
+  controls:next(15,'How it was built')+'<button type="button" data-sheet="evidence">Sources and splits ↗</button><button type="button" data-replay>Show again ↺</button>'},
+ {chapter:'Project · Development',title:'How it <br><em>was built.</em>',name:'Development in numbers',
+  line:'Our GitHub repository in numbers. Each block is one commit, and gold marks a merged pull request.',
+  more:figures(),
+  controls:'<button type="button" class="primary" data-sheet="evidence">How did we count? ↗</button><button type="button" data-replay>Build it again ↺</button>'}
 ];
 const LAST=stops.length-1,FILTERS=['colour','median','sharpen','edges','merge4','crack','inside'];
-const DWELL=[1.5,2.5,8,5,7,7,7,8,7,9,12,11,12,0];          // seconds to read each stop while Play runs
-/* The four sections, one for each tab: first slide, address, name. */
-const PARTS=[[0,'','Journey'],[3,'#dip','Digital image processing'],[9,'#nn','Neural networks'],[11,'#nlp','Natural language processing']],
- SIZE=PARTS.map(([start],i)=>(PARTS[i+1]?.[0]??stops.length)-start),TABS=[...by('routes').querySelectorAll('a')].slice(0,PARTS.length);
+const DWELL=[1.5,2.5,8,5,7,7,7,8,7,9,12,11,12,14,0];          // seconds to read each stop while Play runs
+/* The sections: first slide, address, name. The first four each have a tab. */
+const PARTS=[[0,'','Journey'],[3,'#dip','Digital image processing'],[9,'#nn','Neural networks'],[11,'#nlp','Natural language processing'],[14,'#project','Project']],
+ SIZE=PARTS.map(([start],i)=>(PARTS[i+1]?.[0]??stops.length)-start),TABS=[...by('routes').querySelectorAll('a')].slice(0,4);
 const asked=()=>PARTS.find(([,hash])=>hash===location.hash)?.[0]??0;
 const two=n=>String(n).padStart(2,'0');
 let film=null,reading=false,shown=-1;
@@ -114,8 +127,8 @@ function write(i){
 }
 function still(i){
  const pic=by('still'),raw=by('raw'),k=i>10?-1:i-4;
- pic.src=i===13?ART+'pair.webp':i===12?ART+'words.webp':i===11?ART+'chip.webp':i<3?ART+'rover.webp':PICS+(k<0?'original':FILTERS[k])+'.webp';
- pic.alt=i===13?'The rover throws a hologram of the request. Its first half lights pipe A, which has a tick. Its second half lights pipe B, which has a red X':i===12?'The rover throws a hologram of an Arabic request. Seven parts each have a role, and a red X covers the part that means not':i===11?'A glowing chip with three stacks of glass plates, one stack for each language model':i<3?'Six-wheeled concept inspection rover':i===9?'The crack as Model 2 marked it':i===10?'One map from each of the four stages. The squares get bigger and the pipe gets clearer':'Cracked concrete under water'+(k<0?', before any filter':', after: '+stops[i].name);
+ pic.src=i===15?ART+'build.webp':i===14?ART+'data.webp':i===13?ART+'pair.webp':i===12?ART+'words.webp':i===11?ART+'chip.webp':i<3?ART+'rover.webp':PICS+(k<0?'original':FILTERS[k])+'.webp';
+ pic.alt=i===15?'A staircase of blocks climbs around the rover, one block for each commit, with gold blocks where a pull request was merged':i===14?'Three glass sheets list the datasets for image processing, NLP and sensors':i===13?'The rover throws a hologram of the request. Its first half lights pipe A, which has a tick. Its second half lights pipe B, which has a red X':i===12?'The rover throws a hologram of an Arabic request. Seven parts each have a role, and a red X covers the part that means not':i===11?'A glowing chip with three stacks of glass plates, one stack for each language model':i<3?'Six-wheeled concept inspection rover':i===9?'The crack as Model 2 marked it':i===10?'One map from each of the four stages. The squares get bigger and the pipe gets clearer':'Cracked concrete under water'+(k<0?', before any filter':', after: '+stops[i].name);
  raw.src=PICS+(i===10?'pipe':i===9?'merge3':'original')+'.webp';raw.alt=i===10?'A pipe on the sand under water':'Cracked concrete under water, '+(i===9?'filtered':'before any filter');
  pic.hidden=!i;raw.hidden=k<0
 }
@@ -229,6 +242,17 @@ function evidence(){
  if(want<3)open('What is real here',`<h2>This part is <em>drawn.</em></h2>
  <p>The box, the water and the rover are a 3D illustration. The rover is a concept, and it has not been tested underwater.</p>
  <p>The measurements come later, from three separate course experiments.</p><p><a href="./REPORT.html">Read the report</a></p>`);
+ else if(want===15)open('What is real here',`<h2>Counted from <em>GitHub.</em></h2>
+ <p>The staircase holds all ${STATS.commits} commits, oldest at the bottom. The ${STATS.merged} gold blocks are where a pull request was merged. We counted before these two project slides were merged, so the numbers have grown since.</p>
+ <h3>What each number means</h3>
+ <p><b>Pushes</b> are the push entries in GitHub’s activity log, on every branch. A merge or a new branch has its own entry and is not counted as a push. <b>Commits</b> are those on the main branch, with merge commits included.</p>
+ <p>Work from before the public repository was created is not in these numbers.</p>
+ <p><a href="https://github.com/KhaledSucceed/EVIDENCE-AI/pulls?q=is%3Apr">See the pull requests</a></p>`);
+ else if(want===14)open('What is real here',`<h2>${SETS} datasets, <em>three subjects.</em></h2>
+ <p>The numbers say how much of each dataset we used, which can be less than what was published.</p>
+ ${GROUPS.map(g=>`<h3>${g.name}</h3><table><thead><tr><th scope="col">Dataset</th><th scope="col">Used</th><th scope="col">How it was split</th><th scope="col">Source</th></tr></thead><tbody>${g.sets.map(([name,n,each,,split,from,link,terms])=>`<tr><td><b>${name}</b></td><td>${n.toLocaleString('en-GB')} ${each}</td><td>${split}</td><td>${link?`<a href="${link}">${from}</a>`:from}${terms?`<br>${terms}`:''}</td></tr>`).join('')}</tbody></table>`).join('')}
+ <p>The project’s own language examples were written with help from AI tools, so they are not real operator speech. The two ConvNeXt-Atto models and the three language models also started from weights that other people had trained on much larger data.</p>
+ <p><a href="./DATA.md">Read the data register</a></p>`);
  else if(want===13)open('What is real here',`<h2>One to do, <em>one to leave.</em></h2>
  <p>The rover, the hologram, the pipes, the tick and the X are drawn. The parts and their roles are what our current tagger returned for “Inspect pipe A but do not inspect pipe B”. This exact sentence is not one of the test requests. Nothing was sent to a rover.</p>
  <table><thead><tr><th scope="col">Word</th><th scope="col">Each word alone</th><th scope="col">Our tagger</th></tr></thead><tbody>

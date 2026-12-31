@@ -94,12 +94,14 @@ export function makePair(scene,{at}){
   panel.quaternion.copy(spinY).multiply(flat);panel.updateMatrix();signs.forEach(g=>g.quaternion.copy(panel.quaternion));reach(panel,half)
  }
  function draw(t,time,ratio){
-  const s=t-at;root.visible=s>.3;if(!root.visible)return;
+  const s=t-at;root.visible=s>.3&&s<PAIR.end+2;if(!root.visible)return;
   clock.value=time;face(ratio);
-  const fire=ease(PAIR.fire,PAIR.fire+.8,s);
-  fan.material.uniforms.seen.value=fire;spark.material.opacity=.85*ease(PAIR.fire-.35,PAIR.fire+.1,s)*(.9+.1*Math.sin(time*9));
-  sheet.material.uniforms.seen.value=ease(PAIR.fire+.3,PAIR.fire+.9,s);
-  say.material.uniforms.seen.value=ease(PAIR.fire+.4,PAIR.fire+1.3,s);
+  // On the next slide the hologram goes out and the pipes sink back.
+  const stay=1-ease(PAIR.end+.05,PAIR.end+.75,s);
+  const fire=stay*ease(PAIR.fire,PAIR.fire+.8,s);
+  fan.material.uniforms.seen.value=fire;spark.material.opacity=.85*stay*ease(PAIR.fire-.35,PAIR.fire+.1,s)*(.9+.1*Math.sin(time*9));
+  sheet.material.uniforms.seen.value=stay*ease(PAIR.fire+.3,PAIR.fire+.9,s);
+  say.material.uniforms.seen.value=stay*ease(PAIR.fire+.4,PAIR.fire+1.3,s);
   let n=0;for(let i=1;i<PARTS.length;i++){const q=PAIR.read+PAIR.each*i;n+=ease(q-.2,q+.1,s)}
   const spot=Math.min(PARTS.length-1,Math.floor(n)),px=mix(slots[spot],slots[Math.min(PARTS.length-1,spot+1)],n-spot);
   const shown=ease(PAIR.read-.35,PAIR.read,s)*(1-ease(PAIR.part-.5,PAIR.part-.2,s)),apart=ease(PAIR.part,PAIR.part+.8,s);
@@ -107,22 +109,22 @@ export function makePair(scene,{at}){
    const u=m.material.uniforms,go=ease(PAIR.fall+.05*i,PAIR.fall+.6+.05*i,s),q=PAIR.read+PAIR.each*i,side=PARTS[i][4];
    m.position.set(mix(mix(from[i],slots[i],go),homes[i],apart),mix(SAY-.12,ROW,go),0);m.scale.setScalar(mix(.35,1,go));
    // "but do" joins the halves and belongs to neither.
-   u.seen.value=ease(.05,.7,go)*(side<0?1-ease(0,.6,apart):1);u.said.value=ease(q-.05,q+.2,s);
+   u.seen.value=stay*ease(.05,.7,go)*(side<0?1-ease(0,.6,apart):1);u.said.value=ease(q-.05,q+.2,s);
    u.lit.value=Math.max(Math.max(0,1-Math.abs(px-slots[i])/(widths[i]*.6))*shown,side<0?0:.6*ease(PAIR.light+.3*side,PAIR.light+.5+.3*side,s))
   });
   show(shown);arrow.position.set(px,ROW+TALL/2+.03+.022*Math.sin(time*2.6)+.2*(1-shown),.02);
   // The pipes come up out of the sand while the camera moves back.
-  const up=ease(.4,2.2,s);
+  const up=ease(.4,2.2,s),sink=ease(PAIR.end+.1,PAIR.end+1.7,s);
   pipes.forEach(({g,steel},i)=>{
-   g.position.y=DROP-3.6*(1-ease(.4+.2*i,2.2+.2*i,s));
-   const on=ease(PAIR.light+.35,PAIR.light+1,s);
+   g.position.y=DROP-3.6*(1-ease(.4+.2*i,2.2+.2*i,s)*(1-sink));
+   const on=stay*ease(PAIR.light+.35,PAIR.light+1,s);
    steel.emissive.copy(lit);steel.emissiveIntensity=i?0:on*(.2+.04*Math.sin(time*2.4))
   });
-  falls.forEach((m,i)=>{m.material.uniforms.seen.value=ease(PAIR.light+.3*i,PAIR.light+.8+.3*i,s)});
-  const look=ease(PAIR.light+.6,PAIR.light+.9,s)*up;
+  falls.forEach((m,i)=>{m.material.uniforms.seen.value=stay*ease(PAIR.light+.3*i,PAIR.light+.8+.3*i,s)});
+  const look=stay*ease(PAIR.light+.6,PAIR.light+.9,s)*up;
   hoop.visible=look>.002;hoop.material.opacity=.9*look;hoop.position.x=AT[0]+Math.sin(time*1.1)*LONG*.42;
-  tick[0].material.uniforms.drawn.value=ease(PAIR.verdict,PAIR.verdict+.2,s);tick[1].material.uniforms.drawn.value=ease(PAIR.verdict+.2,PAIR.verdict+.5,s);
-  cross[0].material.uniforms.drawn.value=ease(PAIR.verdict+.45,PAIR.verdict+.75,s);cross[1].material.uniforms.drawn.value=ease(PAIR.verdict+.8,PAIR.verdict+1.1,s)
+  tick[0].material.uniforms.drawn.value=stay*ease(PAIR.verdict,PAIR.verdict+.2,s);tick[1].material.uniforms.drawn.value=stay*ease(PAIR.verdict+.2,PAIR.verdict+.5,s);
+  cross[0].material.uniforms.drawn.value=stay*ease(PAIR.verdict+.45,PAIR.verdict+.75,s);cross[1].material.uniforms.drawn.value=stay*ease(PAIR.verdict+.8,PAIR.verdict+1.1,s)
  }
  return {draw,view}
 }
