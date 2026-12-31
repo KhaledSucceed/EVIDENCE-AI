@@ -48,3 +48,6 @@ fitted.json
 !/materials/CP61/Presentation.pptx
 !/materials/CP61/Submission.pdf
 !/materials/CP61/Talk.pdf
+
+# Course notebooks and their PDF copies.
+!/notebooks/*.pdf
