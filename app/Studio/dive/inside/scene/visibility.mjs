@@ -91,7 +91,7 @@ export async function start(){
  let timer,revision=0,request=0,stepHeight=0,drag=null,adjusting=false;
  document.title='Underwater visibility · CSE281';
  scene.setAttribute('aria-label','Underwater visibility · Digital Image Processing');
- document.querySelector('#routes a[href="?present=CSE281"]')?.setAttribute('aria-current','page');
+ document.querySelector('#routes a[href$="#dip"]')?.setAttribute('aria-current','page');
  $('list').title='Chapters and speakers (M)';
  $('list').setAttribute('aria-label','Chapters and speakers');
  $('proof').title='Recorded values, lecture pages and source (E)';

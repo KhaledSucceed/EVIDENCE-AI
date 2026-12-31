@@ -17,7 +17,9 @@ body{overflow:hidden}
 .legend61{position:absolute;display:flex;align-items:flex-end;gap:15px;right:var(--rim);bottom:calc(var(--bottom) + clamp(24px,3vh,68px));color:#dbe8e2;font:500 clamp(13px,1.1vw,22px)/1.4 DM,sans-serif;letter-spacing:-.028em;text-align:right;text-shadow:0 1px 5px #000;pointer-events:none}
 .legend61 strong{font:500 .77em/1.2 DM,sans-serif;color:#baede2;letter-spacing:.11em;text-transform:uppercase}
 .legend61 i{width:19px;height:19px;border-left:1px solid #c1efdeaa;border-bottom:1px solid #c1efdeaa;transform:translateY(-5px)}
-#tape span{transition:transform .5s;transform:scaleX(.5)}
+/* One piece of the line for each section. */
+#tape{display:flex;gap:10px;background:none}#tape i{position:relative;background:#d6fdf352}
+#tape span{transition:transform .5s;transform:scaleX(0)}
 #plain{position:fixed;z-index:9;left:var(--rim);bottom:calc(var(--bottom) + 24px);color:var(--muted)}#plain a{color:var(--aqua)}
 #still{position:absolute;z-index:-4;right:0;top:50%;width:62vw;transform:translateY(-50%)}
 @media(max-width:700px){
@@ -63,3 +65,8 @@ body{overflow:hidden}
 .scores thead th{font-size:.86em;color:#a9c4bc;vertical-align:bottom}.scores td:last-child{white-space:nowrap;color:#a9c4bc}.scores b{color:#fff;font-weight:700}.scores .won :is(th,td){background:#ffd9a01f;color:var(--gold);font-weight:700}.scores .won b{color:var(--gold)}
 #paper table{border-collapse:collapse;margin:14px 0}#paper :is(th,td){text-align:left;padding:7px 34px 7px 0;border-bottom:1px solid #baede233}#paper td+td{font-variant-numeric:tabular-nums}
 .reading [data-replay]{display:none}@media(prefers-reduced-motion:reduce){[data-replay]{display:none}}
+/* Small desktop screens: keep the table and its three buttons above the progress line. */
+@media(min-width:701px) and (max-width:1200px) and (min-aspect-ratio:1/1){
+ #scene[data-stop="11"] .scores{font-size:12px;margin-top:8px}#scene[data-stop="11"] .scores :is(th,td){padding:.3em 0 .3em .4em}#scene[data-stop="11"] .scores tbody th{white-space:nowrap}
+ #scene[data-stop="11"] #interaction{gap:7px;margin-top:10px}#scene[data-stop="11"] #interaction button{padding:9px 12px;font-size:13px;min-height:40px}
+}

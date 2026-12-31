@@ -53,7 +53,7 @@ export async function start(){
  document.title=language?'Read it back · AIE241':'The wrong turn · AIE231';
  document.documentElement.classList.toggle('ss-quiet',s.reduced);
  scene.setAttribute('aria-label',document.title);
- by('routes').querySelector('a[href="?present='+course+'"]')?.setAttribute('aria-current','page');
+ by('routes').querySelector(course==='AIE231'?'a[href$="#nn"]':'a[href$="#nlp"]')?.setAttribute('aria-current','page');
  by('lens').hidden=by('shade').hidden=by('markers').hidden=true;
  const external=scene.querySelector('.external');if(external)external.hidden=true;
  by('list').title='Chapters and speakers (M)';by('list').setAttribute('aria-label','Chapters and speakers');
@@ -272,7 +272,7 @@ export async function start(){
       <div class="tools">
        ${language?press('contrast','Compare 36 pairs'):press('briefing','Project brief')}${press('notes','Notes · T')}${press('speaker','Presenters · P')}${press('proof','Code · E')}${press('quiet',s.reduced?'Enable motion':'Reduce motion')}${press('reset','Reset this chapter')}</div>
       ${language?'<div class="tools">'+press('lab','Request lab')+press('frame','Inspect tile scores')+'</div>':''}
-      ${offline?'<p>Offline replay. New inputs require studio.py.</p>':`<p><a href="${study}">Earlier ${language?15:10}-stop study ↗</a> · <a href="./">35-stop journey ↗</a> · <a href="./DEFENSE.html">All presenters ↗</a>${language?' · <a href="./REPORT.html">Technical report ↗</a>':''}</p>`}
+      ${offline?'<p>Offline replay. New inputs require studio.py.</p>':`<p><a href="${study}">Earlier ${language?15:10}-stop study ↗</a> · <a href="./?edition=full">35-stop journey ↗</a> · <a href="./DEFENSE.html">All presenters ↗</a>${language?' · <a href="./REPORT.html">Technical report ↗</a>':''}</p>`}
       <p class="meta">Use arrow keys, scroll or swipe. ${solo?'Space times one speaker.':'Space starts the timed run.'} Esc returns to the scene. The five-minute duration is a rehearsal target.</p>`,k);
      return
    }

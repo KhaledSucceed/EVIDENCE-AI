@@ -26,67 +26,71 @@ const scores=()=>{
  return `<table class="scores"><thead><tr>${['Setup','Existing test','New wording','Published English','“Not” in directions','8-bit size'].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${SETUPS.map((r,i)=>`<tr${i===5?' class="won"':''}><th scope="row">${r[0].replace(' + ','<br>+ ')}</th>${r.slice(1).map((x,k)=>`<td>${k>3?x.replace(' ','&nbsp;'):x===top[k]?`<b>${x}%</b>`:x+'%'}</td>`).join('')}</tr>`).join('')}</tbody></table>`
 };
 const stops=[
- {chapter:'01 / The box',title:'We wanted to think <br>a little bit <br><em>outside the box.</em>',name:'The box',
+ {chapter:'The box',title:'We wanted to think <br>a little bit <br><em>outside the box.</em>',name:'The box',
   place:'Floating box',controls:next(1,'Open the box')},
- {chapter:'02 / The robot',title:'Meet <em>Evidence-AI.</em>',name:'Meet Evidence-AI',
+ {chapter:'The robot',title:'Meet <em>Evidence-AI.</em>',name:'Meet Evidence-AI',
   line:'An inspection robot concept.',place:'Concept rover',controls:next(2,'What is it?')},
- {chapter:'03 / The idea',title:'What’s <br><em>Evidence-AI?</em>',name:'What’s Evidence-AI?',
+ {chapter:'The idea',title:'What’s <br><em>Evidence-AI?</em>',name:'What’s Evidence-AI?',
   line:'A student project with one question: when should you believe a machine? We imagined an underwater inspection robot, then ran three separate experiments.',
   more:'<ul class="senses"><li><b>See</b>underwater pictures</li><li><b>Move</b>distance sensors</li><li><b>Listen</b>typed instructions</li></ul>',
   place:'Concept rover',controls:next(3,'How it sees')},
- {chapter:'04 / Digital image processing',title:'First, it has <br><em>to see.</em>',name:'First, it has to see',
+ {chapter:'DIP · Digital image processing',title:'First, it has <br><em>to see.</em>',name:'First, it has to see',
   line:'Water changes colours and blurs detail. These are four of the filters we tested.',
   place:PHOTO,credit:CREDIT,controls:next(4,'Start with colour')},
- {chapter:'Filter 1 of 4',title:'<em>Colour.</em>',name:'Colour',
+ {chapter:'DIP · Filter 1 of 4',title:'<em>Colour.</em>',name:'Colour',
   method:['Linear point operation','red × 1.5 − 10, green × 1.2 − 20, blue × 1.2 − 40'],
   rule:'<i>g</i> = <i>P</i> · <i>f</i> + <i>L</i>',
   line:'Brightness and contrast, set for each colour.',
   more:pixels('colour',[250,165],'red 128','red 182')+'<p class="sum">128 × 1.5 − 10 = 182</p>',
   place:PHOTO,credit:CREDIT,controls:next(5,'Next: median')},
- {chapter:'Filter 2 of 4',title:'<em>Median.</em>',name:'Median',
+ {chapter:'DIP · Filter 2 of 4',title:'<em>Median.</em>',name:'Median',
   method:['Median filter','3 × 3 window'],
   rule:'<i>g</i> = middle of the sorted 3 × 3',
   line:'Sort nine neighbours and keep the fifth.',
   more:pixels('median',[319,164],'60','57')+'<p class="sum">56 56 56 57 <b>57</b> 58 58 58 60</p>',
   place:PHOTO,credit:CREDIT,controls:next(6,'Next: sharpen')},
- {chapter:'Filter 3 of 4',title:'<em>Sharpen.</em>',name:'Sharpen',
+ {chapter:'DIP · Filter 3 of 4',title:'<em>Sharpen.</em>',name:'Sharpen',
   method:['Unsharp masking','5 × 5 Gaussian blur, k = 0.5'],
   rule:'<i>g</i> = <i>f</i> + <i>k</i> (<i>f</i> − <i class="bar">f</i>)',
   line:'Find what blurring removes, then add some of it back.',
   more:pixels('sharpen',[313,155],'104','108')+'<p class="sum">104 + 0.5 × (104 − 97) = 107.5, stored as 108</p>',
   place:PHOTO,credit:CREDIT,controls:next(7,'Next: edges')},
- {chapter:'Filter 4 of 4',title:'<em>Edges.</em>',name:'Edges',
+ {chapter:'DIP · Filter 4 of 4',title:'<em>Edges.</em>',name:'Edges',
   method:['Canny edge detector','5 × 5 Gaussian blur (σ = 1.4), thresholds 49 and 98'],
   rule:'<i>G</i> = √(<i>G<sub>x</sub></i>² + <i>G<sub>y</sub></i>²) <small>≈ |<i>G<sub>x</sub></i>| + |<i>G<sub>y</sub></i>|, used here</small>',
   line:'Smooth, measure the change, thin the lines. Keep strong edges and any weak ones joined to them.',
   more:pixels('edges',[315,155],'','')+'<p class="sum">|−52| + |−78| = 130, above 98, so it is a strong edge</p>',
   place:PHOTO,credit:CREDIT,controls:next(8,'Put them together')},
- {chapter:'All four',title:'All <em>together.</em>',name:'All together',
+ {chapter:'DIP · All four filters',title:'All <em>together.</em>',name:'All together',
   line:'Point operation, median, then unsharp masking, with Canny edges drawn on top.',
   more:'<p class="ask">Does a nicer picture give a better answer? <b>Not always.</b></p>',
   place:'Combined for this demonstration',credit:'Photo: '+CREDIT,controls:next(9,'Can a model find the crack?')+'<button type="button" data-sheet="evidence">See the results ↗</button>'},
- {chapter:'Two ConvNeXt-Atto models',title:'Find it, then <br><em>trace it.</em>',name:'Two models look',
+ {chapter:'NN · Two ConvNeXt-Atto models',title:'Find it, then <br><em>trace it.</em>',name:'Two models look',
   line:'Model 1 scores 64 tiles for pipe. Model 2 labels every pixel: crack or not.',
   more:masks()+'<p class="ask">On this photo, they overlap by <b>80%</b>.</p><p class="sum">No pipe here, so Model 1’s 3 marked tiles are mistakes.</p>',
   place:'Real model results',credit:'Photo: '+CREDIT,controls:next(10,'Look inside')+'<button type="button" data-sheet="evidence">How well does it work? ↗</button><button type="button" data-replay>Scan again ↺</button>'},
- {chapter:'Inside the pipe model',title:'Nobody drew <br><em>these filters.</em>',name:'Inside the network',
+ {chapter:'NN · Inside the pipe model',title:'Nobody drew <br><em>these filters.</em>',name:'Inside the network',
   line:'The network learned them from labelled photos. Stage by stage the squares get bigger, until the pipe stands out from the sand.',
   more:'<p class="ask">Here it marked <b>16 of 18</b> pipe tiles, and one empty tile by mistake.</p><p class="sum">It trained on this same footage, so this is not a test.</p>'+bench('In a fair test <i>average precision, out of 1</i>',['Previous neural net',.265,'0.26'],['ConvNeXt-Atto ✓',.598,'0.60']),
   place:'Real pipe photo and layer values',credit:'SubPipe, OceanScan-MST · CC BY 4.0',controls:next(11,'Now the words')+'<button type="button" data-sheet="evidence">What are we seeing? ↗</button><button type="button" data-replay>Fly again ↺</button>'},
- {chapter:'Natural language processing',title:'Now it has <em>to listen.</em>',name:'The language chip',
+ {chapter:'NLP · Three transformers',title:'Now it has <em>to listen.</em>',name:'The language chip',
   line:'We trained three transformers and tried them in pairs.',
   more:scores()+'<p class="sum">We picked MARBERTv2 for Arabic with e5-small for English. The current tagger still runs the demo.</p>',
   place:'Each plate is one layer, each cell one attention head',credit:'Chip is drawn, model sizes are real',controls:next(12,'Give it a request')+'<button type="button" data-sheet="evidence">How did we test them? ↗</button><button type="button" data-replay>Go in again ↺</button>'},
- {chapter:'Natural language processing',title:'Inside <br><em>one word.</em>',name:'Inside one word',
+ {chapter:'NLP · One Arabic request',title:'Inside <br><em>one word.</em>',name:'Inside one word',
   line:'The request says: “Improve the image, and don’t follow the wall.” In Egyptian Arabic, that “don’t” hides inside one word.',
   more:bench('Requests with a hidden “not” <i>read fully right, of 18</i>',['Word left whole',0,'0'],['Word split first',1,'18'])+'<p class="sum">Across all 48 Egyptian test requests, it read 45 fully right.</p>',
   place:'Parts and roles are our tagger’s real output',credit:'Hologram is drawn',controls:'<button type="button" class="primary" data-sheet="evidence">How does it read this? ↗</button><button type="button" data-replay>Read it again ↺</button>'}
 ];
 const LAST=stops.length-1,FILTERS=['colour','median','sharpen','edges','merge4','crack','inside'];
 const DWELL=[1.5,2.5,8,5,7,7,7,8,7,9,12,11,0];           // seconds to read each stop while Play runs
+/* The four sections, one for each tab: first slide, address, name. */
+const PARTS=[[0,'','Journey'],[3,'#dip','Digital image processing'],[9,'#nn','Neural networks'],[11,'#nlp','Natural language processing']],
+ SIZE=PARTS.map(([start],i)=>(PARTS[i+1]?.[0]??stops.length)-start),TABS=[...by('routes').querySelectorAll('a')].slice(0,PARTS.length);
+const asked=()=>PARTS.find(([,hash])=>hash===location.hash)?.[0]??0;
 const two=n=>String(n).padStart(2,'0');
 let film=null,reading=false,shown=-1;
-let t=0,want=0,clock=0,last=0,raf=0,dirty=true,swap=0,auto=false,rest=0,pace=1;
+let t=0,want=asked(),clock=0,last=0,raf=0,dirty=true,swap=0,auto=false,rest=0,pace=1;
 const held=query.has('at')?Math.max(0,Number(query.get('at'))||0):null;
 const when=i=>film?film.stops[i]:i;
 
@@ -118,7 +122,10 @@ function mark(){
  if(!moving)write(want);
  if(scene.dataset.state!==state)scene.dataset.state=state;
  by('count').textContent=two(want+1)+' / '+two(stops.length);
- by('tape').firstElementChild.style.transform=`scaleX(${(want+1)/stops.length})`;
+ const part=PARTS.findLastIndex(([start])=>want>=start);
+ by('readout').textContent=`${PARTS[part][2]} · ${want-PARTS[part][0]+1} of ${SIZE[part]}`;
+ [...by('tape').children].forEach((piece,i)=>{piece.firstElementChild.style.transform=`scaleX(${Math.max(0,Math.min(1,(want+1-PARTS[i][0])/SIZE[i]))})`});
+ TABS.forEach((a,i)=>i===part?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  by('play').textContent=auto?'❚❚':'▶';by('play').setAttribute('aria-label',auto?'Pause the story':'Play the story');
  // Disabling the button that has focus would drop the keyboard user's place.
  for(const [b,off] of [[by('back'),!want],[by('next'),want===LAST&&!moving]]){
@@ -204,9 +211,9 @@ function open(tag,html){
  by('sheetTag').textContent=tag;by('paper').innerHTML=html;
  if(!drawer.open)drawer.showModal();drawer.scrollTop=0
 }
-const contents=()=>open('Contents',`<h2>Where <em>to?</em></h2><div class="routegrid">
- ${stops.map((s,i)=>`<button type="button" data-go="${i}"${i===want?' aria-current="true"':''}><b>${two(i+1)}</b>${s.name}</button>`).join('')}</div>
- <h3>The detailed review</h3><p><a href="./">Full journey</a></p><p><a href="./?present=CSE281">DIP: underwater images</a></p>
+const contents=()=>open('Contents',`<h2>Where <em>to?</em></h2>
+ ${PARTS.map(([start,,name],p)=>`<h3>${name}</h3><div class="routegrid">${stops.slice(start,start+SIZE[p]).map((s,k)=>`<button type="button" data-go="${start+k}"${start+k===want?' aria-current="true"':''}><b>${two(start+k+1)}</b>${s.name}</button>`).join('')}</div>`).join('')}
+ <h3>The detailed review</h3><p><a href="./?edition=full">Full journey</a></p><p><a href="./?present=CSE281">DIP: underwater images</a></p>
  <p><a href="./?present=AIE231">NN: the wrong turn</a></p><p><a href="./?present=AIE241">NLP: the instruction</a></p>`);
 /* Old network against the new one, on parts of the footage each was not trained on. */
 const PIPES=`<h3>ConvNeXt against our previous neural net</h3>
@@ -322,10 +329,17 @@ addEventListener('pointerup',e=>{
 });
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')film?.look(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)},{passive:true});
 addEventListener('resize',()=>{dirty=true;wake()});
+TABS.forEach((a,i)=>{a.onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+ e.preventDefault();stopAuto();history.replaceState(null,'',location.pathname+location.search+PARTS[i][1]);
+ if(PARTS[i][0]!==want||moving())go(PARTS[i][0])
+}});
+addEventListener('hashchange',()=>{stopAuto();go(asked())});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){dirty=true;wake()}});
 calm.addEventListener('change',()=>{t=when(want);mark();dirty=true;wake()});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();read()});
 
+by('tape').innerHTML=SIZE.map(n=>`<i style="flex:${n}"><span></span></i>`).join('');
 mark();
 if(query.get('graphics')==='read')read();
 else import('./arrival-scene.mjs').then(async m=>{
