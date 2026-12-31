@@ -10,11 +10,12 @@ import {makeFilters,PICTURE} from './arrival-filters.mjs';
 import {makeInside,dive,square} from './arrival-inside.mjs';
 import {makeChip,PARK,FACING} from './arrival-chip.mjs';
 import {makeWords,SPAN} from './arrival-words.mjs';
+import {makePair,PAIR} from './arrival-pair.mjs';
 
 const END=7;                                  // the rover has settled
 // When each stop is complete, and when its words may appear.
-const STOPS=[0,END,10,13.8,16.4,19.2,22,24.8,30.2,38.8,50.2,60.4,60.4+SPAN.end];
-const WORDS=[0,6.1,8.9,12.7,15.8,18.6,21.4,24.2,29.2,34.7,48.6,58.9,60.4+SPAN.read-.2];
+const STOPS=[0,END,10,13.8,16.4,19.2,22,24.8,30.2,38.8,50.2,60.4,60.4+SPAN.end,60.4+SPAN.end+PAIR.end];
+const WORDS=[0,6.1,8.9,12.7,15.8,18.6,21.4,24.2,29.2,34.7,48.6,58.9,60.4+SPAN.read-.2,60.4+SPAN.end+PAIR.read-.2];
 const TURN=STOPS[2],SHOW=11.1;                // it turns towards the picture
 const GO=1.35,TOP=2.62,HIT=3.95;              // launch, top of the arc, splash
 const W=4.3,H=3.5,D=4.1,BASE=-.92,YAW=-.52;   // the box sits this far down in the water
@@ -438,7 +439,7 @@ export async function makeArrival(canvas){
   .map((at,i)=>at.map(p=>glow(body,...p,[2.7,1.5,1.9][i],0x9ff5d8,0)));
  const bench=makeFilters(scene,renderer,{show:SHOW,starts:STOPS.slice(3,7),merge:{at:STOPS[7]},scan:{at:STOPS[8]},inside:{at:STOPS[9]}});
  const inside=makeInside(scene,renderer,{at:STOPS[9],from:PICTURE});
- const chip=makeChip(scene,body,{at:STOPS[10],leave:STOPS[11]}),words=makeWords(scene,{at:STOPS[11]}),ahead3=v();
+ const chip=makeChip(scene,body,{at:STOPS[10],leave:STOPS[11]}),words=makeWords(scene,{at:STOPS[11]}),pair=makePair(scene,{at:STOPS[12]}),ahead3=v();
  const cones=lamps(body),spin=new T.Quaternion(),up=v(0,1,0);
  const bloom=glow(craft.root,0,H+.7,0,1,0xffa433,0),trail=glow(scene,0,0,0,1,0xff9a2e,0);
  const cool=new T.Color(0x9fe6e2),drift={x:0,y:0,gx:0,gy:0};
@@ -515,7 +516,7 @@ export async function makeArrival(canvas){
    const look=camera.getWorldDirection(ahead3).multiplyScalar(into.at.distanceTo(into.look)).add(camera.position).lerp(into.look,into.k);
    camera.position.lerp(into.at,into.k);
    // Out of the roof, and round to the front of the rover.
-   if(round>0){const to=words.view(ratio);camera.position.lerp(to.at,round);camera.position.x+=drift.x*.25*round;camera.position.y+=(sway*.5+1.1*Math.sin(Math.PI*round))*round*(2-round)*.5;look.lerp(to.look,round)}
+   if(round>0){const to=words.view(ratio),then=ease(STOPS[12]+.4,STOPS[12]+2.6,t);if(then>0){const b=pair.view(ratio);to.at.lerp(b.at,then);to.look.lerp(b.look,then)}camera.position.lerp(to.at,round);camera.position.x+=drift.x*.25*round;camera.position.y+=(sway*.5+1.1*Math.sin(Math.PI*round))*round*(2-round)*.5;look.lerp(to.look,round)}
    camera.lookAt(look)
   }
   camera.updateMatrixWorld();
@@ -534,7 +535,7 @@ export async function makeArrival(canvas){
   craft.lamp.intensity=(18*crack*(1-open)+120*open)*(under?1.5:1);
   bloom.material.opacity=.2*crack+.55*open;bloom.scale.setScalar(3+7*open);
   parts.forEach((set,i)=>set.forEach(s=>{s.material.opacity=.62*ease(END+1.1+.55*i,END+1.6+.55*i,t)*(1-ease(TURN,TURN+.8,t))*(.85+.15*Math.sin(clock*2.2-i*1.4))}));
-  bench.draw(t,clock,camera);inside.draw(t,clock,camera);chip.draw(t,clock,camera);words.draw(t,clock,ratio);
+  bench.draw(t,clock,camera);inside.draw(t,clock,camera);chip.draw(t,clock,camera);words.draw(t,clock,ratio);pair.draw(t,clock,ratio);
   // Inside the chip there is no sea.
   const sea=under&&!(t>STOPS[10]&&chip.room.visible);
   bed.visible=sea;drifting.o.visible=sea;drifting.u.show.value=ease(HIT+.2,HIT+1.3,t)*(1-.6*ease(SHOW,SHOW+1,t))*(1-ease(STOPS[10]+5,STOPS[10]+6,t)+ease(STOPS[11]+2.5,STOPS[11]+4,t));
@@ -555,7 +556,7 @@ export async function makeArrival(canvas){
   await renderer.compileAsync(scene,camera);
   // Send every set to the graphics card now, so the first press does not stutter.
   bench.wake();inside.wake();
-  for(const t of [1.6,HIT+.12,HIT+.9,END,STOPS[4],STOPS[8]-.6,STOPS[8]+3,STOPS[8]+6,STOPS[9]+5,STOPS[10],STOPS[10]+4.4,STOPS[10]+6.5,STOPS[11],STOPS[11]+3,STOPS[12],0])draw(t,0);
+  for(const t of [1.6,HIT+.12,HIT+.9,END,STOPS[4],STOPS[8]-.6,STOPS[8]+3,STOPS[8]+6,STOPS[9]+5,STOPS[10],STOPS[10]+4.4,STOPS[10]+6.5,STOPS[11],STOPS[11]+3,STOPS[12],STOPS[13],0])draw(t,0);
   bench.rest();inside.rest()
  }
  if(broken)throw Error(broken);

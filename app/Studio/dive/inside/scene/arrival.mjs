@@ -1,4 +1,4 @@
-/* Thirteen stops on one continuous shot. The shot is a function of t alone, so Next
+/* Fourteen stops on one continuous shot. The shot is a function of t alone, so Next
    plays it, Back runs the same frames in reverse, and ?at=1.2 holds a frame. */
 const by=id=>document.getElementById(id);
 const body=document.body,scene=by('scene'),canvas=by('lens'),drawer=by('drawer');
@@ -17,7 +17,7 @@ function pixels(name,[x,y],before,after){
 /* The whole crack mask, as people drew it and as the second model drew it. */
 const masks=()=>`<div class="pixels whole">${[['people','Marked by people'],['crack','Marked by Model 2']].map(([file,label])=>`<figure><img src="${PICS+file}.webp" alt="Crack area, ${label.toLowerCase()}" width="640" height="360"><figcaption>${label}</figcaption></figure>`).join('')}</div>`;
 /* Old against new: one bar each, on the same scale. */
-const bench=(name,...rows)=>`<table class="bench"><caption>${name}</caption><tbody>${rows.map(([who,part,says],i)=>`<tr${i?' class="won"':''}><th scope="row">${who}</th><td><i style="width:${Math.round(part*100)}%"></i></td><td>${says}</td></tr>`).join('')}</tbody></table>`;
+const bench=(name,...rows)=>`<table class="bench"><caption>${name}</caption><tbody>${rows.map(([who,part,says],i)=>`<tr${i===rows.length-1?' class="won"':''}><th scope="row">${who}</th><td><i style="width:${Math.round(part*100)}%"></i></td><td>${says}</td></tr>`).join('')}</tbody></table>`;
 /* Share of each test that came out fully right, averaged over three training runs. */
 const SETUPS=[['Current',93,14,66,63,'Tiny'],['e5-small',90,56,86,93,'121 MB'],['XLM-R',98,63,84,86,'282 MB'],['MARBERTv2',99,67,83,96,'166 MB'],
  ['XLM-R Arabic + e5-small English',98,57,86,89,'403 MB'],['MARBERTv2 Arabic + e5-small English',100,72,86,99,'286 MB'],['MARBERTv2 Arabic + XLM-R English',100,78,84,96,'447 MB']];
@@ -80,10 +80,14 @@ const stops=[
  {chapter:'NLP · One Arabic request',title:'Inside <br><em>one word.</em>',name:'Inside one word',
   line:'The request says: “Improve the image, and don’t follow the wall.” In Egyptian Arabic, that “don’t” hides inside one word.',
   more:bench('Requests with a hidden “not” <i>read fully right, of 18</i>',['Word left whole',0,'0'],['Word split first',1,'18'])+'<p class="sum">Across all 48 Egyptian test requests, it read 45 fully right.</p>',
-  place:'Parts and roles are our tagger’s real output',credit:'Hologram is drawn',controls:'<button type="button" class="primary" data-sheet="evidence">How does it read this? ↗</button><button type="button" data-replay>Read it again ↺</button>'}
+  place:'Parts and roles are our tagger’s real output',credit:'Hologram is drawn',controls:next(13,'Now two actions')+'<button type="button" data-sheet="evidence">How does it read this? ↗</button><button type="button" data-replay>Read it again ↺</button>'},
+ {chapter:'NLP · Two actions',title:'Two actions, <br><em>one sentence.</em>',name:'Two actions, one sentence',
+  line:'One pipe to inspect, one to leave alone. Reading each word alone, it forbids both. Our tagger also looks at the role before each word, and gets both right.',
+  more:bench('Requests with a “do” and a “don’t” <i>read fully right, of 65</i>',['Attention model',3/65,'3'],['Each word alone',20/65,'20'],['Our tagger',1,'65'])+'<p class="sum">Across all 84 test requests, our tagger read 78 fully right. With unfamiliar wording, it read only 5 of 36.</p>',
+  place:'Parts and roles are our tagger’s real output',credit:'Hologram and pipes are drawn',controls:'<button type="button" class="primary" data-sheet="evidence">How did we test it? ↗</button><button type="button" data-replay>Read it again ↺</button>'}
 ];
 const LAST=stops.length-1,FILTERS=['colour','median','sharpen','edges','merge4','crack','inside'];
-const DWELL=[1.5,2.5,8,5,7,7,7,8,7,9,12,11,0];           // seconds to read each stop while Play runs
+const DWELL=[1.5,2.5,8,5,7,7,7,8,7,9,12,11,12,0];          // seconds to read each stop while Play runs
 /* The four sections, one for each tab: first slide, address, name. */
 const PARTS=[[0,'','Journey'],[3,'#dip','Digital image processing'],[9,'#nn','Neural networks'],[11,'#nlp','Natural language processing']],
  SIZE=PARTS.map(([start],i)=>(PARTS[i+1]?.[0]??stops.length)-start),TABS=[...by('routes').querySelectorAll('a')].slice(0,PARTS.length);
@@ -111,8 +115,8 @@ function write(i){
 }
 function still(i){
  const pic=by('still'),raw=by('raw'),k=i>10?-1:i-4;
- pic.src=i===12?ART+'words.webp':i===11?ART+'chip.webp':i<3?ART+'rover.webp':PICS+(k<0?'original':FILTERS[k])+'.webp';
- pic.alt=i===12?'The rover throws a hologram of an Arabic request. Seven parts each have a role, and a red X covers the part that means not':i===11?'A glowing chip with three stacks of glass plates, one stack for each language model':i<3?'Six-wheeled concept inspection rover':i===9?'The crack as Model 2 marked it':i===10?'One map from each of the four stages. The squares get bigger and the pipe gets clearer':'Cracked concrete under water'+(k<0?', before any filter':', after: '+stops[i].name);
+ pic.src=i===13?ART+'pair.webp':i===12?ART+'words.webp':i===11?ART+'chip.webp':i<3?ART+'rover.webp':PICS+(k<0?'original':FILTERS[k])+'.webp';
+ pic.alt=i===13?'The rover throws a hologram of the request. Its first half lights pipe A, which has a tick. Its second half lights pipe B, which has a red X':i===12?'The rover throws a hologram of an Arabic request. Seven parts each have a role, and a red X covers the part that means not':i===11?'A glowing chip with three stacks of glass plates, one stack for each language model':i<3?'Six-wheeled concept inspection rover':i===9?'The crack as Model 2 marked it':i===10?'One map from each of the four stages. The squares get bigger and the pipe gets clearer':'Cracked concrete under water'+(k<0?', before any filter':', after: '+stops[i].name);
  raw.src=PICS+(i===10?'pipe':i===9?'merge3':'original')+'.webp';raw.alt=i===10?'A pipe on the sand under water':'Cracked concrete under water, '+(i===9?'filtered':'before any filter');
  pic.hidden=!i;raw.hidden=k<0
 }
@@ -226,6 +230,18 @@ function evidence(){
  if(want<3)open('What is real here',`<h2>This part is <em>drawn.</em></h2>
  <p>The box, the water and the rover are a 3D illustration. The rover is a concept, and it has not been tested underwater.</p>
  <p>The measurements come later, from three separate course experiments.</p><p><a href="./REPORT.html">Read the report</a></p>`);
+ else if(want===13)open('What is real here',`<h2>One to do, <em>one to leave.</em></h2>
+ <p>The rover, the hologram, the pipes, the tick and the X are drawn. The parts and their roles are what our current tagger returned for “Inspect pipe A but do not inspect pipe B”. This exact sentence is not one of the test requests. Nothing was sent to a rover.</p>
+ <table><thead><tr><th scope="col">Word</th><th scope="col">Each word alone</th><th scope="col">Our tagger</th></tr></thead><tbody>
+ <tr><td>Inspect</td><td>Forbidden (wrong)</td><td>Requested</td></tr><tr><td>pipe A</td><td>Target</td><td>Target</td></tr><tr><td>but do</td><td>Other</td><td>Other</td></tr><tr><td>not</td><td>Negative cue</td><td>Negative cue</td></tr><tr><td>inspect</td><td>Forbidden</td><td>Forbidden</td></tr><tr><td>pipe B</td><td>Target</td><td>Target</td></tr></tbody></table>
+ <h3>How it works</h3>
+ <p>“Inspect” appears twice and means something different each time. The tagger looks at a word together with the role it gave the word before. After “not”, “inspect” becomes forbidden. If it never saw that combination in training, it falls back to the word alone. A written rule then joins each action to its target.</p>
+ <h3>The results</h3>
+ <table><thead><tr><th scope="col">Requests read fully right</th><th scope="col">Small attention model</th><th scope="col">Each word alone</th><th scope="col">Our tagger</th></tr></thead><tbody>
+ <tr><td>With a “do” and a “don’t”</td><td>3 of 65</td><td>20 of 65</td><td>65 of 65</td></tr><tr><td>English part of those</td><td>2 of 26</td><td>0 of 26</td><td>26 of 26</td></tr><tr><td>Egyptian Arabic part</td><td>1 of 39</td><td>20 of 39</td><td>39 of 39</td></tr><tr><td>All test requests</td><td>9 of 84</td><td>29 of 84</td><td>78 of 84</td></tr></tbody></table>
+ <p>A request counts only when every action, target and condition is right. We counted the 65 from the saved test results after the test was run. The attention model is a small one trained from scratch, not one of the three transformers two slides back.</p>
+ <h3>What it does not show</h3>
+ <p>The project wrote these test requests, and they share words and some phrases with the training ones. On 36 new requests with unfamiliar wording, the tagger read only 5 fully right. That is why a person must confirm what it understood.</p><p><a href="./app/NLP/README.md">Read the language notes</a></p>`);
  else if(want===12)open('What is real here',`<h2>One word, <em>four parts.</em></h2>
  <p>The rover and the hologram are drawn. The parts and their roles are what our current tagger returned for this sentence. This exact sentence is not one of the test requests, but its long word does appear in some of them.</p>
  <table><thead><tr><th scope="col">Part</th><th scope="col">In English</th><th scope="col">Role</th></tr></thead><tbody>
