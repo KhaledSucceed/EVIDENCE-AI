@@ -2,6 +2,8 @@
 
 ![Course: AIE231 · NN](https://img.shields.io/badge/Course-AIE231%20%C2%B7%20NN-5B4B8A?style=flat-square) ![Python: 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white) ![NumPy: 2.4.6](https://img.shields.io/badge/NumPy-2.4.6-013243?style=flat-square&logo=numpy&logoColor=white) ![Held-out: 1071 of 1092](https://img.shields.io/badge/Held--out-1071%20of%201092-2E7D32?style=flat-square) ![Motor output: disabled](https://img.shields.io/badge/Motor%20output-disabled-B71C1C?style=flat-square)
 
+**[The blind turn](../../NN.html)** is a five-minute interactive presentation in English and Egyptian Arabic. Inspect a [recorded miss](../../NN.html#turn), trace the two competing scores and compare a second recorded case. [Run it offline or reproduce the figures](../../docs/PRESENTING.md#the-blind-turn).
+
 [Present the candidate](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231) · [Six chapters](https://khaledsucceed.github.io/EVIDENCE-AI/DEFENSE.html#AIE231) · [Inspect a held-out record or edit the distances](https://khaledsucceed.github.io/EVIDENCE-AI/?present=AIE231#turn)
 
 `python -B verify57.py --only nn --replay` checks all 1,092 held-out readings and 380 recorded epochs. The history in `review/history.json` records the earlier `NN/main.py` from commit `4165b9e`. The current script has a different SHA-256, so the replay reports `historical_script_matches: false`. It separately checks the per-epoch weights and validation values. Compare the source with `git diff 4165b9e HEAD -- NN/main.py`. Forest Cover is a separate assignment.

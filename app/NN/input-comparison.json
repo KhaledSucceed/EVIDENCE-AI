@@ -1,0 +1,130 @@
+{
+  "front": [
+    {
+      "seed": 42,
+      "epoch": 95,
+      "accuracy": 0.85701192,
+      "loss": 0.38319486
+    },
+    {
+      "seed": 43,
+      "epoch": 89,
+      "accuracy": 0.86984418,
+      "loss": 0.3967159
+    },
+    {
+      "seed": 44,
+      "epoch": 84,
+      "accuracy": 0.88175985,
+      "loss": 0.38631017
+    },
+    {
+      "seed": 45,
+      "epoch": 89,
+      "accuracy": 0.87259395,
+      "loss": 0.38631839
+    },
+    {
+      "seed": 46,
+      "epoch": 100,
+      "accuracy": 0.86159487,
+      "loss": 0.3852789
+    }
+  ],
+  "frontLeft": [
+    {
+      "seed": 42,
+      "epoch": 99,
+      "accuracy": 0.98900092,
+      "loss": 0.04595725
+    },
+    {
+      "seed": 43,
+      "epoch": 98,
+      "accuracy": 0.99266728,
+      "loss": 0.05208613
+    },
+    {
+      "seed": 44,
+      "epoch": 94,
+      "accuracy": 0.98900092,
+      "loss": 0.0431587
+    },
+    {
+      "seed": 45,
+      "epoch": 95,
+      "accuracy": 0.98900092,
+      "loss": 0.04530037
+    },
+    {
+      "seed": 46,
+      "epoch": 94,
+      "accuracy": 0.99725023,
+      "loss": 0.04357038
+    }
+  ],
+  "withoutFront": [
+    {
+      "seed": 42,
+      "epoch": 87,
+      "accuracy": 0.69294225,
+      "loss": 0.5857156
+    },
+    {
+      "seed": 43,
+      "epoch": 93,
+      "accuracy": 0.69294225,
+      "loss": 0.59298779
+    },
+    {
+      "seed": 44,
+      "epoch": 83,
+      "accuracy": 0.68652612,
+      "loss": 0.60192325
+    },
+    {
+      "seed": 45,
+      "epoch": 73,
+      "accuracy": 0.70577452,
+      "loss": 0.58978829
+    },
+    {
+      "seed": 46,
+      "epoch": 100,
+      "accuracy": 0.67736022,
+      "loss": 0.59354457
+    }
+  ],
+  "all": [
+    {
+      "seed": 42,
+      "epoch": 98,
+      "accuracy": 0.98716774,
+      "loss": 0.04254969
+    },
+    {
+      "seed": 43,
+      "epoch": 98,
+      "accuracy": 0.9908341,
+      "loss": 0.04350468
+    },
+    {
+      "seed": 44,
+      "epoch": 94,
+      "accuracy": 0.98900092,
+      "loss": 0.04370743
+    },
+    {
+      "seed": 45,
+      "epoch": 95,
+      "accuracy": 0.98716774,
+      "loss": 0.0420694
+    },
+    {
+      "seed": 46,
+      "epoch": 93,
+      "accuracy": 0.98991751,
+      "loss": 0.04282272
+    }
+  ]
+}

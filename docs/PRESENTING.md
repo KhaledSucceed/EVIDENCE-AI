@@ -6,6 +6,34 @@
 
 ---
 
+## The blind turn
+
+Open [the five-minute AIE231 presentation](../NN.html) in a browser. All predictions use local copies of the same checkpoints. Switch between English and Egyptian Arabic at any time. For a portable version, run this from the project root and open the resulting HTML file. Use a new filename on each export.
+
+```sh
+python -B tools/export_turn.py --check --standalone ../The-Blind-Turn.html
+```
+
+**In the room** use the arrows or swipe for a manual presentation. **T** runs or pauses the five-minute version. **N** shows the current speaker's notes, **E** opens the mathematics, **L** lets you change all four distances and **Q** opens the discussion questions. **M** lists the chapters. **F** toggles full screen where supported. Opening a panel or leaving the tab pauses the clock. A manual choice takes priority over the remaining automatic steps in that chapter.
+
+**During the last 55 seconds**, start on [test row 5064](../NN.html#turn). The order of the two highest scores explains why the prediction changes. The sensor illustration is an original teaching model. The page does not drive the robot.
+
+| Time in the last chapter | Key | What to show |
+| --- | --- | --- |
+| 0 s | | At 90 cm the model predicts forward. The robot turned sharply right. |
+| 20 s | 1 | Reduce only the front reading to 89 cm. The two scores cross. There is no measured action for this edit. |
+| 38 s | 2 | Restore the measurement and the original error returns. |
+| 42 s | 3 | Compare row 5152. The front distance is still 90 cm, the other readings differ and the predicted sharp right matches the record. |
+
+**At the conclusion**, select **Compare all four directions**. Starting from the original rows each time, a one-centimetre decrease changed 10 front, 20 left, 0 right and 0 rear predictions out of 1,092 per direction. Select either prediction in a changed row to inspect its inputs and scores. These counts measure sensitivity on this split. A zero here leaves open what happens at a different distance or on another route.
+
+**Check the evidence** with the commands below. The first repeats 20 validation fits across four choices of input and five paired seeds. The second compares both JavaScript models with NumPy on all 1,092 test rows, checks the 101 slider positions, and exercises the interface and presentation clock. It uses Playwright with an installed browser. Pass `--executable` for a system Chromium or `--standalone` for an exported HTML file.
+
+```sh
+python -B tools/turn_inputs.py --check
+python -B tools/verify_turn.py
+```
+
 ## 🎯 CP61 · One inspection, three independent studies
 
 **[Open the CP61 materials](https://khaledsucceed.github.io/EVIDENCE-AI/materials/CP61/)** for the five-minute talk, individual course decks, research brief, speaker handbook and [offline pack](../materials/CP61/EVIDENCE-AI-CP61.zip). The PDFs show the audience slides. PowerPoint includes speaker notes.

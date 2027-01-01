@@ -95,6 +95,8 @@ def build(field: Path | None = None) -> str:
         raise ValueError("Unexpected inline content. Check the live lab source.")
     digest = encode(hashlib.sha256(entry.encode()).digest())
     changes = [
+        # The separate presentation is a sibling file only on the website.
+        (' <a href="./NN.html#turn" class="turn-link">See the scores cross ↗</a>', ""),
         ('"seal.svg"', f'"data:image/svg+xml;base64,{icon}"'),
         ('<link rel="stylesheet" href="app/Studio/demo/demo.css?v=2">', "<style>" + css + "</style>"),
         ("connect-src 'self' blob:", "connect-src 'none'"),

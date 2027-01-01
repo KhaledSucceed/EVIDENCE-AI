@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-version="site">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081614">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Explore a robot’s missed turn. Trace four readings through a trained neural network and test what changes when the front distance drops by one centimetre.">
+  <title>The blind turn · Evidence AI</title>
+  <link rel="icon" href="./seal.svg" type="image/svg+xml">
+  <link rel="preload" href="./app/Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./app/Studio/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./app/Studio/turn/robot.webp" as="image">
+  <link rel="stylesheet" href="./app/Studio/turn/turn.css">
+</head>
+<body>
+  <div class="air" aria-hidden="true"><div id="drift"></div><div class="mist"></div><div class="dust"></div></div>
+  <div id="shell">
+    <header class="mast">
+      <a class="brand" href="#opening" aria-label="Evidence AI"><img src="./seal.svg" width="40" height="40" alt=""><strong>EVIDENCE<span>AI</span></strong></a>
+      <div class="course">AIE231 <span>/</span> <b id="course">Neural Networks</b></div>
+      <nav id="tools" aria-label="Tools"></nav>
+    </header>
+    <main id="scene" tabindex="-1"></main>
+    <footer class="controls" id="controls"></footer>
+  </div>
+  <div class="visually-hidden" aria-live="polite" id="announce"></div>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="panel-head"><h2 id="panelTitle"></h2><button class="ring-btn" data-action="close" id="close" aria-label="Close"></button></div>
+    <div id="sheet"></div>
+  </dialog>
+  <noscript><main>This interactive study uses JavaScript for local predictions. <a href="https://github.com/KhaledSucceed/EVIDENCE-AI/tree/main/app/NN">Read the study and inspect the data.</a></main></noscript>
+  <script defer src="./app/Studio/turn/data.js"></script>
+  <script defer src="./app/Studio/turn/model.js"></script>
+  <script defer src="./app/Studio/turn/story.js"></script>
+  <script defer src="./app/Studio/turn/evidence.js"></script>
+  <script defer src="./app/Studio/turn/turn.js"></script>
+</body>
+</html>

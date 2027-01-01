@@ -118,6 +118,7 @@ output,.formula{font-variant-numeric:tabular-nums}
 .engine .quiet{font-size:.82rem}
 .note{display:flex;align-items:flex-start;gap:11px;margin:18px auto 28px;font-size:.915rem;color:#bad0d3}
 .note b{color:var(--text)}
+.note .turn-link{display:inline;color:var(--accent);text-decoration:underline;text-underline-offset:.21em;white-space:normal}
 .note .bullet{margin-top:.49rem;border:2px solid var(--gold);background:none}
 footer{border-top:1px solid var(--rule);padding:14px 0 22px;gap:10px;color:var(--soft);font-size:.815rem}
 footer>div{gap:8px}footer svg{width:16px}
