@@ -91,7 +91,7 @@ def interact(page):
     click('close')
     click('prev')
     assert value('S.scene') == 0
-    page.locator('.primary').click()
+    page.locator('#scene .primary').click()
     assert value('S.scene') == 1
     for i, hits in enumerate([4, 2, 0, 1]):
         click(f'guess:{i}')
