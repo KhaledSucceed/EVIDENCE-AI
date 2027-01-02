@@ -85,6 +85,12 @@ def interact(page):
     control.press('ArrowRight')
     assert control.get_attribute('aria-valuenow') == '0'
     assert not page.locator('.robot img').is_visible()
+    value("location.hash = 'talk'")
+    page.locator('dialog[data-page="talk"] .speech').wait_for()
+    assert value('S.scene === 1 && $("sheet").textContent.includes(speakers[0])')
+    click('close')
+    click('prev')
+    assert value('S.scene') == 0
     page.locator('.primary').click()
     assert value('S.scene') == 1
     for i, hits in enumerate([4, 2, 0, 1]):

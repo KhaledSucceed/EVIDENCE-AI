@@ -195,7 +195,8 @@ function bindRover(){
 }
 function firstRoute(){
  const id=location.hash.slice(1);
- const i=route.indexOf(id);
+ // The opening cover has no speaker. A direct notes link starts at the first talk.
+ const i=id==='talk'?1:route.indexOf(id);
  show(i<0?0:i,{skipUrl:true,focus:false});
  if(supported.includes(id))openPanel(id);
 }
