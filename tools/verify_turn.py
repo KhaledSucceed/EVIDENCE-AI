@@ -74,7 +74,24 @@ def interact(page):
         page.locator('#raw'+str(i)).fill(str(v))
 
     assert value('S.scene') == 0
-    page.locator('.primary').click()
+    control = page.locator('.rover-control')
+    assert control.is_visible() and not page.locator('.robot img').count()
+    control.click()
+    page.wait_for_function('document.querySelector(".robot img")?.naturalWidth === 2880')
+    assert control.get_attribute('aria-valuenow') == '30'
+    control.press('Home')
+    control.press('ArrowLeft')
+    assert value('S.scene') == 0 and control.get_attribute('aria-valuenow') == '350'
+    control.press('ArrowRight')
+    assert control.get_attribute('aria-valuenow') == '0'
+    assert not page.locator('.robot img').is_visible()
+    value("location.hash = 'talk'")
+    page.locator('dialog[data-page="talk"] .speech').wait_for()
+    assert value('S.scene === 1 && $("sheet").textContent.includes(speakers[0])')
+    click('close')
+    click('prev')
+    assert value('S.scene') == 0
+    page.locator('#scene .primary').click()
     assert value('S.scene') == 1
     for i, hits in enumerate([4, 2, 0, 1]):
         click(f'guess:{i}')
@@ -113,6 +130,7 @@ def interact(page):
     for cm, winner in [(89.12, 0), (89.11, 2)]:
         click('cm:'+str(cm))
         assert value('S.last.nn.winner') == winner
+        assert value('$("driveRover").classList.contains("sharp")') == (winner == 2)
         assert value('S.last.actual') is None
     click('editTrial')
     assert value('S.lab.actual') is None
@@ -145,6 +163,7 @@ def interact(page):
     for key, row, truth in [('1', 5064, None), ('2', 5064, False), ('3', 5152, True)]:
         page.keyboard.press(key)
         assert value('S.last.id') == row and value('S.last.match') is truth
+        assert value('$("driveRover").classList.contains("sharp")') == (key != '2')
     click('evidence')
     assert '89.114' in page.locator('#sheet').inner_text()
     page.keyboard.press('Escape')

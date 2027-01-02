@@ -99,7 +99,13 @@ main{display:flex;position:relative;align-items:center;min-width:0;z-index:1}
 .aura{background:radial-gradient(ellipse 50% 32% at 56% 62%,#84edc13b,#83f3dd07 62%,transparent 100%)}
 .ground-shadow{top:57%;bottom:6%;left:13%;right:8%;background:radial-gradient(ellipse at 50% 45%,#000e 7%,#0009 36%,#02140f2b 62%,transparent 72%);transform:rotate(-4deg);filter:blur(7px)}
 .body-layer{animation:settle 1.12s cubic-bezier(.18,.68,.15,1) both;z-index:1}
-.robot{background:url("robot.webp") center/contain no-repeat;transform:translate3d(calc(-9px * var(--mx)),calc(-6px * var(--my)),0);transition:transform .5s ease-out}
+.robot{background:url("rover-hero.webp") center/contain no-repeat;overflow:hidden;transform:translate3d(calc(-9px * var(--mx)),calc(-5% - 6px * var(--my)),0);transition:transform .5s ease-out}
+.robot img{display:none;position:absolute;width:600%;height:600%;max-width:none}
+.robot.rotated{background-image:none}
+.robot.rotated img{display:block}
+.rover-control{position:absolute;inset:18% 7% 16%;pointer-events:auto;touch-action:pan-y pinch-zoom;cursor:grab;z-index:3;border-radius:25%;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.rover-control:active{cursor:grabbing}
+.rover-control:focus-visible{outline:2px dashed var(--gold);outline-offset:5px}
 .diagram{width:100%;height:auto;overflow:visible;direction:ltr}
 .orbit{overflow:visible;transform:translate3d(calc(7px * var(--mx)),calc(4px * var(--my)),0);transition:transform .45s ease-out;mask-image:linear-gradient(to right,transparent,#000 10%,#000 96%,transparent)}
 .orbit-rotate,.ring-out{transform-origin:500px 680px}
@@ -111,7 +117,7 @@ main{display:flex;position:relative;align-items:center;min-width:0;z-index:1}
 .robot-callout i:before{position:absolute;content:"";display:block;height:1px;z-index:-1;right:50%;top:50%;width:min(10vw,18vh);transform-origin:right;background:linear-gradient(to left,#d1ffedb0,#b1f8db21);transform:rotate(-50deg)}
 .r1{top:16%;right:6%}
 .r1 i:before{width:min(7.9vw,14vh)}
-.r2{left:6%;bottom:20%}
+.r2{left:6%;bottom:16%}
 .r2 i{order:2;background:var(--gold);box-shadow:0 0 0 5px #ffbe8b20,0 0 19px #ff914377}
 .r2 i:before{transform:rotate(125deg);width:min(10vw,17vh);background:linear-gradient(to left,#ffbc7bb6,#ffbc7b23)}
 @keyframes wheel{to{transform:rotate(360deg)}}
@@ -160,7 +166,7 @@ main{display:flex;position:relative;align-items:center;min-width:0;z-index:1}
 .read-visual{max-width:min(51vw,calc(var(--vh) * .9));margin:auto}
 .choice-plan,.sonar{position:relative;direction:ltr}
 .choice-plan{width:95%;margin:0 auto 1em}
-.plan{position:absolute;top:72.82%;left:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);background:url("plan.webp") center/contain no-repeat;filter:drop-shadow(0 14px 28px #041710a6);pointer-events:none}
+.plan{position:absolute;top:72.82%;left:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);background:url("rover-top.webp") center/contain no-repeat;filter:drop-shadow(0 14px 28px #041710a6);pointer-events:none}
 .choice-plan .plan{width:32%}
 .row-track{display:grid;grid-template-columns:repeat(7,1fr);gap:.52em;width:93%;margin:auto}
 .observation{display:grid;place-items:center;gap:.67em}
@@ -253,8 +259,17 @@ main{display:flex;position:relative;align-items:center;min-width:0;z-index:1}
 .key i.g4{border-radius:50%}.key b{font-weight:660}
 .test .copy>.read-more{margin-top:0}
 .experiment{grid-template-columns:1fr 1.16fr;gap:5vw}
-.experiment h1{font-size:clamp(52px,min(5.7vw,10vh),136px)}
-.experiment h1 em{display:block;font-size:1.24em}
+.experiment .copy h1{display:grid;grid-template-columns:55% 45%;align-items:center;container-type:inline-size}
+.experiment .copy h1>span:first-child{font-size:.78em;font-size:11.4cqw;line-height:1.06;letter-spacing:-.05em}
+.experiment .copy h1 em{display:block;font-size:1.14em}
+:root[lang=ar] .experiment .copy h1>span:first-child{font-size:8.7cqw;line-height:1.42;letter-spacing:-.02em}
+:root[lang=ar] .experiment .copy h1 em{display:block;line-height:1.36}
+/* Keep whole frames even when the slider reverses mid-turn. */
+@property --pose{syntax:"<integer>";initial-value:0;inherits:false}
+#driveRover{--pose:0;position:relative;aspect-ratio:1;margin-block:-17%;transform:translateY(-5%);background:url("rover-turn.webp") calc(var(--pose) * 20%) 50%/600% auto no-repeat;transition:--pose .38s ease-in-out;isolation:isolate}
+#driveRover:before{content:"";position:absolute;inset:70% 8% 12%;z-index:-1;border-radius:50%;box-shadow:0 1px 0 #96f5d3a8,0 7px 30px #96f5d331;transition:box-shadow .34s}
+#driveRover.sharp{--pose:5}
+#driveRover.sharp:before{box-shadow:0 1px 0 #ffb678c9,0 7px 30px #ffb67844}
 .case-btn{font-size:max(.91em,14px);padding-inline:.46em;gap:.6em;min-height:52px}
 kbd{display:inline-grid;place-items:center;border-radius:4px;box-shadow:0 1px 0 0 #bcded442;border:1px solid #bcded442;width:1.6em;height:1.75em;font:540 1em/1 var(--mono)}
 .inline-links{gap:1.65em}
@@ -395,7 +410,7 @@ input[type=range]{min-width:0;flex:1;width:100%;min-height:39px;margin:0;accent-
  .display br{display:none}
  .display em{padding-inline-start:.14em}
  .instrument,:root[lang=ar] .instrument{position:relative;order:2;top:auto;left:auto;right:auto;transform:none;width:min(98vw,calc(var(--vh) * .54),610px);margin-block:calc(-1 * min(6vw,3vh)) calc(-1 * min(8.8vw,3vh));z-index:1}
- .r1{right:7%;top:12%}.r2{left:7%;bottom:18%}
+ .r1{right:7%;top:12%}.r2{left:7%;bottom:14%}
  .robot-callout{font-size:12px}
  .r1 i:before{width:15vw}.r2 i:before{width:14vw}
  .landing .deck{order:3;text-align:center;margin:0 auto;width:100%;z-index:1}
@@ -421,7 +436,6 @@ input[type=range]{min-width:0;flex:1;width:100%;min-height:39px;margin:0;accent-
  .test #comparison{display:block}
  .experiment .case-keys{order:1}
  .scaling .sensor-grid,.readings .choices{order:1}
- .experiment h1 em{display:inline}
  .spread.conclusion .art{margin-top:1.4em}
  .final-visual{max-width:min(100%,528px)}
  .directions{font-size:1em}
@@ -432,7 +446,7 @@ input[type=range]{min-width:0;flex:1;width:100%;min-height:39px;margin:0;accent-
  :root[lang=ar] .display{font-size:min(10.8vw,85px);margin-block:.28em 0}
  :root[lang=ar] .copy h1{font-size:clamp(34px,7.55vw,55px)}
  :root[lang=ar] .prediction{font-size:clamp(25px,5.9vw,45px)}
- :root[lang=ar] .display em,:root[lang=ar] .experiment h1 em{margin-inline-start:.21em}
+ :root[lang=ar] .display em{margin-inline-start:.21em}
 }
 @media(max-width:700px){
  .mast{min-height:64px;padding-block:max(8px,env(safe-area-inset-top)) 8px;gap:8px}
@@ -500,6 +514,10 @@ input[type=range]{min-width:0;flex:1;width:100%;min-height:39px;margin:0;accent-
  .score-legend span{display:grid;grid-template-columns:auto 1fr;gap:.3em;line-height:1.4}
  .score-legend bdi{font-size:1.17em;grid-column:1/-1}
  .front-control{font-size:16px}
+ .cross-art{display:flex;flex-direction:column}
+ .cross-art #prediction{order:-2}
+ .cross-art .front-control{order:-1;margin-top:.8em;padding-top:.44em}
+ .cross-art .crossing{margin-block:1em .85em}
  .zoom-in{justify-content:space-between;font-size:13px}
  .inline-links{gap:1em}
  .read-more{font-size:14px}
@@ -647,7 +665,6 @@ select{width:100%;text-overflow:ellipsis}
  :root[lang=ar] .network .copy h1{font-size:clamp(32px,4.7vh,39px)}
  :root[lang=ar] .network .copy h1 br,:root[lang=ar] .experiment .copy h1 br{display:none}
  :root[lang=ar] .network .copy h1 em{margin-inline-start:.19em}
- :root[lang=ar] .experiment h1 em{display:inline}
  :root[lang=ar] .copy .deck,:root[lang=ar] .network .hint{font-size:max(16px,min(1.2vw,19px))}
 }
 @media(max-width:900px){
@@ -670,8 +687,6 @@ select{width:100%;text-overflow:ellipsis}
  .instrument{margin-bottom:-4vw}
  .spread .copy h1 br{display:block}
  .spread .copy h1 em{margin-inline-start:0}
- .spread .experiment h1 em{margin-inline-start:.14em}
- :root[lang=ar] .experiment .copy h1 em{margin-inline-end:.08em}
  dialog,dialog[data-page=lab]{width:100%;max-width:100%;max-height:94dvh;min-height:38vh;margin:auto 0 0;border-radius:19px 19px 0 0;padding-inline:var(--pad);padding-bottom:max(28px,env(safe-area-inset-bottom))}
  .panel-head{margin-inline:calc(0px - var(--pad));padding:14px var(--pad)}
  .panel-head h2{font-size:27px}
@@ -729,7 +744,6 @@ select{width:100%;text-overflow:ellipsis}
  :root[lang=ar] .network .copy h1{font-size:min(3.95vw,6vh)}
  :root[lang=ar] .network .copy h1 br{display:none}
  :root[lang=ar] .network .copy h1 em{margin-inline-start:.19em}
- :root[lang=ar] .experiment h1 em{display:inline}
  :root[lang=ar] .record-verdict{margin-top:.7em}
  :root[lang=ar] .copy .deck,:root[lang=ar] .copy .hint{line-height:1.6}
  :root[lang=ar] .score-legend{line-height:1.54}

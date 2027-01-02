@@ -122,14 +122,81 @@ function drawPage(focus=true) {
  mast();
  const pages=[cover,readings,scaling,network,training,testPage,experiment,conclusion];
  main.innerHTML=pages[S.scene]();
+ if(S.scene===0)bindRover();
  footer();
  window.scrollTo(0,0);
  if(focus)main.focus({preventScroll:true});
  announce(chapters()[S.scene]);
 }
+// The 6 × 6 sheet is rendered from the original Studio vehicle. Load it on
+// first interaction only. A static view remains usable without WebGL or JS 3D.
+function bindRover(){
+ const control=main.querySelector('.rover-control'), body=main.querySelector('.robot');
+ const hint=$('rotateHint'), label=hint.textContent, sheet=new Image();
+ let angle=0, drag=null, ready=false;
+ sheet.alt='';
+ function paint(){
+  if(!ready)return;
+  const n=angle/10;
+  sheet.style.left=-(n%6)*100+'%';
+  sheet.style.top=-Math.floor(n/6)*100+'%';
+  body.classList.toggle('rotated',angle!==0);
+  hint.textContent=angle?angle+'°':label;
+  control.setAttribute('aria-valuenow',angle);
+  control.setAttribute('aria-valuetext',angle+'°');
+ }
+ sheet.onload=()=>{
+  ready=true;
+  body.append(sheet);
+  control.removeAttribute('aria-busy');
+  paint();
+ };
+ sheet.onerror=()=>{
+  control.removeAttribute('aria-busy');
+  hint.textContent=tr('Tap to retry','اضغط للمحاولة');
+  sheet.removeAttribute('src');
+ };
+ function load(){
+  if(sheet.hasAttribute('src'))return;
+  hint.textContent=tr('Loading views…','بنحمّل الزوايا…');
+  control.setAttribute('aria-busy','true');
+  sheet.src=main.dataset.orbit;
+ }
+ function rotate(degrees){
+  angle=((Math.round(degrees/10)%36)+36)%36*10;
+  load();
+  paint();
+ }
+ control.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  drag={id:e.pointerId,x:e.clientX,start:angle,moved:false};
+  control.setPointerCapture(e.pointerId);
+  load();
+ });
+ control.addEventListener('pointermove',e=>{
+  if(e.pointerId!==drag?.id)return;
+  const dx=e.clientX-drag.x;
+  if(Math.abs(dx)>5)drag.moved=true;
+  if(drag.moved)rotate(drag.start+dx*360/control.clientWidth);
+ });
+ control.addEventListener('pointerup',e=>{
+  if(e.pointerId===drag?.id&&!drag.moved)rotate(angle+30);
+ });
+ control.addEventListener('lostpointercapture',()=>{drag=null;});
+ control.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  const next={ArrowLeft:angle-10,ArrowRight:angle+10,ArrowUp:angle+10,ArrowDown:angle-10,
+              Home:0,End:350,PageUp:angle+90,PageDown:angle-90}[e.key];
+  if(next===undefined)return;
+  e.preventDefault();
+  e.stopPropagation();
+  rotate(next);
+ });
+}
 function firstRoute(){
  const id=location.hash.slice(1);
- const i=route.indexOf(id);
+ // The opening cover has no speaker. A direct notes link starts at the first talk.
+ const i=id==='talk'?1:route.indexOf(id);
  show(i<0?0:i,{skipUrl:true,focus:false});
  if(supported.includes(id))openPanel(id);
 }

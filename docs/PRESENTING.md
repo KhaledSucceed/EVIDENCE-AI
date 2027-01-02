@@ -14,9 +14,11 @@ Open [the five-minute AIE231 presentation](../NN.html) in a browser. All predict
 python -B tools/export_turn.py --check --standalone ../The-Blind-Turn.html
 ```
 
-**In the room** use the arrows or swipe for a manual presentation. **T** runs or pauses the five-minute version. **N** shows the current speaker's notes, **E** opens the mathematics, **L** lets you change all four distances and **Q** opens the discussion questions. **M** lists the chapters. **F** toggles full screen where supported. Opening a panel or leaving the tab pauses the clock. A manual choice takes priority over the remaining automatic steps in that chapter.
+**On the cover**, drag the six-wheel Evidence 01 rover to rotate it. Tap for a 30° step, or focus it and use the arrow keys. Home restores the opening angle. The views come from the [original Studio vehicle](../app/Studio/dive/vehicle.mjs) and work without WebGL.
 
-**During the last 55 seconds**, start on [test row 5064](../NN.html#turn). The order of the two highest scores explains why the prediction changes. The sensor illustration is an original teaching model. The page does not drive the robot.
+**In the room** use the arrows or swipe outside the rover for a manual presentation. **T** runs or pauses the five-minute version. **N** shows the current speaker's notes, **E** opens the mathematics, **L** lets you change all four distances and **Q** opens the discussion questions. **M** lists the chapters. **F** toggles full screen where supported. Opening a panel or leaving the tab pauses the clock. A manual choice takes priority over the remaining automatic steps in that chapter.
+
+**During the last 55 seconds**, start on [test row 5064](../NN.html#turn). The order of the two highest scores explains why the prediction changes. The rover illustrates the predicted class. The measurements come from the SCITOS G5 in the [UCI wall-following dataset](https://doi.org/10.24432/C57C8W). The page sends no motor commands.
 
 | Time in the last chapter | Key | What to show |
 | --- | --- | --- |

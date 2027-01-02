@@ -10,8 +10,8 @@
   <link rel="icon" href="./seal.svg" type="image/svg+xml">
   <link rel="preload" href="./app/Studio/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./app/Studio/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./app/Studio/turn/robot.webp" as="image">
-  <link rel="stylesheet" href="./app/Studio/turn/turn.css">
+  <link rel="preload" href="./app/Studio/turn/rover-hero.webp" as="image">
+  <link rel="stylesheet" href="./app/Studio/turn/turn.css?v=rover">
 </head>
 <body>
   <div class="air" aria-hidden="true"><div id="drift"></div><div class="mist"></div><div class="dust"></div></div>
@@ -21,7 +21,7 @@
       <div class="course">AIE231 <span>/</span> <b id="course">Neural Networks</b></div>
       <nav id="tools" aria-label="Tools"></nav>
     </header>
-    <main id="scene" tabindex="-1"></main>
+    <main id="scene" tabindex="-1" data-orbit="./app/Studio/turn/rover-spin.webp"></main>
     <footer class="controls" id="controls"></footer>
   </div>
   <div class="visually-hidden" aria-live="polite" id="announce"></div>
@@ -32,8 +32,8 @@
   <noscript><main>This interactive study uses JavaScript for local predictions. <a href="https://github.com/KhaledSucceed/EVIDENCE-AI/tree/main/app/NN">Read the study and inspect the data.</a></main></noscript>
   <script defer src="./app/Studio/turn/data.js"></script>
   <script defer src="./app/Studio/turn/model.js"></script>
-  <script defer src="./app/Studio/turn/story.js"></script>
-  <script defer src="./app/Studio/turn/evidence.js"></script>
-  <script defer src="./app/Studio/turn/turn.js"></script>
+  <script defer src="./app/Studio/turn/story.js?v=rover"></script>
+  <script defer src="./app/Studio/turn/evidence.js?v=rover"></script>
+  <script defer src="./app/Studio/turn/turn.js?v=rover"></script>
 </body>
 </html>
