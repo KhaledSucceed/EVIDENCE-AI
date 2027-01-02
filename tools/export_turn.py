@@ -85,7 +85,7 @@ def build_offline(team=False):
         js = (ROOT / m[1]).read_text("utf-8")
         return "<script>" + js.replace("</script", r"<\/script") + "</script>"
 
-    page = re.sub(r'<script defer src="\./([^"]+)"></script>', script, page)
+    page = re.sub(r'<script defer src="\./([^"?]+)(?:\?[^"]*)?"></script>', script, page)
     edition = "team" if team else "offline"
     page = page.replace('data-version="site"', f'data-version="{edition}"')
     page = page.replace('href="./story.html#nn"', 'href="https://khaledsucceed.github.io/EVIDENCE-AI/story.html#nn"')

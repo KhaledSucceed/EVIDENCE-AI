@@ -37,8 +37,8 @@ function menuSheet(){
 function about(){
  return libraryLinks()+over(tr('AIE231 · Neural networks','الشبكات العصبية · AIE231'))+
  prose(tr('What exactly is predicted?','إحنا بنتوقّع إيه؟'),tr(
- 'A mobile robot followed a wall. For each moment, we hide its logged action and try to recover it from the closest distance in each of four 60° sectors. The SCITOS G5 carried 24 ultrasonic sensors. The illustration is a purpose-built concept for explaining those readings.',
- 'الروبوت كان ماشي جنب حيطة. في كل لحظة بنخفي الحركة اللي اتسجّلت ونحاول نستنتجها من أقرب مسافة في كل واحد من أربع قطاعات، زاوية كل قطاع ٦٠ درجة. الروبوت الحقيقي كان فيه ٢٤ حسّاس بالموجات فوق الصوتية. الرسم تصميم توضيحي للتجربة.'))+
+ 'A SCITOS G5 robot followed a wall. Its 24 ultrasonic sensors supplied the UCI readings. We hide each logged action and predict it from the nearest distance in each of four 60° sectors. Our six-wheel Evidence 01 rover illustrates the prediction.',
+ 'روبوت SCITOS G5 كان ماشي جنب حيطة. الـ٢٤ حسّاس بالموجات فوق الصوتية اللي عليه سجّلوا قراءات بيانات UCI. بنخفي الحركة اللي اتسجّلت ونحاول نتوقّعها من أقرب مسافة في كل واحد من أربع قطاعات، زاوية كل قطاع ٦٠ درجة. بنستخدم عربية المشروع الأصلية Evidence 01 بست عجلات عشان نوضّح التوقّع.'))+
  prose(tr('What runs here?','إيه اللي بيشتغل هنا؟'),tr(
  'Your browser calculates all four scores with fixed weights. The data and calculations are local. Editing a distance creates a hypothetical case with no recorded outcome. This page sends no motor commands.',
  'المتصفح بيحسب درجات الحركات الأربع بأوزان ثابتة على جهازك. أي تعديل بيعمل حالة افتراضية من غير حركة نقيّمها بيها. الصفحة ما بتبعتش أي أوامر للموتور.'))+
@@ -50,7 +50,8 @@ function about(){
  ${ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}
  ${ext('https://github.com/KhaledSucceed/EVIDENCE-AI/tree/59e00076d8bc61c7a2b122801dc839239dadd607/app/NN',tr('Project code, CSV & checkpoint','الكود والبيانات والأوزان'))}
  ${ext('https://github.com/KhaledSucceed/EVIDENCE-AI/blob/59e00076d8bc61c7a2b122801dc839239dadd607/review/history.json',tr('Training history','سجل التدريب'))}
- ${document.documentElement.dataset.version!=='site'?'':`<a class="extern" href="./story.html#nn">${tr('Explore the team’s other studies','باقي تجارب التيم')}${icon('go')}</a>`}
+ ${document.documentElement.dataset.version!=='site'?'':`<a class="extern" href="./story.html">${tr('See the original rover journey','رحلة العربية الأصلية')}${icon('go')}</a>
+ <a class="extern" href="./story.html#nn">${tr('Explore the team’s other studies','باقي تجارب التيم')}${icon('go')}</a>`}
  </div><p class="fine">${tr('DM Sans, Instrument Serif and Noto Sans Arabic are distributed under the SIL Open Font License. The page, illustration and explanations were developed with OpenAI Codex. External sources require internet.','الخطوط مستخدمة برخصة الخطوط المفتوحة. تصميم الصفحة والرسم والشرح بمساعدة OpenAI Codex. روابط المصادر الخارجية محتاجة إنترنت.')}</p>`;
 }
 function inputStudy(){

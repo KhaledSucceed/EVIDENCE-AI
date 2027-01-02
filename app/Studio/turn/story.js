@@ -78,11 +78,14 @@ function cover() {
    <div class="cover-actions">${startButton('next',tr('Begin the story','ابدأ الحكاية'))}
     ${btn('show:6',icon('lab')+tr('Try the live demo','جرّب الديمو'),'text-action')}</div>
   </div>
-  <div class="instrument" aria-hidden="true">
+  <div class="instrument">
    <div class="aura"></div><div class="ground-shadow"></div>${orbital()}
-   <div class="body-layer"><div class="robot"></div></div>
-   <div class="robot-callout r1"><i></i><span>${tr('24 ultrasonic sensors','٢٤ حسّاس مسافة')}</span></div>
-   <div class="robot-callout r2"><i></i><span>${tr('Front','قدّام')} &nbsp; <bdi dir="ltr">90 cm</bdi></span></div>
+   <div class="body-layer"><div class="robot" aria-hidden="true"></div></div>
+   <div class="rover-control no-swipe" role="slider" tabindex="0"
+    aria-label="${tr('Rotate the six-wheel Evidence 01 rover','لفّ عربية إيفيدنس ٠١ ذات الست عجلات')}"
+    aria-valuemin="0" aria-valuemax="350" aria-valuenow="0" aria-valuetext="0°"></div>
+   <div class="robot-callout r1" aria-hidden="true"><i></i><span>EVIDENCE &nbsp;/&nbsp; 01</span></div>
+   <div class="robot-callout r2" aria-hidden="true"><i></i><span id="rotateHint">${tr('Drag to rotate','اسحب للتدوير')}</span></div>
   </div>
  </div>`;
 }
@@ -358,7 +361,9 @@ function trialArt(){
  </div>`;
 }
 function experiment(){
- return lead(brief(tr('One <em>centimetre.</em>','<em>سنتيمتر</em> واحد.'),
+ const heading=`<span>${tr('One <em>centimetre.</em>','<em>سنتيمتر</em> واحد.')}</span>
+ <span id="driveRover" class="${S.last.nn.winner===2?'sharp':''}" aria-hidden="true"></span>`;
+ return lead(brief(heading,
  tr('Two scores are competing. The higher one wins. Can a tiny change reverse their order?','فيه درجتين بيتنافسوا. اللي درجته أعلى بيكسب. هل تغيير بسيط يقدر يقلب الترتيب؟'),
  `<div class="case-keys" id="caseKeys">${caseButtons()}</div>
  <div id="caseCopy">${caseCopy()}</div><div class="inline-links">${evidenceLink()}${btn('editTrial',icon('sliders')+tr('Edit all four','غيّر الأربعة'),'read-more')}</div>`,false),trialArt(),'experiment');
@@ -390,6 +395,7 @@ function trial(n){
  glide=requestAnimationFrame(step);
 }
 function updateTrial(){
+ $('driveRover').classList.toggle('sharp',S.last.nn.winner===2);
  setButtons($('caseKeys'),S.last.id===5152?3:S.nearby===89?1:S.nearby===90?2:null);
  $('caseCopy').innerHTML=caseCopy();
 }
