@@ -274,6 +274,7 @@ function open(tag,html){
 }
 const contents=()=>open('Contents',`<h2>Where <em>to?</em></h2>
  ${PARTS.map(([start,,name],p)=>`<h3>${name}</h3><div class="routegrid">${stops.slice(start,start+SIZE[p]).map((s,k)=>`<button type="button" data-go="${start+k}"${start+k===want?' aria-current="true"':''}><b>${two(start+k+1)}</b>${s.name}</button>`).join('')}</div>`).join('')}
+ <h3>Neural networks · AIE231</h3><p><a href="./NN.html">The blind turn · Five-minute interactive presentation</a></p>
  <h3>The detailed review</h3><p><a href="./?edition=full">Full journey</a></p><p><a href="./?present=CSE281">DIP: underwater images</a></p>
  <p><a href="./?present=AIE231">NN: the wrong turn</a></p><p><a href="./?present=AIE241">NLP: the instruction</a></p>`);
 /* Old network against the new one, on parts of the footage each was not trained on. */
